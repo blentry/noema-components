@@ -1,0 +1,292 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:uuid:24386720-7f82-4520-9209-dad4002c64c4:router-lut6:mcp:author"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Same directory, verified BLIF byte and proof receipt ports. Validate matching source and candidate digests, proof flags and recomputed metrics; write the checked bytes and supporting records."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "revise"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "Delivery relies on the completed upstream formal check. Scope is a local filesystem with Linux file locking, with no hardware placement, timing or optimality claim."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "The preview shows matching inputs and outputs for deliver-blif:1.0.0. Its fixed adder narrative and required segmentation fields prevent generic delivery. Preserve the same interface and replace the report generation with proof-driven text."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:logic-lut6:deliver-blif:claim\"], \"component\": \"urn:noema:logic-lut6:deliver-blif\", \"evidence\": [], \"graph\": \"urn:noema:logic-lut6:deliver-blif:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LocalLut6Destination\"}}, {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\"}}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.0.0\", \"name\": \"destination\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:destination\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"proposal\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LocalLut6Destination\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LocalLut6Destination\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.1.0\", \"name\": \"destination\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:destination\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.0.0\", \"name\": \"receipt\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:receipt\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"proposal\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.1.0\", \"name\": \"receipt\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:receipt\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.0.0\", \"name\": \"verified\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:verified\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"proposal\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.1.0\", \"name\": \"verified\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:verified\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:logic-lut6:Lut6Delivery\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:Lut6Delivery\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6Delivery\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6Delivery\"}}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.0.0\", \"name\": \"delivery\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:delivery\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:Lut6Delivery\", \"proposal\": \"urn:noema:logic-lut6:Lut6Delivery\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6Delivery\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6Delivery\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:deliver-blif:1.1.0\", \"name\": \"delivery\", \"port\": \"urn:noema:logic-lut6:deliver-blif:port:delivery\"}, \"status\": \"coverage\"}], \"proposal\": \"urn:noema:logic-lut6:deliver-blif\", \"proposal_graph\": \"urn:noema:logic-lut6:deliver-blif:1.1.0\", \"scope\": [{\"candidate\": \"urn:noema:logic-lut6:deliver-blif:scope\", \"proposal\": \"urn:noema:logic-lut6:deliver-blif:scope\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:deliver-blif:scope\", \"path\": [], \"required\": \"urn:noema:logic-lut6:deliver-blif:scope\"}}], \"status\": \"coverage\"}], \"labels\": [\"Deliver verified BLIF with reproducible local run record\", \"Deliver verified combinational BLIF with local run record\"], \"matched_facets\": [\"claim\", \"inputPort\", \"same_identity\", \"scope\"], \"matched_labels\": [\"Deliver verified combinational BLIF with local run record\"], \"member\": [], \"provides\": [\"urn:noema:logic-lut6:Lut6Delivery\"], \"requires\": [\"urn:noema:logic-lut6:LocalLut6Destination\", \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"urn:noema:logic-lut6:VerifiedLut6Receipt\"], \"scope\": [\"urn:noema:logic-lut6:deliver-blif:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:b1ad350aceacac546005c702debfde83a7902ade8f8dfc67f430d75887b9ec46"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Writes the exact verified bytes along with structure, proof transcript, tool versions and run metadata, independent of the circuit function and mapping recipe."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Checks proof flags, candidate and source digest bindings, and recalculates serialized BLIF metrics before staging output files."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:port:delivery",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:Lut6Delivery"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "delivery"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:port:destination",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:LocalLut6Destination"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "destination"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:port:receipt",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:VerifiedLut6Receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:port:verified",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:VerifiedLut6BlifBytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "verified"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@id": "https://w3id.org/noema/write"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "delivery"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n0"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:end"
+          }
+        ],
+        "https://w3id.org/noema/replay": [
+          {
+            "@value": "idempotent"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b7498852c59ab07ca887529596db3c1772c88df5f16828874743c6fc8d193746"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Absolute writable local output directory and formally verified LUT6 BLIF bytes with matching verification and mapping digests. Supports both generic combinational and unsigned-adder receipts."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:deliver-blif",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Deliver verified combinational BLIF with local run record"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:port:destination"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:port:receipt"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:port:verified"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:port:delivery"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:logic-lut6:Lut6Delivery"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:logic-lut6:LocalLut6Destination"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:VerifiedLut6BlifBytes"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:VerifiedLut6Receipt"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:logic-lut6:deliver-blif:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "blif"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2fbfcd432d80ba484abf37ce5b0518fbf908353c256b229da76da6459b37f03f"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:logic-lut6:deliver-blif:1.1.0"
+  }
+]

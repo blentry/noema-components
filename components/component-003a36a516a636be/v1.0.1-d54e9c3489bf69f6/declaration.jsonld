@@ -1,0 +1,474 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Per-start nonlinear fit diagnostics JSON"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Pointwise predictions and residuals CSV"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:ProblemJson",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "One-predictor regression problem JSON"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:SolutionJson",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Nonlinear least-squares solution JSON"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:check",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "_:c14n1"
+          },
+          {
+            "@id": "_:c14n10"
+          },
+          {
+            "@id": "_:c14n5"
+          },
+          {
+            "@id": "_:c14n8"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:end"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:checker",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n7"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25a85a2d93d949bef7f1dc8124c508916a71a801bf2c7d4abdcfc11d0253a892"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:claim",
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:checker"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "The emitted tables preserve the observations and starting vectors. The predictions, observed-minus-predicted residuals, and RSS are consistent with the serialized coefficients."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Recompute all rows and RSS from serialized coefficients, check input order and original starts, and report the numerical stopping condition. The checker shares the expression evaluator. Use independent data or derivatives for further validation."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:component",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Multi-start nonlinear least squares"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:v1.0.1/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:solve"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "_:c14n2"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "_:c14n3"
+          },
+          {
+            "@id": "_:c14n4"
+          },
+          {
+            "@id": "_:c14n9"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson"
+          },
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv"
+          },
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:SolutionJson"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:ProblemJson"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:check"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:scope",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Smooth single-predictor unweighted regression with finite data and independently supplied initial vectors"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "_:c14n0"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:check"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "_:c14n11"
+          },
+          {
+            "@id": "_:c14n12"
+          },
+          {
+            "@id": "_:c14n6"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:039ea8ba70cd2f5ee446774c7454a4d3fab998214b41fdd335992fa16be18e26"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:multistart-nonlinear-least-squares:v1.0.1/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:uuid:38a1b682-34a8-41f5-a15b-665632c08fdb:thurber-fit:author:codex"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Smooth one-predictor formulas with finite, unweighted observations and feasible supplied starts. Supported syntax is named parameters, x, numeric literals, arithmetic, literal integer powers, exp, log and sqrt. Each fit is local."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "revise"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:v1"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "The checker tests output consistency using the shared equation evaluator. Reuse and minimum quality require case evidence. No global or certified optimum is asserted."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "Repair the local data-key bindings of 1.0.0 and attach its check to the output consistency claim."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:component:multistart-nonlinear-least-squares:claim\"], \"component\": \"urn:noema:component:multistart-nonlinear-least-squares:component\", \"evidence\": [], \"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"direction\": \"input\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\"}}, {\"candidate\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1\", \"name\": \"problem\"}, \"concept\": {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1.0.1\", \"name\": \"problem\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"direction\": \"output\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\"}}, {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"direction\": \"output\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\"}}, {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"direction\": \"output\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\"}}, {\"candidate\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1\", \"name\": \"diagnostics\"}, \"concept\": {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1.0.1\", \"name\": \"diagnostics\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1\", \"name\": \"predictions\"}, \"concept\": {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1.0.1\", \"name\": \"predictions\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1\", \"name\": \"solution\"}, \"concept\": {\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1.0.1\", \"name\": \"solution\"}, \"status\": \"coverage\"}], \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:component\", \"proposal_graph\": \"urn:noema:component:multistart-nonlinear-least-squares:v1.0.1\", \"scope\": [{\"candidate\": \"urn:noema:component:multistart-nonlinear-least-squares:scope\", \"proposal\": \"urn:noema:component:multistart-nonlinear-least-squares:scope\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:component:multistart-nonlinear-least-squares:scope\", \"path\": [], \"required\": \"urn:noema:component:multistart-nonlinear-least-squares:scope\"}}], \"status\": \"coverage\"}], \"labels\": [\"Multi-start nonlinear least squares\"], \"matched_facets\": [\"claim\", \"inputPort\", \"same_identity\", \"scope\"], \"matched_labels\": [\"Multi-start nonlinear least squares\"], \"member\": [], \"provides\": [\"urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson\", \"urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv\", \"urn:noema:component:multistart-nonlinear-least-squares:SolutionJson\"], \"requires\": [\"urn:noema:component:multistart-nonlinear-least-squares:ProblemJson\"], \"scope\": [\"urn:noema:component:multistart-nonlinear-least-squares:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:ec3c8f26da114a1c9847b70820f1c3e002c3ca5be5c277bdf96134ac6f3379cc"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "problem"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "problem"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n1",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "predictions"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "predictions"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n10",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "diagnostics"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "diagnostics"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n11",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "predictions"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "predictions"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n12",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "solution"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solution"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n2",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:ProblemJson"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "problem"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n3",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:PredictionsCsv"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "predictions"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n4",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:SolutionJson"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solution"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n5",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "solution"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solution"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n6",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "diagnostics"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "diagnostics"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "least_squares"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:039ea8ba70cd2f5ee446774c7454a4d3fab998214b41fdd335992fa16be18e26"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n8",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "problem"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "problem"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n9",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:component:multistart-nonlinear-least-squares:FitDiagnosticsJson"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "diagnostics"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:multistart-nonlinear-least-squares:v1.0.1"
+  }
+]

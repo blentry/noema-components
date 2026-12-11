@@ -1,0 +1,290 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:1.0.1/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:codex"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Trusted numeric MATPOWER version 2 M-files for in-service AC grids, standard generator boxes and fixed topology. The caller supplies an absolute solver_settings.matpower_root for an existing locally mounted readable MATPOWER 8.1 installation, including MIPS. Octave is invoked from PATH. The installation is used read-only. The bundle carries the adapter source and the host supplies MATPOWER and Octave."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "revise"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:1.0.0"
+          },
+          {
+            "@id": "urn:noema:ac-opf:verify-operating-point:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "The renamed IEEE 14 test isolates the case/driver name collision. The pinned adapter reads a host installation. The receipt records the installer SHA-256 and detected runtime versions. It does not cover every installed byte or turn MIPS convergence into a global optimality proof."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "The 1.0.0 solver covers the same interface and is the revision being repaired. It stages a case named solve.m on top of its own driver. The verifier only shares the case input and serves a different contract. Stage the two files separately and explicitly declare the local runtime and process effects."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:ac-opf:solve-matpower:claim\"], \"component\": \"urn:noema:ac-opf:solve-matpower\", \"evidence\": [], \"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"direction\": \"input\", \"proposal\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\"}}, {\"candidate\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"direction\": \"input\", \"proposal\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerV2NumericCase\"}}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.0\", \"name\": \"case_file\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:case_file\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"proposal\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerV2NumericCase\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"case_file\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:case_file\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.0\", \"name\": \"solver_settings\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_settings\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"proposal\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"solver_settings\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_settings\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"direction\": \"output\", \"proposal\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"path\": [], \"required\": \"urn:noema:ac-opf:AcOpfSolverResult\"}}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.0\", \"name\": \"solver_result\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_result\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"proposal\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"path\": [], \"required\": \"urn:noema:ac-opf:AcOpfSolverResult\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"solver_result\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_result\"}, \"status\": \"coverage\"}], \"proposal\": \"urn:noema:ac-opf:solve-matpower\", \"proposal_graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"scope\": [{\"candidate\": \"urn:noema:ac-opf:solve-matpower:scope\", \"proposal\": \"urn:noema:ac-opf:solve-matpower:scope\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:solve-matpower:scope\", \"path\": [], \"required\": \"urn:noema:ac-opf:solve-matpower:scope\"}}], \"status\": \"coverage\"}], \"labels\": [\"Solve AC optimal power flow with MATPOWER and MIPS\"], \"matched_facets\": [\"claim\", \"inputPort\", \"same_identity\", \"scope\"], \"matched_labels\": [\"Solve AC optimal power flow with MATPOWER and MIPS\"], \"member\": [], \"provides\": [\"urn:noema:ac-opf:AcOpfSolverResult\"], \"requires\": [\"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"urn:noema:ac-opf:MatpowerV2NumericCase\"], \"scope\": [\"urn:noema:ac-opf:solve-matpower:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}, {\"claim\": [\"urn:noema:ac-opf:verify-operating-point:claim\"], \"component\": \"urn:noema:ac-opf:verify-operating-point\", \"evidence\": [], \"graph\": \"urn:noema:ac-opf:verify-operating-point:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:ac-opf:AcOperatingPointAcceptance\", \"direction\": \"input\", \"proposal\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"status\": \"unknown\"}, {\"candidate\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"direction\": \"input\", \"proposal\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerV2NumericCase\"}}, {\"candidate\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"direction\": \"input\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:verify-operating-point:1.0.0\", \"name\": \"case_file\", \"port\": \"urn:noema:ac-opf:verify-operating-point:port:case_file\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"proposal\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:ac-opf:MatpowerV2NumericCase\", \"path\": [], \"required\": \"urn:noema:ac-opf:MatpowerV2NumericCase\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"case_file\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:case_file\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:verify-operating-point:1.0.0\", \"name\": \"acceptance\", \"port\": \"urn:noema:ac-opf:verify-operating-point:port:acceptance\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:AcOperatingPointAcceptance\", \"proposal\": \"urn:noema:ac-opf:MatpowerLocalSolverSettings\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"solver_settings\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_settings\"}, \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:verify-operating-point:1.0.0\", \"name\": \"solver_result\", \"port\": \"urn:noema:ac-opf:verify-operating-point:port:solver_result\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}], \"outputs\": [{\"candidate\": \"urn:noema:ac-opf:VerifiedOperatingPoint\", \"direction\": \"output\", \"proposal\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:ac-opf:verify-operating-point:1.0.0\", \"name\": \"verified_point\", \"port\": \"urn:noema:ac-opf:verify-operating-point:port:verified_point\"}, \"concept\": {\"candidate\": \"urn:noema:ac-opf:VerifiedOperatingPoint\", \"proposal\": \"urn:noema:ac-opf:AcOpfSolverResult\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"name\": \"solver_result\", \"port\": \"urn:noema:ac-opf:solve-matpower:port:solver_result\"}, \"status\": \"unknown\"}], \"proposal\": \"urn:noema:ac-opf:solve-matpower\", \"proposal_graph\": \"urn:noema:ac-opf:solve-matpower:1.0.1\", \"scope\": [{\"candidate\": \"urn:noema:ac-opf:verify-operating-point:scope\", \"proposal\": \"urn:noema:ac-opf:solve-matpower:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Independently verify AC optimal power flow operating points\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:ac-opf:VerifiedOperatingPoint\"], \"requires\": [\"urn:noema:ac-opf:AcOperatingPointAcceptance\", \"urn:noema:ac-opf:AcOpfSolverResult\", \"urn:noema:ac-opf:MatpowerV2NumericCase\"], \"scope\": [\"urn:noema:ac-opf:verify-operating-point:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:52de5a14229254c2a810f0964d71a40efc80b46aa08247edbe4138be0d616d00"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:1.0.1:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:1.0.1:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Read the locally mounted MATPOWER installation. Launch one local Octave subprocess, initialize MATPOWER for that subprocess, load the supplied M-file and run three MIPS AC OPF attempts. Write the case and driver to separate directories within a fresh temporary directory, and read back the temporary solver JSON. The subprocess uses the default local paths and runs offline. The adapter cleans up scratch files on exit and returns the solver result and runtime receipt."
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@id": "https://w3id.org/noema/process"
+          },
+          {
+            "@id": "https://w3id.org/noema/read"
+          },
+          {
+            "@id": "https://w3id.org/noema/write"
+          }
+        ],
+        "https://w3id.org/noema/executable": [
+          {
+            "@value": "octave"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "run"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:1.0.1:end"
+          }
+        ],
+        "https://w3id.org/noema/replay": [
+          {
+            "@value": "idempotent"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b4a441aa6e59ab71bce4de34d01defc23546e6c1635410735685d697fc22ea91"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Run AC optimal power flow with both terminal apparent-power limits and branch angle limits. Preserve original bus and generator rows and return each deterministic start. A case with primary function solve loads independently of the generated driver."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Run an ordinary numeric MATPOWER solve.m through the published component and compare its operating point with the same network under the original function name. Record the real local command, versions, exit code, staged case and per-start results."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:port:case_file",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Trusted numeric MATPOWER version 2 M-file bytes. The primary function name determines the staged filename, including solve.m."
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:ac-opf:MatpowerV2NumericCase"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "case_file"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:port:solver_result",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:ac-opf:AcOpfSolverResult"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:port:solver_settings",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "matpower_root is an absolute path to the locally mounted readable MATPOWER 8.1 installation, including install_matpower.m and its default libraries with MIPS. The Octave executable must be locally available on PATH."
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:ac-opf:MatpowerLocalSolverSettings"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_settings"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Trusted numeric MATPOWER version 2 M-files for in-service AC grids, standard generator boxes and fixed topology. The caller supplies an absolute solver_settings.matpower_root for an existing locally mounted readable MATPOWER 8.1 installation, including MIPS. Octave is invoked from PATH. The installation is used read-only. The bundle carries the adapter source and the host supplies MATPOWER and Octave."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:ac-opf:solve-matpower",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Solve AC optimal power flow with MATPOWER and MIPS"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:1.0.1/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@id": "https://w3id.org/noema/process"
+          },
+          {
+            "@id": "https://w3id.org/noema/read"
+          },
+          {
+            "@id": "https://w3id.org/noema/write"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:1.0.1:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:port:case_file"
+          },
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:port:solver_settings"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:port:solver_result"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:ac-opf:AcOpfSolverResult"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:ac-opf:MatpowerLocalSolverSettings"
+          },
+          {
+            "@id": "urn:noema:ac-opf:MatpowerV2NumericCase"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:ac-opf:solve-matpower:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0.1"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:ac-opf:solve-matpower:1.0.1"
+  }
+]

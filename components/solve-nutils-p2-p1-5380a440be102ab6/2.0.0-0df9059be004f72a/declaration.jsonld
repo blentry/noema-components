@@ -1,0 +1,398 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:codex"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Linux with the listed packages. Stationary Newtonian channel flow with fixed obstacles, Turek boundary groups, and ASCII Gmsh 2.2 quadratic triangles. The job supplies a local input and cache root, an optional workstation flag, and an optional finite positive per-level timeout in seconds, default 300."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "revise"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0"
+          },
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "The solver check covers the specified discrete equations and checkpoint identity on the local filesystem; component regression uses a small mesh and the project replay uses the prescribed three meshes."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "Retain the existing steady flow solver and revise its cache identity, retry, timeout and mesh path handling. The previous solver does not attest any resumed payload."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:claim\"], \"component\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow\", \"evidence\": [], \"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"direction\": \"input\", \"proposal\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\"}}, {\"candidate\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"direction\": \"input\", \"proposal\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\"}}, {\"candidate\": \"urn:noema:steady-channel-flow:ChannelFlowHookSchema\", \"direction\": \"input\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\", \"direction\": \"input\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"name\": \"case_manifest\", \"port\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:port:case_manifest\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"proposal\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"case_manifest\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:case_manifest\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"name\": \"job\", \"port\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:port:job\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"proposal\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"job\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:job\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"name\": \"flow\", \"port\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:port:flow\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"name\": \"hook_schema\", \"port\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:port:hook_schema\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:ChannelFlowHookSchema\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}], \"outputs\": [{\"candidate\": \"urn:noema:steady-channel-flow:CheckedChannelFlowDelivery\", \"direction\": \"output\", \"proposal\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:1.0.0\", \"name\": \"delivery\", \"port\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:port:delivery\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:CheckedChannelFlowDelivery\", \"proposal\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"flow\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:flow\"}, \"status\": \"unknown\"}], \"proposal\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1\", \"proposal_graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"scope\": [{\"candidate\": \"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:scope\", \"proposal\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Deliver checked Gmsh nodal flow CSVs and signed obstacle loads\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:steady-channel-flow:CheckedChannelFlowDelivery\"], \"requires\": [\"urn:noema:steady-channel-flow:ChannelFlowHookSchema\", \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\"], \"scope\": [\"urn:noema:steady-channel-flow:deliver-gmsh-nodal-flow:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}, {\"claim\": [\"urn:noema:steady-channel-flow:solve-nutils-p2-p1:claim\"], \"component\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1\", \"evidence\": [], \"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"direction\": \"input\", \"proposal\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\"}}, {\"candidate\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"direction\": \"input\", \"proposal\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\"}}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0\", \"name\": \"case_manifest\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:port:case_manifest\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"proposal\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"case_manifest\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:case_manifest\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0\", \"name\": \"job\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:port:job\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"proposal\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"path\": [], \"required\": \"urn:noema:steady-channel-flow:LocalChannelFlowJob\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"job\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:job\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\", \"direction\": \"output\", \"proposal\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0\", \"name\": \"flow\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:port:flow\"}, \"concept\": {\"candidate\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\", \"proposal\": \"urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"name\": \"flow\", \"port\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:flow\"}, \"status\": \"unknown\"}], \"proposal\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1\", \"proposal_graph\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0\", \"scope\": [{\"candidate\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:scope\", \"proposal\": \"urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Solve and resume steady incompressible channel flow with Nutils\", \"Solve steady incompressible channel flow with Nutils on quadratic Gmsh meshes\"], \"matched_facets\": [\"inputPort\", \"same_identity\"], \"matched_labels\": [\"Solve and resume steady incompressible channel flow with Nutils\"], \"member\": [], \"provides\": [\"urn:noema:steady-channel-flow:SteadyNodalFlowAndForces\"], \"requires\": [\"urn:noema:steady-channel-flow:LocalChannelFlowJob\", \"urn:noema:steady-channel-flow:PinnedMeshCaseManifest\"], \"scope\": [\"urn:noema:steady-channel-flow:solve-nutils-p2-p1:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:1cf8aa8868e0b067e4cee79d9dc9b6273343460aaac2596e59a4462843fee2e9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Solve for P2 velocity, P1 pressure and signed total obstacle load. Reuse a level checkpoint only when action, case, actual mesh, material parameters, pinned source, runtime, payload digest and nodal support match."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Validate all mesh input paths and bytes, build isolated inputs for the bounded child, and verify each checkpoint before reuse. Check the Nutils stopping criterion and report actual solver logs."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:case_manifest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:steady-channel-flow:PinnedMeshCaseManifest"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "case_manifest"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:flow",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "flow"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:job",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:steady-channel-flow:LocalChannelFlowJob"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@id": "https://w3id.org/noema/write"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "run"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n1"
+          },
+          {
+            "@id": "_:c14n3"
+          },
+          {
+            "@id": "_:c14n6"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:end"
+          }
+        ],
+        "https://w3id.org/noema/package": [
+          {
+            "@id": "_:c14n0"
+          },
+          {
+            "@id": "_:c14n2"
+          },
+          {
+            "@id": "_:c14n4"
+          },
+          {
+            "@id": "_:c14n5"
+          },
+          {
+            "@id": "_:c14n7"
+          }
+        ],
+        "https://w3id.org/noema/replay": [
+          {
+            "@value": "idempotent"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f401edff63e6d922cee9472f2c4db6b91ba7cf87203db48830b0cea1a2063917"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Linux with the listed packages. Stationary Newtonian channel flow with fixed obstacles, Turek boundary groups, and ASCII Gmsh 2.2 quadratic triangles. The job supplies a local input and cache root, an optional workstation flag, and an optional finite positive per-level timeout in seconds, default 300."
+          }
+        ],
+        "http://www.w3.org/ns/prov#hadPrimarySource": [
+          {
+            "@id": "urn:noema:blob:sha256:08da0e9be9afdb7074f8b25461257a3caa3096fcf195bff2325a2b60172fa259"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:843e2e2410134e275cee28e78229313c11570c14b6f00921e898a1953647fab7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Solve and resume steady incompressible channel flow with Nutils"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasRevisionOf": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:case_manifest"
+          },
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:job"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:port:flow"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:steady-channel-flow:SteadyNodalFlowAndForcesV2"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:steady-channel-flow:LocalChannelFlowJob"
+          },
+          {
+            "@id": "urn:noema:steady-channel-flow:PinnedMeshCaseManifest"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "2.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "scipy"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.18.1"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "export_fields"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1fd04167fd06c04c24cb271a301efb75e901f898c9e0399c6ddad226dfb047ba"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "treelog"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "turek"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:894459094d7c77cf826ccbd8a9f74028cd83cbe81e338d642a64475fe01b9862"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "meshio"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "5.3.5"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "numpy"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "2.5.5"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "flow_contract"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d6b5a3323da7a72dfeef51ea0d4e9b570c2bc849438f2a03620ff16a74365047"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "nutils"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "9.1"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:steady-channel-flow:solve-nutils-p2-p1:2.0.0"
+  }
+]

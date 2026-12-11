@@ -1,0 +1,229 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:1.0.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:codex"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Fixed-machine job shops, non-preemptive positive integer durations, job routes in order, all jobs released at zero."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "Uses the installed CP-SAT engine; a time-limited feasible result alone establishes no optimality."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "Discovery and component preview showed no revision serving this reusable contract."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:4661d288181c41027cb45d745127287f1849235b3031ff7a73c1daf454aae09a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "The solver models each operation as a fixed-duration interval, imposes job precedence and machine exclusivity, and reports the schedule and the optimization status and bound."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Recompute the objective and check operation coverage, precedence, duration and machine exclusivity from the second route representation. Require matching CP-SAT objective and best bound for optimality."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:port:candidate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:job-shop:JobShopSolverResult"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "candidate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:port:problem_json",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:job-shop:JobShopProblemJson"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "problem_json"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "run"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:end"
+          }
+        ],
+        "https://w3id.org/noema/package": [
+          {
+            "@id": "_:c14n0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:88dbdfd736db34fc290a3642f0d8de6fcf2722cdbeaadf90fb2d9c78cadb2fe7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Fixed-machine job shops, non-preemptive positive integer durations, job routes in order, all jobs released at zero."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:job-shop:minimize-makespan",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Minimize job-shop makespan with CP-SAT"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:1.0.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:port:problem_json"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:port:candidate"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:job-shop:JobShopSolverResult"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:job-shop:JobShopProblemJson"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:job-shop:minimize-makespan:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "ortools"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "9.15.6755"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:job-shop:minimize-makespan:1.0.0"
+  }
+]

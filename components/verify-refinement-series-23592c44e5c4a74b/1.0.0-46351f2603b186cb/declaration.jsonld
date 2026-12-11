@@ -1,0 +1,883 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:solid-p2:CheckedStaticDisplacementDeliveryArchive",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Verified P2 CSV, signed hook and mesh refinement report ZIP"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "ZIP of SHA-256-pinned ASCII Gmsh 2.2 meshes"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:NodalProbeDisplacementSeries",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Signed original-position nodal probe measurements in millimetres"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:P2DisplacementCsvArchive",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "ZIP of P2 nodal displacement CSVs in metres with original Gmsh IDs"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:RefinementVerificationJson",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Independent field equilibrium and mesh refinement comparison JSON"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:StaticElasticSeriesRecipe",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Tagged plane-strain solid mesh-series recipe with SI coefficients and a common nodal probe"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:StaticElasticSolveLog",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Static solve iteration log"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:StaticElasticSolveReceipt",
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Static solve diagnostics by mesh level"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:1.0.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:project:8ab71f34-3777-4199-bdc2-41c564ba9d86:task:csm1-static-gravity:author:codex"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Two or more ordered plane-strain St. Venant–Kirchhoff P2 solid meshes with the same material, body acceleration, support and nodal probe. The recipe supplies the comparison limit and denominator floor."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:solid-p2:solve-static-series:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "The equilibrium check shares the mesh parser and physical inputs with the solve, and samples deformation Jacobians in the triangle interior. An external reference value or a continuous error bound needs independent evidence."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "The static solver was the only comparison candidate. Its fields, measurements and diagnostics feed this verifier. Its output contract does not include the independent reconstruction, refinement result or verified archive."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:solid-p2:solve-static-series:claim\"], \"component\": \"urn:noema:solid-p2:solve-static-series\", \"evidence\": [], \"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"path\": [], \"required\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\"}}, {\"candidate\": \"urn:noema:solid-p2:StaticElasticSeriesRecipe\", \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:NodalProbeDisplacementSeries\", \"status\": \"unknown\"}, {\"candidate\": null, \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:P2DisplacementCsvArchive\", \"status\": \"unknown\"}, {\"candidate\": null, \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:StaticElasticSeriesRecipe\", \"status\": \"unknown\"}, {\"candidate\": null, \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:StaticElasticSolveLog\", \"status\": \"unknown\"}, {\"candidate\": null, \"direction\": \"input\", \"proposal\": \"urn:noema:solid-p2:StaticElasticSolveReceipt\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"recipe\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:recipe\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:StaticElasticSeriesRecipe\", \"proposal\": \"urn:noema:solid-p2:P2DisplacementCsvArchive\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"/ encoding requires \\\"json\\\", supplied \\\"bytes\\\"\", \"status\": \"difference\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"fields\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:fields\"}, \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"meshes\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:meshes\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"proposal\": \"urn:noema:solid-p2:NodalProbeDisplacementSeries\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"/ encoding requires \\\"bytes\\\", supplied \\\"json\\\"\", \"status\": \"difference\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"measurements\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:measurements\"}, \"status\": \"difference\"}, {\"candidate\": null, \"concept\": {\"candidate\": null, \"proposal\": \"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"unknown\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"meshes\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:meshes\"}, \"status\": \"unknown\"}, {\"candidate\": null, \"concept\": {\"candidate\": null, \"proposal\": \"urn:noema:solid-p2:StaticElasticSeriesRecipe\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"unknown\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"recipe\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:recipe\"}, \"status\": \"unknown\"}, {\"candidate\": null, \"concept\": {\"candidate\": null, \"proposal\": \"urn:noema:solid-p2:StaticElasticSolveLog\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"unknown\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"solver_log\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:solver_log\"}, \"status\": \"unknown\"}, {\"candidate\": null, \"concept\": {\"candidate\": null, \"proposal\": \"urn:noema:solid-p2:StaticElasticSolveReceipt\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"unknown\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"solver_receipt\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:solver_receipt\"}, \"status\": \"unknown\"}], \"outputs\": [{\"candidate\": \"urn:noema:solid-p2:NodalProbeDisplacementSeries\", \"direction\": \"output\", \"proposal\": \"urn:noema:solid-p2:CheckedStaticDisplacementDeliveryArchive\", \"status\": \"unknown\"}, {\"candidate\": \"urn:noema:solid-p2:P2DisplacementCsvArchive\", \"direction\": \"output\", \"proposal\": \"urn:noema:solid-p2:RefinementVerificationJson\", \"status\": \"unknown\"}, {\"candidate\": \"urn:noema:solid-p2:StaticElasticSolveLog\", \"direction\": \"output\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": \"urn:noema:solid-p2:StaticElasticSolveReceipt\", \"direction\": \"output\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"measurements\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:measurements\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:NodalProbeDisplacementSeries\", \"proposal\": \"urn:noema:solid-p2:CheckedStaticDisplacementDeliveryArchive\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"reason\": \"/ encoding requires \\\"bytes\\\", supplied \\\"json\\\"\", \"status\": \"difference\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"delivery\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:delivery\"}, \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"fields\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:fields\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:P2DisplacementCsvArchive\", \"proposal\": \"urn:noema:solid-p2:RefinementVerificationJson\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"reason\": \"/ encoding requires \\\"json\\\", supplied \\\"bytes\\\"\", \"status\": \"difference\"}, \"proposal\": {\"graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"name\": \"verification\", \"port\": \"urn:noema:solid-p2:verify-refinement-series:port:verification\"}, \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"solver_log\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:solver_log\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:StaticElasticSolveLog\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"output\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:solid-p2:solve-static-series:1.0.0\", \"name\": \"solver_receipt\", \"port\": \"urn:noema:solid-p2:solve-static-series:port:solver_receipt\"}, \"concept\": {\"candidate\": \"urn:noema:solid-p2:StaticElasticSolveReceipt\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"output\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}], \"proposal\": \"urn:noema:solid-p2:verify-refinement-series\", \"proposal_graph\": \"urn:noema:solid-p2:verify-refinement-series:1.0.0\", \"scope\": [{\"candidate\": \"urn:noema:solid-p2:solve-static-series:scope\", \"proposal\": \"urn:noema:solid-p2:verify-refinement-series:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Solve static plane-strain St. Venant–Kirchhoff P2 solid mesh series\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:solid-p2:NodalProbeDisplacementSeries\", \"urn:noema:solid-p2:P2DisplacementCsvArchive\", \"urn:noema:solid-p2:StaticElasticSolveLog\", \"urn:noema:solid-p2:StaticElasticSolveReceipt\"], \"requires\": [\"urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive\", \"urn:noema:solid-p2:StaticElasticSeriesRecipe\"], \"scope\": [\"urn:noema:solid-p2:solve-static-series:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:da2fc1e227c6d1d9cce6a0f60536b63a634ca2ec031d39365bf37ac8ad847306"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:check",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "_:c14n1"
+          },
+          {
+            "@id": "_:c14n16"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:checker",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n11"
+          },
+          {
+            "@id": "_:c14n9"
+          }
+        ],
+        "https://w3id.org/noema/package": [
+          {
+            "@id": "_:c14n2"
+          },
+          {
+            "@id": "_:c14n8"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2d7eef1635706a6f80f3d26ec7afd8f9c6e3a2ee5a18d38b0245e127398d461a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:checker"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Verify original mesh IDs, signed probe evaluation, zero clamp displacement, free weak equilibrium, and the finest-pair change in both displacement components, then package the verified results."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Reconstruct isoparametric triangles using CSV point values. Assemble the weak residual with independent NumPy P2 shape functions and a product Gauss rule, then compute signed and relative adjacent changes."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:final",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:delivery",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Verified P2 CSV, signed hook and mesh refinement report ZIP"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:CheckedStaticDisplacementDeliveryArchive"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "bytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "delivery"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:fields",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "ZIP of P2 nodal displacement CSVs in metres with original Gmsh IDs"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:P2DisplacementCsvArchive"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "bytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "fields"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:measurements",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Signed original-position nodal probe measurements in millimetres"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:NodalProbeDisplacementSeries"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "measurements"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:meshes",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "ZIP of SHA-256-pinned ASCII Gmsh 2.2 meshes"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "bytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "meshes"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:recipe",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Tagged plane-strain solid mesh-series recipe with SI coefficients and a common nodal probe"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSeriesRecipe"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "recipe"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:solver_log",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Static solve iteration log"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSolveLog"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "bytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_log"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:solver_receipt",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Static solve diagnostics by mesh level"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSolveReceipt"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_receipt"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:port:verification",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Independent field equilibrium and mesh refinement comparison JSON"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:solid-p2:RefinementVerificationJson"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "run"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "_:c14n12"
+          },
+          {
+            "@id": "_:c14n14"
+          },
+          {
+            "@id": "_:c14n4"
+          },
+          {
+            "@id": "_:c14n5"
+          },
+          {
+            "@id": "_:c14n6"
+          },
+          {
+            "@id": "_:c14n7"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n13"
+          },
+          {
+            "@id": "_:c14n15"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:check"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "_:c14n0"
+          },
+          {
+            "@id": "_:c14n17"
+          }
+        ],
+        "https://w3id.org/noema/package": [
+          {
+            "@id": "_:c14n10"
+          },
+          {
+            "@id": "_:c14n3"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2d7eef1635706a6f80f3d26ec7afd8f9c6e3a2ee5a18d38b0245e127398d461a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Two or more ordered plane-strain St. Venant–Kirchhoff P2 solid meshes with the same material, body acceleration, support and nodal probe. The recipe supplies the comparison limit and denominator floor."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:solid-p2:verify-refinement-series",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Verify static P2 nodal fields and report mesh refinement"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:1.0.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:fields"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:measurements"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:meshes"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:recipe"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:solver_log"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:solver_receipt"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:delivery"
+          },
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:port:verification"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:solid-p2:CheckedStaticDisplacementDeliveryArchive"
+          },
+          {
+            "@id": "urn:noema:solid-p2:RefinementVerificationJson"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:solid-p2:Gmsh22P2MeshSeriesArchive"
+          },
+          {
+            "@id": "urn:noema:solid-p2:NodalProbeDisplacementSeries"
+          },
+          {
+            "@id": "urn:noema:solid-p2:P2DisplacementCsvArchive"
+          },
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSeriesRecipe"
+          },
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSolveLog"
+          },
+          {
+            "@id": "urn:noema:solid-p2:StaticElasticSolveReceipt"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:check"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:solid-p2:verify-refinement-series:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "delivery"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "delivery"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n1",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "verification"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n10",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "noema"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "0.3.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n11",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "series_io"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f65c38f5d2b2b2c97f9a0a91da876e9aaac17bfdd1954908f47e72ac70209b71"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n12",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "solver_log"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_log"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n13",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "series_io"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f65c38f5d2b2b2c97f9a0a91da876e9aaac17bfdd1954908f47e72ac70209b71"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n14",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "fields"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "fields"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n15",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "solid_mesh"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e9b4031dfc4f435b302d8b499a9a7fd3fe452e445deb6efd5c5531fed07eceb4"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n16",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "recipe"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "recipe"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n17",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "verification"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "noema"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "0.3.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "numpy"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "2.5.5"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n4",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "solver_receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "solver_receipt"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n5",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "measurements"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "measurements"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n6",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "recipe"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "recipe"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n7",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "meshes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "meshes"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n8",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "numpy"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "2.5.5"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n9",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "solid_mesh"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e9b4031dfc4f435b302d8b499a9a7fd3fe452e445deb6efd5c5531fed07eceb4"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:solid-p2:verify-refinement-series:1.0.0"
+  }
+]

@@ -1,0 +1,306 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:1.0.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:uuid:24386720-7f82-4520-9209-dad4002c64c4:router-lut6:mcp:author"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Single-model acyclic combinational .names BLIF accepted by installed local ABC. Two fixed profiles, at most six LUT inputs, with exact named interface."
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "complement"
+          }
+        ],
+        "https://w3id.org/noema/comparedRevision": [
+          {
+            "@id": "urn:noema:logic-lut6:map-adder:1.0.0"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:map-adder:1.0.1"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:verify-blif:1.0.0"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "Parser and named-interface checks establish candidate structure. A completed downstream formal equivalence check is required for correctness. Search is heuristic and neither minimum LUT count nor physical timing is claimed."
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "Both discovered map-adder revisions require an unsigned adder recipe and synthesize fixed adder logic. This distinct component maps the actual supplied BLIF and reuses the established candidate and receipt concepts and verify-blif component."
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[{\"claim\": [\"urn:noema:logic-lut6:map-adder:claim\"], \"component\": \"urn:noema:logic-lut6:map-adder\", \"evidence\": [], \"graph\": \"urn:noema:logic-lut6:map-adder:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.0\", \"name\": \"recipe\", \"port\": \"urn:noema:logic-lut6:map-adder:port:recipe\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"options\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:options\"}, \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.0\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:map-adder:port:source\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:source\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.0\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:map-adder:port:candidate\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:candidate\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.0\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:map-adder:port:mapping_receipt\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:mapping_receipt\"}, \"status\": \"coverage\"}], \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif\", \"proposal_graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"scope\": [{\"candidate\": \"urn:noema:logic-lut6:map-adder:scope\", \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Generate unsigned segmented adder LUT6 netlist\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:logic-lut6:Lut6CandidateBytes\", \"urn:noema:logic-lut6:LutMappingReceipt\"], \"requires\": [\"urn:noema:logic-lut6:CombinationalBlifBytes\", \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\"], \"scope\": [\"urn:noema:logic-lut6:map-adder:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": [{\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"provided\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"requested\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}, {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"provided\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"requested\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}]}, {\"claim\": [\"urn:noema:logic-lut6:map-adder:claim\"], \"component\": \"urn:noema:logic-lut6:map-adder\", \"evidence\": [], \"graph\": \"urn:noema:logic-lut6:map-adder:1.0.1\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.1\", \"name\": \"recipe\", \"port\": \"urn:noema:logic-lut6:map-adder:port:recipe\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"options\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:options\"}, \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.1\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:map-adder:port:source\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:source\"}, \"status\": \"coverage\"}], \"outputs\": [{\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.1\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:map-adder:port:candidate\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:candidate\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:map-adder:1.0.1\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:map-adder:port:mapping_receipt\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:mapping_receipt\"}, \"status\": \"coverage\"}], \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif\", \"proposal_graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"scope\": [{\"candidate\": \"urn:noema:logic-lut6:map-adder:scope\", \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Generate unsigned segmented adder LUT6 netlist\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:logic-lut6:Lut6CandidateBytes\", \"urn:noema:logic-lut6:LutMappingReceipt\"], \"requires\": [\"urn:noema:logic-lut6:CombinationalBlifBytes\", \"urn:noema:logic-lut6:UnsignedAdderLutRecipe\"], \"scope\": [\"urn:noema:logic-lut6:map-adder:scope\"], \"version\": [\"1.0.1\"], \"witnesses\": [{\"actual\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"path\": [], \"provided\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"requested\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"required\": \"urn:noema:logic-lut6:Lut6CandidateBytes\"}, {\"actual\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"path\": [], \"provided\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"requested\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"required\": \"urn:noema:logic-lut6:LutMappingReceipt\"}]}, {\"claim\": [\"urn:noema:logic-lut6:verify-blif:claim\"], \"component\": \"urn:noema:logic-lut6:verify-blif\", \"evidence\": [], \"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"implementations\": [], \"interface_comparisons\": [{\"inputs\": [{\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, {\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"direction\": \"input\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"direction\": \"input\", \"proposal\": null, \"reason\": \"extra candidate concept\", \"status\": \"difference\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:verify-blif:port:candidate\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"proposal\": \"urn:noema:logic-lut6:CombinationalLut6MappingOptions\", \"status\": \"unknown\"}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"options\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:options\"}, \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:verify-blif:port:source\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"proposal\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"status\": \"coverage\", \"witness\": {\"actual\": \"urn:noema:logic-lut6:CombinationalBlifBytes\", \"path\": [], \"required\": \"urn:noema:logic-lut6:CombinationalBlifBytes\"}}, \"direction\": \"input\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"source\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:source\"}, \"status\": \"coverage\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:verify-blif:port:mapping_receipt\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"proposal\": null, \"status\": \"difference\"}, \"direction\": \"input\", \"facets\": {\"reason\": \"extra candidate port\", \"status\": \"difference\"}, \"proposal\": null, \"status\": \"difference\"}], \"outputs\": [{\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"unknown\"}, {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"direction\": \"output\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"name\": \"receipt\", \"port\": \"urn:noema:logic-lut6:verify-blif:port:receipt\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6Receipt\", \"proposal\": \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"candidate\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:candidate\"}, \"status\": \"unknown\"}, {\"candidate\": {\"graph\": \"urn:noema:logic-lut6:verify-blif:1.0.0\", \"name\": \"verified\", \"port\": \"urn:noema:logic-lut6:verify-blif:port:verified\"}, \"concept\": {\"candidate\": \"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"proposal\": \"urn:noema:logic-lut6:LutMappingReceipt\", \"status\": \"unknown\"}, \"direction\": \"output\", \"facets\": {\"status\": \"coverage\"}, \"proposal\": {\"graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"name\": \"mapping_receipt\", \"port\": \"urn:noema:logic-lut6:map-combinational-blif:port:mapping_receipt\"}, \"status\": \"unknown\"}], \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif\", \"proposal_graph\": \"urn:noema:logic-lut6:map-combinational-blif:1.0.0\", \"scope\": [{\"candidate\": \"urn:noema:logic-lut6:verify-blif:scope\", \"proposal\": \"urn:noema:logic-lut6:map-combinational-blif:scope\", \"status\": \"unknown\"}], \"status\": \"unknown\"}], \"labels\": [\"Formally verify LUT6 BLIF and measure direct mapping baseline\"], \"matched_facets\": [\"inputPort\"], \"matched_labels\": [], \"member\": [], \"provides\": [\"urn:noema:logic-lut6:VerifiedLut6BlifBytes\", \"urn:noema:logic-lut6:VerifiedLut6Receipt\"], \"requires\": [\"urn:noema:logic-lut6:CombinationalBlifBytes\", \"urn:noema:logic-lut6:Lut6CandidateBytes\", \"urn:noema:logic-lut6:LutMappingReceipt\"], \"scope\": [\"urn:noema:logic-lut6:verify-blif:scope\"], \"version\": [\"1.0.0\"], \"witnesses\": []}]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:247acd99ad21c1e3ac802361798d1bfecfacab1099c09f994f760241793e78b3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Constructs candidate LUT6 tables from the supplied logic rather than an arithmetic template; validates the serialized LUT6 structure and named interface, and records byte digests, versions and executed commands."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Parse the generated BLIF with the six-pin limit. Run the existing formal verify-blif component before delivery."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:end",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:port:candidate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:Lut6CandidateBytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "candidate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:port:mapping_receipt",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:LutMappingReceipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "mapping_receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:port:options",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:CombinationalLut6MappingOptions"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "options"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:port:source",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:logic-lut6:CombinationalBlifBytes"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "source"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:run",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@id": "https://w3id.org/noema/write"
+          }
+        ],
+        "https://w3id.org/noema/executable": [
+          {
+            "@value": "yosys"
+          },
+          {
+            "@value": "yosys-abc"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "mapping"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "_:c14n0"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:end"
+          }
+        ],
+        "https://w3id.org/noema/replay": [
+          {
+            "@value": "idempotent"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c1ee18dff5d16fc16419bd38a8aea9320ca8870029e8605853dc1a858965fd21"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif:scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Scope"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#comment": [
+          {
+            "@value": "Acyclic single-model ASCII .names BLIF accepted by installed Yosys ABC, with explicit named primary pins and no sequential logic. Fixed packed or direct mapping profile; six inputs per submitted table. Offline executable dependencies."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:logic-lut6:map-combinational-blif",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Map a general combinational BLIF network to LUT6 with ABC"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:1.0.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:claim"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:run"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:port:options"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:port:source"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:port:candidate"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:port:mapping_receipt"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:logic-lut6:Lut6CandidateBytes"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:LutMappingReceipt"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:logic-lut6:CombinationalBlifBytes"
+          },
+          {
+            "@id": "urn:noema:logic-lut6:CombinationalLut6MappingOptions"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:logic-lut6:map-combinational-blif:scope"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "_:c14n0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "blif"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2fbfcd432d80ba484abf37ce5b0518fbf908353c256b229da76da6459b37f03f"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:logic-lut6:map-combinational-blif:1.0.0"
+  }
+]
