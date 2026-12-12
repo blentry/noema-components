@@ -1,0 +1,28 @@
+{
+  "ifc_fixture": {
+    "file": "Two-Zone-IFC4.ifc",
+    "sha256": "63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2",
+    "origin": "Authored locally for this component with IfcOpenShell 0.8.3.post2",
+    "declared_quantities_m2": {
+      "Zone One": 48.0,
+      "Zone Two": 144.0
+    }
+  },
+  "building_simulator": {
+    "repository": "https://github.com/ibpsa/project1-boptest",
+    "tag": "v0.8.0",
+    "commit": "e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d",
+    "model": "testcases/bestest_hydronic_heat_pump/models/wrapped.fmu",
+    "model_sha256": "674b9500c1c89fdbec64f2c053af8ddcd06afebe63bd7c1b7fc708692a11863e",
+    "weather": "Brussels TMY included in pinned FMU resources"
+  },
+  "controller_source": {
+    "component": "../heat-pump-control-policy/run.py",
+    "sha256": "5360fbc0ba045fc51843aca3c0ebcfd41c516d171bff6ee70de7e99abca9fee4"
+  },
+  "clock_fault_policy": {
+    "default_fault_at_s": 36000,
+    "default_error_s": -900,
+    "maximum_accepted_absolute_age_s": 300
+  }
+}

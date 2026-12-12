@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.noema/
+.venv/
+venv/
+build/
+build-rev*/
+*.egg-info/
+*.kicad_prl
+authoring/building/offline/native/
+authoring/building/offline/wheels/
+authoring/electronics/offline/

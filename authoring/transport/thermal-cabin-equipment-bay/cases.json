@@ -1,0 +1,91 @@
+[
+  {
+    "id": "aircraft-cabin-heating-and-ventilation",
+    "request": {
+      "scenario": "civil_aircraft_cabin",
+      "thermal_capacity_J_K": 2500000,
+      "initial_temperature_K": 295,
+      "air_heat_capacity_J_kg_K": 1005,
+      "time_steps": [
+        {
+          "duration_s": 600,
+          "internal_heat_W": 18000,
+          "absorbed_solar_W": 2500,
+          "conductance_W_K": 1200,
+          "boundary_temperature_K": 303,
+          "ventilation_mass_flow_kg_s": 1.2,
+          "supply_temperature_K": 285,
+          "emissivity": 0,
+          "radiating_area_m2": 0,
+          "radiative_environment_K": 3
+        },
+        {
+          "duration_s": 900,
+          "internal_heat_W": 12000,
+          "absorbed_solar_W": 0,
+          "conductance_W_K": 1200,
+          "boundary_temperature_K": 288,
+          "ventilation_mass_flow_kg_s": 1.5,
+          "supply_temperature_K": 282,
+          "emissivity": 0,
+          "radiating_area_m2": 0,
+          "radiative_environment_K": 3
+        }
+      ]
+    },
+    "expected": {
+      "scenario": "civil_aircraft_cabin",
+      "elapsed_time_s": 1500,
+      "final_temperature_K": 292.28591482793615,
+      "temperature_history_K": [295, 298.3596126388975, 292.28591482793615],
+      "maximum_absolute_energy_residual_J": 0.00000010058283805847168
+    },
+    "basis": "Model-derived reference independently solved from the transient heat-capacity balance with linear conduction and ventilation. Inputs are an illustrative cabin heat-load scenario, not measured aircraft cabin data.",
+    "atol": 0.000001,
+    "rtol": 0.000000001
+  },
+  {
+    "id": "spacecraft-equipment-bay-radiation-and-load-cycle",
+    "request": {
+      "scenario": "spacecraft_equipment_bay",
+      "thermal_capacity_J_K": 180000,
+      "initial_temperature_K": 293,
+      "time_steps": [
+        {
+          "duration_s": 300,
+          "internal_heat_W": 500,
+          "absorbed_solar_W": 100,
+          "conductance_W_K": 2,
+          "boundary_temperature_K": 280,
+          "ventilation_mass_flow_kg_s": 0,
+          "supply_temperature_K": 293,
+          "emissivity": 0.8,
+          "radiating_area_m2": 1.5,
+          "radiative_environment_K": 3
+        },
+        {
+          "duration_s": 600,
+          "internal_heat_W": 0,
+          "absorbed_solar_W": 0,
+          "conductance_W_K": 2,
+          "boundary_temperature_K": 270,
+          "ventilation_mass_flow_kg_s": 0,
+          "supply_temperature_K": 293,
+          "emissivity": 0.8,
+          "radiating_area_m2": 1.5,
+          "radiative_environment_K": 3
+        }
+      ]
+    },
+    "expected": {
+      "scenario": "spacecraft_equipment_bay",
+      "elapsed_time_s": 900,
+      "final_temperature_K": 291.31795191330605,
+      "temperature_history_K": [293, 293.1199631568304, 291.31795191330605],
+      "maximum_absolute_energy_residual_J": 0.000000009546056389808655
+    },
+    "basis": "Model-derived reference independently solved from the equipment-bay heat capacity, conductive coupling, absorbed/internal heat, and Stefan–Boltzmann radiation to a 3 K radiative boundary. Inputs are an illustrative thermal case, not spacecraft test data.",
+    "atol": 0.000001,
+    "rtol": 0.000000001
+  }
+]

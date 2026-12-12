@@ -1,0 +1,1 @@
+{"complete_count":0,"count":1,"needs_clarification_count":1,"rows":[{"acceptance":null,"evidence_kind":null,"gaps":["acceptance","verification_method","evidence_kind"],"id":"REQ-UNKNOWN","statement":"系统应稳定。","status":"needs_clarification","verification_method":null}],"schema":"noema.requirement-verification-matrix/1"}

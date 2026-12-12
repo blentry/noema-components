@@ -1,0 +1,1 @@
+{"battery":{"capacity_kwh":5,"charge_efficiency":1,"charge_limit_kw":2,"discharge_efficiency":1,"discharge_limit_kw":2,"initial_soc_kwh":1,"maximum_soc_kwh":5,"minimum_soc_kwh":0,"terminal_soc_kwh":1},"buy_price_per_kwh":[40,40],"generation_kw":[3,1],"interval_hours":1,"load_kw":[1,1],"sell_price_per_kwh":[0,10]}

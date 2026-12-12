@@ -1,0 +1,18 @@
+{
+  "title": "WGS84 大地线多边形面积",
+  "promise": "对按边界顺序给定的经纬度多边形，按 WGS84 椭球大地线计算周长和面积，适用于跨经度 180 度及高纬度的边界。",
+  "scope": "输入顶点以角度给出，坐标顺序明确为纬度、经度。输入环须为简单、有效、多边形边界，允许首点重复闭合。面积输出为非负的较小椭球面区域面积 m²，周长为 m。未建模投影平面面积、洞、多部件、多边形自交修复或 CRS 转换。",
+  "verification": "check 验证坐标边界、顶点数、面积和周长范围。oracle 比较 GeographicLib 官方公布的南极洲 WGS84 多边形数值和固定解析测试参考。",
+  "input_concept": "WGS84GeodesicPolygonRequest",
+  "output_concept": "WGS84GeodesicPolygonResult",
+  "sources": [
+    "https://geographiclib.sourceforge.io/html/python/code.html#geographiclib.polygonarea.PolygonArea",
+    "https://geographiclib.sourceforge.io/html/python/examples.html#area-of-a-polygon",
+    "https://pyproj4.github.io/pyproj/stable/api/geod.html"
+  ],
+  "packages": [
+    {"distribution": "geographiclib", "version": "2.1"}
+  ],
+  "license": "Implementation: MIT. Coordinates for the published Antarctic test polygon are copied from the GeographicLib documentation example. GeographicLib is MIT/X11 licensed.",
+  "environment": "Runtime: Python 3.12; geographiclib 2.1; WGS84 reference ellipsoid via GeographicLib Geodesic.WGS84. Independent one-degree-square qualification reference: pyproj 3.8.0 with PROJ 9.8.1 Geod(ellps='WGS84')."
+}

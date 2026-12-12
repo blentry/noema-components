@@ -1,0 +1,1602 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:industrial-device/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "compose"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。prepare 生成全部 256 个输入，Noema Invoke 执行 electronics/dual-pump-interlock 并保留其独立检查。run 按每拍反馈索引仿真输出，以分段解析解积分。check 用逐位逻辑与增广状态矩阵指数独立复核所有控制、轨迹、故障、遥测及结论。oracle 对照固定输入、手算命令序列和独立四阶 Runge–Kutta 数值参考。每拍供液不足或溢出判 rejected，遥测缺包时交付为 unknown，均满足时集成为 pass。资格检查验证仿真是否正确复现这些结果。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "用双泵联锁的 RTL 仿真命令驱动两台直流容积泵，逐拍记录液位反馈、故障闭锁、轴速、绕组温度、供液与耗电，检查水箱边界及遥测交付。 复用上游实算结果并检查跨组件接口。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:d91f8c7abbf032580dcae41bb39b73a7cbe448bada73b56b533cef7a0c567271"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "475"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1d0f7aaeec517c623fe3ec39acce04bb40d0b28df23301548cced8886b0d7409"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:09ad4fc720d8a51fb4d40754d7d3e7c4dbbdabe0990fb3ae82161c4f19818449"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-09,\"case_scope\":\"urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/scope\",\"comparison\":\"industrial-device\",\"rtol\":1e-09}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "手动 3、0、0。首拍溢出，随后滑行供液仍不足，归零后自动请求 3 被手动 0 覆盖。热衰减率和得电机械衰减率均为 4/s，验证重根。 按手算命令，用 tests/reference.py 的 RK4 每拍 1024 子步独立积分，保留 12 位小数。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1598"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7b3e610d3add00e16c1f5bc91f32d52b7f93ca2dd38786c330dfb0746b159061"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:industrial-device"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/capacity-breach-and-unserved-draw/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "422"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a98c25a8e6b5e185c49ca3c3be72e0c672a94a037c7773989ac3a4e183c0fe4f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:09ad4fc720d8a51fb4d40754d7d3e7c4dbbdabe0990fb3ae82161c4f19818449"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-09,\"case_scope\":\"urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/scope\",\"comparison\":\"industrial-device\",\"rtol\":1e-09}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "0.10 L 起泵，超过 0.25 L 后停泵并滑行，取水降至 0.10 L 以下重启。手算命令 3、3、0、0、3。遥测在 0、1、2 秒发送。 按手算命令，用 tests/reference.py 的 RK4 每拍 1024 子步独立积分，保留 12 位小数。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2520"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:14e6e5d471fe7f87d51ab6d4b97a372155a7e1d6fae3eaeffcda04428c82952d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:industrial-device"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/hysteresis-coast-restart/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "788"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7f279c0511d090b2225e8f39389cdf478f31939f72fce9ffff8424f059b01843"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:09ad4fc720d8a51fb4d40754d7d3e7c4dbbdabe0990fb3ae82161c4f19818449"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-09,\"case_scope\":\"urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/scope\",\"comparison\":\"industrial-device\",\"rtol\":1e-09}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "首拍泵 1 故障，过期液位禁止复位。健康复位启动泵 1 后看门狗触发，许可丢失及传感器断线继续闭锁。命令 2、0、0、1、0、0、0、2。第 2 号包缺失，交付未知。 按手算命令，用 tests/reference.py 的 RK4 每拍 1024 子步独立积分，保留 12 位小数。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "3652"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6dfbb3add310982fc12172dde07c0caa02638b7097af298d682ee692fb9d56c2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:industrial-device"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/interlock-sensor-watchdog-recovery/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "553"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1892bb93c17d6f016bcaff2b09bdc472ea7d419e4d6ea605a9c3bab886f903e0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:09ad4fc720d8a51fb4d40754d7d3e7c4dbbdabe0990fb3ae82161c4f19818449"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-09,\"case_scope\":\"urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/scope\",\"comparison\":\"industrial-device\",\"rtol\":1e-09}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "两台泵先后达到 21.5 °C。热态复位仍闭锁，冷却后保持到显式复位。手算热锁存 0、1、3、3、0，命令 1、2、0、0、3。 按手算命令，用 tests/reference.py 的 RK4 每拍 1024 子步独立积分，保留 12 位小数。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2771"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:96f39298ddbaa93ef92f6fb9553797f2d0e3aba4b9e40aafe2a342eab62e363b"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:industrial-device"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/case/thermal-isolation-hot-reset/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6c4ac67b57df519828a15807c50c04a871def5f6075f14c2d135fe9e418d19b2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:industrial-device/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "用双泵联锁的 RTL 仿真命令驱动两台直流容积泵，逐拍记录液位反馈、故障闭锁、轴速、绕组温度、供液与耗电，检查水箱边界及遥测交付。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "prepare 生成全部 256 个输入，Noema Invoke 执行 electronics/dual-pump-interlock 并保留其独立检查。run 按每拍反馈索引仿真输出，以分段解析解积分。check 用逐位逻辑与增广状态矩阵指数独立复核所有控制、轨迹、故障、遥测及结论。oracle 对照固定输入、手算命令序列和独立四阶 Runge–Kutta 数值参考。每拍供液不足或溢出判 rejected，遥测缺包时交付为 unknown，均满足时集成为 pass。资格检查验证仿真是否正确复现这些结果。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IndustrialDeviceRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IndustrialDeviceEvidence"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/input/upstream",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "upstream"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/input/request"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/input/upstream"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:ffc3c150d898ace1a48b8728791fd390026ae02500a377128d4a58ceff649c74\"},\"options\":{},\"packages\":{},\"path\":\"industrial-device/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:industrial-device/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:dual-pump-interlock"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:dual-pump-interlock:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "run"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/invoke-upstream"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4ac1c80d2ccd8fa1bcc3467ab1c3efb2fff64270bc3372d70476d136e39afdb2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "upstream"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/receive-upstream/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:dual-pump-interlock:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:industrial-device",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c6d18c4e6888e55232df1b9d7c70df3cdd449a178dd0c6a86e609081e268676d"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "industrial device"
+          },
+          {
+            "@value": "工业智能设备双泵供液闭环与故障回放"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/prepare-upstream"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:IndustrialDeviceEvidence"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:IndustrialDeviceRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:industrial-device:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:industrial-device/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:dual-pump-interlock:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IndustrialDeviceEvidence",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IndustrialDeviceRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:industrial-device:1.1.0"
+  }
+]

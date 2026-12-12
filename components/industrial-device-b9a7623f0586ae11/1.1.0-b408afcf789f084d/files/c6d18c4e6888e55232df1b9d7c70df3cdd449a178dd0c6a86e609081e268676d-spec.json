@@ -1,0 +1,13 @@
+{
+  "title": "工业智能设备双泵供液闭环与故障回放",
+  "promise": "用双泵联锁的 RTL 仿真命令驱动两台直流容积泵，逐拍记录液位反馈、故障闭锁、轴速、绕组温度、供液与耗电，检查水箱边界及遥测交付。",
+  "scope": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。",
+  "verification": "prepare 生成全部 256 个输入，Noema Invoke 执行 electronics/dual-pump-interlock 并保留其独立检查。run 按每拍反馈索引仿真输出，以分段解析解积分。check 用逐位逻辑与增广状态矩阵指数独立复核所有控制、轨迹、故障、遥测及结论。oracle 对照固定输入、手算命令序列和独立四阶 Runge–Kutta 数值参考。每拍供液不足或溢出判 rejected，遥测缺包时交付为 unknown，均满足时集成为 pass。资格检查验证仿真是否正确复现这些结果。",
+  "input_concept": "IndustrialDeviceRequest",
+  "output_concept": "IndustrialDeviceEvidence",
+  "sources": [
+    "https://www.mathworks.com/help/simscape-electrical/ref/dcmotor.html",
+    "https://www.mathworks.com/help/hydro/ref/fixeddisplacementpumpil.html",
+    "https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Thermal_HeatTransfer_Components.html"
+  ]
+}

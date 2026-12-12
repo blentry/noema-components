@@ -1,0 +1,646 @@
+[
+  {
+    "id": "dominance",
+    "request": {
+      "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+      "parts": [
+        "sensor",
+        "controller",
+        "logger"
+      ],
+      "changed": [
+        "sensor"
+      ],
+      "interfaces": [
+        {
+          "id": "T",
+          "source": "sensor",
+          "target": "controller",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        },
+        {
+          "id": "archive",
+          "source": "controller",
+          "target": "logger",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "id": "P",
+          "statement": "采集功耗",
+          "acceptance": "最大 5 W",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        },
+        {
+          "id": "L",
+          "statement": "记录时延",
+          "acceptance": "最大 2 s",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        }
+      ],
+      "criteria": {
+        "P": {
+          "part": "sensor",
+          "unit": "W",
+          "max": 5,
+          "objective": "min"
+        },
+        "L": {
+          "part": "logger",
+          "unit": "s",
+          "max": 2,
+          "objective": "min"
+        }
+      },
+      "designs": [
+        {
+          "id": "A",
+          "observations": {
+            "P": {
+              "value": 4,
+              "unit": "W",
+              "basis": "合成台架工况 A"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 A"
+            }
+          }
+        },
+        {
+          "id": "B",
+          "observations": {
+            "P": {
+              "value": 5,
+              "unit": "W",
+              "basis": "合成台架工况 B"
+            },
+            "L": {
+              "value": 2,
+              "unit": "s",
+              "basis": "合成台架工况 B"
+            }
+          }
+        },
+        {
+          "id": "C",
+          "observations": {
+            "P": {
+              "value": 6,
+              "unit": "W",
+              "basis": "合成台架工况 C"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 C"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "eligible",
+      "frontier": [
+        "A"
+      ],
+      "conflicts": [],
+      "findings": {
+        "A": {
+          "gaps": [],
+          "outside": []
+        },
+        "B": {
+          "gaps": [],
+          "outside": []
+        },
+        "C": {
+          "gaps": [],
+          "outside": [
+            "P"
+          ]
+        }
+      },
+      "affected": [
+        "controller",
+        "logger",
+        "sensor"
+      ],
+      "recheck": [
+        "L",
+        "P"
+      ]
+    },
+    "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。A 同时降低功耗与时延，C 超过功耗限值。传感器变化传至控制器和记录器。"
+  },
+  {
+    "id": "trade-off",
+    "request": {
+      "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+      "parts": [
+        "sensor",
+        "controller",
+        "logger"
+      ],
+      "changed": [
+        "sensor"
+      ],
+      "interfaces": [
+        {
+          "id": "T",
+          "source": "sensor",
+          "target": "controller",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        },
+        {
+          "id": "archive",
+          "source": "controller",
+          "target": "logger",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "id": "P",
+          "statement": "采集功耗",
+          "acceptance": "最大 5 W",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        },
+        {
+          "id": "L",
+          "statement": "记录时延",
+          "acceptance": "最大 2 s",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        }
+      ],
+      "criteria": {
+        "P": {
+          "part": "sensor",
+          "unit": "W",
+          "max": 5,
+          "objective": "min"
+        },
+        "L": {
+          "part": "logger",
+          "unit": "s",
+          "max": 2,
+          "objective": "min"
+        }
+      },
+      "designs": [
+        {
+          "id": "A",
+          "observations": {
+            "P": {
+              "value": 4,
+              "unit": "W",
+              "basis": "合成台架工况 A"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 A"
+            }
+          }
+        },
+        {
+          "id": "B",
+          "observations": {
+            "P": {
+              "value": 5,
+              "unit": "W",
+              "basis": "合成台架工况 B"
+            },
+            "L": {
+              "value": 0.5,
+              "unit": "s",
+              "basis": "合成台架工况 B"
+            }
+          }
+        },
+        {
+          "id": "C",
+          "observations": {
+            "P": {
+              "value": 6,
+              "unit": "W",
+              "basis": "合成台架工况 C"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 C"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "review",
+      "frontier": [
+        "A",
+        "B"
+      ],
+      "conflicts": [],
+      "findings": {
+        "A": {
+          "gaps": [],
+          "outside": []
+        },
+        "B": {
+          "gaps": [],
+          "outside": []
+        },
+        "C": {
+          "gaps": [],
+          "outside": [
+            "P"
+          ]
+        }
+      },
+      "affected": [
+        "controller",
+        "logger",
+        "sensor"
+      ],
+      "recheck": [
+        "L",
+        "P"
+      ]
+    },
+    "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。B 延迟降至 0.5 秒但功耗更大，A 与 B 需作者取舍。"
+  },
+  {
+    "id": "temperature-role",
+    "request": {
+      "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+      "parts": [
+        "sensor",
+        "controller",
+        "logger"
+      ],
+      "changed": [
+        "sensor"
+      ],
+      "interfaces": [
+        {
+          "id": "T",
+          "source": "sensor",
+          "target": "controller",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "difference",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        },
+        {
+          "id": "archive",
+          "source": "controller",
+          "target": "logger",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "id": "P",
+          "statement": "采集功耗",
+          "acceptance": "最大 5 W",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        },
+        {
+          "id": "L",
+          "statement": "记录时延",
+          "acceptance": "最大 2 s",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        }
+      ],
+      "criteria": {
+        "P": {
+          "part": "sensor",
+          "unit": "W",
+          "max": 5,
+          "objective": "min"
+        },
+        "L": {
+          "part": "logger",
+          "unit": "s",
+          "max": 2,
+          "objective": "min"
+        }
+      },
+      "designs": [
+        {
+          "id": "A",
+          "observations": {
+            "P": {
+              "value": 4,
+              "unit": "W",
+              "basis": "合成台架工况 A"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 A"
+            }
+          }
+        },
+        {
+          "id": "B",
+          "observations": {
+            "P": {
+              "value": 5,
+              "unit": "W",
+              "basis": "合成台架工况 B"
+            },
+            "L": {
+              "value": 0.5,
+              "unit": "s",
+              "basis": "合成台架工况 B"
+            }
+          }
+        },
+        {
+          "id": "C",
+          "observations": {
+            "P": {
+              "value": 6,
+              "unit": "W",
+              "basis": "合成台架工况 C"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 C"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "rejected",
+      "frontier": [],
+      "conflicts": [
+        "T/role"
+      ],
+      "findings": {
+        "A": {
+          "gaps": [],
+          "outside": []
+        },
+        "B": {
+          "gaps": [],
+          "outside": []
+        },
+        "C": {
+          "gaps": [],
+          "outside": [
+            "P"
+          ]
+        }
+      },
+      "affected": [
+        "controller",
+        "logger",
+        "sensor"
+      ],
+      "recheck": [
+        "L",
+        "P"
+      ]
+    },
+    "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。温度点值不能接到温差端口。"
+  },
+  {
+    "id": "unfinished-brief",
+    "request": {
+      "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+      "parts": [
+        "sensor",
+        "controller",
+        "logger"
+      ],
+      "changed": [
+        "sensor"
+      ],
+      "interfaces": [
+        {
+          "id": "T",
+          "source": "sensor",
+          "target": "controller",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        },
+        {
+          "id": "archive",
+          "source": "controller",
+          "target": "logger",
+          "offered": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          },
+          "required": {
+            "unit": "K",
+            "role": "point",
+            "period_s": 1,
+            "subject": "zone"
+          }
+        }
+      ],
+      "requirements": [
+        {
+          "id": "P",
+          "statement": "采集功耗",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        },
+        {
+          "id": "L",
+          "statement": "记录时延",
+          "acceptance": "最大 2 s",
+          "verification_method": "回放台架序列",
+          "evidence_kind": "simulation"
+        }
+      ],
+      "criteria": {
+        "P": {
+          "part": "sensor",
+          "unit": "W",
+          "max": 5,
+          "objective": "min"
+        },
+        "L": {
+          "part": "logger",
+          "unit": "s",
+          "max": 2,
+          "objective": "min"
+        }
+      },
+      "designs": [
+        {
+          "id": "A",
+          "observations": {
+            "P": {
+              "value": 4,
+              "unit": "W",
+              "basis": "合成台架工况 A"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 A"
+            }
+          }
+        },
+        {
+          "id": "B",
+          "observations": {
+            "P": {
+              "value": 5,
+              "unit": "W",
+              "basis": "合成台架工况 B"
+            },
+            "L": {
+              "value": 0.5,
+              "unit": "s",
+              "basis": "合成台架工况 B"
+            }
+          }
+        },
+        {
+          "id": "C",
+          "observations": {
+            "P": {
+              "value": 6,
+              "unit": "W",
+              "basis": "合成台架工况 C"
+            },
+            "L": {
+              "value": 1,
+              "unit": "s",
+              "basis": "合成台架工况 C"
+            }
+          }
+        }
+      ]
+    },
+    "expected": {
+      "status": "review",
+      "frontier": [],
+      "conflicts": [],
+      "findings": {
+        "A": {
+          "gaps": [
+            "P"
+          ],
+          "outside": []
+        },
+        "B": {
+          "gaps": [
+            "P"
+          ],
+          "outside": []
+        },
+        "C": {
+          "gaps": [
+            "P"
+          ],
+          "outside": [
+            "P"
+          ]
+        }
+      },
+      "affected": [
+        "controller",
+        "logger",
+        "sensor"
+      ],
+      "recheck": [
+        "L",
+        "P"
+      ]
+    },
+    "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。缺少可观察验收条件，三案都留有需求缺口。"
+  }
+]

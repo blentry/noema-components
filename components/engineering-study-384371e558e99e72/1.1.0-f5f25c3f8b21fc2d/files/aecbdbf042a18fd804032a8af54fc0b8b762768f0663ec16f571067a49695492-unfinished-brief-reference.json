@@ -1,0 +1,1 @@
+{"affected":["controller","logger","sensor"],"conflicts":[],"findings":{"A":{"gaps":["P"],"outside":[]},"B":{"gaps":["P"],"outside":[]},"C":{"gaps":["P"],"outside":["P"]}},"frontier":[],"recheck":["L","P"],"status":"review"}

@@ -1,0 +1,1073 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "固定 BOPTEST v0.8.0 FMU 和 Brussels 天气序列，步长 900 秒，仿真 86400 秒。占用时段为仿真第 8 至第 18 小时。舒适度为占用时段 20–26 °C 操作温度范围之外的 K·h 积分。时钟故障从指定时刻持续注入传感器时间戳偏差，超过 300 秒的样本被控制器拒收并保持最后有效测量。用电包括热泵压缩机、风机和热水循环泵。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "固定 BOPTEST v0.8.0 FMU 和 Brussels 天气序列，步长 900 秒，仿真 86400 秒。占用时段为仿真第 8 至第 18 小时。舒适度为占用时段 20–26 °C 操作温度范围之外的 K·h 积分。时钟故障从指定时刻持续注入传感器时间戳偏差，超过 300 秒的样本被控制器拒收并保持最后有效测量。用电包括热泵压缩机、风机和热水循环泵。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "compose"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。checker 独立核对三个情景的相同 86400 秒天气时间轴、逐步能量积分、占用舒适度积分、IFC 192 m²面积归一化结果、实际控制输入和时钟故障样本拒收。oracle 对照固定 FMU、默认控制策略、天气、运行时和每个情景的本机离线参考指标。参考是上游二进制在固定条件下的可复现运行摘要，不是现场校准证据。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。 复用上游实算结果并检查跨组件接口。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:ca2bd28e19182533d07a9c95830c2dc0e88334ed84dc4b058bcb75d2ec7411c5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "127"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:aec9425b328d3b3a66cef598f3e50eb1fa58c941f5deb09914d4e47b706f2897"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4c51f9d8cb2f51a448f3c2c38959d5b84ea34b2fbf1a39d096a7f98a2a98ba17"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-06,\"case_scope\":\"urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/scope\",\"comparison\":\"BOPTEST bundled Brussels full-day baseline-feedback-clock-error replay\",\"rtol\":1e-07}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Locally replayed pinned BOPTEST v0.8.0 bestest_hydronic_heat_pump FMU with the same bundled Brussels weather trajectory in all three independent initial-state runs. Baseline uses the official inactive-override initialization values. Feedback reuses the heat-pump-control-policy proportional strategy. Clock-fault injects a -900 s measurement timestamp offset beginning at 10:00 simulation time; the controller rejects readings older than 300 s and holds the last accepted temperature. Comfort is the trapezoidal integral of occupied operative temperature outside 20 to 26 °C, in K·h. Electric energy is the trapezoidal integral of compressor, fan, and emission-pump power. IFC area 192 m2 is the sum of explicit 48 m2 and 144 m2 quantities in the included IFC4 fixture. References are local replay data, not site calibration."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "637"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c471f498827fbea88b0d2d1c6eb078ff7efe66a8de20c3b823f63cfef75fea52"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/case/same-day-ifc-baseline-feedback-clock-fault/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ba127ba444b060b548036f847954acd7d20d15d268406653d905878bc9a711e4"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/SHA256SUMS"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5d69f842fc765ae1c56e85938de722574ab84161cb5335ba6e2889dca1699254"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/SOURCES.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c74cc3f6713b6d73c362e10de81b4f28fad1f9c08672f4e74f75b055097d9287"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/Two-Zone-IFC4.ifc"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"building\",\"scope\":\"urn:noema:component:boptest-building-energy-closed-loop/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion/asset/3"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "checker 独立核对三个情景的相同 86400 秒天气时间轴、逐步能量积分、占用舒适度积分、IFC 192 m²面积归一化结果、实际控制输入和时钟故障样本拒收。oracle 对照固定 FMU、默认控制策略、天气、运行时和每个情景的本机离线参考指标。参考是上游二进制在固定条件下的可复现运行摘要，不是现场校准证据。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/out/field",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/ifc_floor_area_m2"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "m2"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationResult"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/out/field"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/input/inventory",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "inventory"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/input/inventory"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:05d3d7eb7dd5be48599205e885fd3084e6271be66f4d9937d60e29f91c0b252d\"},\"options\":{},\"packages\":{\"FMPy\":\"0.3.22\",\"ifcopenshell\":\"0.8.3.post2\",\"numpy\":\"1.26.4\"},\"path\":\"boptest-building-energy-closed-loop/run.py\",\"python\":\"profile:building\",\"python_version\":\"3.12.3\",\"resources\":{\"boptest-building-energy-closed-loop/resources/SHA256SUMS\":{\"@id\":\"urn:noema:blob:sha256:5d69f842fc765ae1c56e85938de722574ab84161cb5335ba6e2889dca1699254\"},\"boptest-building-energy-closed-loop/resources/SOURCES.json\":{\"@id\":\"urn:noema:blob:sha256:c74cc3f6713b6d73c362e10de81b4f28fad1f9c08672f4e74f75b055097d9287\"},\"boptest-building-energy-closed-loop/resources/Two-Zone-IFC4.ifc\":{\"@id\":\"urn:noema:blob:sha256:63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2\"},\"boptest-heat-pump-simulation/resources/bestest_hydronic_heat_pump-v0.8.0.fmu\":{\"@id\":\"urn:noema:blob:sha256:674b9500c1c89fdbec64f2c053af8ddcd06afebe63bd7c1b7fc708692a11863e\"},\"boptest-heat-pump-simulation/resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2\":{\"@id\":\"urn:noema:blob:sha256:7ba731a80e351a1d24620ab6a28a65ccaa3e70abf900704e2c5008dc44e3a300\"},\"heat-pump-control-policy/run.py\":{\"@id\":\"urn:noema:blob:sha256:5360fbc0ba045fc51843aca3c0ebcfd41c516d171bff6ee70de7e99abca9fee4\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:boptest-building-energy-closed-loop/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "select"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/invoke-inventory"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory/output/request"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"fields\":[\"ifc_path\"]}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "inventory"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/receive-inventory/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:boptest-building-energy-closed-loop",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f0fedc04e2b9e64532dae3ee44cf0dca89caf92e495a7ce4cc3b62418a9eba42"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "IFC 面积到 BOPTEST 热泵闭环与时钟故障联合工程"
+          },
+          {
+            "@value": "boptest building energy closed loop"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "固定 BOPTEST v0.8.0 FMU 和 Brussels 天气序列，步长 900 秒，仿真 86400 秒。占用时段为仿真第 8 至第 18 小时。舒适度为占用时段 20–26 °C 操作温度范围之外的 K·h 积分。时钟故障从指定时刻持续注入传感器时间戳偏差，超过 300 秒的样本被控制器拒收并保持最后有效测量。用电包括热泵压缩机、风机和热水循环泵。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/prepare-inventory"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationResult"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:boptest-building-energy-closed-loop/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationResult",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:boptest-building-energy-closed-loop:1.1.0"
+  }
+]

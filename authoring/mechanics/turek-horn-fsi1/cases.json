@@ -1,0 +1,15 @@
+[
+  {
+    "id": "turek-hron-fsi1-published-steady-reference",
+    "request": {"mesh_size_mm": 4.0, "coarsening": 10.0},
+    "expected": {
+      "tip_x_mm": 0.0227,
+      "tip_y_mm": 0.8209,
+      "drag_N_per_m": 14.295,
+      "lift_N_per_m": 0.7638
+    },
+    "basis": "Turek and Hron, 2006, FSI1 steady benchmark. Reference values are independently reported by the Nutils v9.1 Turek example as a transcription of the benchmark: ux=0.0227 mm, uy=0.8209 mm, drag=14.295 N/m, lift=0.7638 N/m. The present case uses the published FSI1 geometry and material/flow values with a nominal 4 mm mesh. This is a literature reference comparison, not a claim of experimental validation.",
+    "atol": 0.000001,
+    "rtol": 0.03
+  }
+]

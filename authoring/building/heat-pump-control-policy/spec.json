@@ -1,0 +1,11 @@
+{
+  "title": "热泵温度反馈控制策略",
+  "promise": "根据逐时预测室温、占用状态与设定温度生成 BOPTEST 水系统热泵可执行的压缩机、风机、水泵和室温设定值控制序列。",
+  "scope": "确定性比例调制策略。预测室温和占用状态由调用方提供，时间相对仿真起点且从 0 秒开始。策略不估计建筑状态，不优化电价或舒适度，也不声称适用于未经校准的真实建筑。",
+  "verification": "独立 checker 从 request 和参数重算每个时刻的设定值及比例控制量，并检查时序、单位、执行范围和 BOPTEST 输入结构。oracle 将预先推导的样例序列与输出逐项比较。",
+  "input_concept": "HeatPumpControlRequest",
+  "output_concept": "HeatPumpControlSchedule",
+  "sources": [
+    "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump"
+  ]
+}

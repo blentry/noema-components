@@ -1,0 +1,48 @@
+[
+  {
+    "id": "occupied-proportional-modulation",
+    "request": {
+      "samples": [
+        {"time_s": 0, "predicted_zone_temperature_c": 18.0, "occupied": true},
+        {"time_s": 1800, "predicted_zone_temperature_c": 20.2, "occupied": true},
+        {"time_s": 3600, "predicted_zone_temperature_c": 16.0, "occupied": false}
+      ]
+    },
+    "expected": {
+      "schedule": [
+        {"time_s": 0, "setpoint_k": 293.15, "compressor_fraction": 0.85, "fan_fraction": 1, "pump_fraction": 1},
+        {"time_s": 1800, "setpoint_k": 293.15, "compressor_fraction": 0, "fan_fraction": 0, "pump_fraction": 0},
+        {"time_s": 3600, "setpoint_k": 290.15, "compressor_fraction": 0.35, "fan_fraction": 1, "pump_fraction": 1}
+      ]
+    },
+    "basis": "Independent arithmetic from the stated 20 °C occupied target, 17 °C setback, 0.3 °C deadband, and 0.5 per °C gain. Compressor fraction is clamp(gain × max(0, target − predicted temperature − deadband), 0, 1), converted to the BOPTEST unit interval. Kelvin setpoint is Celsius + 273.15."
+  },
+  {
+    "id": "full-capacity-clamp",
+    "request": {
+      "samples": [
+        {"time_s": 0, "predicted_zone_temperature_c": 10.0, "occupied": true}
+      ]
+    },
+    "expected": {
+      "schedule": [
+        {"time_s": 0, "setpoint_k": 293.15, "compressor_fraction": 1, "fan_fraction": 1, "pump_fraction": 1}
+      ]
+    },
+    "basis": "The independent proportional equation gives 0.5 × (20 − 10 − 0.3) = 4.85, clamped to the BOPTEST maximum compressor fraction 1. Fan and emission pump are enabled when the clamped fraction is positive."
+  },
+  {
+    "id": "setback-deadband",
+    "request": {
+      "samples": [
+        {"time_s": 0, "predicted_zone_temperature_c": 17.0, "occupied": false}
+      ]
+    },
+    "expected": {
+      "schedule": [
+        {"time_s": 0, "setpoint_k": 290.15, "compressor_fraction": 0, "fan_fraction": 0, "pump_fraction": 0}
+      ]
+    },
+    "basis": "The unoccupied target is 17 °C and predicted temperature equals that target, so the positive-part temperature deficit and each run command are zero."
+  }
+]

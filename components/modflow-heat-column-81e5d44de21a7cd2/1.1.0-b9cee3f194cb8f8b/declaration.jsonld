@@ -1,0 +1,829 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:modflow-heat-column/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "请求固定为 fixture=ex-gwt-stallman。均质饱和一维热柱，年周期地表温度，向下渗流。每个应力期 525600 秒，期初设定地表温度，期末取样。层号从 0 起算，深度取层顶向下的米数，时间单位为秒，温度单位为 °C。数值复现限于固定输入和 Linux x86-64 求解器。解析偏差仅用于描述该算例，未设现场测温合格线。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "请求固定为 fixture=ex-gwt-stallman。均质饱和一维热柱，年周期地表温度，向下渗流。每个应力期 525600 秒，期初设定地表温度，期末取样。层号从 0 起算，深度取层顶向下的米数，时间单位为秒，温度单位为 °C。数值复现限于固定输入和 Linux x86-64 求解器。解析偏差仅用于描述该算例，未设现场测温合格线。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。校验输入和可执行文件的 SHA-256、求解正常结束标志以及全部 72000 条双精度输出的时间、层号和格式。check 复核期初边界、剖面与轨迹重合点，并用复数形式的解析解独立重算偏差。oracle 逐点对比由独立运行和 FloPy 读取后固定的 4800 个轨迹值及 284349600 秒时的全部 120 层，包含原资格记录中的 8 个温度锚点。项目复现容差取自 DVCLOSE 与边界保留位数的量级，绝对值 1e-8 °C，相对值 0。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "用固定的 USGS MODFLOW 6.6.1 实跑 ex-gwt-stallman，返回十年内 600 个时刻、8 个深度的温度轨迹和示例时刻的完整 120 层剖面。给出两组数据相对 Stallman 周期解析解的最大绝对偏差和均方根偏差。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:2d16df73b3279aa41a0eea626301264abb26aba5ee8c147fe3297098743a2559"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "29"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:abf5a77c1afb78a098d0d8ff4a7c08bec6c57256ef219a4d03e38f8b47ad2a79"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:37ade6b697cb5973e9837f2a10b847bfb5afc12911fa6bf975e941f37b2cbc86"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-08,\"case_scope\":\"urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/scope\",\"comparison\":\"modflow-heat-column\",\"rtol\":0}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Independent run of the original USGS MODFLOW 6.6.1 Linux release example, read using FloPy 3.10.0 (see resources/PIN.md). Compare eight layers at all 600 period ends and the complete column at 284349600 s. The eight anchors at this time come from the earlier stallman-mf6-qualification.json. Absolute repeatability tolerance uses the fixture's 1e-8 DVCLOSE scale and 8-decimal boundary precision. The analytical discrepancy is reported separately."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "93260"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:338fdd00e2da816210673fe2dff0f188bc7aac21cb6eb38b7553ee7f6f92c867"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:modflow-heat-column/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/case/usgs-ex-gwt-stallman-600-periods/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7299de63b1a37881c906158e2a242b212a0e262c38c67360bafbacd48899c3d1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/PIN.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ab1d7592901361a95686f31379ed01756550169fe6d410bcd07827ecc74eed55"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/ex-gwt-stallman.zip"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a7a689b1f1daa2b268908bef3fcebc3da7113bfe27401fa8e9006b343cae3a27"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:modflow-heat-column/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion/asset/2"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "用固定的 USGS MODFLOW 6.6.1 实跑 ex-gwt-stallman，返回十年内 600 个时刻、8 个深度的温度轨迹和示例时刻的完整 120 层剖面。给出两组数据相对 Stallman 周期解析解的最大绝对偏差和均方根偏差。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "校验输入和可执行文件的 SHA-256、求解正常结束标志以及全部 72000 条双精度输出的时间、层号和格式。check 复核期初边界、剖面与轨迹重合点，并用复数形式的解析解独立重算偏差。oracle 逐点对比由独立运行和 FloPy 读取后固定的 4800 个轨迹值及 284349600 秒时的全部 120 层，包含原资格记录中的 8 个温度锚点。项目复现容差取自 DVCLOSE 与边界保留位数的量级，绝对值 1e-8 °C，相对值 0。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ModflowHeatColumnRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ModflowHeatColumnTrajectory"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{\"MF6_EXE\":\"MF6_EXE\"},\"entry\":{\"@id\":\"urn:noema:blob:sha256:705b82f863c434cb8f2a6047cb926103f71a861f088b7a1e5b512dbd092b72a5\"},\"options\":{},\"packages\":{},\"path\":\"modflow-heat-column/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"modflow-heat-column/resources/PIN.md\":{\"@id\":\"urn:noema:blob:sha256:ab1d7592901361a95686f31379ed01756550169fe6d410bcd07827ecc74eed55\"},\"modflow-heat-column/resources/ex-gwt-stallman.zip\":{\"@id\":\"urn:noema:blob:sha256:a7a689b1f1daa2b268908bef3fcebc3da7113bfe27401fa8e9006b343cae3a27\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:modflow-heat-column/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:modflow-heat-column",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d1c8b3c2bf33eb1357239273493075e29f6faf50be7175571a2fb836f72e6f6c"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "MODFLOW 6 地下水热柱温度轨迹复现"
+          },
+          {
+            "@value": "modflow heat column"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "请求固定为 fixture=ex-gwt-stallman。均质饱和一维热柱，年周期地表温度，向下渗流。每个应力期 525600 秒，期初设定地表温度，期末取样。层号从 0 起算，深度取层顶向下的米数，时间单位为秒，温度单位为 °C。数值复现限于固定输入和 Linux x86-64 求解器。解析偏差仅用于描述该算例，未设现场测温合格线。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:ModflowHeatColumnTrajectory"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:ModflowHeatColumnRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:modflow-heat-column/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ModflowHeatColumnRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ModflowHeatColumnTrajectory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:modflow-heat-column:1.1.0"
+  }
+]

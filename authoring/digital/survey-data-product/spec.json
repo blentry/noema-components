@@ -1,0 +1,14 @@
+{
+  "title": "调查数据关系型产品构建",
+  "promise": "将 Software Carpentry 公开调查 CSV 离线整理为有主外键约束的 SQLite 产品，运行数据清点和站点辐射统计报告。",
+  "scope": "固定公开教学数据快照。将 person、site、visited、survey 四张无表头 CSV 规范化为 UTF-8/SQLite 表，空 person/date 保留为 SQL NULL。报告只反映快照内容，不解释测量单位或代表真实环境监测结论。",
+  "verification": "check.py 从返回数据库字节检查 SQLite 完整性、外键、表计数及 SQL 报告。oracle.py 从固定 CSV 独立推导统计，不调用 SQLite 构建器。",
+  "input_concept": "SurveyDataProductRequest",
+  "output_concept": "SurveySQLiteDataProduct",
+  "sources": [
+    "https://github.com/swcarpentry/sql-novice-survey/tree/54132d71b4c0b42572999b8f7c839ff8c8a92feb/episodes/data",
+    "https://github.com/swcarpentry/sql-novice-survey/blob/54132d71b4c0b42572999b8f7c839ff8c8a92feb/bin/create-db.sql",
+    "https://github.com/swcarpentry/sql-novice-survey/blob/54132d71b4c0b42572999b8f7c839ff8c8a92feb/LICENSE.md"
+  ],
+  "packages": []
+}

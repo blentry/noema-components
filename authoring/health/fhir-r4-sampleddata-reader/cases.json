@@ -1,0 +1,677 @@
+[
+  {
+    "id": "official-fhir-r4-example-initial-window",
+    "request": {
+      "observation": {
+        "resourceType": "Observation",
+        "id": "ekg",
+        "status": "final",
+        "code": {
+          "text": "Electrocardiogram sample"
+        },
+        "effectiveDateTime": "2015-02-19T09:30:35+01:00",
+        "component": [
+          {
+            "code": {
+              "text": "Lead I"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          },
+          {
+            "code": {
+              "text": "Lead II"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          },
+          {
+            "code": {
+              "text": "Lead III"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          }
+        ]
+      },
+      "start_sample": 0,
+      "sample_count": 5
+    },
+    "expected": {
+      "fhir_release": "R4",
+      "observation_id": "ekg",
+      "status": "final",
+      "observation_code": {
+        "text": "Electrocardiogram sample"
+      },
+      "effective_date_time": "2015-02-19T09:30:35+01:00",
+      "slice_start_sample": 0,
+      "slice_sample_count": 5,
+      "components": [
+        {
+          "code": {
+            "text": "Lead I"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 0,
+              "offset_ms": 0,
+              "values": [
+                {
+                  "raw": "2041",
+                  "value": 5338.092000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 1,
+              "offset_ms": 10,
+              "values": [
+                {
+                  "raw": "2043",
+                  "value": 5341.316000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 2,
+              "offset_ms": 20,
+              "values": [
+                {
+                  "raw": "2037",
+                  "value": 5331.644,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 3,
+              "offset_ms": 30,
+              "values": [
+                {
+                  "raw": "2047",
+                  "value": 5347.764,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 4,
+              "offset_ms": 40,
+              "values": [
+                {
+                  "raw": "2060",
+                  "value": 5368.72,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        },
+        {
+          "code": {
+            "text": "Lead II"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 0,
+              "offset_ms": 0,
+              "values": [
+                {
+                  "raw": "2041",
+                  "value": 5338.092000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 1,
+              "offset_ms": 10,
+              "values": [
+                {
+                  "raw": "2043",
+                  "value": 5341.316000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 2,
+              "offset_ms": 20,
+              "values": [
+                {
+                  "raw": "2037",
+                  "value": 5331.644,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 3,
+              "offset_ms": 30,
+              "values": [
+                {
+                  "raw": "2047",
+                  "value": 5347.764,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 4,
+              "offset_ms": 40,
+              "values": [
+                {
+                  "raw": "2060",
+                  "value": 5368.72,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        },
+        {
+          "code": {
+            "text": "Lead III"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 0,
+              "offset_ms": 0,
+              "values": [
+                {
+                  "raw": "2041",
+                  "value": 5338.092000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 1,
+              "offset_ms": 10,
+              "values": [
+                {
+                  "raw": "2043",
+                  "value": 5341.316000000001,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 2,
+              "offset_ms": 20,
+              "values": [
+                {
+                  "raw": "2037",
+                  "value": 5331.644,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 3,
+              "offset_ms": 30,
+              "values": [
+                {
+                  "raw": "2047",
+                  "value": 5347.764,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 4,
+              "offset_ms": 40,
+              "values": [
+                {
+                  "raw": "2060",
+                  "value": 5368.72,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        }
+      ],
+      "interpretation": "data_transport_decode_only"
+    },
+    "basis": "The FHIR R4 official Observation sample-data example supplies the three SampledData payloads and numeric tokens. The local fixture retains those payloads but replaces its third-party MDC coded concepts with locally authored text labels. Expected values apply the FHIR SampledData rule origin + raw × factor. HL7 identifies this as an illustrative specification example, so this case checks interface parsing rather than real-device performance.",
+    "atol": 1e-12,
+    "rtol": 1e-12
+  },
+  {
+    "id": "official-fhir-r4-example-tail-window",
+    "request": {
+      "observation": {
+        "resourceType": "Observation",
+        "id": "ekg",
+        "status": "final",
+        "code": {
+          "text": "Electrocardiogram sample"
+        },
+        "effectiveDateTime": "2015-02-19T09:30:35+01:00",
+        "component": [
+          {
+            "code": {
+              "text": "Lead I"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          },
+          {
+            "code": {
+              "text": "Lead II"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          },
+          {
+            "code": {
+              "text": "Lead III"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 2048
+              },
+              "period": 10,
+              "factor": 1.612,
+              "lowerLimit": -3300,
+              "upperLimit": 3300,
+              "dimensions": 1,
+              "data": "2041 2043 2037 2047 2060 2062 2051 2023 2014 2027 2034 2033 2040 2047 2047 2053 2058 2064 2059 2063 2061 2052 2053 2038 1966 1885 1884 2009 2129 2166 2137 2102 2086 2077 2067 2067 2060 2059 2062 2062 2060 2057 2045 2047 2057 2054 2042 2029 2027 2018 2007 1995 2001 2012 2024 2039 2068 2092 2111 2125 2131 2148 2137 2138 2128 2128 2115 2099 2097 2096 2101 2101 2091 2073 2076 2077 2084 2081 2088 2092 2070 2069 2074 2077 2075 2068 2064 2060 2062 2074 2075 2074 2075 2063 2058 2058 2064 2064 2070 2074 2067 2060 2062 2063 2061 2059 2048 2052 2049 2048 2051 2059 2059 2066 2077 2073"
+            }
+          }
+        ]
+      },
+      "start_sample": 112,
+      "sample_count": 4
+    },
+    "expected": {
+      "fhir_release": "R4",
+      "observation_id": "ekg",
+      "status": "final",
+      "observation_code": {
+        "text": "Electrocardiogram sample"
+      },
+      "effective_date_time": "2015-02-19T09:30:35+01:00",
+      "slice_start_sample": 112,
+      "slice_sample_count": 4,
+      "components": [
+        {
+          "code": {
+            "text": "Lead I"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 112,
+              "offset_ms": 1120,
+              "values": [
+                {
+                  "raw": "2059",
+                  "value": 5367.108,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 113,
+              "offset_ms": 1130,
+              "values": [
+                {
+                  "raw": "2066",
+                  "value": 5378.392,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 114,
+              "offset_ms": 1140,
+              "values": [
+                {
+                  "raw": "2077",
+                  "value": 5396.124,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 115,
+              "offset_ms": 1150,
+              "values": [
+                {
+                  "raw": "2073",
+                  "value": 5389.676,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        },
+        {
+          "code": {
+            "text": "Lead II"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 112,
+              "offset_ms": 1120,
+              "values": [
+                {
+                  "raw": "2059",
+                  "value": 5367.108,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 113,
+              "offset_ms": 1130,
+              "values": [
+                {
+                  "raw": "2066",
+                  "value": 5378.392,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 114,
+              "offset_ms": 1140,
+              "values": [
+                {
+                  "raw": "2077",
+                  "value": 5396.124,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 115,
+              "offset_ms": 1150,
+              "values": [
+                {
+                  "raw": "2073",
+                  "value": 5389.676,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        },
+        {
+          "code": {
+            "text": "Lead III"
+          },
+          "origin": {
+            "value": 2048
+          },
+          "factor": 1.612,
+          "effective_factor": 1.612,
+          "period_ms": 10,
+          "dimensions": 1,
+          "source_sample_count": 116,
+          "samples": [
+            {
+              "sample_index": 112,
+              "offset_ms": 1120,
+              "values": [
+                {
+                  "raw": "2059",
+                  "value": 5367.108,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 113,
+              "offset_ms": 1130,
+              "values": [
+                {
+                  "raw": "2066",
+                  "value": 5378.392,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 114,
+              "offset_ms": 1140,
+              "values": [
+                {
+                  "raw": "2077",
+                  "value": 5396.124,
+                  "qualifier": null
+                }
+              ]
+            },
+            {
+              "sample_index": 115,
+              "offset_ms": 1150,
+              "values": [
+                {
+                  "raw": "2073",
+                  "value": 5389.676,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": -3300,
+          "upperLimit": 3300
+        }
+      ],
+      "interpretation": "data_transport_decode_only"
+    },
+    "basis": "Same trimmed official FHIR R4 illustrative example. This window selects the final four samples in every component and checks sample-index and offset handling at the source boundary.",
+    "atol": 1e-12,
+    "rtol": 1e-12
+  },
+  {
+    "id": "constructed-interlaced-and-special-markers",
+    "request": {
+      "observation": {
+        "resourceType": "Observation",
+        "id": "constructed-multidimension-test",
+        "status": "final",
+        "code": {
+          "text": "constructed sampled-data interface test"
+        },
+        "component": [
+          {
+            "code": {
+              "text": "three interlaced dimensions"
+            },
+            "valueSampledData": {
+              "origin": {
+                "value": 10,
+                "unit": "arbitrary-unit"
+              },
+              "period": 5,
+              "dimensions": 3,
+              "lowerLimit": 0,
+              "upperLimit": 20,
+              "data": "1 2 L E U 5"
+            }
+          }
+        ]
+      },
+      "start_sample": 0,
+      "sample_count": 2
+    },
+    "expected": {
+      "fhir_release": "R4",
+      "observation_id": "constructed-multidimension-test",
+      "status": "final",
+      "observation_code": {
+        "text": "constructed sampled-data interface test"
+      },
+      "effective_date_time": null,
+      "slice_start_sample": 0,
+      "slice_sample_count": 2,
+      "components": [
+        {
+          "code": {
+            "text": "three interlaced dimensions"
+          },
+          "origin": {
+            "value": 10,
+            "unit": "arbitrary-unit"
+          },
+          "factor": null,
+          "effective_factor": 1,
+          "period_ms": 5,
+          "dimensions": 3,
+          "source_sample_count": 2,
+          "samples": [
+            {
+              "sample_index": 0,
+              "offset_ms": 0,
+              "values": [
+                {
+                  "raw": "1",
+                  "value": 11.0,
+                  "qualifier": null
+                },
+                {
+                  "raw": "2",
+                  "value": 12.0,
+                  "qualifier": null
+                },
+                {
+                  "raw": "L",
+                  "value": null,
+                  "qualifier": "below_detection_limit"
+                }
+              ]
+            },
+            {
+              "sample_index": 1,
+              "offset_ms": 5,
+              "values": [
+                {
+                  "raw": "E",
+                  "value": null,
+                  "qualifier": "error"
+                },
+                {
+                  "raw": "U",
+                  "value": null,
+                  "qualifier": "above_detection_limit"
+                },
+                {
+                  "raw": "5",
+                  "value": 15.0,
+                  "qualifier": null
+                }
+              ]
+            }
+          ],
+          "lowerLimit": 0,
+          "upperLimit": 20
+        }
+      ],
+      "interpretation": "data_transport_decode_only"
+    },
+    "basis": "Constructed parser edge-case fixture, not a device benchmark. Two three-dimension sample frames exercise interlaced order, omitted factor with effective factor 1, and FHIR E/L/U error and limit markers. Expected numeric values use origin + raw × factor.",
+    "atol": 1e-12,
+    "rtol": 0.0
+  }
+]

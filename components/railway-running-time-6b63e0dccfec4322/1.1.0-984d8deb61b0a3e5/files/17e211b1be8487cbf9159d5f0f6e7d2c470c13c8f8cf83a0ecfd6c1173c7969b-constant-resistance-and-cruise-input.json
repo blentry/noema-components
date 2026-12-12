@@ -1,0 +1,1 @@
+{"initial_speed_mps":0,"route":[{"grade":0,"id":"resistive-2000m","length_m":2000,"speed_limit_mps":20}],"step_m":5,"terminal_speed_mps":0,"train":{"davis_resistance_N":{"A":20000,"B":0,"C":0},"mass_kg":200000,"max_brake_force_N":380000,"max_tractive_effort_N":420000,"max_tractive_power_W":100000000}}

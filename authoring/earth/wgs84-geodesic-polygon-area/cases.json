@@ -1,0 +1,16 @@
+[
+  {
+    "id": "one-degree-equatorial-square",
+    "request": {"vertices": [{"lat_deg": 0, "lon_deg": 0}, {"lat_deg": 0, "lon_deg": 1}, {"lat_deg": 1, "lon_deg": 1}, {"lat_deg": 1, "lon_deg": 0}]},
+    "expected": {"area_m2": 12308778361.469452, "perimeter_m": 443770.91724830196, "vertex_count": 4, "ellipsoid": "WGS84"},
+    "basis": "Independent reference from pyproj 3.8.0 / PROJ 9.8.1 Geod(ellps='WGS84').polygon_area_perimeter for the four stated vertices, using the separate PROJ implementation."
+  },
+  {
+    "id": "published-antarctic-polygon",
+    "request": {"vertices": [{"lat_deg": -63.1, "lon_deg": -58}, {"lat_deg": -72.9, "lon_deg": -74}, {"lat_deg": -71.9, "lon_deg": -102}, {"lat_deg": -74.9, "lon_deg": -102}, {"lat_deg": -74.3, "lon_deg": -131}, {"lat_deg": -77.5, "lon_deg": -163}, {"lat_deg": -77.4, "lon_deg": 163}, {"lat_deg": -71.7, "lon_deg": 172}, {"lat_deg": -65.9, "lon_deg": 140}, {"lat_deg": -65.7, "lon_deg": 113}, {"lat_deg": -66.6, "lon_deg": 88}, {"lat_deg": -66.9, "lon_deg": 59}, {"lat_deg": -69.8, "lon_deg": 25}, {"lat_deg": -70.0, "lon_deg": -4}, {"lat_deg": -71.0, "lon_deg": -14}, {"lat_deg": -77.3, "lon_deg": -33}, {"lat_deg": -77.9, "lon_deg": -46}, {"lat_deg": -74.7, "lon_deg": -61}]},
+    "expected": {"area_m2": 13662703680020.1, "perimeter_m": 16831067.893, "vertex_count": 18, "ellipsoid": "WGS84"},
+    "atol": 0.1,
+    "rtol": 1e-9,
+    "basis": "GeographicLib official PolygonArea example publishes this Antarctic polygon's WGS84 area and perimeter."
+  }
+]

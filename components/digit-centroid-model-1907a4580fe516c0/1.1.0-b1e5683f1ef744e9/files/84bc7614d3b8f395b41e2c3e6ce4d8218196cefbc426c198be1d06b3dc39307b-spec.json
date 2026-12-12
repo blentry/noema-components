@@ -1,0 +1,13 @@
+{
+  "title": "公开手写数字分类模型",
+  "promise": "从固定 UCI Optical Digits 训练集拟合十类欧氏最近类中心模型，生成可重放模型文件并在固定测试集上评估。",
+  "scope": "64 个 0..16 整数强度特征，标签 0..9。以公开划分训练和测试。结果仅适用于固定数据与此算法。",
+  "verification": "check.py 与 oracle.py 独立重算类别中心、全部测试预测、混淆矩阵及请求预测，并校验训练/测试材料和模型摘要。",
+  "input_concept": "HandwrittenDigitModelRequest",
+  "output_concept": "HandwrittenDigitModelArtifact",
+  "sources": [
+    "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip"
+  ],
+  "packages": []
+}

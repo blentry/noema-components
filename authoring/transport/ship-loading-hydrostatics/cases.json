@@ -1,0 +1,72 @@
+[
+  {
+    "id": "series60-parent-054-design-load",
+    "request": {
+      "length_between_perpendiculars_m": 150,
+      "moulded_beam_m": 22,
+      "design_draft_m": 8,
+      "displacement_mass_kg": 14256000,
+      "water_density_kg_m3": 1025,
+      "KG_m": 4.4
+    },
+    "expected": {
+      "draft_m": 7.235308018201481,
+      "displacement_volume_m3": 13908.292682926827,
+      "displacement_mass_kg": 14255999.999999998,
+      "block_coefficient": 0.582509291344464,
+      "waterplane_area_m2": 2264.711103656415,
+      "longitudinal_center_of_buoyancy_from_ap_m": 73.02596003258127,
+      "longitudinal_center_of_flotation_from_ap_m": 70.3519306536777,
+      "center_of_buoyancy_above_baseline_m": 3.899249308364845,
+      "transverse_metacentric_radius_m": 4.95227838477017,
+      "longitudinal_metacentric_radius_m": 176.75926982449377,
+      "transverse_metacenter_above_baseline_m": 8.851527693135015,
+      "longitudinal_metacenter_above_baseline_m": 180.65851913285863,
+      "transverse_GM_m": 4.451527693135015,
+      "longitudinal_GM_m": 176.25851913285862,
+      "tonnes_per_centimeter_immersion": 23.213288812478254,
+      "moment_to_change_trim_1cm_tonne_m": 167.99201004119885,
+      "stations_integrated": 25,
+      "target_displacement_mass_kg": 14256000,
+      "mass_balance_residual_kg": -1.862645149230957e-09
+    },
+    "basis": "Todd, DTMB Report 1712, Table 3 provides the Series 60 parent CB=0.60 offsets. Scaled dimensions and a 0.54 LBT displacement ratio form an explicit illustrative load case. Expected hydrostatics are independently recomputed from the pinned offset table using Gaussian quadrature. They describe this piecewise reconstructed hull, not a measured ship.",
+    "atol": 0.000002,
+    "rtol": 0.00000002
+  },
+  {
+    "id": "series60-parent-060-design-load",
+    "request": {
+      "length_between_perpendiculars_m": 150,
+      "moulded_beam_m": 22,
+      "design_draft_m": 8,
+      "displacement_mass_kg": 15840000,
+      "water_density_kg_m3": 1025,
+      "KG_m": 4.4
+    },
+    "expected": {
+      "draft_m": 7.909185312728296,
+      "displacement_volume_m3": 15453.658536585364,
+      "displacement_mass_kg": 15839999.999999998,
+      "block_coefficient": 0.5920871295975367,
+      "waterplane_area_m2": 2321.7792446900366,
+      "longitudinal_center_of_buoyancy_from_ap_m": 72.7116137718749,
+      "longitudinal_center_of_flotation_from_ap_m": 69.42460262493799,
+      "center_of_buoyancy_above_baseline_m": 4.26668879117834,
+      "transverse_metacentric_radius_m": 4.62811943928019,
+      "longitudinal_metacentric_radius_m": 168.88762531964636,
+      "transverse_metacenter_above_baseline_m": 8.89480823045853,
+      "longitudinal_metacenter_above_baseline_m": 173.1543141108247,
+      "transverse_GM_m": 4.4948082304585295,
+      "longitudinal_GM_m": 168.7543141108247,
+      "tonnes_per_centimeter_immersion": 23.798237258072877,
+      "moment_to_change_trim_1cm_tonne_m": 178.34533233754655,
+      "stations_integrated": 25,
+      "target_displacement_mass_kg": 15840000,
+      "mass_balance_residual_kg": -1.862645149230957e-09
+    },
+    "basis": "Todd's Series 60 parent form is identified as nominal CB=0.60. The displacement is set to 0.60*rho*L*B*T. Because the released table is a finite set of offsets and the component reconstructs it piecewise linearly, calculated CB at the resulting equilibrium draft differs slightly from the nominal fair-hull coefficient. The fixture checks displacement equilibrium and hydrostatic integration against an independent Gaussian-quadrature implementation, rather than treating the rounded nominal coefficient as exact digitized geometry.",
+    "atol": 0.000002,
+    "rtol": 0.00000002
+  }
+]

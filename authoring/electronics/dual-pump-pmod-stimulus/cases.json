@@ -1,0 +1,90 @@
+[
+  {
+    "id": "dual-pump-pmod-fabrication-board",
+    "request": {
+      "profile": "dual-pump-pmod-8-input"
+    },
+    "expected": {
+      "routing_status": "success",
+      "drc": {
+        "violation_count": 0,
+        "unconnected_count": 0
+      },
+      "board": {
+        "width_mm": "60.0000 mm",
+        "height_mm": "38.0000 mm",
+        "component_count": 3,
+        "through_hole_pad_count": 37,
+        "through_via_count": 1,
+        "nets": [
+          "+3V3",
+          "AUTO_MODE",
+          "AUTO_REQUEST_0",
+          "AUTO_REQUEST_1",
+          "GND",
+          "MANUAL_REQUEST_0",
+          "MANUAL_REQUEST_1",
+          "PUMP_FAULT_0",
+          "PUMP_FAULT_1",
+          "SAFETY_OK"
+        ],
+        "component_references": [
+          "J1",
+          "RN1",
+          "SW1"
+        ]
+      },
+      "board_requirements_revision": "2",
+      "change_request": "CR-001",
+      "artifact_names": [
+        "CR-001.md",
+        "board.kicad_pcb",
+        "board-B_Cu.gbl",
+        "board-B_Mask.gbs",
+        "board-B_Silkscreen.gbo",
+        "board-Edge_Cuts.gm1",
+        "board-F_Cu.gtl",
+        "board-F_Mask.gts",
+        "board-F_Silkscreen.gto",
+        "board-job.gbrjob",
+        "board.drl",
+        "drc.json",
+        "requirements-v2.json",
+        "stats.json"
+      ],
+      "requirements": {
+        "revision": "2",
+        "date": "2026-12-12",
+        "change_request": "CR-001",
+        "board": "iCEstick Pmod J2 input fixture",
+        "connector_pin_map": {
+          "1": "AUTO_MODE / iCEstick PIO1_02 / FPGA pin 78",
+          "2": "AUTO_REQUEST_0 / iCEstick PIO1_03 / FPGA pin 79",
+          "3": "AUTO_REQUEST_1 / iCEstick PIO1_04 / FPGA pin 80",
+          "4": "MANUAL_REQUEST_0 / iCEstick PIO1_05 / FPGA pin 81",
+          "5": "GND",
+          "6": "+3V3",
+          "7": "MANUAL_REQUEST_1 / iCEstick PIO1_06 / FPGA pin 87",
+          "8": "SAFETY_OK / iCEstick PIO1_07 / FPGA pin 88",
+          "9": "PUMP_FAULT_0 / iCEstick PIO1_08 / FPGA pin 90",
+          "10": "PUMP_FAULT_1 / iCEstick PIO1_09 / FPGA pin 91",
+          "11": "GND",
+          "12": "+3V3"
+        },
+        "inputs": 8,
+        "pull_down_ohm": 10000,
+        "switch_on_connects_to": "+3V3",
+        "switch_off_connects_to": "GND through pull-down resistor",
+        "board_size_mm": [
+          60,
+          38
+        ],
+        "manufacturing_outputs": [
+          "Gerber X2 copper/mask/silkscreen/edge",
+          "Excellon metric drill"
+        ]
+      }
+    },
+    "basis": "设计独立属性参考：iCEstick 官方手册表 3 的 12 针 J2 Pmod 脚位与 RTL PCF 引脚号逐针映射；封装焊盘左右列交错号经板面坐标解码。六角板框 60.0000 mm × 38.0000 mm；一个 2×6 Pmod 插座、一个 8 位 DIP 开关和一个 9 脚共端电阻阵列，共 3 个通孔器件与 37 个通孔焊盘。开关与 Pmod 的八个逻辑网络相连，每路经 10 kΩ 下拉到 GND。Gerber/Excellon 文件清单由制造层组成推导。DRC 参考为该完整布局经 FreeRouting 自动布线、KiCad 区域填充后的零违规、零未连接报告。此参考只覆盖 3.3 V 桌面刺激板。"
+  }
+]

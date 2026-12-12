@@ -1,0 +1,22 @@
+{
+  "title": "真实边界与城市点重投影 GeoPackage",
+  "promise": "将固定版本的法国本土边界和巴黎、里尔、里昂城市点从 EPSG:4326 变换到法国 Lambert-93 EPSG:2154，生成带 CRS 元数据的 GeoPackage，并报告要素数量、范围和摘要。",
+  "scope": "离线 Natural Earth 1:10m 行政国界真实面数据及人口城市点。目标 EPSG:2154，输入经纬度坐标顺序 longitude, latitude。使用 PROJ 变换、Shapely 几何处理和 GDAL/Fiona GeoPackage 驱动。范围涵盖两个图层的真实矢量坐标重投影与写盘，不包含拓扑修复、精度网格、动态 CRS 或在线底图服务。",
+  "verification": "check 验证输出 GeoPackage 文件摘要、EPSG 标识、源要素数、投影坐标范围和点层坐标。tests 独立使用 GDAL/OGR 的 Fiona transform_geom 计算对照位置，并重新打开真实 GeoPackage 验证文件 CRS 和几何。",
+  "input_concept": "RealGISReprojectionRequest",
+  "output_concept": "ProjectedGeoPackageArtifact",
+  "sources": [
+    "https://github.com/nvkelso/natural-earth-vector/tree/f1890d9f152c896d250a77557a5751a93d494776",
+    "https://epsg.org/crs_2154/RGF93-v1-Lambert-93.html",
+    "https://pyproj4.github.io/pyproj/stable/api/transformer.html",
+    "https://fiona.readthedocs.io/en/stable/fiona.html"
+  ],
+  "packages": [
+    {"distribution": "pyproj", "version": "3.8.0"},
+    {"distribution": "Fiona", "version": "1.10.1"},
+    {"distribution": "Shapely", "version": "2.1.2"},
+    {"distribution": "GDAL", "version": "3.9.2"}
+  ],
+  "license": "Implementation MIT. Natural Earth vector data is public domain. Input feature subsets and source revisions are documented in resources/SOURCES.md.",
+  "environment": "Python 3.12; PROJ 9.8.1; GDAL 3.9.2 through Fiona 1.10.1; pyproj 3.8.0; Shapely 2.1.2; /tmp/noema-earth-grid-venv."
+}

@@ -1,0 +1,168 @@
+[
+  {
+    "id": "aqueous-batch-theoretical-fill",
+    "request": {
+      "active_name": "surfactant active matter",
+      "water_mass_g": 794.5,
+      "ingredients": [
+        {
+          "material_id": "surfactant concentrate",
+          "mass_g": 120,
+          "active_mass_fraction": 0.5
+        },
+        {
+          "material_id": "glycerin",
+          "mass_g": 80,
+          "active_mass_fraction": 0
+        },
+        {
+          "material_id": "preservative solution",
+          "mass_g": 5,
+          "active_mass_fraction": 0.2
+        },
+        {
+          "material_id": "fragrance",
+          "mass_g": 0.5,
+          "active_mass_fraction": 0
+        }
+      ],
+      "density_g_per_ml": 1.04,
+      "fill_volume_ml": 250
+    },
+    "expected": {
+      "active_name": "surfactant active matter",
+      "basis": "mass fraction; uniform mixture; no process loss",
+      "density_g_per_ml": 1.04,
+      "ingredient_ledger": [
+        {
+          "material_id": "surfactant concentrate",
+          "mass_g": 120.0,
+          "active_mass_fraction": 0.5,
+          "active_mass_g": 60.0
+        },
+        {
+          "material_id": "glycerin",
+          "mass_g": 80.0,
+          "active_mass_fraction": 0.0,
+          "active_mass_g": 0
+        },
+        {
+          "material_id": "preservative solution",
+          "mass_g": 5.0,
+          "active_mass_fraction": 0.2,
+          "active_mass_g": 1.0
+        },
+        {
+          "material_id": "fragrance",
+          "mass_g": 0.5,
+          "active_mass_fraction": 0.0,
+          "active_mass_g": 0.0
+        }
+      ],
+      "water_mass_g": 794.5,
+      "batch_mass_g": 1000.0,
+      "active_mass_g": 61.0,
+      "active_mass_fraction": 0.061,
+      "active_mass_percent": 6.1,
+      "fill_volume_ml": 250.0,
+      "fill_mass_g": 260.0,
+      "theoretical_full_units": 3,
+      "active_mass_per_full_unit_g": 15.86,
+      "active_mass_per_full_unit_mg": 15860.0,
+      "residual_mass_g": 220.0,
+      "residual_volume_ml": 211.53846153846152,
+      "units": {
+        "mass": "g",
+        "density": "g/mL",
+        "volume": "mL",
+        "active_mass_per_full_unit_mg": "mg"
+      }
+    },
+    "basis": "Constructed independently by mass arithmetic. Water is 794.5 g. Non-water materials are 120 g at 50% target active, 80 g at 0%, 5 g at 20%, and 0.5 g at 0%. Total is 1000 g with 61 g target active. At user-supplied density 1.04 g/mL and fill volume 250 mL, each fill is 260 g, allowing 3 full units with 220 g residue.",
+    "atol": 1e-10,
+    "rtol": 1e-12
+  },
+  {
+    "id": "exact-three-fill-boundary",
+    "request": {
+      "active_name": "surfactant active matter",
+      "water_mass_g": 574.5,
+      "ingredients": [
+        {
+          "material_id": "surfactant concentrate",
+          "mass_g": 120,
+          "active_mass_fraction": 0.5
+        },
+        {
+          "material_id": "glycerin",
+          "mass_g": 80,
+          "active_mass_fraction": 0
+        },
+        {
+          "material_id": "preservative solution",
+          "mass_g": 5,
+          "active_mass_fraction": 0.2
+        },
+        {
+          "material_id": "fragrance",
+          "mass_g": 0.5,
+          "active_mass_fraction": 0
+        }
+      ],
+      "density_g_per_ml": 1.04,
+      "fill_volume_ml": 250
+    },
+    "expected": {
+      "active_name": "surfactant active matter",
+      "basis": "mass fraction; uniform mixture; no process loss",
+      "density_g_per_ml": 1.04,
+      "ingredient_ledger": [
+        {
+          "material_id": "surfactant concentrate",
+          "mass_g": 120.0,
+          "active_mass_fraction": 0.5,
+          "active_mass_g": 60.0
+        },
+        {
+          "material_id": "glycerin",
+          "mass_g": 80.0,
+          "active_mass_fraction": 0.0,
+          "active_mass_g": 0
+        },
+        {
+          "material_id": "preservative solution",
+          "mass_g": 5.0,
+          "active_mass_fraction": 0.2,
+          "active_mass_g": 1.0
+        },
+        {
+          "material_id": "fragrance",
+          "mass_g": 0.5,
+          "active_mass_fraction": 0.0,
+          "active_mass_g": 0.0
+        }
+      ],
+      "water_mass_g": 574.5,
+      "batch_mass_g": 780.0,
+      "active_mass_g": 61.0,
+      "active_mass_fraction": 0.0782051282051282,
+      "active_mass_percent": 7.82051282051282,
+      "fill_volume_ml": 250.0,
+      "fill_mass_g": 260.0,
+      "theoretical_full_units": 3,
+      "active_mass_per_full_unit_g": 20.333333333333332,
+      "active_mass_per_full_unit_mg": 20333.333333333332,
+      "residual_mass_g": 0.0,
+      "residual_volume_ml": 0.0,
+      "units": {
+        "mass": "g",
+        "density": "g/mL",
+        "volume": "mL",
+        "active_mass_per_full_unit_mg": "mg"
+      }
+    },
+    "basis": "Same independently specified ingredients and density, with 574.5 g water for a 780 g total batch. Three 260 g fills consume the full batch with zero mass residue.",
+    "atol": 1e-10,
+    "rtol": 1e-12
+  }
+]

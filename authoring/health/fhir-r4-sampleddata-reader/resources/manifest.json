@@ -1,0 +1,12 @@
+{
+  "material": "Trimmed derivative of the HL7 FHIR R4 Observation SampledData example",
+  "source": "https://hl7.org/fhir/R4/observation-example-sample-data.json.html",
+  "license": "HL7 FHIR specification content is made available under CC0 1.0 Universal, subject to the FHIR license page's third-party-content terms.",
+  "license_source": "https://hl7.org/fhir/license.html",
+  "derived_file": "ekg-sample-data.json",
+  "derived_file_sha256": "442e40a863cc8aa36d4898092c5abecf066eae6a09c4df9ee59c753e949e9df9",
+  "transformation": "Retained the Observation resource type, id, status, observation code, effective time, and three official SampledData payloads. Removed narrative, subject, performer and device references. Replaced the top-level and component MDC/IEEE coded concepts with locally authored text labels.",
+  "data_character": "Illustrative FHIR specification example, not measured device qualification data.",
+  "pinning": "Keep ekg-sample-data.json under resources/ and pin its exact bytes by the listed SHA-256.",
+  "acquisition_date": "2026-12-11"
+}

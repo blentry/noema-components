@@ -1,0 +1,16 @@
+{
+  "material": "disprofas 0.2.1 dataset dip1, extracted without changing numeric values",
+  "package_license": "GPL (>= 2)",
+  "license_copy": "LICENSE-dip1-GPL-2.0.txt",
+  "source_archive": "https://cran.r-project.org/src/contrib/disprofas_0.2.1.tar.gz",
+  "source_archive_sha256": "4a3efaa69ab7592921da3bb2e0d41b7d3c3b483f224cabaddf17ea67e7330bbe",
+  "source_rdata_path": "disprofas/data/dip1.RData",
+  "source_rdata_sha256": "25c6314081e4ee874ec7f7975b24b9d185330bc4e51a61a98d0a7fc61bac37f7",
+  "derived_file": "dip1.json",
+  "derived_file_sha256": "1b6cd04f17e448991aa017ecba85ef80ea89fa6d7ad95a10769783419a2fa667",
+  "derivation": "Parsed the R data frame and copied the eight published time columns for tablets 1 through 6 in groups R and T. No numeric transformation was applied.",
+  "dataset_paper": "Tsong Y, Hammerstrom T, Sathe PM, Shah VP. Statistical assessment of mean differences between two dissolution data sets. Drug Information Journal. 1996;30:1105-1112. DOI: 10.1177/009286159603000427.",
+  "pinning": "Keep dip1.json and LICENSE-dip1-GPL-2.0.txt under resources/. Pin dip1.json by its listed SHA-256. The original package archive and RData checksums are provenance records for the exact upstream material.",
+  "extraction_environment": "Python 3.12.3, rdata 1.0.0, pandas 2.2.3",
+  "acquisition_date": "2026-12-11"
+}

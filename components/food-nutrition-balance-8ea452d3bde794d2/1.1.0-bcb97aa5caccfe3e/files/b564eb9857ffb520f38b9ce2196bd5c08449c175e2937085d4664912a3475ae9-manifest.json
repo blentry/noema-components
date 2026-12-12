@@ -1,0 +1,23 @@
+{
+  "dataset": "USDA FoodData Central SR Legacy",
+  "release": "April 2018, final SR Legacy release",
+  "license": "CC0 1.0 Universal; USDA requests FoodData Central attribution",
+  "source_archive": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+  "source_archive_sha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "derived_file": "foods.json",
+  "derived_file_sha256": "b05e0e1a5a97206a4b24c23e9b3e22e62f4088cdd498cdb59f8148ad0c428fe5",
+  "source_tables": ["food.csv", "nutrient.csv", "food_nutrient.csv"],
+  "food_ids": ["168894", "171287", "171265", "171413", "173468"],
+  "nutrient_ids": {
+    "1003": "Protein, g",
+    "1004": "Total lipid (fat), g",
+    "1005": "Carbohydrate, by difference, g",
+    "1008": "Energy, kcal",
+    "1079": "Fiber, total dietary, g",
+    "1093": "Sodium, mg"
+  },
+  "source_row_ids": "foods.json contains the exact food_nutrient.csv row ID for every food/nutrient pair.",
+  "pinning": "Keep foods.json under resources/ and pin its exact bytes by the listed SHA-256. run.py verifies the digest before calculation. The complete upstream archive checksum is recorded for provenance.",
+  "attribution": "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central. SR Legacy, April 2018.",
+  "acquisition_date": "2026-12-11"
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "surface-boundary-and-downward-advection",
+    "request": {"mean_temperature_c": 10, "temperature_amplitude_c": 5, "period_s": 31536000, "time_s": 7884000, "bulk_volumetric_heat_capacity_j_m3_k": 2828500, "thermal_conductivity_w_m_k": 1.503, "darcy_flux_m_s": 5e-7, "water_heat_capacity_j_kg_k": 4174, "water_density_kg_m3": 1000, "depths_m": [0, 1, 10, 30]},
+    "expected": {"surface_temperature_c": 15, "temperature_c": [15, 14.627628849043147, 7.375031112641613, 10.315575566044913], "attenuation_per_m": 0.04487776074166172, "phase_shift_per_m": 0.2536322283675773},
+    "atol": 1e-8,
+    "basis": "Direct evaluation of the closed-form Stallman equation and parameterization in the pinned USGS MODFLOW 6 example. At t=tau/4 the surface sinusoid is at its +5 C peak. Values at depths 0, 1, 10, 30 m are computed independently from those material properties."
+  }
+]

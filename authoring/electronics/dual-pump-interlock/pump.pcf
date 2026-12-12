@@ -1,0 +1,12 @@
+# iCEstick HX1K-TQ144 connector and LED pin map.
+# Signal order follows the Lattice iCEstick user guide.
+set_io auto_mode 78
+set_io auto_request[0] 79
+set_io auto_request[1] 80
+set_io manual_request[0] 81
+set_io manual_request[1] 87
+set_io safety_ok 88
+set_io pump_fault[0] 90
+set_io pump_fault[1] 91
+set_io pump_command[0] 99
+set_io pump_command[1] 98

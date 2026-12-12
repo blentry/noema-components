@@ -1,0 +1,1426 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:battery-dispatch/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "确定性、单节点、离散等时段、无启停成本的电池调度。功率单位 kW，能量单位 kWh，时长单位 h，电价单位 currency/kWh。各时段要求购电价不低于上网价，允许负电价。正 battery_p_kw 表示电池向交流母线放电。未建模退化、备用、网络约束、预测不确定性和热状态。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "确定性、单节点、离散等时段、无启停成本的电池调度。功率单位 kW，能量单位 kWh，时长单位 h，电价单位 currency/kWh。各时段要求购电价不低于上网价，允许负电价。正 battery_p_kw 表示电池向交流母线放电。未建模退化、备用、网络约束、预测不确定性和热状态。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。check 独立重算功率平衡、SOC 递推、设备边界、期末 SOC、目标成本和输入输出序列长度。oracle 将结果与 cases.json 中手工推导的数值参考比较。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "在给定逐时负荷、可再生出力、电价和电池边界下，求解满足能量平衡与期末荷电状态约束的最低购电净成本调度，并输出可直接传给交流潮流的逐时电池有功注入。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:364bd630c35973549ad8ff66dfdc37d601110d39496c155740224de44395ad8e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "311"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c64c1d214aff61103686c60f450c1ec71edc4e36c79a956fa9b8e785ee80f332"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b6542aaad0e1d461ded8d9f5dd78b76d9d9c21e9cb5007dfa80776ceabb19ab1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/scope\",\"comparison\":\"battery-dispatch\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "One interval with fixed equal initial and terminal SOC admits no net battery energy shift. Grid balance is 2 kW import for one hour at 50 currency/kWh."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "67"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a26213fc6353bf504710955507b95a28896f152ea78942c1cdd0259e11413473"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:battery-dispatch"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/idle-terminal-preserved/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "312"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9b31ee59b7b6c9dbce9c7969b76c23528bfb765a4565bafafb4fd41aeed8a836"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b6542aaad0e1d461ded8d9f5dd78b76d9d9c21e9cb5007dfa80776ceabb19ab1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/scope\",\"comparison\":\"battery-dispatch\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "SOC is fixed at 1 kWh, so battery power must be zero. One kWh is imported at -5 currency/kWh. The lower export tariff (-10) is not selected because export would increase cost."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "66"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a008a7e0407dd8b67afc0a29b8444624b32a3b1382171a2e149617c7fe288927"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:battery-dispatch"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/negative-wholesale-price/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "314"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:74e2ffc5d0f4e038c6ddff8050c2c010056dbd130edd6f82de8deb3c094d31df"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b6542aaad0e1d461ded8d9f5dd78b76d9d9c21e9cb5007dfa80776ceabb19ab1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/scope\",\"comparison\":\"battery-dispatch\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "The first interval has 2 kW renewable surplus and zero export tariff, so storing it has no foregone export revenue. In the second interval, generation exactly serves load and the 2 kW battery discharge is exported at 10 currency/kWh, restoring terminal SOC."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "75"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:043f3015c27113f3f0b34616affb65fd6f1789716c3b1599f6c44122dac38cc4"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:battery-dispatch"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/renewable-surplus-charging/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "319"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f3a2be77e74319eceb23059ecb990a10e610b4422f6091315b2fe5dc65020700"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b6542aaad0e1d461ded8d9f5dd78b76d9d9c21e9cb5007dfa80776ceabb19ab1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/scope\",\"comparison\":\"battery-dispatch\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "At the first interval, 2 kW for one hour stores 1.8 kWh. Returning SOC to zero requires 1.62 kWh AC discharge because discharge efficiency is 0.9. The second-interval export earns 162 currency units."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "126"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:dee009c805693c7e7bf4328da8f20333a72c630948d86aef7ee6740781f5967a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:battery-dispatch"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/case/two-period-efficiency-arbitrage/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3b802e0e228b097a2d07dd16d3e38c35ddc7566e98722ec218c3882763ff0451"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"grid\",\"scope\":\"urn:noema:component:battery-dispatch/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "在给定逐时负荷、可再生出力、电价和电池边界下，求解满足能量平衡与期末荷电状态约束的最低购电净成本调度，并输出可直接传给交流潮流的逐时电池有功注入。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "check 独立重算功率平衡、SOC 递推、设备边界、期末 SOC、目标成本和输入输出序列长度。oracle 将结果与 cases.json 中手工推导的数值参考比较。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:BatteryDispatchRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/out/field",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/interval_hours"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "h"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:BatteryDispatchResult"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out/field"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:692e9ed6edc0bbd779fa06ab0c6102f088fa355a1a048ea38fa1baf357528da4\"},\"options\":{},\"packages\":{\"scipy\":\"1.18.1\"},\"path\":\"battery-dispatch/run.py\",\"python\":\"profile:grid\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:battery-dispatch/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:battery-dispatch",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3585dfa9042ee41cb7ef24d6abb3d2b7380ab0e0aa00df9eb7f2e20d5369ea56"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "battery dispatch"
+          },
+          {
+            "@value": "电池储能逐时经济调度"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "确定性、单节点、离散等时段、无启停成本的电池调度。功率单位 kW，能量单位 kWh，时长单位 h，电价单位 currency/kWh。各时段要求购电价不低于上网价，允许负电价。正 battery_p_kw 表示电池向交流母线放电。未建模退化、备用、网络约束、预测不确定性和热状态。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:BatteryDispatchResult"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:BatteryDispatchRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:battery-dispatch:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:battery-dispatch/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:BatteryDispatchRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:BatteryDispatchResult",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:battery-dispatch:1.1.0"
+  }
+]

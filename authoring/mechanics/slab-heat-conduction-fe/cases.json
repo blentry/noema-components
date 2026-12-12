@@ -1,0 +1,24 @@
+[
+  {
+    "id": "nafems-t3-x80mm-t32s",
+    "request": {
+      "length_m": 0.1,
+      "area_m2": 1.0,
+      "conductivity_w_per_m_k": 35.0,
+      "density_kg_per_m3": 7200.0,
+      "specific_heat_j_per_kg_k": 440.5,
+      "boundary_amplitude_c": 100.0,
+      "boundary_period_s": 40.0,
+      "time_step_s": 0.25,
+      "stop_time_s": 32.0,
+      "elements": 20,
+      "theta": 0.5,
+      "probe_x_m": 0.08,
+      "probe_time_s": 32.0
+    },
+    "expected": {"probe_temperature_c": 36.6},
+    "basis": "NAFEMS T3 transient one-dimensional heat-conduction benchmark, as implemented in the MOOSE Heat Transfer verification suite. The published point reference is 36.6 °C at x=80 mm and t=32 s. This component reports the actual P1 / theta=0.5 discrete result and its deviation from the published reference rather than substituting the reference for its computed value.",
+    "atol": 0.0,
+    "rtol": 0.01
+  }
+]

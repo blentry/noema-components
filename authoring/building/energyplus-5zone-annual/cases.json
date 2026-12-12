@@ -1,0 +1,104 @@
+[
+  {
+    "id": "official-five-zone-annual-run",
+    "request": {
+      "run_period": "annual"
+    },
+    "expected": {
+      "energyplus_version": "26.2.0-4bd7a1f26f",
+      "weather": "Chicago O'Hare TMY3",
+      "annual_energy_kwh": {
+        "facility_electricity": 43510.130077602975,
+        "five_zone_sensible_heating": 6014.71701014989,
+        "five_zone_sensible_cooling": 14396.940124372746
+      },
+      "zone_temperature_range_c": {
+        "SPACE1-1": {
+          "minimum_c": 16.699336059117957,
+          "maximum_c": 27.352470327448728
+        },
+        "SPACE2-1": {
+          "minimum_c": 16.698789609398858,
+          "maximum_c": 30.64627504418415
+        },
+        "SPACE3-1": {
+          "minimum_c": 16.699298940560723,
+          "maximum_c": 27.16301285448848
+        },
+        "SPACE4-1": {
+          "minimum_c": 16.698601683334854,
+          "maximum_c": 31.06553224559584
+        },
+        "SPACE5-1": {
+          "minimum_c": 17.125021030223873,
+          "maximum_c": 24.289978873615688
+        }
+      },
+      "checkpoints": [
+        {
+          "hour_index": 1,
+          "month": 1,
+          "day": 1,
+          "hour_ending": 1,
+          "outdoor_temperature_c": -8.2625,
+          "zone_mean_air_temperature_c": {
+            "SPACE1-1": 17.371813882657722,
+            "SPACE2-1": 17.599203348207542,
+            "SPACE3-1": 17.391456785195665,
+            "SPACE4-1": 17.600807254080966,
+            "SPACE5-1": 19.195291229100967
+          },
+          "facility_electricity_kwh": 0.8513778494216755
+        },
+        {
+          "hour_index": 12,
+          "month": 1,
+          "day": 1,
+          "hour_ending": 12,
+          "outdoor_temperature_c": -3.9375,
+          "zone_mean_air_temperature_c": {
+            "SPACE1-1": 22.7204257665817,
+            "SPACE2-1": 23.878414619456763,
+            "SPACE3-1": 22.201661786676155,
+            "SPACE4-1": 22.201952405925542,
+            "SPACE5-1": 23.28083164356806
+          },
+          "facility_electricity_kwh": 12.0245371989704
+        },
+        {
+          "hour_index": 4320,
+          "month": 6,
+          "day": 29,
+          "hour_ending": 24,
+          "outdoor_temperature_c": 18.3,
+          "zone_mean_air_temperature_c": {
+            "SPACE1-1": 21.15000147543523,
+            "SPACE2-1": 21.20146423337525,
+            "SPACE3-1": 21.170777139296906,
+            "SPACE4-1": 21.21393558260185,
+            "SPACE5-1": 21.5574080285831
+          },
+          "facility_electricity_kwh": 1.375
+        },
+        {
+          "hour_index": 8760,
+          "month": 12,
+          "day": 31,
+          "hour_ending": 24,
+          "outdoor_temperature_c": -5.6875,
+          "zone_mean_air_temperature_c": {
+            "SPACE1-1": 17.16790039263283,
+            "SPACE2-1": 17.47323376177638,
+            "SPACE3-1": 17.204208398299897,
+            "SPACE4-1": 17.48264398894679,
+            "SPACE5-1": 18.997614654789622
+          },
+          "facility_electricity_kwh": 0.8513778494216755
+        }
+      ]
+    },
+    "atol": 1e-05,
+    "rtol": 1e-06,
+    "basis": "Values were independently extracted from a local run of EnergyPlus 26.2.0-4bd7a1f26f with the upstream 5ZoneAirCooled.idf, the pinned Chicago O\u2019Hare TMY3 EPW, and hourly output requests. The IDF and EPW are official release materials. This locally generated reproducibility reference is not an upstream published benchmark result."
+  }
+]

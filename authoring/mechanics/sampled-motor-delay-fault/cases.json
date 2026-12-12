@@ -1,0 +1,23 @@
+[
+  {
+    "id":"sampled-no-delay-nominal",
+    "request":{"sample_period_s":0.01,"time_constant_s":0.05,"steady_gain_rad_s_per_v":1.0,"proportional_gain_v_per_rad_s":2.0,"setpoint_rad_s":1.0,"sample_count":6,"command_delay_samples":0,"failure":{"mode":"none","at_sample":null}},
+    "expected":{"speed_rad_s":[0.0,0.36253849384403636,0.5279257484100192,0.6033741337189744,0.63779310306862,0.6534947704567388,0.6606577495762647],"delay_samples":0,"failure_mode":"none"},
+    "basis":"Exact sampled first-order plant recurrence y[k+1]=a*y[k]+K(1-a)u[k], a=exp(-Ts/tau), with proportional control u[k]=Kp(r-y[k]), Ts=0.01 s, tau=0.05 s, K=1 and Kp=2. Reference trajectory independently evaluated from this recurrence.",
+    "atol":1e-12,"rtol":1e-10
+  },
+  {
+    "id":"one-sample-command-delay",
+    "request":{"sample_period_s":0.01,"time_constant_s":0.05,"steady_gain_rad_s_per_v":1.0,"proportional_gain_v_per_rad_s":2.0,"setpoint_rad_s":1.0,"sample_count":6,"command_delay_samples":1,"failure":{"mode":"none","at_sample":null}},
+    "expected":{"speed_rad_s":[0.0,0.0,0.36253849384403636,0.6593599079287216,0.7709425682932449,0.754689535441017,0.7009296679864463],"delay_samples":1,"failure_mode":"none"},
+    "basis":"Same exact discrete recurrence with a one-sample command queue. The first plant update receives the initialized zero command. The following trajectory is independently evaluated using u_applied[k]=u_command[k-1].",
+    "atol":1e-12,"rtol":1e-10
+  },
+  {
+    "id":"actuator-stuck-zero-after-sample-three",
+    "request":{"sample_period_s":0.01,"time_constant_s":0.05,"steady_gain_rad_s_per_v":1.0,"proportional_gain_v_per_rad_s":2.0,"setpoint_rad_s":1.0,"sample_count":6,"command_delay_samples":0,"failure":{"mode":"stuck_zero","at_sample":3}},
+    "expected":{"speed_rad_s":[0.0,0.36253849384403636,0.5279257484100192,0.6033741337189744,0.49400095888751083,0.4044537770912169,0.33113874550312616],"failure_mode":"stuck_zero","failure_at_sample":3},
+    "basis":"The exact sampled plant and controller from the nominal case. At sample k=3 the actuator output is forced to zero before the plant update, representing a stuck-at-zero actuator fault. Subsequent temperature-free mechanical decay follows y[k+1]=exp(-Ts/tau)y[k].",
+    "atol":1e-12,"rtol":1e-10
+  }
+]

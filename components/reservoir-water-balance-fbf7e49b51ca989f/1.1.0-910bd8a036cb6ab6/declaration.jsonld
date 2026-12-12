@@ -1,0 +1,999 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:reservoir-water-balance/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。check 独立核对每一步水量守恒、溢流容量、最低储量、初始状态和输入时间序列。oracle 比较解析体积平衡参考算例。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "按离散时段对水库储量进行质量守恒核算，计入入流、计划下泄、取水、面雨量、蒸发、库容上限溢流，并在供水低于最低运行库容时明确拒绝不可行计划。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:0f5d8fc01c9a2a25466f850008229d7c817f20bd804399180d538a038fe54add"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "245"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5f22ad86381b4408e7739863dc914fbb4b973f62d9ee97f3376f152e7bb73e59"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0227b5d8e5791bab03abaae2795229f7c2a490e605900f4a52ddbe1f921591ac"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/scope\",\"comparison\":\"reservoir-water-balance\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Six hours converts to 21,600 s and 0.25 day. Flow surplus is (2-1-0.5)*21,600=10,800 m³. Rain adds 5/1000*10,000*0.25=12.5 m³, evaporation removes 10 m³. The unconstrained 60,802.5 m³ exceeds capacity by 802.5 m³."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "142"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:8ea27a08c35b4b0e6bc1613a4794cb627ea42cfee97c5e499a9195cfc068ca20"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/capacity-overflow-with-rain-and-evaporation/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "245"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ea64c7668441dad0dddf54f61a606a9377a767d3c1bd468fe41e616956d36842"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0227b5d8e5791bab03abaae2795229f7c2a490e605900f4a52ddbe1f921591ac"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/scope\",\"comparison\":\"reservoir-water-balance\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "One hour yields a net flow volume (0.2-0.1-0.05)*3600=180 m³. Evaporation is 2/1000*5,000/24=0.4166667 m³. No spill occurs."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "164"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b4509972a85e18cc6d7b2037db2b640f082bb816a8c477bb2eb69c39a342bc81"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/case/one-hour-continuity/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:af98a1c1e539e68057adc2670aa1eacaabc784a7e89746b8fc21019fc9638d98"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:reservoir-water-balance/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "按离散时段对水库储量进行质量守恒核算，计入入流、计划下泄、取水、面雨量、蒸发、库容上限溢流，并在供水低于最低运行库容时明确拒绝不可行计划。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "check 独立核对每一步水量守恒、溢流容量、最低储量、初始状态和输入时间序列。oracle 比较解析体积平衡参考算例。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ReservoirWaterBalanceRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ReservoirWaterBalanceResult"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:d332ef9a3bc0ec8e87e3258bbca8f8e3ca14a987daa02b4dc406fa98d865645e\"},\"options\":{},\"packages\":{},\"path\":\"reservoir-water-balance/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:reservoir-water-balance/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:reservoir-water-balance",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cdc33d70392b3d49a653cdff989975e025c96be26491d6a4434952bd4cd11b95"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "reservoir water balance"
+          },
+          {
+            "@value": "水库逐时水量平衡"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:ReservoirWaterBalanceResult"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:ReservoirWaterBalanceRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ReservoirWaterBalanceRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ReservoirWaterBalanceResult",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:reservoir-water-balance:1.1.0"
+  }
+]

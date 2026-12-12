@@ -1,0 +1,1127 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:roman-wheel/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Exercism Roman Numerals 的 1..3999 规范大写写法，1.0.0 编码，2.0.0 增加解码。本地 CPython 3.12 和 pip。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "Exercism Roman Numerals 的 1..3999 规范大写写法，1.0.0 编码，2.0.0 增加解码。本地 CPython 3.12 和 pip。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。检查 wheel 成员、RECORD 每个摘要、元数据与内容，对照十进制位表和固定样例核验安装后的结果。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "构建指定版本的 wheel，以 pip 离线安装，在新解释器中运行全部公开示例并返回可安装字节。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:47afeabec855546c56c5fa009d61fc375d30127b80e0bca1e90c3e23cc86a208"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "42"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4a62e92eb5bc9286db362a9d7e6f249afe788460c4b90ab3b8017b68aaf1c811"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:026c3b00eb7cd538978df85916ea9f6404aa4fd62263cd68de537f73a9c6f5f3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:roman-wheel:1.1.0/case/encode-v1/scope\",\"comparison\":\"roman-wheel\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Exercism canonical corpus plus place notation 900+40+4."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "188"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5c2d716b6127443ddb6e59a41c95f3deb4263e3965ba7b5b1bf140415402c53b"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:roman-wheel"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/encode-v1/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "45"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:dc99308274d69de8a206c1c43aa2438b3f39c53d56cc7950c3431f50b29edd86"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:026c3b00eb7cd538978df85916ea9f6404aa4fd62263cd68de537f73a9c6f5f3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/scope\",\"comparison\":\"roman-wheel\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Roman place notation with Exercism canonical examples, inverse must recover input order and repeats."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "199"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2c11d293814f7040a5092c1bb2dd50dd57866fa618f5b158e8023718ed9c6b72"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:roman-wheel"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/case/roundtrip-v2/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:23bb900d542f385da4eab012b284eeaae4fa6899d76999fda5b8cce88493e657"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/EXERCISM-LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:564d81b4e8fa0a816529287256d25d477106e540682003a718140eb7cf913601"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/LICENSE.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/canonical-data.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:27861b656f2add62bc13300a8e21dd82d27f176382f1acc86079ec2321f83c7f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/decoder.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6fa7c75d637cb4339d3783b29ca2e02349c39f44c97d1b9583a01aaba33f23c1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/encoder.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:74afa4dd487c516d6f57fb35608636fbe4f4d132e0e5a53389566a8b027007fa"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/field_roman-1.0.0-py3-none-any.whl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/8",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/field_roman-2.0.0-py3-none-any.whl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"building\",\"scope\":\"urn:noema:component:roman-wheel/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/5"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/6"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/7"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion/asset/8"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "构建指定版本的 wheel，以 pip 离线安装，在新解释器中运行全部公开示例并返回可安装字节。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "检查 wheel 成员、RECORD 每个摘要、元数据与内容，对照十进制位表和固定样例核验安装后的结果。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:RomanWheelBuildRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:InstallableRomanWheel"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:884c140b927b8234c5409d89e0b91e6aedd23133348024a4a103dbc9ac5044de\"},\"options\":{},\"packages\":{\"pip\":\"25.3\"},\"path\":\"roman-wheel/run.py\",\"python\":\"profile:building\",\"python_version\":\"3.12.3\",\"resources\":{\"roman-wheel/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd\"},\"roman-wheel/resources/EXERCISM-LICENSE\":{\"@id\":\"urn:noema:blob:sha256:564d81b4e8fa0a816529287256d25d477106e540682003a718140eb7cf913601\"},\"roman-wheel/resources/LICENSE.txt\":{\"@id\":\"urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd\"},\"roman-wheel/resources/canonical-data.json\":{\"@id\":\"urn:noema:blob:sha256:27861b656f2add62bc13300a8e21dd82d27f176382f1acc86079ec2321f83c7f\"},\"roman-wheel/resources/decoder.py\":{\"@id\":\"urn:noema:blob:sha256:6fa7c75d637cb4339d3783b29ca2e02349c39f44c97d1b9583a01aaba33f23c1\"},\"roman-wheel/resources/encoder.py\":{\"@id\":\"urn:noema:blob:sha256:74afa4dd487c516d6f57fb35608636fbe4f4d132e0e5a53389566a8b027007fa\"},\"roman-wheel/resources/field_roman-1.0.0-py3-none-any.whl\":{\"@id\":\"urn:noema:blob:sha256:68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb\"},\"roman-wheel/resources/field_roman-2.0.0-py3-none-any.whl\":{\"@id\":\"urn:noema:blob:sha256:00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:roman-wheel/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-wheel",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0534b53e176dd80babbbde1010e4143d41b4cfc177b22c681410500e7f7900e9"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "roman wheel"
+          },
+          {
+            "@value": "构建并安装罗马数字 Python 包"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "Exercism Roman Numerals 的 1..3999 规范大写写法，1.0.0 编码，2.0.0 增加解码。本地 CPython 3.12 和 pip。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:InstallableRomanWheel"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:RomanWheelBuildRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-wheel/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:InstallableRomanWheel",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:RomanWheelBuildRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:roman-wheel:1.1.0"
+  }
+]

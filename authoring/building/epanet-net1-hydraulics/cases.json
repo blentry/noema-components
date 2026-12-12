@@ -1,0 +1,46 @@
+[
+  {
+    "id": "official-epanet-net1-daily-hydraulics",
+    "request": {"duration_s": 86400},
+    "expected": {
+      "checkpoints": [
+        {
+          "time_s": 0,
+          "nodes": {
+            "11": {"head_m": 300.2982177734375, "pressure_m": 83.89020538330078},
+            "2": {"head_m": 295.656005859375, "pressure_m": 36.57599639892578}
+          },
+          "links": {
+            "10": {"flow_m3_s": 0.11773740500211716},
+            "9": {"flow_m3_s": 0.11773740500211716}
+          }
+        },
+        {
+          "time_s": 43200,
+          "nodes": {
+            "11": {"head_m": 305.3776550292969, "pressure_m": 88.96963500976562},
+            "2": {"head_m": 301.31671142578125, "pressure_m": 42.23671340942383}
+          },
+          "links": {
+            "10": {"flow_m3_s": 0.11085172027349472},
+            "9": {"flow_m3_s": 0.11085172027349472}
+          }
+        },
+        {
+          "time_s": 86400,
+          "nodes": {
+            "11": {"head_m": 299.04058837890625, "pressure_m": 82.632568359375},
+            "2": {"head_m": 294.2545471191406, "pressure_m": 35.17454147338867}
+          },
+          "links": {
+            "10": {"flow_m3_s": 0.11938200891017914},
+            "9": {"flow_m3_s": 0.11938200891017914}
+          }
+        }
+      ]
+    },
+    "atol": 0.0002,
+    "rtol": 0.000001,
+    "basis": "Official EPANET repository test artifact tests/data/net1.out, parsed using its binary result format. The selected 0, 43200, and 86400 second head, pressure, and flow values are stored in cases.json. Network input and output files are pinned by SHA-256 in resources/SHA256SUMS."
+  }
+]

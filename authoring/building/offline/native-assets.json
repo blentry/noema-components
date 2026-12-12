@@ -1,0 +1,10 @@
+[
+  {
+    "file": "EnergyPlus-26.2.0-Ubuntu24.04.run",
+    "sha256": "e602dbe95235e853f0f51d8e99702da4a951fdb4473ebe7f463bedd4f70532e8"
+  },
+  {
+    "file": "EnergyPlus-8.8.0-7c3bbe4830-Linux-x86_64.tar.gz",
+    "sha256": "7fa21f3bd279c43b21e7ac78e0b05e1017ae0bd480c9ad9958d3b3d3a0caa7fe"
+  }
+]

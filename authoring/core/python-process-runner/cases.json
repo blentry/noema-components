@@ -1,0 +1,31 @@
+[
+  {
+    "id": "isolated-standard-library-call",
+    "request": {
+      "child_inputs": {
+        "request": {
+          "value": 7
+        }
+      },
+      "component_parameters": {
+        "multiply_by": 6
+      },
+      "expected_packages": {},
+      "expected_python_version": "3.12.3"
+    },
+    "parameters": {
+      "python_executable": "/usr/bin/python3",
+      "entry_file": "resources/entry.py",
+      "entry_source": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198",
+      "entry_source_digest": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198",
+      "function": "run",
+      "packages": {},
+      "resources": {},
+      "tools": {}
+    },
+    "expected": {
+      "value": 42
+    },
+    "basis": "The child entry applies one multiplication to a fixed integer using the declared Python interpreter. This checks process, resource and JSON protocol interoperability."
+  }
+]

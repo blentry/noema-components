@@ -1,0 +1,79 @@
+[
+  {
+    "id": "complete-two-requirements",
+    "request": {
+      "requirements": [
+        {
+          "id": "REQ-01",
+          "statement": "控制器在额定工况下将液位保持在允许区间内。",
+          "acceptance": "稳态液位处于 0.8 m 至 1.2 m。",
+          "verification_method": "在固定供水和负荷下进行动态仿真，并检查稳态液位。",
+          "evidence_kind": "simulation"
+        },
+        {
+          "id": "REQ-02",
+          "statement": "主泵失效后备用泵应接管。",
+          "acceptance": "注入主泵故障后 2 s 内备用泵启动。",
+          "verification_method": "故障注入仿真并检查状态转移和启动时间。",
+          "evidence_kind": "test"
+        }
+      ]
+    },
+    "expected": {
+      "schema": "noema.requirement-verification-matrix/1",
+      "count": 2,
+      "complete_count": 2,
+      "needs_clarification_count": 0,
+      "rows": [
+        {
+          "id": "REQ-01",
+          "statement": "控制器在额定工况下将液位保持在允许区间内。",
+          "acceptance": "稳态液位处于 0.8 m 至 1.2 m。",
+          "verification_method": "在固定供水和负荷下进行动态仿真，并检查稳态液位。",
+          "evidence_kind": "simulation",
+          "gaps": [],
+          "status": "complete"
+        },
+        {
+          "id": "REQ-02",
+          "statement": "主泵失效后备用泵应接管。",
+          "acceptance": "注入主泵故障后 2 s 内备用泵启动。",
+          "verification_method": "故障注入仿真并检查状态转移和启动时间。",
+          "evidence_kind": "test",
+          "gaps": [],
+          "status": "complete"
+        }
+      ]
+    },
+    "basis": "Exact structural expectation derived from this qualification input. The independent oracle separately checks conservation of requirement identity, text, and gap state."
+  },
+  {
+    "id": "incomplete-requirement-is-preserved-as-gap",
+    "request": {
+      "requirements": [
+        {
+          "id": "REQ-UNKNOWN",
+          "statement": "系统应稳定。"
+        }
+      ]
+    },
+    "expected": {
+      "schema": "noema.requirement-verification-matrix/1",
+      "count": 1,
+      "complete_count": 0,
+      "needs_clarification_count": 1,
+      "rows": [
+        {
+          "id": "REQ-UNKNOWN",
+          "statement": "系统应稳定。",
+          "acceptance": null,
+          "verification_method": null,
+          "evidence_kind": null,
+          "gaps": ["acceptance", "verification_method", "evidence_kind"],
+          "status": "needs_clarification"
+        }
+      ]
+    },
+    "basis": "The item lacks an observable criterion and verification method, so the output must preserve it and expose the missing fields instead of inferring a pass."
+  }
+]

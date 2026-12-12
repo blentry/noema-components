@@ -1,0 +1,18 @@
+[
+  {
+    "id": "lexicographic-priority-then-cost",
+    "request": {
+      "sources": [{"id": "reservoir", "available_m3": 10, "unit_cost": 0.2}, {"id": "recycled", "available_m3": 5, "unit_cost": 0.05}],
+      "demands": [{"id": "hospital", "requested_m3": 8, "priority": 0}, {"id": "town", "requested_m3": 7, "priority": 1}, {"id": "irrigation", "requested_m3": 6, "priority": 2}],
+      "routes": [{"id": "r-h", "source": "reservoir", "demand": "hospital", "capacity_m3": 8, "unit_cost": 0}, {"id": "x-h", "source": "recycled", "demand": "hospital", "capacity_m3": 5, "unit_cost": 0}, {"id": "r-t", "source": "reservoir", "demand": "town", "capacity_m3": 7, "unit_cost": 0.1}, {"id": "x-t", "source": "recycled", "demand": "town", "capacity_m3": 5, "unit_cost": 0.02}, {"id": "r-i", "source": "reservoir", "demand": "irrigation", "capacity_m3": 6, "unit_cost": 0}, {"id": "x-i", "source": "recycled", "demand": "irrigation", "capacity_m3": 3, "unit_cost": 0}]
+    },
+    "expected": {"priority_service_m3": {"0": 8, "1": 7, "2": 0}, "total_cost": 2.55, "allocations_m3": {"r-h": 8, "x-h": 0, "r-t": 2, "x-t": 5, "r-i": 0, "x-i": 0}},
+    "basis": "Tier 0 hospital demand of 8 m³ is served fully. After fixing that optimum, tier 1 town receives the remaining 7 m³. No supply remains for tier 2. The minimum-cost assignment uses 5 m³ recycled supply on the cheaper town route, 2 m³ reservoir supply on the town route, and 8 m³ reservoir supply for hospital. Cost is 10*0.2 + 5*0.05 + 2*0.1 + 5*0.02 = 2.55."
+  },
+  {
+    "id": "unreachable-high-priority-demand",
+    "request": {"sources": [{"id": "river", "available_m3": 4, "unit_cost": 0}], "demands": [{"id": "clinic", "requested_m3": 6, "priority": 0}, {"id": "park", "requested_m3": 5, "priority": 1}], "routes": [{"id": "river-clinic", "source": "river", "demand": "clinic", "capacity_m3": 2, "unit_cost": 0}, {"id": "river-park", "source": "river", "demand": "park", "capacity_m3": 4, "unit_cost": 1}]},
+    "expected": {"priority_service_m3": {"0": 2, "1": 2}, "total_cost": 2, "allocations_m3": {"river-clinic": 2, "river-park": 2}},
+    "basis": "The clinic route limits the top-priority tier to 2 m³ even though the source has 4 m³. The remaining 2 m³ flows to the park at cost 1 per m³. This checks route capacity and then allocation of residual resource."
+  }
+]

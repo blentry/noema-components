@@ -1,0 +1,1 @@
+{"battery_p_kw":[20],"inverter":{"charge_limit_kw":100,"discharge_limit_kw":100,"q_inject_limit_kvar":200,"s_rated_kva":100},"priority":"reactive","q_command_kvar":[150]}

@@ -1,0 +1,1 @@
+{"pid":{"Kd":10.0,"Ki":200.0,"Kp":100.0},"plant":{"J":0.01,"K":0.01,"L":0.5,"R":1.0,"b":0.1},"report_step_s":0.01,"setpoint_rad_s":1.0,"stop_time_s":5.0}

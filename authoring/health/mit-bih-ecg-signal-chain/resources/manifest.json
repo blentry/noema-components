@@ -1,0 +1,39 @@
+{
+  "dataset": "MIT-BIH Arrhythmia Database",
+  "version": "1.0.0",
+  "record": "100",
+  "dataset_license": "Open Data Commons Attribution License v1.0",
+  "license_url": "https://physionet.org/content/mitdb/view-license/1.0.0/",
+  "attribution": "Moody G, Mark R. MIT-BIH Arrhythmia Database (version 1.0.0). PhysioNet. 2005. DOI: 10.13026/C2F305. Moody GB, Mark RG. The impact of the MIT-BIH Arrhythmia Database. IEEE Engineering in Medicine and Biology Magazine. 2001;20(3):45-50.",
+  "files": [
+    {
+      "path": "100.dat",
+      "source": "https://physionet.org/content/mitdb/1.0.0/100.dat",
+      "bytes": 1950000,
+      "sha256": "b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639"
+    },
+    {
+      "path": "100.hea",
+      "source": "https://physionet.org/content/mitdb/1.0.0/100.hea",
+      "bytes": 143,
+      "sha256": "60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e"
+    },
+    {
+      "path": "100.atr",
+      "source": "https://physionet.org/content/mitdb/1.0.0/100.atr",
+      "bytes": 4558,
+      "sha256": "8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471"
+    },
+    {
+      "path": "record-100-beat-annotations.json",
+      "source": "Derived from 100.atr by WFDB Python 4.3.0. Retains all beat annotations and their sample indices.",
+      "bytes": 143049,
+      "sha256": "d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc"
+    }
+  ],
+  "front_end_model": "One-pole analog high-pass transfer approximation followed by one-pole low-pass approximation, simulated with exact exponential coefficients at 360 Hz. Gain is unity. The simulated ADC is signed-offset 16-bit, ±5 mV, and each output is re-expressed at the ECG input scale.",
+  "algorithm": "Threshold 0.35 mV, local maximum, 250 ms refractory period. A later stronger candidate inside refractory replaces the pending peak.",
+  "reference_environment": "Python 3.12.3, WFDB Python 4.3.0, SciPy 1.18.1, and NumPy 2.5.5 used only to create/check independent case references and extract annotation labels. The derived annotation JSON preserves absolute sample indices and annotation symbols. Runtime and check.py use Python standard library only.",
+  "pinning": "Keep the four listed resource files in resources/ and verify each byte stream by SHA-256. Runtime checks signal and derived annotation hashes. The original .atr file is retained to reproduce the derived annotation list.",
+  "acquisition_date": "2026-12-11"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "储能调度、逆变器与交流馈线联合运行窗口",
+  "promise": "连接电池调度、逆变器限幅和交流潮流。按电网实际收到的功率重建电量和温度，输出各时段控制记录、保护动作、设备与网络限值判定和全程运行结论。",
+  "scope": "等时段调度，默认有功优先，整拍延迟，正 P/Q 表示向母线注入。平衡两母线、同电压等级、纯串联线路，负荷和储能位于同一 PQ 母线。电池损耗驱动单节点热模型。传感器失效、逆变器跳闸或采样过温触发持续闭锁。结论限于给定离线工况，现场保护配合和设备安全需要独立证据。",
+  "verification": "check.py 根据调度约束、能力圆、能量饱和、热平衡和送端电流方程独立核对轨迹。oracle.py 比较四组固定解析参考，覆盖延迟、限幅、故障闭锁和过温拒绝。测试调用三个真实上游，分别翻转 P/Q 并重算潮流，核验接口检查仍能拒收。",
+  "input_concept": "StorageInverterACGridIntegrationRequest",
+  "output_concept": "StorageInverterACGridIntegrationEvidence",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/sgen.html",
+    "https://docs.pypsa.org/latest/user-guide/optimization/storage/"
+  ],
+  "license": "Component code MIT. Two-bus network fixture is authored for the qualification case and contains no external data.",
+  "environment": "Python 3.12 standard library for prepare, run, check and oracle. Separate upstream components battery-dispatch, inverter-capability-limit and ac-grid-storage-power-flow use the grid environment with scipy 1.18.1 and pandapower 3.5.6."
+}

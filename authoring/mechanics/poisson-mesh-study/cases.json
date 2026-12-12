@@ -1,0 +1,15 @@
+[
+  {
+    "id": "unit-square-manufactured-poisson-three-level-study",
+    "request": {
+      "mesh_sizes_m": [0.1, 0.05, 0.025],
+      "probes": [{"x": 0.5, "y": 0.5}, {"x": 0.25, "y": 0.5}]
+    },
+    "expected": {
+      "fine_probe_values": [1.0, 0.7071067811865476]
+    },
+    "basis": "Exact solution u(x,y)=sin(pi*x)sin(pi*y) for -laplacian(u)=2*pi^2 sin(pi*x)sin(pi*y), with zero Dirichlet data on the unit-square boundary. The listed probe references are direct evaluations of this analytic solution at (0.5,0.5) and (0.25,0.5), independent of the P1 finite-element implementation.",
+    "atol": 0.001,
+    "rtol": 0.0
+  }
+]

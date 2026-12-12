@@ -1,0 +1,30 @@
+[
+  {
+    "id": "active-priority-circle",
+    "request": {"battery_p_kw": [80], "q_command_kvar": [80], "inverter": {"s_rated_kva": 100, "charge_limit_kw": 100, "discharge_limit_kw": 100}},
+    "parameters": {"priority": "active"},
+    "expected": {"battery_p_kw": [80], "battery_q_kvar": [60], "apparent_power_kva": [100], "active_power_curtailed_kw": [0], "reactive_power_limited_kvar": [20]},
+    "basis": "With active power held at 80 kW and S=100 kVA, the remaining reactive capability is sqrt(100^2-80^2)=60 kvar."
+  },
+  {
+    "id": "reactive-priority-circle",
+    "request": {"battery_p_kw": [80], "q_command_kvar": [-80], "inverter": {"s_rated_kva": 100, "charge_limit_kw": 100, "discharge_limit_kw": 100, "q_absorb_limit_kvar": 70}},
+    "parameters": {"priority": "reactive"},
+    "expected": {"battery_p_kw": [71.4142842854285], "battery_q_kvar": [-70], "apparent_power_kva": [100], "active_power_curtailed_kw": [8.5857157145715], "reactive_power_limited_kvar": [10]},
+    "basis": "Reactive command first clips to the 70 kvar absorption limit. The circle leaves sqrt(100^2-70^2)=71.4142842854 kW active capability."
+  },
+  {
+    "id": "charge-direction-and-active-priority",
+    "request": {"battery_p_kw": [-120], "q_command_kvar": [30], "inverter": {"s_rated_kva": 100, "charge_limit_kw": 120, "discharge_limit_kw": 90}},
+    "parameters": {"priority": "active"},
+    "expected": {"battery_p_kw": [-100], "battery_q_kvar": [0], "apparent_power_kva": [100], "active_power_curtailed_kw": [20], "reactive_power_limited_kvar": [30]},
+    "basis": "Active priority retains charging until the 100 kVA boundary. At |P|=100 kW, the capability circle leaves zero kvar."
+  },
+  {
+    "id": "reactive-command-cannot-exceed-nameplate",
+    "request": {"battery_p_kw": [20], "q_command_kvar": [150], "inverter": {"s_rated_kva": 100, "charge_limit_kw": 100, "discharge_limit_kw": 100, "q_inject_limit_kvar": 200}},
+    "parameters": {"priority": "reactive"},
+    "expected": {"battery_p_kw": [0], "battery_q_kvar": [100], "apparent_power_kva": [100], "active_power_curtailed_kw": [20], "reactive_power_limited_kvar": [50]},
+    "basis": "Reactive command is first limited by the 100 kVA nameplate, leaving no active capability. A larger configured kvar directional limit cannot enlarge the apparent-power circle."
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "id": "encode-v1",
+    "request": {
+      "version": "1.0.0",
+      "numbers": [
+        4,
+        944,
+        3888
+      ]
+    },
+    "expected": {
+      "installed_version": "1.0.0",
+      "encodings": [
+        "IV",
+        "CMXLIV",
+        "MMMDCCCLXXXVIII"
+      ],
+      "decoded": null,
+      "canonical_passed": 27,
+      "sha256": "68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb"
+    },
+    "basis": "Exercism canonical corpus plus place notation 900+40+4."
+  },
+  {
+    "id": "roundtrip-v2",
+    "request": {
+      "version": "2.0.0",
+      "numbers": [
+        1994,
+        9,
+        3999,
+        9
+      ]
+    },
+    "expected": {
+      "installed_version": "2.0.0",
+      "encodings": [
+        "MCMXCIV",
+        "IX",
+        "MMMCMXCIX",
+        "IX"
+      ],
+      "decoded": [
+        1994,
+        9,
+        3999,
+        9
+      ],
+      "canonical_passed": 27,
+      "sha256": "00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589"
+    },
+    "basis": "Roman place notation with Exercism canonical examples, inverse must recover input order and repeats."
+  }
+]

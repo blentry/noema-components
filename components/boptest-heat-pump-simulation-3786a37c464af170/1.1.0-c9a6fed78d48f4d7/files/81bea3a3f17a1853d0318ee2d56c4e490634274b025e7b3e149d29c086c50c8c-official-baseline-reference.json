@@ -1,0 +1,37 @@
+{
+  "source_csv_sha256": "aab35256aa2be390d42d20206e2f2f84f8044166e31537b2d93882b2e701183f",
+  "checkpoints": [
+    {
+      "time_s": 0.0,
+      "zone_temperature_k": 293.15,
+      "cop": 4.5359681160484495,
+      "compressor_power_w": 2444.398712673518,
+      "condenser_heat_w": 11087.714623596952,
+      "evaporator_heat_w": -8643.31591100347
+    },
+    {
+      "time_s": 30.0,
+      "zone_temperature_k": 293.11464261658773,
+      "cop": 4.187002632120968,
+      "compressor_power_w": 2456.1751833392773,
+      "condenser_heat_w": 10284.011957591754,
+      "evaporator_heat_w": -7827.836774173026
+    },
+    {
+      "time_s": 60.0,
+      "zone_temperature_k": 293.0795987851973,
+      "cop": 4.000921759770126,
+      "compressor_power_w": 2482.9496069058914,
+      "condenser_heat_w": 9934.087110682462,
+      "evaporator_heat_w": -7451.137503856224
+    },
+    {
+      "time_s": 1800.0,
+      "zone_temperature_k": 292.3161664350266,
+      "cop": 3.7182079637341188,
+      "compressor_power_w": 2951.5609338352097,
+      "condenser_heat_w": 10974.51736963259,
+      "evaporator_heat_w": -8022.956435809071
+    }
+  ]
+}

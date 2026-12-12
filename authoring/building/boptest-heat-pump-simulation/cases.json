@@ -1,0 +1,66 @@
+[
+  {
+    "id": "official-initialize-baseline-0-to-1800-seconds",
+    "request": {
+      "start_time_s": 0,
+      "duration_s": 1800,
+      "step_s": 30,
+      "strategy_result": {
+        "schedule": [
+          {
+            "time_s": 0,
+            "controls": {
+              "oveFan_activate": false,
+              "oveFan_u": 1,
+              "oveHeaPumY_activate": false,
+              "oveHeaPumY_u": 1,
+              "ovePum_activate": false,
+              "ovePum_u": 1,
+              "oveTSet_activate": false,
+              "oveTSet_u": 294.35
+            }
+          }
+        ]
+      }
+    },
+    "expected": {
+      "checkpoints": [
+        {
+          "time_s": 0.0,
+          "zone_temperature_k": 293.15,
+          "cop": 4.5359681160484495,
+          "compressor_power_w": 2444.398712673518,
+          "condenser_heat_w": 11087.714623596952,
+          "evaporator_heat_w": -8643.31591100347
+        },
+        {
+          "time_s": 30.0,
+          "zone_temperature_k": 293.11464261658773,
+          "cop": 4.187002632120968,
+          "compressor_power_w": 2456.1751833392773,
+          "condenser_heat_w": 10284.011957591754,
+          "evaporator_heat_w": -7827.836774173026
+        },
+        {
+          "time_s": 60.0,
+          "zone_temperature_k": 293.0795987851973,
+          "cop": 4.000921759770126,
+          "compressor_power_w": 2482.9496069058914,
+          "condenser_heat_w": 9934.087110682462,
+          "evaporator_heat_w": -7451.137503856224
+        },
+        {
+          "time_s": 1800.0,
+          "zone_temperature_k": 292.3161664350266,
+          "cop": 3.7182079637341188,
+          "compressor_power_w": 2951.5609338352097,
+          "condenser_heat_w": 10974.51736963259,
+          "evaporator_heat_w": -8022.956435809071
+        }
+      ]
+    },
+    "atol": 0.001,
+    "rtol": 1e-06,
+    "basis": "Selected values from the official BOPTEST v0.8.0 testing/references/bestest_hydronic_heat_pump/results_initialize_initial.csv artifact, whose full-file SHA-256 is recorded in resources/SOURCES.json. The activation flags are false, so the fixture reproduces the upstream FMU initialization baseline."
+  }
+]

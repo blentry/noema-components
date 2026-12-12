@@ -1,0 +1,26 @@
+{
+  "revision": "2",
+  "date": "2026-12-12",
+  "change_request": "CR-001",
+  "board": "iCEstick Pmod J2 input fixture",
+  "connector_pin_map": {
+    "1": "AUTO_MODE / iCEstick PIO1_02 / FPGA pin 78",
+    "2": "AUTO_REQUEST_0 / iCEstick PIO1_03 / FPGA pin 79",
+    "3": "AUTO_REQUEST_1 / iCEstick PIO1_04 / FPGA pin 80",
+    "4": "MANUAL_REQUEST_0 / iCEstick PIO1_05 / FPGA pin 81",
+    "5": "GND",
+    "6": "+3V3",
+    "7": "MANUAL_REQUEST_1 / iCEstick PIO1_06 / FPGA pin 87",
+    "8": "SAFETY_OK / iCEstick PIO1_07 / FPGA pin 88",
+    "9": "PUMP_FAULT_0 / iCEstick PIO1_08 / FPGA pin 90",
+    "10": "PUMP_FAULT_1 / iCEstick PIO1_09 / FPGA pin 91",
+    "11": "GND",
+    "12": "+3V3"
+  },
+  "inputs": 8,
+  "pull_down_ohm": 10000,
+  "switch_on_connects_to": "+3V3",
+  "switch_off_connects_to": "GND through pull-down resistor",
+  "board_size_mm": [60, 38],
+  "manufacturing_outputs": ["Gerber X2 copper/mask/silkscreen/edge", "Excellon metric drill"]
+}

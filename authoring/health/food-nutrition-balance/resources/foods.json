@@ -1,0 +1,287 @@
+{
+  "dataset": "USDA FoodData Central SR Legacy",
+  "dataset_release": "2018-04",
+  "basis": "Nutrient values per 100 g food",
+  "foods": [
+    {
+      "fdc_id": "168894",
+      "description": "Wheat flour, white, all-purpose, enriched, bleached",
+      "per_100g": {
+        "fiber_g": 2.7,
+        "sodium_mg": 2.0,
+        "protein_g": 10.33,
+        "total_fat_g": 0.98,
+        "carbohydrate_g": 76.31,
+        "energy_kcal": 364.0
+      },
+      "source_rows": {
+        "fiber_g": {
+          "food_nutrient_id": "1397060",
+          "nutrient_id": "1079",
+          "nutrient_name": "Fiber, total dietary",
+          "unit": "G",
+          "source_amount": "2.7"
+        },
+        "sodium_mg": {
+          "food_nutrient_id": "1397064",
+          "nutrient_id": "1093",
+          "nutrient_name": "Sodium, Na",
+          "unit": "MG",
+          "source_amount": "2"
+        },
+        "protein_g": {
+          "food_nutrient_id": "1397067",
+          "nutrient_id": "1003",
+          "nutrient_name": "Protein",
+          "unit": "G",
+          "source_amount": "10.33"
+        },
+        "total_fat_g": {
+          "food_nutrient_id": "1397084",
+          "nutrient_id": "1004",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "G",
+          "source_amount": "0.98"
+        },
+        "carbohydrate_g": {
+          "food_nutrient_id": "1397085",
+          "nutrient_id": "1005",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "G",
+          "source_amount": "76.31"
+        },
+        "energy_kcal": {
+          "food_nutrient_id": "1397086",
+          "nutrient_id": "1008",
+          "nutrient_name": "Energy",
+          "unit": "KCAL",
+          "source_amount": "364"
+        }
+      }
+    },
+    {
+      "fdc_id": "171287",
+      "description": "Egg, whole, raw, fresh",
+      "per_100g": {
+        "energy_kcal": 143.0,
+        "protein_g": 12.56,
+        "sodium_mg": 142.0,
+        "total_fat_g": 9.51,
+        "carbohydrate_g": 0.72,
+        "fiber_g": 0.0
+      },
+      "source_rows": {
+        "energy_kcal": {
+          "food_nutrient_id": "1597626",
+          "nutrient_id": "1008",
+          "nutrient_name": "Energy",
+          "unit": "KCAL",
+          "source_amount": "143"
+        },
+        "protein_g": {
+          "food_nutrient_id": "1597683",
+          "nutrient_id": "1003",
+          "nutrient_name": "Protein",
+          "unit": "G",
+          "source_amount": "12.56"
+        },
+        "sodium_mg": {
+          "food_nutrient_id": "1597691",
+          "nutrient_id": "1093",
+          "nutrient_name": "Sodium, Na",
+          "unit": "MG",
+          "source_amount": "142"
+        },
+        "total_fat_g": {
+          "food_nutrient_id": "1597714",
+          "nutrient_id": "1004",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "G",
+          "source_amount": "9.51"
+        },
+        "carbohydrate_g": {
+          "food_nutrient_id": "1597748",
+          "nutrient_id": "1005",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "G",
+          "source_amount": "0.72"
+        },
+        "fiber_g": {
+          "food_nutrient_id": "1597756",
+          "nutrient_id": "1079",
+          "nutrient_name": "Fiber, total dietary",
+          "unit": "G",
+          "source_amount": "0"
+        }
+      }
+    },
+    {
+      "fdc_id": "171265",
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "per_100g": {
+        "total_fat_g": 3.25,
+        "carbohydrate_g": 4.8,
+        "energy_kcal": 61.0,
+        "fiber_g": 0.0,
+        "sodium_mg": 43.0,
+        "protein_g": 3.15
+      },
+      "source_rows": {
+        "total_fat_g": {
+          "food_nutrient_id": "1595682",
+          "nutrient_id": "1004",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "G",
+          "source_amount": "3.25"
+        },
+        "carbohydrate_g": {
+          "food_nutrient_id": "1595708",
+          "nutrient_id": "1005",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "G",
+          "source_amount": "4.8"
+        },
+        "energy_kcal": {
+          "food_nutrient_id": "1595709",
+          "nutrient_id": "1008",
+          "nutrient_name": "Energy",
+          "unit": "KCAL",
+          "source_amount": "61"
+        },
+        "fiber_g": {
+          "food_nutrient_id": "1595725",
+          "nutrient_id": "1079",
+          "nutrient_name": "Fiber, total dietary",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "sodium_mg": {
+          "food_nutrient_id": "1595737",
+          "nutrient_id": "1093",
+          "nutrient_name": "Sodium, Na",
+          "unit": "MG",
+          "source_amount": "43"
+        },
+        "protein_g": {
+          "food_nutrient_id": "1595742",
+          "nutrient_id": "1003",
+          "nutrient_name": "Protein",
+          "unit": "G",
+          "source_amount": "3.15"
+        }
+      }
+    },
+    {
+      "fdc_id": "171413",
+      "description": "Oil, olive, salad or cooking",
+      "per_100g": {
+        "total_fat_g": 100.0,
+        "carbohydrate_g": 0.0,
+        "energy_kcal": 884.0,
+        "sodium_mg": 2.0,
+        "protein_g": 0.0,
+        "fiber_g": 0.0
+      },
+      "source_rows": {
+        "total_fat_g": {
+          "food_nutrient_id": "1607766",
+          "nutrient_id": "1004",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "G",
+          "source_amount": "100"
+        },
+        "carbohydrate_g": {
+          "food_nutrient_id": "1607767",
+          "nutrient_id": "1005",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "energy_kcal": {
+          "food_nutrient_id": "1607768",
+          "nutrient_id": "1008",
+          "nutrient_name": "Energy",
+          "unit": "KCAL",
+          "source_amount": "884"
+        },
+        "sodium_mg": {
+          "food_nutrient_id": "1607791",
+          "nutrient_id": "1093",
+          "nutrient_name": "Sodium, Na",
+          "unit": "MG",
+          "source_amount": "2"
+        },
+        "protein_g": {
+          "food_nutrient_id": "1607794",
+          "nutrient_id": "1003",
+          "nutrient_name": "Protein",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "fiber_g": {
+          "food_nutrient_id": "1607828",
+          "nutrient_id": "1079",
+          "nutrient_name": "Fiber, total dietary",
+          "unit": "G",
+          "source_amount": "0"
+        }
+      }
+    },
+    {
+      "fdc_id": "173468",
+      "description": "Salt, table",
+      "per_100g": {
+        "fiber_g": 0.0,
+        "sodium_mg": 38758.0,
+        "protein_g": 0.0,
+        "total_fat_g": 0.0,
+        "carbohydrate_g": 0.0,
+        "energy_kcal": 0.0
+      },
+      "source_rows": {
+        "fiber_g": {
+          "food_nutrient_id": "1781379",
+          "nutrient_id": "1079",
+          "nutrient_name": "Fiber, total dietary",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "sodium_mg": {
+          "food_nutrient_id": "1781383",
+          "nutrient_id": "1093",
+          "nutrient_name": "Sodium, Na",
+          "unit": "MG",
+          "source_amount": "38758"
+        },
+        "protein_g": {
+          "food_nutrient_id": "1781407",
+          "nutrient_id": "1003",
+          "nutrient_name": "Protein",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "total_fat_g": {
+          "food_nutrient_id": "1781410",
+          "nutrient_id": "1004",
+          "nutrient_name": "Total lipid (fat)",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "carbohydrate_g": {
+          "food_nutrient_id": "1781411",
+          "nutrient_id": "1005",
+          "nutrient_name": "Carbohydrate, by difference",
+          "unit": "G",
+          "source_amount": "0"
+        },
+        "energy_kcal": {
+          "food_nutrient_id": "1781412",
+          "nutrient_id": "1008",
+          "nutrient_name": "Energy",
+          "unit": "KCAL",
+          "source_amount": "0"
+        }
+      }
+    }
+  ]
+}

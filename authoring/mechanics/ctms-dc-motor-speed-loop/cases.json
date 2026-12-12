@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ctms-canonical-unit-step",
+    "request": {
+      "plant": {"J": 0.01, "b": 0.1, "K": 0.01, "R": 1.0, "L": 0.5},
+      "pid": {"Kp": 100.0, "Ki": 200.0, "Kd": 10.0},
+      "setpoint_rad_s": 1.0,
+      "stop_time_s": 5.0,
+      "report_step_s": 0.01
+    },
+    "expected": {
+      "peak_speed_rad_s": 1.0102808974,
+      "peak_time_s": 0.59,
+      "rise_time_10_90_s": 0.13,
+      "overshoot_percent": 1.02808974,
+      "settling_time_2pct_s": 0.26,
+      "speed_at_stop_rad_s": 1.0000000367,
+      "steady_state_error_at_stop_rad_s": -0.0000000367
+    },
+    "basis": "独立地将 CTMS 电机传递函数 P(s)=K/((Js+b)(Ls+R)+K²) 与 PID(s)=(Kd*s²+Kp*s+Ki)/s 闭环，再由闭环阶跃响应采样。J=0.01 kg·m², b=0.1 N·m·s, K=0.01 SI, R=1 Ω, L=0.5 H, Kp=100, Ki=200, Kd=10。来源为 spec.json 中 University of Michigan CTMS 的 Motor Speed System Modeling 与 PID Control 页面。",
+    "atol": 0.000002,
+    "rtol": 0.000002
+  },
+  {
+    "id": "ctms-double-setpoint-linearity",
+    "request": {
+      "plant": {"J": 0.01, "b": 0.1, "K": 0.01, "R": 1.0, "L": 0.5},
+      "pid": {"Kp": 100.0, "Ki": 200.0, "Kd": 10.0},
+      "setpoint_rad_s": 2.0,
+      "stop_time_s": 2.0,
+      "report_step_s": 0.01
+    },
+    "expected": {
+      "peak_speed_rad_s": 2.0205617948,
+      "peak_time_s": 0.59,
+      "rise_time_10_90_s": 0.13,
+      "overshoot_percent": 1.02808974,
+      "settling_time_2pct_s": 0.26,
+      "speed_at_stop_rad_s": 2.0006179234,
+      "steady_state_error_at_stop_rad_s": -0.0006179234
+    },
+    "basis": "同一 CTMS 线性闭环传递函数的 2 rad/s 阶跃响应，参考量由单位阶跃响应乘以 2 得出。参数与来源见本目录首个案例。",
+    "atol": 0.000002,
+    "rtol": 0.000002
+  }
+]

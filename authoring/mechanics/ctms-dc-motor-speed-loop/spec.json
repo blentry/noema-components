@@ -1,0 +1,24 @@
+{
+  "title": "CTMS 直流电机速度 PID 闭环",
+  "promise": "使用 CTMS 直流电机参数和连续 PID 控制器求解单位阶跃速度闭环响应，并给出可复算的时域指标。",
+  "scope": "CTMS MATLAB/Simulink DC Motor Speed Control 示例的线性、无饱和、连续时间直流电机速度环。PID 微分作用于误差，阶跃微分冲激按电枢电流初始跃变处理。输出覆盖请求的有限时间区间，不代表驱动器电压、电流限制或真实电机资格。",
+  "verification": "run.py 用 scipy.integrate.solve_ivp 积分电机状态和积分器。check.py 独立从 CTMS 传递函数构造闭环传递函数，并用 scipy.signal.step 复算所报告采样响应和峰值等指标。oracle.py 将案例中的独立数值参考与输出比较。案例参考由闭环传递函数数值计算并四舍五入，依据中给出模型参数和来源。",
+  "input_concept": "CTMSDCMotorSpeedLoopRequest",
+  "output_concept": "CTMSDCMotorSpeedLoopResponse",
+  "sources": [
+    "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling",
+    "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=ControlPID"
+  ],
+  "packages": [
+    {
+      "distribution": "numpy",
+      "version": "2.5.5"
+    },
+    {
+      "distribution": "scipy",
+      "version": "1.18.1"
+    }
+  ],
+  "license": "Implementation authored for this component. No external code or datasets. NumPy and SciPy are BSD 3-Clause.",
+  "environment": "CPython 3.12.3, NumPy 2.5.5, SciPy 1.18.1. Offline verification ran in /tmp/noema-mechanics-env."
+}

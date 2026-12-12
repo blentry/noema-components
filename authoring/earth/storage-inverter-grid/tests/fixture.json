@@ -1,0 +1,15 @@
+[
+  {
+    "id": "two-interval-dispatch-inverter-network",
+    "battery_request": {"interval_hours": 1, "battery": {"capacity_kwh": 4, "initial_soc_kwh": 0, "minimum_soc_kwh": 0, "maximum_soc_kwh": 4, "terminal_soc_kwh": 0, "charge_limit_kw": 2, "discharge_limit_kw": 2, "charge_efficiency": 0.9, "discharge_efficiency": 0.9}, "load_kw": [0, 0], "generation_kw": [0, 0], "buy_price_per_kwh": [0, 100], "sell_price_per_kwh": [0, 100]},
+    "inverter": {"s_rated_kva": 100, "charge_limit_kw": 2, "discharge_limit_kw": 2, "q_inject_limit_kvar": 60, "q_absorb_limit_kvar": 60},
+    "q_command_kvar": [25, -25],
+    "network": {"sn_mva": 1, "buses": [{"id": "grid", "vn_kv": 11, "slack": true, "vm_pu": 1, "va_degree": 0}, {"id": "load-bus", "vn_kv": 11, "min_vm_pu": 0.9, "max_vm_pu": 1.1}], "lines": [{"id": "feeder", "from_bus": "grid", "to_bus": "load-bus", "length_km": 1, "r_ohm_per_km": 0.4, "x_ohm_per_km": 0.3, "c_nf_per_km": 0, "max_i_ka": 0.2}], "loads": [{"id": "site", "bus": "load-bus", "p_mw": [0.001, 0.001], "q_mvar": [0.0002, 0.0002]}]},
+    "storage_bus": "load-bus",
+    "expected_battery_p_kw": [-2, 1.62],
+    "expected_bus_vm_pu": [1.0000515635912344, 0.9999395629959196],
+    "expected_grid_p_mw": [0.0030020627295073155, -0.0006178991695833247],
+    "atol": 2e-8,
+    "rtol": 2e-5
+  }
+]

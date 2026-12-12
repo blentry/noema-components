@@ -1,0 +1,16 @@
+{
+  "version": "1.1.1",
+  "revision_reason": "更正验证说明，保留公式的负值结果。",
+  "title": "FAO-56 日尺度参考蒸散量",
+  "promise": "按 FAO-56 FAO Penman–Monteith 日尺度方法，以气温、湿度、2 米风速、太阳辐射、纬度、日期和海拔计算参考作物蒸散量 ETo，并输出辐射和空气动力学中间量。",
+  "scope": "FAO-56 日尺度参考草地条件，亦支持用户显式提供土壤热通量以复现 FAO 月尺度计算表。参考面高度 0.12 m、表面阻力 70 s/m、反照率 0.23。温度 °C、相对湿度 %、风速 m/s、海拔 m、辐射 MJ/m²/day、土壤热通量 MJ/m²/day、ETo mm/day。湿度可用 RHmin/RHmax 或实际水汽压。辐射可直接输入或从日照时数用 FAO Angström 关系估算。未建模降雨、土壤水分胁迫、作物系数、局地校准和逐小时变化。",
+  "verification": "check 检查气象输入边界、辐射中间量关系、实际水汽压非负和物理量有限性，复算带符号的蒸散量。oracle 比较 FAO-56 发布示例及独立代数参考值，包含负值工况。",
+  "input_concept": "FAO56ReferenceEToRequest",
+  "output_concept": "FAO56ReferenceEToResult",
+  "sources": [
+    "https://www.fao.org/4/x0490e/x0490e00.htm",
+    "https://www.fao.org/4/x0490e/x0490e08.htm"
+  ],
+  "license": "Implementation: MIT. No external weather data assets. FAO-56 methodology and cited numerical example are used as published reference material.",
+  "environment": "Python 3.12; standard library only. Solar constant 0.0820 MJ m-2 min-1; Stefan-Boltzmann constant 4.903e-9 MJ K-4 m-2 day-1."
+}

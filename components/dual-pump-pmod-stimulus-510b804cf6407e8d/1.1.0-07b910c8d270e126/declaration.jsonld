@@ -1,0 +1,925 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。按 requirements-v2.json 的 12 针 Pmod J2 物理引脚表核验 KiCad 焊盘网络。KiCad PCB DRC 以包含警告的完整报告运行，要求 0 violations 和 0 unconnected items。KiCad 统计报告核对 60 mm × 38 mm 板框、3 个通孔元件、37 个通孔焊盘与 1 个过孔。离线输出包须含双面铜、阻焊、丝印、板框 Gerber、Excellon 钻孔文件、需求修订和变更记录。check.py 独立解析板文件、检查报告字段、文件清单、Gerber 单位/结束记录与钻孔文件。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:0a034dd4322dfa4f0ee539347859a16c2f1848819b045d4c12485a09a0d65596"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "36"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d8a5a0d2b946ad71d6ab07370267ff25b9fb18696607b66b68b322ba89f57b9d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:49d2691710ffd3b04d04492f124aea56426a0e5ddd00c39c1159d80dec9b4632"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/scope\",\"comparison\":\"KiCad PCB fabrication and DRC qualification\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "设计独立属性参考：iCEstick 官方手册表 3 的 12 针 J2 Pmod 脚位与 RTL PCF 引脚号逐针映射；封装焊盘左右列交错号经板面坐标解码。六角板框 60.0000 mm × 38.0000 mm；一个 2×6 Pmod 插座、一个 8 位 DIP 开关和一个 9 脚共端电阻阵列，共 3 个通孔器件与 37 个通孔焊盘。开关与 Pmod 的八个逻辑网络相连，每路经 10 kΩ 下拉到 GND。Gerber/Excellon 文件清单由制造层组成推导。DRC 参考为该完整布局经 FreeRouting 自动布线、KiCad 区域填充后的零违规、零未连接报告。此参考只覆盖 3.3 V 桌面刺激板。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1572"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5ead90e2a128ebdf5417b14c1de5d2e1880743a5d62537a46fddacda42d35728"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/case/dual-pump-pmod-fabrication-board/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "CR-001.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:120b64693c437991b80f130c36798e902952c93672844192b2b496c3cf2a6ff2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d78b601e5c0a07d36d36191c5417b229f1c399235448397376f293245a37e5e2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "build_board.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b699031bac8d18043ce9d790417766cc2c2d76e20d5149387382ecb7c5dcb8ee"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c3d031068086beb08169b7c0aeb746023987b58f7c61ca587524265f8f54a538"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "requirements-v2.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c29d0ce4e986b52ba8873b96f34f706375a343e37ebad29a5e31f95ce660a4d8"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7ad01bc4c7949ec76038221e07bcbf35aeab183def7d2c6ecc4b8fc44f97ae7a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9f7b365bc8bcbaf16e8a5cfa9e70e6c63f2b5da83ff7ac74c6548ac7f38f9b48"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/footprints/LICENSE.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/8",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e8bed7336aa03e91e077319f55506376be0ffbf7e301ff2fef75ad5eb7cbd825"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:dual-pump-pmod-stimulus/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/5"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/6"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/7"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion/asset/8"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "按 requirements-v2.json 的 12 针 Pmod J2 物理引脚表核验 KiCad 焊盘网络。KiCad PCB DRC 以包含警告的完整报告运行，要求 0 violations 和 0 unconnected items。KiCad 统计报告核对 60 mm × 38 mm 板框、3 个通孔元件、37 个通孔焊盘与 1 个过孔。离线输出包须含双面铜、阻焊、丝印、板框 Gerber、Excellon 钻孔文件、需求修订和变更记录。check.py 独立解析板文件、检查报告字段、文件清单、Gerber 单位/结束记录与钻孔文件。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:PmodInputStimulusBoardRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{\"freerouting-cli\":\"freerouting-cli\",\"kicad-cli\":\"kicad-cli\"},\"entry\":{\"@id\":\"urn:noema:blob:sha256:08fa00c742596d9cbef04ea8c58f219b8e724ce177589b9b992221e3c9ed5320\"},\"options\":{},\"packages\":{},\"path\":\"dual-pump-pmod-stimulus/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"dual-pump-pmod-stimulus/CR-001.md\":{\"@id\":\"urn:noema:blob:sha256:120b64693c437991b80f130c36798e902952c93672844192b2b496c3cf2a6ff2\"},\"dual-pump-pmod-stimulus/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:d78b601e5c0a07d36d36191c5417b229f1c399235448397376f293245a37e5e2\"},\"dual-pump-pmod-stimulus/build_board.py\":{\"@id\":\"urn:noema:blob:sha256:b699031bac8d18043ce9d790417766cc2c2d76e20d5149387382ecb7c5dcb8ee\"},\"dual-pump-pmod-stimulus/requirements-v2.json\":{\"@id\":\"urn:noema:blob:sha256:c29d0ce4e986b52ba8873b96f34f706375a343e37ebad29a5e31f95ce660a4d8\"},\"dual-pump-pmod-stimulus/resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod\":{\"@id\":\"urn:noema:blob:sha256:7ad01bc4c7949ec76038221e07bcbf35aeab183def7d2c6ecc4b8fc44f97ae7a\"},\"dual-pump-pmod-stimulus/resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod\":{\"@id\":\"urn:noema:blob:sha256:9f7b365bc8bcbaf16e8a5cfa9e70e6c63f2b5da83ff7ac74c6548ac7f38f9b48\"},\"dual-pump-pmod-stimulus/resources/footprints/LICENSE.md\":{\"@id\":\"urn:noema:blob:sha256:45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f\"},\"dual-pump-pmod-stimulus/resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod\":{\"@id\":\"urn:noema:blob:sha256:e8bed7336aa03e91e077319f55506376be0ffbf7e301ff2fef75ad5eb7cbd825\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:dual-pump-pmod-stimulus/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-pmod-stimulus",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a99cbabf9d10e46dcba607d69dc8738026e4dd1f8ff444cbce9028d4ae6b5492"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "dual pump pmod stimulus"
+          },
+          {
+            "@value": "双泵联锁 iCEstick Pmod 输入测试板"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:PmodInputStimulusBoardRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:PmodInputStimulusBoardRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:dual-pump-pmod-stimulus:1.1.0"
+  }
+]

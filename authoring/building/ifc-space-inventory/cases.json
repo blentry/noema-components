@@ -1,0 +1,23 @@
+[
+  {
+    "id": "two-space-area-inventory",
+    "request": {
+      "ifc_path": "resources/Two-Zone-IFC4.ifc"
+    },
+    "expected": {
+      "schema": "IFC4",
+      "floor_area_m2": 192.0,
+      "spaces": [
+        {
+          "name": "Zone One",
+          "floor_area_m2": 48.0
+        },
+        {
+          "name": "Zone Two",
+          "floor_area_m2": 144.0
+        }
+      ]
+    },
+    "basis": "The test IFC4 model was authored for this component with IfcQuantityArea GrossFloorArea values 48 m2 and 144 m2 under the model unit assignment. References are the two explicit quantity values and their arithmetic sum."
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "title": "逆变器有功无功能力限幅",
+  "promise": "将逐时电池有功计划和无功命令限制在给定的有功方向边界、无功边界及逆变器额定视在功率圆内，输出可接入交流潮流的实际 P/Q 轨迹。",
+  "scope": "静态四象限 P-Q 能力边界限幅。功率单位 kW、kvar、kVA。正 P/Q 表示向交流母线注入。实现不声明符合任何并网规程，也不包含电压/频率控制、爬坡、直流电压、温度降额或保护功能。request.priority 支持 active 或 reactive。",
+  "verification": "check 独立验证 P/Q 方向边界、视在功率平方和、限幅输出及限值状态。oracle 将固定输入与独立几何计算的参考值比较。",
+  "input_concept": "InverterCapabilityRequest",
+  "output_concept": "InverterCapabilityResult",
+  "sources": [
+    "https://opendss.epri.com/PVSystem.html"
+  ],
+  "license": "Implementation: MIT. No external assets. EPRI OpenDSS documentation is cited as an interface/method reference and is not redistributed.",
+  "environment": "Python 3.12; standard library only."
+}

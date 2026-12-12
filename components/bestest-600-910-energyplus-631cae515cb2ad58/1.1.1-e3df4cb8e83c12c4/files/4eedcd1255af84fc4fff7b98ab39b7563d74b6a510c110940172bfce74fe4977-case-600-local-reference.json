@@ -1,0 +1,11 @@
+{
+  "case": "600",
+  "rows": 8760,
+  "heating_gj": 15.091956743196512,
+  "cooling_gj": 22.75920945247214,
+  "mean_air_temperature_min_c": 19.99999999999991,
+  "mean_air_temperature_max_c": 27.00000000000034,
+  "peak_heating_w": 3134.756042876107,
+  "peak_cooling_w": 6562.272378801621,
+  "source_csv_sha256": "bf7b4e9436a0b523e649daeb48b62a187c2aa8411d4cbbf9b61ca7dfa85bf454"
+}

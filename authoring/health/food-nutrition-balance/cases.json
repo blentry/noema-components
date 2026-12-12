@@ -1,0 +1,174 @@
+[
+  {
+    "id": "sr-legacy-five-ingredient-batch",
+    "request": {
+      "ingredients": [
+        {
+          "food_id": "168894",
+          "mass_g": 300
+        },
+        {
+          "food_id": "171287",
+          "mass_g": 100
+        },
+        {
+          "food_id": "171265",
+          "mass_g": 250
+        },
+        {
+          "food_id": "171413",
+          "mass_g": 15
+        },
+        {
+          "food_id": "173468",
+          "mass_g": 3
+        }
+      ]
+    },
+    "expected": {
+      "dataset": "USDA FoodData Central SR Legacy 2018-04",
+      "basis": "Nutrient values per 100 g food; linear mass-weighted sum",
+      "ingredient_lines": [
+        {
+          "food_id": "168894",
+          "description": "Wheat flour, white, all-purpose, enriched, bleached",
+          "mass_g": 300.0
+        },
+        {
+          "food_id": "171287",
+          "description": "Egg, whole, raw, fresh",
+          "mass_g": 100.0
+        },
+        {
+          "food_id": "171265",
+          "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "mass_g": 250.0
+        },
+        {
+          "food_id": "171413",
+          "description": "Oil, olive, salad or cooking",
+          "mass_g": 15.0
+        },
+        {
+          "food_id": "173468",
+          "description": "Salt, table",
+          "mass_g": 3.0
+        }
+      ],
+      "recipe_mass_g": 668.0,
+      "nutrients_total": {
+        "energy_kcal": 1520.1,
+        "protein_g": 51.425,
+        "total_fat_g": 35.575,
+        "carbohydrate_g": 241.65,
+        "fiber_g": 8.1,
+        "sodium_mg": 1418.54
+      },
+      "nutrients_per_100g": {
+        "energy_kcal": 227.55988,
+        "protein_g": 7.698353,
+        "total_fat_g": 5.325599,
+        "carbohydrate_g": 36.17515,
+        "fiber_g": 1.212575,
+        "sodium_mg": 212.356287
+      },
+      "units": {
+        "energy_kcal": "kcal",
+        "protein_g": "g",
+        "total_fat_g": "g",
+        "carbohydrate_g": "g",
+        "fiber_g": "g",
+        "sodium_mg": "mg"
+      }
+    },
+    "basis": "USDA FoodData Central SR Legacy 2018-04 CSV values per 100 g. The reference is independently calculated as each source nutrient value multiplied by ingredient grams / 100, then summed and normalized to the 668 g input batch.",
+    "atol": 1e-06,
+    "rtol": 1e-12
+  },
+  {
+    "id": "doubled-batch-scaling",
+    "request": {
+      "ingredients": [
+        {
+          "food_id": "168894",
+          "mass_g": 600
+        },
+        {
+          "food_id": "171287",
+          "mass_g": 200
+        },
+        {
+          "food_id": "171265",
+          "mass_g": 500
+        },
+        {
+          "food_id": "171413",
+          "mass_g": 30
+        },
+        {
+          "food_id": "173468",
+          "mass_g": 6
+        }
+      ]
+    },
+    "expected": {
+      "dataset": "USDA FoodData Central SR Legacy 2018-04",
+      "basis": "Nutrient values per 100 g food; linear mass-weighted sum",
+      "ingredient_lines": [
+        {
+          "food_id": "168894",
+          "description": "Wheat flour, white, all-purpose, enriched, bleached",
+          "mass_g": 600.0
+        },
+        {
+          "food_id": "171287",
+          "description": "Egg, whole, raw, fresh",
+          "mass_g": 200.0
+        },
+        {
+          "food_id": "171265",
+          "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "mass_g": 500.0
+        },
+        {
+          "food_id": "171413",
+          "description": "Oil, olive, salad or cooking",
+          "mass_g": 30.0
+        },
+        {
+          "food_id": "173468",
+          "description": "Salt, table",
+          "mass_g": 6.0
+        }
+      ],
+      "recipe_mass_g": 1336.0,
+      "nutrients_total": {
+        "energy_kcal": 3040.2,
+        "protein_g": 102.85,
+        "total_fat_g": 71.15,
+        "carbohydrate_g": 483.3,
+        "fiber_g": 16.2,
+        "sodium_mg": 2837.08
+      },
+      "nutrients_per_100g": {
+        "energy_kcal": 227.55988,
+        "protein_g": 7.698353,
+        "total_fat_g": 5.325599,
+        "carbohydrate_g": 36.17515,
+        "fiber_g": 1.212575,
+        "sodium_mg": 212.356287
+      },
+      "units": {
+        "energy_kcal": "kcal",
+        "protein_g": "g",
+        "total_fat_g": "g",
+        "carbohydrate_g": "g",
+        "fiber_g": "g",
+        "sodium_mg": "mg"
+      }
+    },
+    "basis": "Same five source food records and nutrient values, with every ingredient mass doubled. Mass and nutrient totals must double while per-100-g values remain equal to the first case.",
+    "atol": 1e-06,
+    "rtol": 1e-12
+  }
+]

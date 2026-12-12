@@ -1,0 +1,14 @@
+[
+  {
+    "id": "capacity-overflow-with-rain-and-evaporation",
+    "request": {"interval_hours": 6, "reservoir": {"capacity_m3": 60000, "minimum_storage_m3": 10000, "initial_storage_m3": 50000, "surface_area_m2": 10000}, "inflow_m3_s": [2], "release_m3_s": [1], "withdrawal_m3_s": [0.5], "precipitation_mm_day": [5], "evaporation_mm_day": [4]},
+    "expected": {"storage_m3": [50000, 60000], "precipitation_volume_m3": [12.5], "evaporation_volume_m3": [10], "spill_volume_m3": [802.5], "balance_residual_m3": [0]},
+    "basis": "Six hours converts to 21,600 s and 0.25 day. Flow surplus is (2-1-0.5)*21,600=10,800 m³. Rain adds 5/1000*10,000*0.25=12.5 m³, evaporation removes 10 m³. The unconstrained 60,802.5 m³ exceeds capacity by 802.5 m³."
+  },
+  {
+    "id": "one-hour-continuity",
+    "request": {"interval_hours": 1, "reservoir": {"capacity_m3": 20000, "minimum_storage_m3": 0, "initial_storage_m3": 10000, "surface_area_m2": 5000}, "inflow_m3_s": [0.2], "release_m3_s": [0.1], "withdrawal_m3_s": [0.05], "precipitation_mm_day": [0], "evaporation_mm_day": [2]},
+    "expected": {"storage_m3": [10000, 10179.583333333334], "precipitation_volume_m3": [0], "evaporation_volume_m3": [0.4166666666666667], "spill_volume_m3": [0], "balance_residual_m3": [0]},
+    "basis": "One hour yields a net flow volume (0.2-0.1-0.05)*3600=180 m³. Evaporation is 2/1000*5,000/24=0.4166667 m³. No spill occurs."
+  }
+]

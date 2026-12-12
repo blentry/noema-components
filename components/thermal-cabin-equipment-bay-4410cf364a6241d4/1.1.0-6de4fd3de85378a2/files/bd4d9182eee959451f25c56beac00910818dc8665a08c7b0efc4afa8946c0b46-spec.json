@@ -1,0 +1,14 @@
+{
+  "title": "客舱与航天器设备舱单节点热平衡",
+  "promise": "用一个可重放的瞬态热容节点，核算民航客舱或航天器设备舱在内部发热、环境传热、通风和辐射下的温度变化与热量账目。",
+  "scope": "集中参数、单热节点、给定边界条件的瞬态热平衡。适合早期热负荷与边界敏感性计算，不解析空间温度梯度、流场、相变、多层结构或控制器闭环。客舱和设备舱的输入参数必须按各自实际构型给定。",
+  "verification": "check.py 逐时间步重算能量守恒残差和温度正值。oracle.py 独立求解每个隐式中点热平衡方程，并用 NIST Stefan–Boltzmann 常数重新核对 cases.json 参考输出。案例为明确参数下的解析模型计算，不宣称为飞机或航天器试验数据。",
+  "input_concept": "TransportCabinThermalBalanceRequest",
+  "output_concept": "TransportCabinThermalBalanceResult",
+  "sources": [
+    "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/",
+    "https://physics.nist.gov/cgi-bin/cuu/Value?sigma%7Csearch_for=stefan+boltzmann",
+    "https://www.govinfo.gov/content/pkg/CFR-2026-title14-vol1/xhtml/CFR-2026-title14-vol1-part25.html"
+  ],
+  "packages": []
+}

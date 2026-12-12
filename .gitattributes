@@ -1,0 +1,7 @@
+# Preserve published files, fixtures and external data exactly as hashed.
+components/** -text
+authoring/** text eol=lf
+authoring/**/resources/** -text
+tools/bindings/** text eol=lf
+library.json text eol=lf
+docs/qualification/freeze.json text eol=lf

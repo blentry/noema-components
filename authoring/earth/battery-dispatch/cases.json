@@ -1,0 +1,42 @@
+[
+  {
+    "id": "idle-terminal-preserved",
+    "request": {
+      "interval_hours": 1,
+      "battery": {"capacity_kwh": 10, "initial_soc_kwh": 4, "minimum_soc_kwh": 0, "maximum_soc_kwh": 10, "terminal_soc_kwh": 4, "charge_limit_kw": 3, "discharge_limit_kw": 3, "charge_efficiency": 0.9, "discharge_efficiency": 0.9},
+      "load_kw": [2], "generation_kw": [0], "buy_price_per_kwh": [50], "sell_price_per_kwh": [20]
+    },
+    "expected": {"battery_p_kw": [0], "soc_kwh": [4, 4], "grid_p_kw": [2], "net_cost": 100},
+    "basis": "One interval with fixed equal initial and terminal SOC admits no net battery energy shift. Grid balance is 2 kW import for one hour at 50 currency/kWh."
+  },
+  {
+    "id": "two-period-efficiency-arbitrage",
+    "request": {
+      "interval_hours": 1,
+      "battery": {"capacity_kwh": 4, "initial_soc_kwh": 0, "minimum_soc_kwh": 0, "maximum_soc_kwh": 4, "terminal_soc_kwh": 0, "charge_limit_kw": 2, "discharge_limit_kw": 2, "charge_efficiency": 0.9, "discharge_efficiency": 0.9},
+      "load_kw": [0, 0], "generation_kw": [0, 0], "buy_price_per_kwh": [0, 100], "sell_price_per_kwh": [0, 100]
+    },
+    "expected": {"charge_kw": [2, 0], "discharge_kw": [0, 1.62], "battery_p_kw": [-2, 1.62], "soc_kwh": [0, 1.8, 0], "grid_p_kw": [2, -1.62], "net_cost": -162},
+    "basis": "At the first interval, 2 kW for one hour stores 1.8 kWh. Returning SOC to zero requires 1.62 kWh AC discharge because discharge efficiency is 0.9. The second-interval export earns 162 currency units."
+  },
+  {
+    "id": "renewable-surplus-charging",
+    "request": {
+      "interval_hours": 1,
+      "battery": {"capacity_kwh": 5, "initial_soc_kwh": 1, "minimum_soc_kwh": 0, "maximum_soc_kwh": 5, "terminal_soc_kwh": 1, "charge_limit_kw": 2, "discharge_limit_kw": 2, "charge_efficiency": 1, "discharge_efficiency": 1},
+      "load_kw": [1, 1], "generation_kw": [3, 1], "buy_price_per_kwh": [40, 40], "sell_price_per_kwh": [0, 10]
+    },
+    "expected": {"battery_p_kw": [-2, 2], "soc_kwh": [1, 3, 1], "grid_p_kw": [0, -2], "net_cost": -20},
+    "basis": "The first interval has 2 kW renewable surplus and zero export tariff, so storing it has no foregone export revenue. In the second interval, generation exactly serves load and the 2 kW battery discharge is exported at 10 currency/kWh, restoring terminal SOC."
+  },
+  {
+    "id": "negative-wholesale-price",
+    "request": {
+      "interval_hours": 1,
+      "battery": {"capacity_kwh": 2, "initial_soc_kwh": 1, "minimum_soc_kwh": 1, "maximum_soc_kwh": 1, "terminal_soc_kwh": 1, "charge_limit_kw": 1, "discharge_limit_kw": 1, "charge_efficiency": 0.95, "discharge_efficiency": 0.95},
+      "load_kw": [1], "generation_kw": [0], "buy_price_per_kwh": [-5], "sell_price_per_kwh": [-10]
+    },
+    "expected": {"battery_p_kw": [0], "soc_kwh": [1, 1], "grid_p_kw": [1], "net_cost": -5},
+    "basis": "SOC is fixed at 1 kWh, so battery power must be zero. One kWh is imported at -5 currency/kWh. The lower export tariff (-10) is not selected because export would increase cost."
+  }
+]

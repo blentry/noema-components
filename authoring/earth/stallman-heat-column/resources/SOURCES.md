@@ -1,0 +1,3 @@
+The archive fixture is extracted without changes to the 19 input files in MODFLOW 6.6.1's official `mf6.6.1_linux.zip`, directory `mf6.6.1_linux/examples/ex-gwt-stallman/`. The executable is not bundled. The upstream example implementation of the Stallman analytical solution is pinned to commit `294fef945ed0f4863e6170827e6ddf00246e7e22`, `scripts/ex-gwt-stallman.py`. The original hydrology/heat method is R. W. Stallman, 1965, “Steady One-Dimensional Fluid Flow in a Semi-Infinite Porous Medium with Sinusoidal Surface Temperature,” Journal of Geophysical Research, DOI 10.1029/JZ070i012p02821.
+
+Pin digests and the required `MF6_EXE` location are recorded in `PIN.md`.

@@ -1,0 +1,1095 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "仅对随组件固定的 2025 PAQMON Bor 两段测量记录工作。按显式时间窗选出训练和留出观测，使用单一传感器浓度拟合参考仪器读数。拟合只接收训练段传感器与参考值。验证阶段再使用不重叠未来时段的传感器及参考值计算误差。采用 24 小时 Bartlett 核 Newey-West 协方差估计系数标准误。95% 预测区间用正态 1.96 近似，不代表精确小样本覆盖区间。结果是公开数据上的方法验证，不建立现场设备的计量溯源或合格结论。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "仅对随组件固定的 2025 PAQMON Bor 两段测量记录工作。按显式时间窗选出训练和留出观测，使用单一传感器浓度拟合参考仪器读数。拟合只接收训练段传感器与参考值。验证阶段再使用不重叠未来时段的传感器及参考值计算误差。采用 24 小时 Bartlett 核 Newey-West 协方差估计系数标准误。95% 预测区间用正态 1.96 近似，不代表精确小样本覆盖区间。结果是公开数据上的方法验证，不建立现场设备的计量溯源或合格结论。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "create"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。端到端测试读取随组件固定的原始共址 CSV，执行时间窗分割、训练拟合、稳健系数不确定度估计和独立未来留出评分。check.py 独立重新筛选原始 CSV，核对时间窗无交叠、训练与留出行数，重拟合参数，重算 Newey-West 协方差、每个留出点的预测与预测区间、偏差、MAE、RMSE、最大误差和区间覆盖率。oracle.py 对照由 NumPy 独立线性代数计算得到的固定案例。测试还改动留出参考值并确认训练参数不变。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "从低成本 PM 传感器和参考仪器的小时级共址数据读取训练时段，拟合包含时间相关性稳健标准误的线性校准关系，再在不重叠的未来留出时段计算偏差、RMSE、MAE 与预测区间覆盖率。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:eebdcdb5f4fa0d0ca3eee19e41c05e98a9f86a065b3f691b934b2759855738fb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "260"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:37fc614224b2dd8634d7887be7180853a86f257e925980aab562b205e45d43a5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:072c2635a629e3f81bad920ba9ac0720472e0f4ccdf778c5047c7b6767cde96e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-08,\"case_scope\":\"urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/scope\",\"comparison\":\"B1 calibration with independent later B2 holdout\",\"rtol\":1e-10}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Actual PAQMON Bor 2025 hourly collocation measurements under CC BY 4.0. Fit uses only B1 (309 observations, 2025-08-19 12:00:00 through 2025-09-01 08:00:00). Independent temporal holdout is B2 (522 observations, 2025-09-09 18:00:00 through 2025-10-01 11:00:00). The fit reference values are not included in the holdout rows. Post-fit reference values are used only to calculate residual metrics and interval coverage. Fixed expected values were computed independently with NumPy 2.5.5, numpy.linalg.lstsq, matrix sandwich covariance, and vectorized holdout prediction."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "142984"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:07bf84289a37ed7741bbef129093a682cc434c8cfd41899587a11b8a6fe0eec5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm10-n48-independent-b2/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "259"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4607c48cfcc9610aeff7b0efa94327492936b4e1df5c0bc557de8f19bdfc60c0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:072c2635a629e3f81bad920ba9ac0720472e0f4ccdf778c5047c7b6767cde96e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-08,\"case_scope\":\"urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/scope\",\"comparison\":\"B1 calibration with independent later B2 holdout\",\"rtol\":1e-10}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Actual PAQMON Bor 2025 hourly collocation measurements under CC BY 4.0. Fit uses only B1 (309 observations, 2025-08-19 12:00:00 through 2025-09-01 08:00:00). Independent temporal holdout is B2 (522 observations, 2025-09-09 18:00:00 through 2025-10-01 11:00:00). The fit reference values are not included in the holdout rows. Post-fit reference values are used only to calculate residual metrics and interval coverage. Fixed expected values were computed independently with NumPy 2.5.5, numpy.linalg.lstsq, matrix sandwich covariance, and vectorized holdout prediction."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "143784"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:620cd397424d38147814fef907ec07e3c0278142f9c260f91ff7feb7ae99b8cf"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/case/pm25-m1-independent-b2/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE-DATA-CC-BY-4.0.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3311ea25a6556be59aca03ca75a89985e3a78bdc1f63d20c393269d6a71e74ec"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e81dea1b2d18d7cf8301cc9ebbd90d4a302fcb38ef408b1829dd4a3be30cf9e0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/PAQMON_Bor_calibration_dataset_2025.csv"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/README.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b54c3245fd502fe960824f88d13eab3f8b8ca341bde82c9a05259e1bf2c9fa94"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/README_PAQMON_Bor_calibration_dataset_2025.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/manifest.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f48a4f88032f96debdc92cfc850739725ec9cf030940ed8b96f8ac18f567be9a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:paqmon-holdout-calibration/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/5"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion/asset/6"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "从低成本 PM 传感器和参考仪器的小时级共址数据读取训练时段，拟合包含时间相关性稳健标准误的线性校准关系，再在不重叠的未来留出时段计算偏差、RMSE、MAE 与预测区间覆盖率。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "端到端测试读取随组件固定的原始共址 CSV，执行时间窗分割、训练拟合、稳健系数不确定度估计和独立未来留出评分。check.py 独立重新筛选原始 CSV，核对时间窗无交叠、训练与留出行数，重拟合参数，重算 Newey-West 协方差、每个留出点的预测与预测区间、偏差、MAE、RMSE、最大误差和区间覆盖率。oracle.py 对照由 NumPy 独立线性代数计算得到的固定案例。测试还改动留出参考值并确认训练参数不变。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:SensorCalibrationHoldoutMetricsWithUncertainty"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:09c09207000b22e6fa66d83f06a23baf40dccaeed25daee46f2a30559eb37bcd\"},\"options\":{},\"packages\":{},\"path\":\"paqmon-holdout-calibration/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"paqmon-holdout-calibration/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915\"},\"paqmon-holdout-calibration/LICENSE-DATA-CC-BY-4.0.txt\":{\"@id\":\"urn:noema:blob:sha256:3311ea25a6556be59aca03ca75a89985e3a78bdc1f63d20c393269d6a71e74ec\"},\"paqmon-holdout-calibration/resources/PAQMON_Bor_calibration_dataset_2025.csv\":{\"@id\":\"urn:noema:blob:sha256:6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7\"},\"paqmon-holdout-calibration/resources/README.md\":{\"@id\":\"urn:noema:blob:sha256:b54c3245fd502fe960824f88d13eab3f8b8ca341bde82c9a05259e1bf2c9fa94\"},\"paqmon-holdout-calibration/resources/README_PAQMON_Bor_calibration_dataset_2025.txt\":{\"@id\":\"urn:noema:blob:sha256:c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634\"},\"paqmon-holdout-calibration/resources/manifest.json\":{\"@id\":\"urn:noema:blob:sha256:f48a4f88032f96debdc92cfc850739725ec9cf030940ed8b96f8ac18f567be9a\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:paqmon-holdout-calibration/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:paqmon-holdout-calibration",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:631622226c5a7ee07d2e379c35cd5f5e609ecf5e3ba2c6fbea2e4ba5d01cf09e"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "PAQMON 共址校准与时间独立留出验证"
+          },
+          {
+            "@value": "paqmon holdout calibration"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "仅对随组件固定的 2025 PAQMON Bor 两段测量记录工作。按显式时间窗选出训练和留出观测，使用单一传感器浓度拟合参考仪器读数。拟合只接收训练段传感器与参考值。验证阶段再使用不重叠未来时段的传感器及参考值计算误差。采用 24 小时 Bartlett 核 Newey-West 协方差估计系数标准误。95% 预测区间用正态 1.96 近似，不代表精确小样本覆盖区间。结果是公开数据上的方法验证，不建立现场设备的计量溯源或合格结论。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:SensorCalibrationHoldoutMetricsWithUncertainty"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:paqmon-holdout-calibration/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:SensorCalibrationHoldoutMetricsWithUncertainty",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:paqmon-holdout-calibration:1.1.0"
+  }
+]

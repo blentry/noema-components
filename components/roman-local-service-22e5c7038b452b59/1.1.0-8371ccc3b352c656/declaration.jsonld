@@ -1,0 +1,1269 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:roman-local-service/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "单机、单进程、临时安装目录和临时数据。仅验证正常 HTTP 功能、指针切换和回退。没有身份认证、并发升级、崩溃注入、服务守护或生产部署行为。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "单机、单进程、临时安装目录和临时数据。仅验证正常 HTTP 功能、指针切换和回退。没有身份认证、并发升级、崩溃注入、服务守护或生产部署行为。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "compose"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。prepare.py 的 previous 和 candidate 从 request 生成两版构建请求。run.py 接收原 request 和解包后的 previous、candidate，逐一核对版本、文件名、探针结果及 wheel_base64 解码后的 SHA-256，再用 pip 离线安装。单独测试仅传 request 时读取本地固定 wheel。check.py 检查两版摘要和 HTTP 状态及响应，oracle.py 独立按版本契约校验版本序列与罗马数字往返结果。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。 复用上游实算结果并检查跨组件接口。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:bf7b4b9cf921c518555aea8967766d44e04537e4d5d8dd1b4d490f368aeb9c37"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "33"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:59fc44dc02c3611678d3c4699f725a4a4ca38a5d80dc390dd8d7727d08f0c0b3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0b770ac0b083a9e25865c2983725fcd44c9f95c8a3f0be5b875389f4a4310145"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"case_scope\":\"urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/scope\",\"comparison\":\"roman-local-service\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Both wheel bytes are pinned and installed offline into fresh temporary targets. The service is bound only to loopback. HTTP probes verify the initial v1 API, atomic pointer switch to v2 with decode availability, and rollback to v1. Random ephemeral TCP port is an environment value rather than a fixed reference."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "536"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7083ca257adf9646ce3db5a0d589baca060859e25501ab0f8eba723929dae5a5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:roman-local-service"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/case/local-version-upgrade-and-restore/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25f496e57b51c3aa21a6306833f39a9713fa51952bed07645ab764037af2f535"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/field_roman-1.0.0-py3-none-any.whl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/field_roman-2.0.0-py3-none-any.whl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "server.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0716294ba630f584f6c866cd5c30db179eabeab46d94f577a4d43a4ee3028240"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"building\",\"scope\":\"urn:noema:component:roman-local-service/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion/asset/4"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-local-service/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "prepare.py 的 previous 和 candidate 从 request 生成两版构建请求。run.py 接收原 request 和解包后的 previous、candidate，逐一核对版本、文件名、探针结果及 wheel_base64 解码后的 SHA-256，再用 pip 离线安装。单独测试仅传 request 时读取本地固定 wheel。check.py 检查两版摘要和 HTTP 状态及响应，oracle.py 独立按版本契约校验版本序列与罗马数字往返结果。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:LocalServiceUpgradeRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:LocalServiceUpgradeReplayResult"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/candidate",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "candidate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/previous",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "previous"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/candidate"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/previous"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:0208543a396dc096605c3e3068dfe7c62dc1ee860f131be7d20d327463e8dba9\"},\"options\":{},\"packages\":{\"pip\":\"25.3\"},\"path\":\"roman-local-service/run.py\",\"python\":\"profile:building\",\"python_version\":\"3.12.3\",\"resources\":{\"roman-local-service/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd\"},\"roman-local-service/resources/field_roman-1.0.0-py3-none-any.whl\":{\"@id\":\"urn:noema:blob:sha256:68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb\"},\"roman-local-service/resources/field_roman-2.0.0-py3-none-any.whl\":{\"@id\":\"urn:noema:blob:sha256:00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589\"},\"roman-local-service/server.py\":{\"@id\":\"urn:noema:blob:sha256:0716294ba630f584f6c866cd5c30db179eabeab46d94f577a4d43a4ee3028240\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:roman-local-service/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:roman-wheel"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:roman-wheel"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/input/previous",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "previous"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "candidate"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/input/previous"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-candidate"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:62b9760da73009b02df6cd697ec485c48514cea97ca0680d20c27a38b7839bbf"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "previous"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/invoke-previous"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:62b9760da73009b02df6cd697ec485c48514cea97ca0680d20c27a38b7839bbf"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "candidate"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-candidate/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "previous"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-candidate"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/receive-previous/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:roman-local-service",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5e402df549f3f7d1fc4798cdb71ecc7e95f7bc48128e2de776be848a08d30a16"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "roman local service"
+          },
+          {
+            "@value": "本机服务版本切换与恢复"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "单机、单进程、临时安装目录和临时数据。仅验证正常 HTTP 功能、指针切换和回退。没有身份认证、并发升级、崩溃注入、服务守护或生产部署行为。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/prepare-previous"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:LocalServiceUpgradeReplayResult"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:LocalServiceUpgradeRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:roman-local-service:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:roman-local-service/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          },
+          {
+            "@id": "urn:noema:component:roman-wheel:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:LocalServiceUpgradeReplayResult",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:LocalServiceUpgradeRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:roman-local-service:1.1.0"
+  }
+]

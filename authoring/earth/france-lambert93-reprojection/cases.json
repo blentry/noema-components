@@ -1,0 +1,9 @@
+[
+  {
+    "id": "natural-earth-metropolitan-france-to-lambert93",
+    "request": {"source_crs": "EPSG:4326", "target_crs": "EPSG:2154", "fixture": "france-metropolitan-and-cities"},
+    "expected": {"target_crs": "EPSG:2154", "always_xy": true, "layer_counts": {"france-metropolitan": 1, "france-cities": 3}, "city_coordinates_m": {"Lille": [705530.1529800666, 7061669.000764892], "Lyon": [842054.496027893, 6520793.698070494], "Paris": [652528.4921326896, 6862200.680474379]}, "france_bounds_m": [99767.8373245009, 6049794.795004766, 1242614.2783013175, 7110327.122134584]},
+    "atol": 0.05,
+    "basis": "Projected city coordinates independently reproduced with GDAL/OGR Fiona transform_geom on the Natural Earth v5.1.2 source points and EPSG:2154. France extent comes from separately transforming every vertex of the pinned metropolitan France polygon. Input source attribution and hashes are in resources/SOURCES.md."
+  }
+]

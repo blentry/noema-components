@@ -1,0 +1,1 @@
+{"demands":[{"id":"clinic","priority":0,"requested_m3":6},{"id":"park","priority":1,"requested_m3":5}],"routes":[{"capacity_m3":2,"demand":"clinic","id":"river-clinic","source":"river","unit_cost":0},{"capacity_m3":4,"demand":"park","id":"river-park","source":"river","unit_cost":1}],"sources":[{"available_m3":4,"id":"river","unit_cost":0}]}

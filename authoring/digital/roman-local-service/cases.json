@@ -1,0 +1,26 @@
+[
+  {
+    "id": "local-version-upgrade-and-restore",
+    "request": {"roman": "MCMXCIV", "number": 1994},
+    "expected": {
+      "initial_version": "1.0.0",
+      "initial_health_status": 200,
+      "initial_encode_status": 200,
+      "v1_decode_status": 404,
+      "upgraded_version": "2.0.0",
+      "upgrade_health_status": 200,
+      "upgrade_encode_status": 200,
+      "upgrade_decode_status": 200,
+      "restore_health_status": 200,
+      "restore_encode_status": 200,
+      "restored_version": "1.0.0",
+      "restored_decode_status": 404,
+      "installed_in_temporary_directory": true,
+      "wheel_sha256": {
+        "1.0.0": "68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb",
+        "2.0.0": "00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589"
+      }
+    },
+    "basis": "Both wheel bytes are pinned and installed offline into fresh temporary targets. The service is bound only to loopback. HTTP probes verify the initial v1 API, atomic pointer switch to v2 with decode availability, and rollback to v1. Random ephemeral TCP port is an environment value rather than a fixed reference."
+  }
+]

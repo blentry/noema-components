@@ -1,0 +1,13 @@
+{
+  "title": "列车线路运行时分计算",
+  "promise": "根据线路分段、速度限制、坡度、列车阻力和牵引/制动能力，离线重放列车纵向运行曲线，给出运行时分、速度剖面及轮周牵引能量。",
+  "scope": "单列车、一维线路、恒定分段坡度与限速、Davis 型阻力、给定牵引力/功率上限和有效制动力。模型用于方案计算和可重复性检查，不代替实车标定、信号间隔校核或安全制动证明。输入单位为 SI。",
+  "verification": "check.py 独立检查线路覆盖、速度限制、边界速度、动力学可达性和输出字段。oracle.py 对恒定坡度、常数阻力项、单线路段的封闭形式加速—巡航—制动解进行独立对照。cases.json 的数值参考由牛顿第二定律、功率/力限制及匀加速运动解析推导，明确属于解析资格用例，不声称为实车测量基准。",
+  "input_concept": "RailwayTrainRunningTimeRequest",
+  "output_concept": "RailwayTrainRunningTimeResult",
+  "sources": [
+    "https://rosap.ntl.bts.gov/view/dot/10808",
+    "https://rosap.ntl.bts.gov/view/dot/79072"
+  ],
+  "packages": []
+}

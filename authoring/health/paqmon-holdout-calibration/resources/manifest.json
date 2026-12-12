@@ -1,0 +1,28 @@
+{
+  "dataset": "Dataset for Sensor-Specific Calibration of Low-Cost PM2.5 and PM10 Measurements",
+  "version": "2025 field campaign data deposit, published 2026-10-01",
+  "doi": "10.5281/zenodo.23077840",
+  "record_url": "https://zenodo.org/records/23077840",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Alexander Uzhinskiy, Dušan Topalović, Nikola Mirkov, and Viša Tasić, Dataset for Sensor-Specific Calibration of Low-Cost PM2.5 and PM10 Measurements, Zenodo, 2026, DOI: 10.5281/zenodo.23077840.",
+  "files": [
+    {
+      "path": "PAQMON_Bor_calibration_dataset_2025.csv",
+      "source": "https://zenodo.org/records/23077840/files/PAQMON_Bor_calibration_dataset_2025.csv",
+      "bytes": 139207,
+      "sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7"
+    },
+    {
+      "path": "README_PAQMON_Bor_calibration_dataset_2025.txt",
+      "source": "https://zenodo.org/records/23077840/files/README_PAQMON_Bor_calibration_dataset_2025.txt",
+      "bytes": 3314,
+      "sha256": "c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634"
+    }
+  ],
+  "splits": "Training window is dataset block B1 (2025-08-19 12:00 through 2025-09-01 08:00). Independent temporal holdout is block B2 (2025-09-09 18:00 through 2025-10-01 11:00). The interval between blocks is excluded. No row belongs to both sets.",
+  "uncertainty": "HAC coefficient covariance uses Bartlett-weighted Newey-West lag 24 hourly observations and n/(n-2) finite sample correction. Pointwise prediction bands add training residual variance and use normal multiplier 1.96. Held-out observations evaluate empirical coverage and error, not fitting.",
+  "reference_environment": "Python 3.12.3, NumPy 2.5.5 using numpy.linalg.lstsq and independent matrix products for coefficient and HAC reference calculations. Runtime component uses Python standard library only.",
+  "pinning": "Keep CSV and source README under resources/ and verify exact bytes by SHA-256. No runtime network access.",
+  "acquisition_date": "2026-12-11"
+}

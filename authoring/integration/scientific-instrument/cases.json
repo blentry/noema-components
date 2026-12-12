@@ -1,0 +1,538 @@
+[
+  {
+    "id": "m1-duty-cycle",
+    "request": {
+      "series_id": "m1-duty-cycle",
+      "sensor_column": "PM25_M1",
+      "holdout_start": "2025-09-09 18:00:00",
+      "drive_v": [
+        6,
+        5,
+        7
+      ],
+      "on_s_per_min": 56,
+      "min_flow_l_min": 0.5,
+      "gain_v_per_ug": 1.2,
+      "adc_bits": 12,
+      "u_volume_rel": 0.01,
+      "u_gain_rel": 0.015
+    },
+    "expected": {
+      "series_id": "m1-duty-cycle",
+      "processing": "paqmon-pump-adc/1",
+      "request_sha256": "1ce62b9c0b0bfbb2556b82c25d10474ada4088be11f05580b572bf1ec364ee83",
+      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+      "sensor_column": "PM25_M1",
+      "reference_column": "PM25_SEPA",
+      "unit": "µg/m³",
+      "training": {
+        "start": "2025-08-19 12:00:00",
+        "end": "2025-09-01 08:00:00",
+        "observation_count": 309,
+        "sensor_range": [
+          0.86578125,
+          34.44046875
+        ],
+        "intercept": 4.240016649463711,
+        "slope": 1.2876443998850888,
+        "hac_lag_hours": 24,
+        "hac_coefficient_standard_errors": {
+          "intercept": 0.600828217515991,
+          "slope": 0.1469011642928178
+        },
+        "residual_standard_deviation": 4.208545524285076,
+        "cov_intercept_slope": -0.061015619836817414
+      },
+      "samples": [
+        {
+          "timestamp": "2025-09-09 18:00:00",
+          "sensor_value": 9.24473214285714,
+          "reference_value": 15.24,
+          "end_speed_rad_s": 20.300292485479766,
+          "volume_m3": 0.050395939941502904,
+          "mean_flow_l_min": 0.8399323323583817,
+          "integrated_mass_ug": 0.46589696584670987,
+          "voltage_v": 0.5590763590160518,
+          "adc_code": 693,
+          "faults": [],
+          "measurement": {
+            "decoded": 9.238972226603533,
+            "calibrated": 16.13652749774362,
+            "standard_uncertainties": {
+              "fit": 1.0371046128823767,
+              "residual": 4.208545524285076,
+              "volume": 0.11896510848279909,
+              "gain": 0.17844766272419862,
+              "adc": 0.0049520214424453556
+            },
+            "combined_u": 4.339753702219317,
+            "prediction_interval": [
+              7.630610241393759,
+              24.642444754093482
+            ],
+            "error": 0.8965274977436204,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-09 19:00:00",
+          "sensor_value": 8.95828125,
+          "reference_value": 16.68,
+          "end_speed_rad_s": 16.916910404566472,
+          "volume_m3": 0.04200067667641618,
+          "mean_flow_l_min": 0.7000112779402697,
+          "integrated_mass_ug": 0.3762538743576514,
+          "voltage_v": 0.4515046492291817,
+          "adc_code": 560,
+          "faults": [],
+          "measurement": {
+            "decoded": 8.959671263360342,
+            "calibrated": 15.776887176541013,
+            "standard_uncertainties": {
+              "fit": 0.9999903556846559,
+              "residual": 4.208545524285076,
+              "volume": 0.11536870527077303,
+              "gain": 0.17305305790615955,
+              "adc": 0.00594185129742546
+            },
+            "combined_u": 4.330719195012029,
+            "prediction_interval": [
+              7.288677554317437,
+              24.265096798764592
+            ],
+            "error": -0.9031128234589862,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-09 20:00:00",
+          "sensor_value": 25.67296875,
+          "reference_value": 43.45,
+          "end_speed_rad_s": 23.683674566393062,
+          "volume_m3": 0.058798646647167635,
+          "mean_flow_l_min": 0.9799774441194605,
+          "integrated_mass_ug": 1.509535817915027,
+          "voltage_v": 1.8114429814980324,
+          "adc_code": 2248,
+          "faults": [],
+          "measurement": {
+            "decoded": 25.67428203183132,
+            "calibrated": 37.29936212882167,
+            "standard_uncertainties": {
+              "fit": 3.384192707828448,
+              "residual": 4.208545524285076,
+              "volume": 0.3305934547935796,
+              "gain": 0.49589018219036946,
+              "adc": 0.004244345566319804
+            },
+            "combined_u": 5.433215699133767,
+            "prediction_interval": [
+              26.65025935851949,
+              47.948464899123856
+            ],
+            "error": -6.1506378711783265,
+            "covered": true
+          }
+        }
+      ],
+      "valid_count": 3,
+      "covered_count": 3,
+      "rmse": 3.6262800291060238,
+      "decision": "pass"
+    },
+    "basis": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. M1 PM2.5, all three reference points within their prediction bands.",
+    "atol": 1e-11,
+    "rtol": 1e-11
+  },
+  {
+    "id": "n48-reference-miss",
+    "request": {
+      "series_id": "n48-reference-miss",
+      "sensor_column": "PM10_N48",
+      "holdout_start": "2025-09-09 18:00:00",
+      "drive_v": [
+        6,
+        5,
+        7
+      ],
+      "on_s_per_min": 60,
+      "min_flow_l_min": 0.5,
+      "gain_v_per_ug": 0.9,
+      "adc_bits": 10,
+      "u_volume_rel": 0.01,
+      "u_gain_rel": 0.015
+    },
+    "expected": {
+      "series_id": "n48-reference-miss",
+      "processing": "paqmon-pump-adc/1",
+      "request_sha256": "c8568eb5316434ed8d8615574c5100afc0447d542dc25ba588c36350f0bb8473",
+      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+      "sensor_column": "PM10_N48",
+      "reference_column": "PM10_SEPA",
+      "unit": "µg/m³",
+      "training": {
+        "start": "2025-08-19 12:00:00",
+        "end": "2025-09-01 08:00:00",
+        "observation_count": 309,
+        "sensor_range": [
+          2.02796875,
+          56.37328125
+        ],
+        "intercept": 5.909589458971129,
+        "slope": 2.721653841694753,
+        "hac_lag_hours": 24,
+        "hac_coefficient_standard_errors": {
+          "intercept": 2.8836321180683777,
+          "slope": 0.4105137786615505
+        },
+        "residual_standard_deviation": 17.309162347437702,
+        "cov_intercept_slope": -0.7593609350129628
+      },
+      "samples": [
+        {
+          "timestamp": "2025-09-09 18:00:00",
+          "sensor_value": 11.6075426136364,
+          "reference_value": 42.87,
+          "end_speed_rad_s": 150.0,
+          "volume_m3": 0.05397,
+          "mean_flow_l_min": 0.8995,
+          "integrated_mass_ug": 0.6264590748579565,
+          "voltage_v": 0.5638131673721608,
+          "adc_code": 174,
+          "faults": [],
+          "measurement": {
+            "decoded": 11.577491932246309,
+            "calibrated": 37.419514853559306,
+            "standard_uncertainties": {
+              "fit": 3.6497521858374276,
+              "residual": 17.309162347437702,
+              "volume": 0.31509925394588173,
+              "gain": 0.4726488809188226,
+              "adc": 0.052126830683984264
+            },
+            "combined_u": 17.698960249091705,
+            "prediction_interval": [
+              2.7295527653395615,
+              72.10947694177905
+            ],
+            "error": -5.4504851464406965,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-09 19:00:00",
+          "sensor_value": 12.18828125,
+          "reference_value": 65.3,
+          "end_speed_rad_s": 125.0,
+          "volume_m3": 0.045005,
+          "mean_flow_l_min": 0.7500833333333333,
+          "integrated_mass_ug": 0.54853359765625,
+          "voltage_v": 0.493680237890625,
+          "adc_code": 153,
+          "faults": [],
+          "measurement": {
+            "decoded": 12.212908056512239,
+            "calibrated": 39.14889758924246,
+            "standard_uncertainties": {
+              "fit": 3.860463449120469,
+              "residual": 17.309162347437702,
+              "volume": 0.33239308130271333,
+              "gain": 0.49858962195407,
+              "adc": 0.0625104999892152
+            },
+            "combined_u": 17.74466859499431,
+            "prediction_interval": [
+              4.36934714305362,
+              73.9284480354313
+            ],
+            "error": -26.151102410757538,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-09 20:00:00",
+          "sensor_value": 34.49296875,
+          "reference_value": 200.59,
+          "end_speed_rad_s": 175.0,
+          "volume_m3": 0.06299,
+          "mean_flow_l_min": 1.0498333333333334,
+          "integrated_mass_ug": 2.1727121015625,
+          "voltage_v": 1.95544089140625,
+          "adc_code": 606,
+          "faults": [],
+          "measurement": {
+            "decoded": 34.47709540535535,
+            "calibrated": 99.74430861943301,
+            "standard_uncertainties": {
+              "fit": 12.500830339576959,
+              "residual": 17.309162347437702,
+              "volume": 0.9383471916046189,
+              "gain": 1.4075207874069284,
+              "adc": 0.04466240755698731
+            },
+            "combined_u": 21.41825075253501,
+            "prediction_interval": [
+              57.7645371444644,
+              141.72408009440164
+            ],
+            "error": -100.84569138056698,
+            "covered": false
+          }
+        }
+      ],
+      "valid_count": 3,
+      "covered_count": 2,
+      "rmse": 60.23133574160563,
+      "decision": "rejected"
+    },
+    "basis": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. N48 PM10, independent comparison fails in hour three.",
+    "atol": 1e-11,
+    "rtol": 1e-11
+  },
+  {
+    "id": "m1-range",
+    "request": {
+      "series_id": "m1-range",
+      "sensor_column": "PM25_M1",
+      "holdout_start": "2025-09-11 16:00:00",
+      "drive_v": [
+        6,
+        5,
+        7
+      ],
+      "on_s_per_min": 56,
+      "min_flow_l_min": 0.5,
+      "gain_v_per_ug": 0.8,
+      "adc_bits": 12,
+      "u_volume_rel": 0.01,
+      "u_gain_rel": 0.015
+    },
+    "expected": {
+      "series_id": "m1-range",
+      "processing": "paqmon-pump-adc/1",
+      "request_sha256": "4ecb8e015804f6f86e20dbdf8e356a76479bb5032bb7873d5dde61fcb1960237",
+      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+      "sensor_column": "PM25_M1",
+      "reference_column": "PM25_SEPA",
+      "unit": "µg/m³",
+      "training": {
+        "start": "2025-08-19 12:00:00",
+        "end": "2025-09-01 08:00:00",
+        "observation_count": 309,
+        "sensor_range": [
+          0.86578125,
+          34.44046875
+        ],
+        "intercept": 4.240016649463711,
+        "slope": 1.2876443998850888,
+        "hac_lag_hours": 24,
+        "hac_coefficient_standard_errors": {
+          "intercept": 0.600828217515991,
+          "slope": 0.1469011642928178
+        },
+        "residual_standard_deviation": 4.208545524285076,
+        "cov_intercept_slope": -0.061015619836817414
+      },
+      "samples": [
+        {
+          "timestamp": "2025-09-11 16:00:00",
+          "sensor_value": 15.37703125,
+          "reference_value": 20.1,
+          "end_speed_rad_s": 20.300292485479766,
+          "volume_m3": 0.050395939941502904,
+          "mean_flow_l_min": 0.8399323323583817,
+          "integrated_mass_ug": 0.7749399433536134,
+          "voltage_v": 0.6199519546828907,
+          "adc_code": 769,
+          "faults": [],
+          "measurement": {
+            "decoded": 15.377193500442866,
+            "calibrated": 24.040373746258354,
+            "standard_uncertainties": {
+              "fit": 1.8940038525378047,
+              "residual": 4.208545524285076,
+              "volume": 0.19800357096794644,
+              "gain": 0.29700535645191967,
+              "adc": 0.007428032163668034
+            },
+            "combined_u": 4.628885264828564,
+            "prediction_interval": [
+              14.96775862719437,
+              33.11298886532234
+            ],
+            "error": 3.940373746258355,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-11 17:00:00",
+          "sensor_value": 18.1371875,
+          "reference_value": 20.36,
+          "end_speed_rad_s": 16.916910404566472,
+          "volume_m3": 0.04200067667641618,
+          "mean_flow_l_min": 0.7000112779402697,
+          "integrated_mass_ug": 0.7617741480070371,
+          "voltage_v": 0.6094193184056297,
+          "adc_code": 756,
+          "faults": [],
+          "measurement": {
+            "decoded": 18.139138208917302,
+            "calibrated": 27.596776382917714,
+            "standard_uncertainties": {
+              "fit": 2.290822717511496,
+              "residual": 4.208545524285076,
+              "volume": 0.23356759733454005,
+              "gain": 0.35035139600181003,
+              "adc": 0.00891277694613819
+            },
+            "combined_u": 4.8101043142373365,
+            "prediction_interval": [
+              18.168971927012535,
+              37.02458083882289
+            ],
+            "error": 7.236776382917715,
+            "covered": true
+          }
+        },
+        {
+          "timestamp": "2025-09-11 18:00:00",
+          "sensor_value": 51.9275,
+          "reference_value": 27.92,
+          "end_speed_rad_s": 23.683674566393062,
+          "volume_m3": 0.058798646647167635,
+          "mean_flow_l_min": 0.9799774441194605,
+          "integrated_mass_ug": 3.0532667237707973,
+          "voltage_v": 2.4426133790166378,
+          "adc_code": 3031,
+          "faults": [
+            "outside_calibration"
+          ],
+          "measurement": null
+        }
+      ],
+      "valid_count": 2,
+      "covered_count": 2,
+      "rmse": 5.826554628447146,
+      "decision": "unknown"
+    },
+    "basis": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. M1 B2 high observation exceeds the B1 range. Only two reportable points.",
+    "atol": 1e-11,
+    "rtol": 1e-11
+  },
+  {
+    "id": "m1-pump-adc-recovery",
+    "request": {
+      "series_id": "m1-pump-adc-recovery",
+      "sensor_column": "PM25_M1",
+      "holdout_start": "2025-09-09 18:00:00",
+      "drive_v": [
+        0,
+        12,
+        4
+      ],
+      "on_s_per_min": 60,
+      "min_flow_l_min": 0.5,
+      "gain_v_per_ug": 3.5,
+      "adc_bits": 12,
+      "u_volume_rel": 0.01,
+      "u_gain_rel": 0.015
+    },
+    "expected": {
+      "series_id": "m1-pump-adc-recovery",
+      "processing": "paqmon-pump-adc/1",
+      "request_sha256": "cee6975eeb5ac92b6f6413ed0edafafd248bfd115b5e6d98d8a48ce4747a0fd0",
+      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+      "sensor_column": "PM25_M1",
+      "reference_column": "PM25_SEPA",
+      "unit": "µg/m³",
+      "training": {
+        "start": "2025-08-19 12:00:00",
+        "end": "2025-09-01 08:00:00",
+        "observation_count": 309,
+        "sensor_range": [
+          0.86578125,
+          34.44046875
+        ],
+        "intercept": 4.240016649463711,
+        "slope": 1.2876443998850888,
+        "hac_lag_hours": 24,
+        "hac_coefficient_standard_errors": {
+          "intercept": 0.600828217515991,
+          "slope": 0.1469011642928178
+        },
+        "residual_standard_deviation": 4.208545524285076,
+        "cov_intercept_slope": -0.061015619836817414
+      },
+      "samples": [
+        {
+          "timestamp": "2025-09-09 18:00:00",
+          "sensor_value": 9.24473214285714,
+          "reference_value": 15.24,
+          "end_speed_rad_s": 0.0,
+          "volume_m3": 0.0,
+          "mean_flow_l_min": 0.0,
+          "integrated_mass_ug": 0.0,
+          "voltage_v": 0.0,
+          "adc_code": 0,
+          "faults": [
+            "low_flow",
+            "below_resolution"
+          ],
+          "measurement": null
+        },
+        {
+          "timestamp": "2025-09-09 19:00:00",
+          "sensor_value": 8.95828125,
+          "reference_value": 16.68,
+          "end_speed_rad_s": 300.0,
+          "volume_m3": 0.10794,
+          "mean_flow_l_min": 1.799,
+          "integrated_mass_ug": 0.966956878125,
+          "voltage_v": 3.3843490734375,
+          "adc_code": 4095,
+          "faults": [
+            "adc_overrange"
+          ],
+          "measurement": null
+        },
+        {
+          "timestamp": "2025-09-09 20:00:00",
+          "sensor_value": 25.67296875,
+          "reference_value": 43.45,
+          "end_speed_rad_s": 100.0,
+          "volume_m3": 0.03604,
+          "mean_flow_l_min": 0.6006666666666667,
+          "integrated_mass_ug": 0.92525379375,
+          "voltage_v": 3.238388278125,
+          "adc_code": 4019,
+          "faults": [],
+          "measurement": {
+            "decoded": 25.672797678918265,
+            "calibrated": 37.29745081010572,
+            "standard_uncertainties": {
+              "fit": 3.3839764564629378,
+              "residual": 4.208545524285076,
+              "volume": 0.33057434160642013,
+              "gain": 0.49586151240963017,
+              "adc": 0.0023741408771445448
+            },
+            "combined_u": 5.433076086273594,
+            "prediction_interval": [
+              26.64862168100948,
+              47.946279939201965
+            ],
+            "error": -6.152549189894277,
+            "covered": true
+          }
+        }
+      ],
+      "valid_count": 1,
+      "covered_count": 1,
+      "rmse": 6.152549189894277,
+      "decision": "rejected"
+    },
+    "basis": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. Stopped pump, ADC clipping, then a valid sample after integrator reset.",
+    "atol": 1e-11,
+    "rtol": 1e-11
+  }
+]

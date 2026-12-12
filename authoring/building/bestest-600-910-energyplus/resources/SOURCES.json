@@ -1,0 +1,56 @@
+{
+  "bestest_gsr_repository": "https://github.com/NatLabRockies/BESTEST-GSR",
+  "bestest_gsr_commit": "80c3f2e56a501da996676086573f4c7f29fe9c5c",
+  "bestest_600_path": "measures/bestest_building_thermal_envelope_and_fabric_load_reporting/tests/600_test_output.idf",
+  "bestest_910_path": "measures/bestest_building_thermal_envelope_and_fabric_load_reporting/tests/910_test_output.idf",
+  "weather_path": "measures/bestest_building_thermal_envelope_and_fabric_load_reporting/tests/725650TYCST.epw",
+  "weather_sha256": "1d0402144460a26265555a18a9cdfe4f0f7d9b4f57d6194847af7959b518571f",
+  "historical_csv_path": "results/historical/OpenStudio_3_11_0.csv",
+  "historical_csv_sha256": "5f6ece651cb0f450bd86466ef0087e755a2843a379808dc2bba6a1989a6e68c2",
+  "historical_csv_reported_tool_versions": "EnergyPlus 25.2.0 and OpenStudio 3.11.0",
+  "bestest_gsr_license": "BSD-derived revised 3-clause license with additional distribution conditions stated in BESTEST-GSR-LICENSE.md",
+  "energyplus_version": "8.8.0-7c3bbe4830",
+  "energyplus_release_asset": "https://github.com/NatLabRockies/EnergyPlus/releases/download/v8.8.0/EnergyPlus-8.8.0-7c3bbe4830-Linux-x86_64.tar.gz",
+  "energyplus_release_archive_sha256": "7fa21f3bd279c43b21e7ac78e0b05e1017ae0bd480c9ad9958d3b3d3a0caa7fe",
+  "reference_basis": "Local EnergyPlus 8.8.0 execution plus separately retained upstream EnergyPlus 25.2/OpenStudio 3.11 history rows. Neither is presented as a normative ASHRAE Standard 140 acceptance range.",
+  "bestest_gsr_release_tag": "v25.2",
+  "bestest_gsr_release_assets": {
+    "600": "https://github.com/NatLabRockies/BESTEST-GSR/releases/download/v25.2/BESTEST.Case.600.zip",
+    "900": "https://github.com/NatLabRockies/BESTEST-GSR/releases/download/v25.2/BESTEST.Case.900.zip",
+    "910": "https://github.com/NatLabRockies/BESTEST-GSR/releases/download/v25.2/BESTEST.Case.910.zip"
+  },
+  "release_result_artifacts": {
+    "600": {
+      "file": "GSR-release-v25.2-case600-results.json",
+      "sha256": "9acdf98120279d5379be28ee11658ac3313a994c03193940c662deb3a23cbbc3"
+    },
+    "900": {
+      "file": "GSR-release-v25.2-case900-results.json",
+      "sha256": "e3e149331b83638b47f39bb5a19b6fc594ea3bfb6c7001f2e39a769769c30912"
+    },
+    "910": {
+      "file": "GSR-release-v25.2-case910-results.json",
+      "sha256": "9e1e14d58bd0380c04b51ad7d94f5cf231afa7d2cedaa4546cf477b5c631a4f7"
+    }
+  },
+  "release_artifact_reported_energyplus": "25.1.0-1c11a3d85f",
+  "official_release_case_metrics": {
+    "600": {
+      "heating_mwh": 4.325,
+      "cooling_mwh": 6.041666666666667,
+      "average_temperature_c": 23.159728637213185
+    },
+    "900": {
+      "heating_mwh": 1.661111111111111,
+      "cooling_mwh": 2.4916666666666663,
+      "average_temperature_c": 24.07348973199155
+    },
+    "910": {
+      "heating_mwh": 1.9527777777777777,
+      "cooling_mwh": 1.3861111111111108,
+      "average_temperature_c": 23.627024432758166
+    }
+  },
+  "conformity_assessment": "Not implemented. This component does not include licensed standard text or numeric acceptance tables.",
+  "standard_landing_page": "https://www.ashrae.org/technical-resources/bookstore/ashrae-building-energy-simulation-and-performance-modeling-resources"
+}

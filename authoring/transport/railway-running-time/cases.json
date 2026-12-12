@@ -1,0 +1,77 @@
+[
+  {
+    "id": "flat-triangular-speed-profile",
+    "request": {
+      "train": {
+        "mass_kg": 200000,
+        "max_tractive_effort_N": 400000,
+        "max_tractive_power_W": 100000000,
+        "max_brake_force_N": 400000,
+        "davis_resistance_N": {"A": 0, "B": 0, "C": 0}
+      },
+      "route": [{"id": "flat-1000m", "length_m": 1000, "grade": 0, "speed_limit_mps": 60}],
+      "initial_speed_mps": 0,
+      "terminal_speed_mps": 0,
+      "step_m": 5
+    },
+    "expected": {
+      "distance_m": 1000,
+      "running_time_s": 44.721359549995796,
+      "peak_speed_mps": 44.721359549995796,
+      "wheel_traction_energy_Wh": 55555.55555555556
+    },
+    "basis": "Independent closed-form solution. Net acceleration and service deceleration are each 2 m/s^2. From v_peak^2/(2a) + v_peak^2/(2b) = 1000 m, v_peak = sqrt(2000) m/s. Time is v_peak/a + v_peak/b. Wheel work is 400000 N times the 500 m acceleration distance. This is an analytical verification fixture, not measured train data.",
+    "atol": 0.00001,
+    "rtol": 0.0000001
+  },
+  {
+    "id": "speed-capped-flat-run-with-cruise",
+    "request": {
+      "train": {
+        "mass_kg": 200000,
+        "max_tractive_effort_N": 400000,
+        "max_tractive_power_W": 100000000,
+        "max_brake_force_N": 400000,
+        "davis_resistance_N": {"A": 0, "B": 0, "C": 0}
+      },
+      "route": [{"id": "flat-2000m", "length_m": 2000, "grade": 0, "speed_limit_mps": 20}],
+      "initial_speed_mps": 0,
+      "terminal_speed_mps": 0,
+      "step_m": 5
+    },
+    "expected": {
+      "distance_m": 2000,
+      "running_time_s": 110,
+      "peak_speed_mps": 20,
+      "wheel_traction_energy_Wh": 11111.11111111111
+    },
+    "basis": "Independent closed-form solution. Acceleration and service deceleration are each 2 m/s^2. Reaching 20 m/s and braking from it each use 100 m, leaving 1800 m at constant speed. Total time is 10 + 90 + 10 = 110 s. Wheel work is 400000 N times 100 m. This is an analytical verification fixture, not measured train data.",
+    "atol": 0.00001,
+    "rtol": 0.0000001
+  },
+  {
+    "id": "constant-resistance-and-cruise",
+    "request": {
+      "train": {
+        "mass_kg": 200000,
+        "max_tractive_effort_N": 420000,
+        "max_tractive_power_W": 100000000,
+        "max_brake_force_N": 380000,
+        "davis_resistance_N": {"A": 20000, "B": 0, "C": 0}
+      },
+      "route": [{"id": "resistive-2000m", "length_m": 2000, "grade": 0, "speed_limit_mps": 20}],
+      "initial_speed_mps": 0,
+      "terminal_speed_mps": 0,
+      "step_m": 5
+    },
+    "expected": {
+      "distance_m": 2000,
+      "running_time_s": 110,
+      "peak_speed_mps": 20,
+      "wheel_traction_energy_Wh": 21666.666666666668
+    },
+    "basis": "Independent force balance gives 2 m/s^2 net acceleration, since (420000 - 20000)/200000 = 2, and 2 m/s^2 net service deceleration, since (380000 + 20000)/200000 = 2. The 20 m/s cap yields 100 m acceleration, 1800 m cruise, and 100 m braking. Wheel work is 420000*100 + 20000*1800 = 78000000 J = 21666.6667 Wh. This is an analytical verification fixture, not measured train data.",
+    "atol": 0.00001,
+    "rtol": 0.0000001
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "request": {
+    "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+    "parts": [
+      "sensor",
+      "controller",
+      "logger"
+    ],
+    "changed": [
+      "sensor"
+    ],
+    "interfaces": [
+      {
+        "id": "T",
+        "source": "sensor",
+        "target": "controller",
+        "offered": {
+          "unit": "K",
+          "role": "point",
+          "period_s": 1,
+          "subject": "zone"
+        },
+        "required": {
+          "unit": "K",
+          "role": "point",
+          "period_s": 1,
+          "subject": "zone"
+        }
+      },
+      {
+        "id": "archive",
+        "source": "controller",
+        "target": "logger",
+        "offered": {
+          "unit": "K",
+          "role": "point",
+          "period_s": 1,
+          "subject": "zone"
+        },
+        "required": {
+          "unit": "K",
+          "role": "point",
+          "period_s": 1,
+          "subject": "zone"
+        }
+      }
+    ],
+    "requirements": [
+      {
+        "id": "P",
+        "statement": "采集功耗",
+        "verification_method": "回放台架序列",
+        "evidence_kind": "simulation"
+      },
+      {
+        "id": "L",
+        "statement": "记录时延",
+        "acceptance": "最大 2 s",
+        "verification_method": "回放台架序列",
+        "evidence_kind": "simulation"
+      }
+    ],
+    "criteria": {
+      "L": {
+        "part": "logger",
+        "unit": "s",
+        "max": 2,
+        "objective": "min"
+      }
+    },
+    "designs": [
+      {
+        "id": "A",
+        "observations": {
+          "P": {
+            "value": 4,
+            "unit": "W",
+            "basis": "合成台架工况 A"
+          },
+          "L": {
+            "value": 1,
+            "unit": "s",
+            "basis": "合成台架工况 A"
+          }
+        }
+      },
+      {
+        "id": "B",
+        "observations": {
+          "P": {
+            "value": 5,
+            "unit": "W",
+            "basis": "合成台架工况 B"
+          },
+          "L": {
+            "value": 2,
+            "unit": "s",
+            "basis": "合成台架工况 B"
+          }
+        }
+      },
+      {
+        "id": "C",
+        "observations": {
+          "P": {
+            "value": 6,
+            "unit": "W",
+            "basis": "合成台架工况 C"
+          },
+          "L": {
+            "value": 1,
+            "unit": "s",
+            "basis": "合成台架工况 C"
+          }
+        }
+      }
+    ],
+    "clarify": [
+      "P"
+    ]
+  },
+  "answer": {
+    "P": {
+      "acceptance": "最大 5 W",
+      "rule": {
+        "part": "sensor",
+        "unit": "W",
+        "max": 5,
+        "objective": "min"
+      },
+      "basis": "本轮合成台架设计给定的采集功耗约束"
+    }
+  },
+  "expected": "A"
+}

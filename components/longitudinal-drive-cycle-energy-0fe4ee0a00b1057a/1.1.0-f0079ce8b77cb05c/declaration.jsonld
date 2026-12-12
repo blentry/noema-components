@@ -1,0 +1,1122 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "纯电车辆的直线纵向准稳态能量核算。使用固定车速循环与调用者提供的车辆参数。输出是模型计算值，不是 EPA 燃耗标签或实车能耗测量。无法跟踪目标循环的参数组合会被标记 cycle_feasible=false。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/author-decision",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/AuthorDecision"
+          }
+        ],
+        "http://www.w3.org/ns/prov#wasAttributedTo": [
+          {
+            "@id": "urn:noema:author:local-engineering"
+          }
+        ],
+        "https://w3id.org/noema/boundary": [
+          {
+            "@value": "纯电车辆的直线纵向准稳态能量核算。使用固定车速循环与调用者提供的车辆参数。输出是模型计算值，不是 EPA 燃耗标签或实车能耗测量。无法跟踪目标循环的参数组合会被标记 cycle_feasible=false。"
+          }
+        ],
+        "https://w3id.org/noema/choice": [
+          {
+            "@value": "revise"
+          }
+        ],
+        "https://w3id.org/noema/evidence_limits": [
+          {
+            "@value": "仅覆盖所列固定材料的本机计算和对照。check.py 独立核对固定循环摘要、行驶距离、时间、限值与能量账目。oracle.py 不调用 run.py，重新读取摘要固定的 EPA 速度循环并从纵向力与功率积分重算 cases.json 中的参考量。用例参考是可复算的模型推导值，不是实车测试基准。"
+          }
+        ],
+        "https://w3id.org/noema/reason": [
+          {
+            "@value": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。 修订端口与独立验证，资格材料随版本固定。"
+          }
+        ],
+        "https://w3id.org/noema/reviewCandidates": [
+          {
+            "@value": "[]"
+          }
+        ],
+        "https://w3id.org/noema/reviewDigest": [
+          {
+            "@value": "sha256:717eb6b22424e2768d0c24d370d765352c534705160ec4df7f0d7f68bc12533b"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "350"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5082ae121c392a997ebd1612bf9c47312c477b1dc08c30b372812f5be2940679"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/uddscol.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e839892ea17e00ca600e0b4bce9c11b52511f6007ec3d834436581d8cc152c15"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-05,\"case_scope\":\"urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/scope\",\"comparison\":\"EPA UDDS model-energy calculation\",\"rtol\":1e-08}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle/asset/1"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "EPA's bundled 1 Hz UDDS speed trace is read from resources/uddscol.txt, converted from mph to m/s, and integrated interval by interval. The expected quantities were independently recomputed from Newton's longitudinal force balance, the listed road-load inputs, and the listed efficiencies. Vehicle parameters are an explicitly selected illustrative analysis case, not a claim about a particular production vehicle or an EPA-tested result."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "637"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:24be1c5aa79576e59c231de13acab99f2e99aac166e91c989db53d85eaec3c66"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-compact-ev-flat-road/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "354"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3b779e07fdad81b66dfb70dcba9ee2321cab6e8dd94e45b17218b194b19c21c1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/uddscol.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e839892ea17e00ca600e0b4bce9c11b52511f6007ec3d834436581d8cc152c15"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":false,\"atol\":1e-05,\"case_scope\":\"urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/scope\",\"comparison\":\"EPA UDDS model-energy calculation\",\"rtol\":1e-08}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle/asset/1"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a46da3a4c2450c0839221231d6aa898eb4faf4fabdc4d5853c45b02b11817a60"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Same EPA speed trace and independent interval force/energy integration as the flat-road case. A constant 1% uphill grade and a second explicit parameter set exercise grade force, altered road load, and capped regeneration. Values are model-derived qualification references, not measured vehicle data."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "635"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f55769b311e1511b7d7f88705cf9a24f37bfb71395a0a41d50dba739a095fa5d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/case/epa-udds-uphill-heavy-vehicle/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ff7baa7a4d8105060ffea4febb7f48a4f3231d821a769c4520f3b7d4c24432d9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/uddscol.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:longitudinal-drive-cycle-energy/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion/asset/2"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3848457ee7f6dc4f4bd8ef7b633c50d8f13dcb72f45d3cb76bce23a935bfe93e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "check.py 独立核对固定循环摘要、行驶距离、时间、限值与能量账目。oracle.py 不调用 run.py，重新读取摘要固定的 EPA 速度循环并从纵向力与功率积分重算 cases.json 中的参考量。用例参考是可复算的模型推导值，不是实车测试基准。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/in",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:vehicle-cycle-definition"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out/field",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/distance_km"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "km"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:vehicle-energy-analysis"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out/field"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:1277f51d27fb8f4813079ede9d9d404abfb7fdee9ab042ce2bceb87b24fd536d\"},\"options\":{},\"packages\":{},\"path\":\"car-cycle-energy/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"car-cycle-energy/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:7fb9568c43ca853edefef23e6b90ad990bff43ea78fae3faa976607525e6f1dd\"},\"car-cycle-energy/resources/uddscol.txt\":{\"@id\":\"urn:noema:blob:sha256:cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:longitudinal-drive-cycle-energy/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bffcce6e2d649588ac11e1cb9a7bf870050be6125e143cfd7e5ca0d97f9e0e5f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:longitudinal-drive-cycle-energy",
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:227970b4057813f97fd01f64167ca219bbf2ed622236e2099749d05520262651"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "car cycle energy"
+          },
+          {
+            "@value": "汽车循环工况轮端与电池能耗"
+          }
+        ],
+        "https://w3id.org/noema/authorDecision": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/author-decision"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "纯电车辆的直线纵向准稳态能量核算。使用固定车速循环与调用者提供的车辆参数。输出是模型计算值，不是 EPA 燃耗标签或实车能耗测量。无法跟踪目标循环的参数组合会被标记 cycle_feasible=false。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/in"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/out"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:vehicle-energy-analysis"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:vehicle-cycle-definition"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:1.1.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "1.1.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:vehicle-cycle-definition",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:vehicle-energy-analysis",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:longitudinal-drive-cycle-energy:1.1.0"
+  }
+]

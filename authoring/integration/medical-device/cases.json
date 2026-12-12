@@ -1,0 +1,641 @@
+[
+  {
+    "id": "clean-link",
+    "request": {
+      "start_sample": 3600,
+      "overrides": []
+    },
+    "expected": {
+      "software": "ecg-link/1",
+      "measurement": {
+        "record": "100",
+        "lead": "MLII",
+        "sample_rate_hz": 360,
+        "start_sample": 3600,
+        "sample_count": 10800,
+        "warmup_samples": 3600,
+        "high_pass_hz": 0.5,
+        "low_pass_hz": 40,
+        "adc_bits": 16,
+        "adc_range_mv": [
+          -5,
+          5
+        ],
+        "saturation_count": 0,
+        "detection_samples": [
+          3863,
+          4171,
+          4467,
+          4765,
+          5061,
+          5347,
+          5634,
+          5919,
+          6215,
+          6528,
+          6824,
+          7107,
+          7393,
+          7670,
+          7954,
+          8247,
+          8540,
+          8838,
+          9142,
+          9433,
+          9711,
+          9999,
+          10283,
+          10592,
+          10895,
+          11192,
+          11481,
+          11782,
+          12067,
+          12351,
+          12646,
+          12950,
+          13267,
+          13563,
+          13843,
+          14132
+        ],
+        "reference_count": 36,
+        "matched_count": 36,
+        "unmatched_detections": [],
+        "unmatched_references": [],
+        "absolute_error_sum_samples": 38,
+        "max_absolute_error_samples": 2
+      },
+      "frames": [
+        {"frame": 0, "adc_code": 1650, "packet_hex": "01000100000f179116", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [3863]},
+        {"frame": 1, "adc_code": 1650, "packet_hex": "0101010000104b5c82", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4171]},
+        {"frame": 2, "adc_code": 1650, "packet_hex": "010201000011731608", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4467]},
+        {"frame": 3, "adc_code": 1650, "packet_hex": "0103010000129d1a1b", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4765]},
+        {"frame": 4, "adc_code": 1650, "packet_hex": "010402000013c5000014e3a165", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5061,5347]},
+        {"frame": 5, "adc_code": 1650, "packet_hex": "010501000016022968", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5634]},
+        {"frame": 6, "adc_code": 1650, "packet_hex": "0106010000171f1725", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5919]},
+        {"frame": 7, "adc_code": 1650, "packet_hex": "010701000018479946", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [6215]},
+        {"frame": 8, "adc_code": 1650, "packet_hex": "0108020000198000001aa82886", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [6528,6824]},
+        {"frame": 9, "adc_code": 1650, "packet_hex": "01090100001bc39dba", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7107]},
+        {"frame": 10, "adc_code": 1650, "packet_hex": "010a0100001ce1ceed", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7393]},
+        {"frame": 11, "adc_code": 1650, "packet_hex": "010b0100001df6daaa", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7670]},
+        {"frame": 12, "adc_code": 1650, "packet_hex": "010c0200001f1200002037f253", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7954,8247]},
+        {"frame": 13, "adc_code": 1650, "packet_hex": "010d010000215c0313", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [8540]},
+        {"frame": 14, "adc_code": 1650, "packet_hex": "010e0100002286f297", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [8838]},
+        {"frame": 15, "adc_code": 1650, "packet_hex": "010f01000023b6b255", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9142]},
+        {"frame": 16, "adc_code": 1650, "packet_hex": "011002000024d9000025ef0752", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9433,9711]},
+        {"frame": 17, "adc_code": 1650, "packet_hex": "0111010000270fd244", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9999]},
+        {"frame": 18, "adc_code": 1650, "packet_hex": "0112010000282b687c", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10283]},
+        {"frame": 19, "adc_code": 1650, "packet_hex": "01130100002960e742", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10592]},
+        {"frame": 20, "adc_code": 1650, "packet_hex": "01140100002a8f7691", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10895]},
+        {"frame": 21, "adc_code": 1650, "packet_hex": "01150200002bb800002cd95fa1", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [11192,11481]},
+        {"frame": 22, "adc_code": 1650, "packet_hex": "01160100002e0631b4", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [11782]},
+        {"frame": 23, "adc_code": 1650, "packet_hex": "01170100002f2333e2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12067]},
+        {"frame": 24, "adc_code": 1650, "packet_hex": "0118010000303f3611", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12351]},
+        {"frame": 25, "adc_code": 1650, "packet_hex": "01190200003166000032964544", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12646,12950]},
+        {"frame": 26, "adc_code": 1650, "packet_hex": "011a01000033d3d4a0", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [13267]},
+        {"frame": 27, "adc_code": 1650, "packet_hex": "011b01000034fbadfd", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [13563]},
+        {"frame": 28, "adc_code": 1650, "packet_hex": "011c01000036137ff8", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [13843]},
+        {"frame": 29, "adc_code": 1650, "packet_hex": "011d01000037345dec", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [14132]}
+      ],
+      "assessment": {
+        "event_agreement": "pass",
+        "delivery": "pass",
+        "recovery": "not_exercised",
+        "integration": "pass"
+      }
+    },
+    "basis": "36 个事件逐一配对，30 帧完整交付。 参考来自 MIT-BIH 100.atr、上游独立 WFDB/SciPy 检测位置和 tests/reference.py 中手定的状态表与逐位 CRC。"
+  },
+  {
+    "id": "power-and-link-restore",
+    "request": {
+      "start_sample": 65000,
+      "overrides": [
+        {
+          "frame": 0,
+          "rail_mv": 3002
+        },
+        {
+          "frame": 1,
+          "rail_mv": 3598
+        },
+        {
+          "frame": 2,
+          "rail_mv": 2998,
+          "link": "drop"
+        },
+        {
+          "frame": 3,
+          "ack": "operator"
+        },
+        {
+          "frame": 4,
+          "ack": "observer"
+        },
+        {
+          "frame": 5,
+          "ack": "operator"
+        },
+        {
+          "frame": 6,
+          "link": "bit_flip"
+        },
+        {
+          "frame": 7,
+          "link": "duplicate"
+        },
+        {
+          "frame": 9,
+          "link": "v2",
+          "ack": "operator"
+        },
+        {
+          "frame": 11,
+          "ack": "operator"
+        },
+        {
+          "frame": 12,
+          "rail_mv": 3600
+        },
+        {
+          "frame": 13,
+          "rail_mv": 3001
+        },
+        {
+          "frame": 14,
+          "ack": "operator"
+        },
+        {
+          "frame": 18,
+          "rail_mv": 4095
+        },
+        {
+          "frame": 19,
+          "rail_mv": 3602
+        },
+        {
+          "frame": 21,
+          "ack": "operator"
+        }
+      ]
+    },
+    "expected": {
+      "software": "ecg-link/1",
+      "measurement": {
+        "record": "100",
+        "lead": "MLII",
+        "sample_rate_hz": 360,
+        "start_sample": 65000,
+        "sample_count": 10800,
+        "warmup_samples": 3600,
+        "high_pass_hz": 0.5,
+        "low_pass_hz": 40,
+        "adc_bits": 16,
+        "adc_range_mv": [
+          -5,
+          5
+        ],
+        "saturation_count": 0,
+        "detection_samples": [
+          65175,
+          65465,
+          65751,
+          66032,
+          66308,
+          66605,
+          66793,
+          67131,
+          67435,
+          67729,
+          68008,
+          68303,
+          68595,
+          68887,
+          69191,
+          69505,
+          69797,
+          70074,
+          70358,
+          70643,
+          70942,
+          71241,
+          71541,
+          71847,
+          72139,
+          72418,
+          72704,
+          72999,
+          73302,
+          73613,
+          73913,
+          74196,
+          74484,
+          74768,
+          74987,
+          75333,
+          75633
+        ],
+        "reference_count": 37,
+        "matched_count": 37,
+        "unmatched_detections": [],
+        "unmatched_references": [],
+        "absolute_error_sum_samples": 40,
+        "max_absolute_error_samples": 2
+      },
+      "frames": [
+        {"frame": 0, "adc_code": 1501, "packet_hex": "0100010000fe97206e", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [65175]},
+        {"frame": 1, "adc_code": 1799, "packet_hex": "0101010000ffb99353", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [65465]},
+        {"frame": 2, "adc_code": 1499, "packet_hex": null, "faults": ["undervoltage", "missing"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 3, "adc_code": 1650, "packet_hex": "010301000103040ff9", "faults": [], "state": "recovering", "ack_by": "operator", "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 4, "adc_code": 1650, "packet_hex": "0104020001042d000104e967e9", "faults": [], "state": "await_ack", "ack_by": "observer", "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 5, "adc_code": 1650, "packet_hex": "0105010001063bba51", "faults": [], "state": "ready", "ack_by": "operator", "ack_accepted": true, "forwarded_samples": [67131]},
+        {"frame": 6, "adc_code": 1650, "packet_hex": "0106010001076a1d75", "faults": ["crc"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 7, "adc_code": 1650, "packet_hex": "0106010001076b1d75", "faults": ["sequence"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 8, "adc_code": 1650, "packet_hex": "010801000109a857f6", "faults": [], "state": "recovering", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 9, "adc_code": 1650, "packet_hex": "02090200010acf00010bf3cb41", "faults": ["version"], "state": "alarm", "ack_by": "operator", "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 10, "adc_code": 1650, "packet_hex": "010a0100010d174646", "faults": [], "state": "recovering", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 11, "adc_code": 1650, "packet_hex": "010b0100010e470c40", "faults": [], "state": "ready", "ack_by": "operator", "ack_accepted": true, "forwarded_samples": [69191]},
+        {"frame": 12, "adc_code": 1800, "packet_hex": "010c0100010f814eba", "faults": ["rail_uncertain"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 13, "adc_code": 1501, "packet_hex": "010d01000110a57cb1", "faults": [], "state": "recovering", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 14, "adc_code": 1650, "packet_hex": "010e02000111ba000112d6859a", "faults": [], "state": "ready", "ack_by": "operator", "ack_accepted": true, "forwarded_samples": [70074,70358]},
+        {"frame": 15, "adc_code": 1650, "packet_hex": "010f01000113f39891", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [70643]},
+        {"frame": 16, "adc_code": 1650, "packet_hex": "0110010001151ec133", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [70942]},
+        {"frame": 17, "adc_code": 1650, "packet_hex": "01110100011649fbd2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [71241]},
+        {"frame": 18, "adc_code": 2047, "packet_hex": "01120100011775f1dc", "faults": ["rail_clipped"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 19, "adc_code": 1801, "packet_hex": "011302000118a7000119cbeb93", "faults": ["overvoltage"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 20, "adc_code": 1650, "packet_hex": "01140100011ae2f93f", "faults": [], "state": "recovering", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 21, "adc_code": 1650, "packet_hex": "01150100011c00cb55", "faults": [], "state": "ready", "ack_by": "operator", "ack_accepted": true, "forwarded_samples": [72704]},
+        {"frame": 22, "adc_code": 1650, "packet_hex": "01160100011d276201", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [72999]},
+        {"frame": 23, "adc_code": 1650, "packet_hex": "01170200011e5600011f8ddce4", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [73302,73613]},
+        {"frame": 24, "adc_code": 1650, "packet_hex": "011801000120b9f31c", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [73913]},
+        {"frame": 25, "adc_code": 1650, "packet_hex": "011901000121d43886", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74196]},
+        {"frame": 26, "adc_code": 1650, "packet_hex": "011a01000122f48757", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74484]},
+        {"frame": 27, "adc_code": 1650, "packet_hex": "011b0200012410000124eb9bf6", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74768,74987]},
+        {"frame": 28, "adc_code": 1650, "packet_hex": "011c01000126457188", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [75333]},
+        {"frame": 29, "adc_code": 1650, "packet_hex": "011d010001277171ce", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [75633]}
+      ],
+      "assessment": {
+        "event_agreement": "pass",
+        "delivery": "rejected",
+        "recovery": "pass",
+        "integration": "rejected"
+      }
+    },
+    "basis": "37 个检测事件。第 2–4、6–10、12–13、18–20 帧停报，5、11、14、21 帧确认恢复，缺口保留。 参考来自 MIT-BIH 100.atr、上游独立 WFDB/SciPy 检测位置和 tests/reference.py 中手定的状态表与逐位 CRC。"
+  },
+  {
+    "id": "measurement-mismatch",
+    "request": {
+      "start_sample": 544792,
+      "overrides": []
+    },
+    "expected": {
+      "software": "ecg-link/1",
+      "measurement": {
+        "record": "100",
+        "lead": "MLII",
+        "sample_rate_hz": 360,
+        "start_sample": 544792,
+        "sample_count": 10800,
+        "warmup_samples": 3600,
+        "high_pass_hz": 0.5,
+        "low_pass_hz": 40,
+        "adc_bits": 16,
+        "adc_range_mv": [
+          -5,
+          5
+        ],
+        "saturation_count": 0,
+        "detection_samples": [
+          544896,
+          545183,
+          545456,
+          545742,
+          546023,
+          546307,
+          546600,
+          546880,
+          547201,
+          547483,
+          547759,
+          548033,
+          548336,
+          548634,
+          548927,
+          549219,
+          549503,
+          549785,
+          550071,
+          550349,
+          550642,
+          550953,
+          551255,
+          551533,
+          551816,
+          552097,
+          552386,
+          552681,
+          552976,
+          553284,
+          553590,
+          553877,
+          554155,
+          554440,
+          554724,
+          555028,
+          555325
+        ],
+        "reference_count": 37,
+        "matched_count": 36,
+        "unmatched_detections": [
+          546880
+        ],
+        "unmatched_references": [
+          546792
+        ],
+        "absolute_error_sum_samples": 48,
+        "max_absolute_error_samples": 3
+      },
+      "frames": [
+        {"frame": 0, "adc_code": 1650, "packet_hex": "01000100085080d568", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [544896]},
+        {"frame": 1, "adc_code": 1650, "packet_hex": "0101020008519f000852b02629", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [545183,545456]},
+        {"frame": 2, "adc_code": 1650, "packet_hex": "010201000853cea271", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [545742]},
+        {"frame": 3, "adc_code": 1650, "packet_hex": "010301000854e7cb0d", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [546023]},
+        {"frame": 4, "adc_code": 1650, "packet_hex": "01040100085603d884", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [546307]},
+        {"frame": 5, "adc_code": 1650, "packet_hex": "01050200085728000858404fc3", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [546600,546880]},
+        {"frame": 6, "adc_code": 1650, "packet_hex": "01060100085981f230", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [547201]},
+        {"frame": 7, "adc_code": 1650, "packet_hex": "01070100085a9b51b8", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [547483]},
+        {"frame": 8, "adc_code": 1650, "packet_hex": "01080100085bafd15d", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [547759]},
+        {"frame": 9, "adc_code": 1650, "packet_hex": "01090200085cc100085df0a041", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [548033,548336]},
+        {"frame": 10, "adc_code": 1650, "packet_hex": "010a0100085f1a61a7", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [548634]},
+        {"frame": 11, "adc_code": 1650, "packet_hex": "010b010008603f456b", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [548927]},
+        {"frame": 12, "adc_code": 1650, "packet_hex": "010c01000861632562", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [549219]},
+        {"frame": 13, "adc_code": 1650, "packet_hex": "010d020008627f0008639998d8", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [549503,549785]},
+        {"frame": 14, "adc_code": 1650, "packet_hex": "010e01000864b7da2e", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [550071]},
+        {"frame": 15, "adc_code": 1650, "packet_hex": "010f01000865cd7362", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [550349]},
+        {"frame": 16, "adc_code": 1650, "packet_hex": "011001000866f23e0a", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [550642]},
+        {"frame": 17, "adc_code": 1650, "packet_hex": "011102000868290008695762cc", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [550953,551255]},
+        {"frame": 18, "adc_code": 1650, "packet_hex": "01120100086a6d8271", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [551533]},
+        {"frame": 19, "adc_code": 1650, "packet_hex": "01130100086b88596b", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [551816]},
+        {"frame": 20, "adc_code": 1650, "packet_hex": "01140100086ca1bdf6", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [552097]},
+        {"frame": 21, "adc_code": 1650, "packet_hex": "01150200086dc200086ee98489", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [552386,552681]},
+        {"frame": 22, "adc_code": 1650, "packet_hex": "01160100087010c752", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [552976]},
+        {"frame": 23, "adc_code": 1650, "packet_hex": "01170100087144abb2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [553284]},
+        {"frame": 24, "adc_code": 1650, "packet_hex": "011801000872762df3", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [553590]},
+        {"frame": 25, "adc_code": 1650, "packet_hex": "01190100087395962f", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [553877]},
+        {"frame": 26, "adc_code": 1650, "packet_hex": "011a02000874ab000875c8da34", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [554155,554440]},
+        {"frame": 27, "adc_code": 1650, "packet_hex": "011b01000876e48c2c", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [554724]},
+        {"frame": 28, "adc_code": 1650, "packet_hex": "011c0100087814887d", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [555028]},
+        {"frame": 29, "adc_code": 1650, "packet_hex": "011d010008793d4ba7", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [555325]}
+      ],
+      "assessment": {
+        "event_agreement": "rejected",
+        "delivery": "pass",
+        "recovery": "not_exercised",
+        "integration": "rejected"
+      }
+    },
+    "basis": "样点 546880 和标注 546792 相差 88 点，超出 80 ms。多检和漏检各一，接口交付完整。 参考来自 MIT-BIH 100.atr、上游独立 WFDB/SciPy 检测位置和 tests/reference.py 中手定的状态表与逐位 CRC。"
+  },
+  {
+    "id": "operator-confirmation-pending",
+    "request": {
+      "start_sample": 3600,
+      "overrides": [
+        {
+          "frame": 26,
+          "rail_mv": 3000
+        },
+        {
+          "frame": 27,
+          "ack": "operator"
+        },
+        {
+          "frame": 28,
+          "ack": "observer"
+        }
+      ]
+    },
+    "expected": {
+      "software": "ecg-link/1",
+      "measurement": {
+        "record": "100",
+        "lead": "MLII",
+        "sample_rate_hz": 360,
+        "start_sample": 3600,
+        "sample_count": 10800,
+        "warmup_samples": 3600,
+        "high_pass_hz": 0.5,
+        "low_pass_hz": 40,
+        "adc_bits": 16,
+        "adc_range_mv": [
+          -5,
+          5
+        ],
+        "saturation_count": 0,
+        "detection_samples": [
+          3863,
+          4171,
+          4467,
+          4765,
+          5061,
+          5347,
+          5634,
+          5919,
+          6215,
+          6528,
+          6824,
+          7107,
+          7393,
+          7670,
+          7954,
+          8247,
+          8540,
+          8838,
+          9142,
+          9433,
+          9711,
+          9999,
+          10283,
+          10592,
+          10895,
+          11192,
+          11481,
+          11782,
+          12067,
+          12351,
+          12646,
+          12950,
+          13267,
+          13563,
+          13843,
+          14132
+        ],
+        "reference_count": 36,
+        "matched_count": 36,
+        "unmatched_detections": [],
+        "unmatched_references": [],
+        "absolute_error_sum_samples": 38,
+        "max_absolute_error_samples": 2
+      },
+      "frames": [
+        {"frame": 0, "adc_code": 1650, "packet_hex": "01000100000f179116", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [3863]},
+        {"frame": 1, "adc_code": 1650, "packet_hex": "0101010000104b5c82", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4171]},
+        {"frame": 2, "adc_code": 1650, "packet_hex": "010201000011731608", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4467]},
+        {"frame": 3, "adc_code": 1650, "packet_hex": "0103010000129d1a1b", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [4765]},
+        {"frame": 4, "adc_code": 1650, "packet_hex": "010402000013c5000014e3a165", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5061,5347]},
+        {"frame": 5, "adc_code": 1650, "packet_hex": "010501000016022968", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5634]},
+        {"frame": 6, "adc_code": 1650, "packet_hex": "0106010000171f1725", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [5919]},
+        {"frame": 7, "adc_code": 1650, "packet_hex": "010701000018479946", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [6215]},
+        {"frame": 8, "adc_code": 1650, "packet_hex": "0108020000198000001aa82886", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [6528,6824]},
+        {"frame": 9, "adc_code": 1650, "packet_hex": "01090100001bc39dba", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7107]},
+        {"frame": 10, "adc_code": 1650, "packet_hex": "010a0100001ce1ceed", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7393]},
+        {"frame": 11, "adc_code": 1650, "packet_hex": "010b0100001df6daaa", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7670]},
+        {"frame": 12, "adc_code": 1650, "packet_hex": "010c0200001f1200002037f253", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [7954,8247]},
+        {"frame": 13, "adc_code": 1650, "packet_hex": "010d010000215c0313", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [8540]},
+        {"frame": 14, "adc_code": 1650, "packet_hex": "010e0100002286f297", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [8838]},
+        {"frame": 15, "adc_code": 1650, "packet_hex": "010f01000023b6b255", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9142]},
+        {"frame": 16, "adc_code": 1650, "packet_hex": "011002000024d9000025ef0752", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9433,9711]},
+        {"frame": 17, "adc_code": 1650, "packet_hex": "0111010000270fd244", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [9999]},
+        {"frame": 18, "adc_code": 1650, "packet_hex": "0112010000282b687c", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10283]},
+        {"frame": 19, "adc_code": 1650, "packet_hex": "01130100002960e742", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10592]},
+        {"frame": 20, "adc_code": 1650, "packet_hex": "01140100002a8f7691", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [10895]},
+        {"frame": 21, "adc_code": 1650, "packet_hex": "01150200002bb800002cd95fa1", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [11192,11481]},
+        {"frame": 22, "adc_code": 1650, "packet_hex": "01160100002e0631b4", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [11782]},
+        {"frame": 23, "adc_code": 1650, "packet_hex": "01170100002f2333e2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12067]},
+        {"frame": 24, "adc_code": 1650, "packet_hex": "0118010000303f3611", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12351]},
+        {"frame": 25, "adc_code": 1650, "packet_hex": "01190200003166000032964544", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [12646,12950]},
+        {"frame": 26, "adc_code": 1500, "packet_hex": "011a01000033d3d4a0", "faults": ["rail_uncertain"], "state": "alarm", "ack_by": null, "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 27, "adc_code": 1650, "packet_hex": "011b01000034fbadfd", "faults": [], "state": "recovering", "ack_by": "operator", "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 28, "adc_code": 1650, "packet_hex": "011c01000036137ff8", "faults": [], "state": "await_ack", "ack_by": "observer", "ack_accepted": false, "forwarded_samples": []},
+        {"frame": 29, "adc_code": 1650, "packet_hex": "011d01000037345dec", "faults": [], "state": "await_ack", "ack_by": null, "ack_accepted": false, "forwarded_samples": []}
+      ],
+      "assessment": {
+        "event_agreement": "pass",
+        "delivery": "rejected",
+        "recovery": "waiting",
+        "integration": "rejected"
+      }
+    },
+    "basis": "第 26 帧的供电量化区间跨过下界，提前确认和观察员确认都无效，末帧等待操作员。 参考来自 MIT-BIH 100.atr、上游独立 WFDB/SciPy 检测位置和 tests/reference.py 中手定的状态表与逐位 CRC。"
+  },
+  {
+    "id": "terminal-corruption",
+    "request": {
+      "start_sample": 65000,
+      "overrides": [
+        {
+          "frame": 29,
+          "rail_mv": 3601,
+          "link": "bit_flip",
+          "ack": "operator"
+        }
+      ]
+    },
+    "expected": {
+      "software": "ecg-link/1",
+      "measurement": {
+        "record": "100",
+        "lead": "MLII",
+        "sample_rate_hz": 360,
+        "start_sample": 65000,
+        "sample_count": 10800,
+        "warmup_samples": 3600,
+        "high_pass_hz": 0.5,
+        "low_pass_hz": 40,
+        "adc_bits": 16,
+        "adc_range_mv": [
+          -5,
+          5
+        ],
+        "saturation_count": 0,
+        "detection_samples": [
+          65175,
+          65465,
+          65751,
+          66032,
+          66308,
+          66605,
+          66793,
+          67131,
+          67435,
+          67729,
+          68008,
+          68303,
+          68595,
+          68887,
+          69191,
+          69505,
+          69797,
+          70074,
+          70358,
+          70643,
+          70942,
+          71241,
+          71541,
+          71847,
+          72139,
+          72418,
+          72704,
+          72999,
+          73302,
+          73613,
+          73913,
+          74196,
+          74484,
+          74768,
+          74987,
+          75333,
+          75633
+        ],
+        "reference_count": 37,
+        "matched_count": 37,
+        "unmatched_detections": [],
+        "unmatched_references": [],
+        "absolute_error_sum_samples": 40,
+        "max_absolute_error_samples": 2
+      },
+      "frames": [
+        {"frame": 0, "adc_code": 1650, "packet_hex": "0100010000fe97206e", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [65175]},
+        {"frame": 1, "adc_code": 1650, "packet_hex": "0101010000ffb99353", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [65465]},
+        {"frame": 2, "adc_code": 1650, "packet_hex": "010202000100d7000101f017e2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [65751,66032]},
+        {"frame": 3, "adc_code": 1650, "packet_hex": "010301000103040ff9", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [66308]},
+        {"frame": 4, "adc_code": 1650, "packet_hex": "0104020001042d000104e967e9", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [66605,66793]},
+        {"frame": 5, "adc_code": 1650, "packet_hex": "0105010001063bba51", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [67131]},
+        {"frame": 6, "adc_code": 1650, "packet_hex": "0106010001076b1d75", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [67435]},
+        {"frame": 7, "adc_code": 1650, "packet_hex": "0107010001089106be", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [67729]},
+        {"frame": 8, "adc_code": 1650, "packet_hex": "010801000109a857f6", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [68008]},
+        {"frame": 9, "adc_code": 1650, "packet_hex": "01090200010acf00010bf3b3bb", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [68303,68595]},
+        {"frame": 10, "adc_code": 1650, "packet_hex": "010a0100010d174646", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [68887]},
+        {"frame": 11, "adc_code": 1650, "packet_hex": "010b0100010e470c40", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [69191]},
+        {"frame": 12, "adc_code": 1650, "packet_hex": "010c0100010f814eba", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [69505]},
+        {"frame": 13, "adc_code": 1650, "packet_hex": "010d01000110a57cb1", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [69797]},
+        {"frame": 14, "adc_code": 1650, "packet_hex": "010e02000111ba000112d6859a", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [70074,70358]},
+        {"frame": 15, "adc_code": 1650, "packet_hex": "010f01000113f39891", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [70643]},
+        {"frame": 16, "adc_code": 1650, "packet_hex": "0110010001151ec133", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [70942]},
+        {"frame": 17, "adc_code": 1650, "packet_hex": "01110100011649fbd2", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [71241]},
+        {"frame": 18, "adc_code": 1650, "packet_hex": "01120100011775f1dc", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [71541]},
+        {"frame": 19, "adc_code": 1650, "packet_hex": "011302000118a7000119cbeb93", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [71847,72139]},
+        {"frame": 20, "adc_code": 1650, "packet_hex": "01140100011ae2f93f", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [72418]},
+        {"frame": 21, "adc_code": 1650, "packet_hex": "01150100011c00cb55", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [72704]},
+        {"frame": 22, "adc_code": 1650, "packet_hex": "01160100011d276201", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [72999]},
+        {"frame": 23, "adc_code": 1650, "packet_hex": "01170200011e5600011f8ddce4", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [73302,73613]},
+        {"frame": 24, "adc_code": 1650, "packet_hex": "011801000120b9f31c", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [73913]},
+        {"frame": 25, "adc_code": 1650, "packet_hex": "011901000121d43886", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74196]},
+        {"frame": 26, "adc_code": 1650, "packet_hex": "011a01000122f48757", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74484]},
+        {"frame": 27, "adc_code": 1650, "packet_hex": "011b0200012410000124eb9bf6", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [74768,74987]},
+        {"frame": 28, "adc_code": 1650, "packet_hex": "011c01000126457188", "faults": [], "state": "ready", "ack_by": null, "ack_accepted": false, "forwarded_samples": [75333]},
+        {"frame": 29, "adc_code": 1801, "packet_hex": "011d010001277071ce", "faults": ["overvoltage", "crc"], "state": "alarm", "ack_by": "operator", "ack_accepted": false, "forwarded_samples": []}
+      ],
+      "assessment": {
+        "event_agreement": "pass",
+        "delivery": "rejected",
+        "recovery": "rejected",
+        "integration": "rejected"
+      }
+    },
+    "basis": "末帧过压和 CRC 错误并存，操作员确认无效。 参考来自 MIT-BIH 100.atr、上游独立 WFDB/SciPy 检测位置和 tests/reference.py 中手定的状态表与逐位 CRC。"
+  }
+]

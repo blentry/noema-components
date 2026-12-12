@@ -1,0 +1,16 @@
+{
+  "title": "MIT-BIH 心电模拟前端与逐搏检测集成回放",
+  "promise": "接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。",
+  "scope": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。",
+  "verification": "跨组件案例先调用 mit-bih-ecg-playback.run 获取含预热的采样片段，再把上游结果作为 acquired_segment 传入信号链。check.py 从原始 ADC 文件独立解码并核对所传波形，重算前端、量化、检测事件，再用 MIT-BIH 注释执行逐搏一对一对照和误报/漏报统计。",
+  "input_concept": "EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest",
+  "output_concept": "EcgSignalChainBeatEventQualification",
+  "sources": [
+    "https://physionet.org/content/mitdb/1.0.0/",
+    "https://physionet.org/content/mitdb/1.0.0/100.hea",
+    "https://physionet.org/content/mitdb/1.0.0/100.dat",
+    "https://physionet.org/content/mitdb/1.0.0/100.atr",
+    "https://physionet.org/physiotools/wag/annot-5.htm",
+    "https://physionet.org/physiotools/wag/signal-5.htm"
+  ]
+}

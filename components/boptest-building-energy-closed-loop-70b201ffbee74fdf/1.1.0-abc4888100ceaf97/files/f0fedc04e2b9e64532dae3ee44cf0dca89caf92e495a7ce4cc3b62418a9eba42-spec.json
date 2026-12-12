@@ -1,0 +1,18 @@
+{
+  "title": "IFC 面积到 BOPTEST 热泵闭环与时钟故障联合工程",
+  "promise": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。",
+  "scope": "固定 BOPTEST v0.8.0 FMU 和 Brussels 天气序列，步长 900 秒，仿真 86400 秒。占用时段为仿真第 8 至第 18 小时。舒适度为占用时段 20–26 °C 操作温度范围之外的 K·h 积分。时钟故障从指定时刻持续注入传感器时间戳偏差，超过 300 秒的样本被控制器拒收并保持最后有效测量。用电包括热泵压缩机、风机和热水循环泵。",
+  "verification": "checker 独立核对三个情景的相同 86400 秒天气时间轴、逐步能量积分、占用舒适度积分、IFC 192 m²面积归一化结果、实际控制输入和时钟故障样本拒收。oracle 对照固定 FMU、默认控制策略、天气、运行时和每个情景的本机离线参考指标。参考是上游二进制在固定条件下的可复现运行摘要，不是现场校准证据。",
+  "input_concept": "IFCBOPTESTClosedLoopQualificationRequest",
+  "output_concept": "IFCBOPTESTClosedLoopQualificationResult",
+  "sources": [
+    "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump",
+    "https://github.com/ibpsa/project1-boptest/blob/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testing/references/bestest_hydronic_heat_pump/results_initialize_initial.csv",
+    "https://github.com/IfcOpenShell/IfcOpenShell"
+  ],
+  "packages": [
+    {"distribution": "FMPy", "version": "0.3.22"},
+    {"distribution": "numpy", "version": "1.26.4"},
+    {"distribution": "ifcopenshell", "version": "0.8.3.post2"}
+  ]
+}
