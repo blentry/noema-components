@@ -1,0 +1,6 @@
+Local engineering project use only for the Python wrapper. No public
+redistribution license is asserted. For the BOPTEST model see the included
+resources/BOPTEST-LICENSE.md; for the conda-forge Fortran runtime see the
+license metadata and notices inside the original tar.bz2 package. Sources and
+upstream revisions are listed in resources/SOURCES.json. No license is granted
+here for the external Python environment.

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "binary-occupied-and-setback-equality",
+    "request": {"samples": [
+      {"time_s": 0, "predicted_zone_temperature_c": 18.0, "occupied": true},
+      {"time_s": 900, "predicted_zone_temperature_c": 20.0, "occupied": true},
+      {"time_s": 1800, "predicted_zone_temperature_c": 16.9, "occupied": false},
+      {"time_s": 2700, "predicted_zone_temperature_c": 17.1, "occupied": false}
+    ]},
+    "expected": {"switches": [[0, 1, 293.15], [900, 0, 293.15], [1800, 1, 290.15], [2700, 0, 290.15]]},
+    "basis": "Independent on/off table at 20 C occupied and 17 C unoccupied. Strictly below the target enables full power. Equality and above are off. Kelvin offset 273.15."
+  }
+]

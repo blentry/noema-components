@@ -1,6 +1,86 @@
 [
   {
     "id": "m1-duty-cycle",
+    "inputs": {
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
+        },
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
+      },
+      "observations": {
+        "sensor_column": "PM25_M1",
+        "reference_column": "PM25_SEPA",
+        "unit": "µg/m³",
+        "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+        "rows": [
+          {
+            "timestamp": "2025-09-09 18:00:00",
+            "sensor_value": 9.24473214285714,
+            "reference_value": 15.24
+          },
+          {
+            "timestamp": "2025-09-09 19:00:00",
+            "sensor_value": 8.95828125,
+            "reference_value": 16.68
+          },
+          {
+            "timestamp": "2025-09-09 20:00:00",
+            "sensor_value": 25.67296875,
+            "reference_value": 43.45
+          }
+        ]
+      }
+    },
     "request": {
       "series_id": "m1-duty-cycle",
       "sensor_column": "PM25_M1",
@@ -19,29 +99,62 @@
     },
     "expected": {
       "series_id": "m1-duty-cycle",
-      "processing": "paqmon-pump-adc/1",
+      "processing": "paqmon-pump-adc/2",
       "request_sha256": "1ce62b9c0b0bfbb2556b82c25d10474ada4088be11f05580b572bf1ec364ee83",
-      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-      "sensor_column": "PM25_M1",
-      "reference_column": "PM25_SEPA",
-      "unit": "µg/m³",
-      "training": {
-        "start": "2025-08-19 12:00:00",
-        "end": "2025-09-01 08:00:00",
-        "observation_count": 309,
-        "sensor_range": [
-          0.86578125,
-          34.44046875
-        ],
-        "intercept": 4.240016649463711,
-        "slope": 1.2876443998850888,
-        "hac_lag_hours": 24,
-        "hac_coefficient_standard_errors": {
-          "intercept": 0.600828217515991,
-          "slope": 0.1469011642928178
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
         },
-        "residual_standard_deviation": 4.208545524285076,
-        "cov_intercept_slope": -0.061015619836817414
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
       },
       "samples": [
         {
@@ -146,6 +259,86 @@
   },
   {
     "id": "n48-reference-miss",
+    "inputs": {
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 N48 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM10"
+        },
+        "variables": {
+          "sensor": {
+            "column": "PM10_N48",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM10_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 5.909589458971129,
+          "slope": 2.721653841694753
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 8.315334192355518,
+            "intercept_slope": -0.7593609350129628,
+            "slope_slope": 0.1685215624709845
+          },
+          "residual_standard_deviation": 17.309162347437702
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            2.02796875,
+            56.37328125
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
+      },
+      "observations": {
+        "sensor_column": "PM10_N48",
+        "reference_column": "PM10_SEPA",
+        "unit": "µg/m³",
+        "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+        "rows": [
+          {
+            "timestamp": "2025-09-09 18:00:00",
+            "sensor_value": 11.6075426136364,
+            "reference_value": 42.87
+          },
+          {
+            "timestamp": "2025-09-09 19:00:00",
+            "sensor_value": 12.18828125,
+            "reference_value": 65.3
+          },
+          {
+            "timestamp": "2025-09-09 20:00:00",
+            "sensor_value": 34.49296875,
+            "reference_value": 200.59
+          }
+        ]
+      }
+    },
     "request": {
       "series_id": "n48-reference-miss",
       "sensor_column": "PM10_N48",
@@ -164,29 +357,62 @@
     },
     "expected": {
       "series_id": "n48-reference-miss",
-      "processing": "paqmon-pump-adc/1",
+      "processing": "paqmon-pump-adc/2",
       "request_sha256": "c8568eb5316434ed8d8615574c5100afc0447d542dc25ba588c36350f0bb8473",
-      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-      "sensor_column": "PM10_N48",
-      "reference_column": "PM10_SEPA",
-      "unit": "µg/m³",
-      "training": {
-        "start": "2025-08-19 12:00:00",
-        "end": "2025-09-01 08:00:00",
-        "observation_count": 309,
-        "sensor_range": [
-          2.02796875,
-          56.37328125
-        ],
-        "intercept": 5.909589458971129,
-        "slope": 2.721653841694753,
-        "hac_lag_hours": 24,
-        "hac_coefficient_standard_errors": {
-          "intercept": 2.8836321180683777,
-          "slope": 0.4105137786615505
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 N48 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM10"
         },
-        "residual_standard_deviation": 17.309162347437702,
-        "cov_intercept_slope": -0.7593609350129628
+        "variables": {
+          "sensor": {
+            "column": "PM10_N48",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM10_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 5.909589458971129,
+          "slope": 2.721653841694753
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 8.315334192355518,
+            "intercept_slope": -0.7593609350129628,
+            "slope_slope": 0.1685215624709845
+          },
+          "residual_standard_deviation": 17.309162347437702
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            2.02796875,
+            56.37328125
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
       },
       "samples": [
         {
@@ -291,6 +517,86 @@
   },
   {
     "id": "m1-range",
+    "inputs": {
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
+        },
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
+      },
+      "observations": {
+        "sensor_column": "PM25_M1",
+        "reference_column": "PM25_SEPA",
+        "unit": "µg/m³",
+        "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+        "rows": [
+          {
+            "timestamp": "2025-09-11 16:00:00",
+            "sensor_value": 15.37703125,
+            "reference_value": 20.1
+          },
+          {
+            "timestamp": "2025-09-11 17:00:00",
+            "sensor_value": 18.1371875,
+            "reference_value": 20.36
+          },
+          {
+            "timestamp": "2025-09-11 18:00:00",
+            "sensor_value": 51.9275,
+            "reference_value": 27.92
+          }
+        ]
+      }
+    },
     "request": {
       "series_id": "m1-range",
       "sensor_column": "PM25_M1",
@@ -309,29 +615,62 @@
     },
     "expected": {
       "series_id": "m1-range",
-      "processing": "paqmon-pump-adc/1",
+      "processing": "paqmon-pump-adc/2",
       "request_sha256": "4ecb8e015804f6f86e20dbdf8e356a76479bb5032bb7873d5dde61fcb1960237",
-      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-      "sensor_column": "PM25_M1",
-      "reference_column": "PM25_SEPA",
-      "unit": "µg/m³",
-      "training": {
-        "start": "2025-08-19 12:00:00",
-        "end": "2025-09-01 08:00:00",
-        "observation_count": 309,
-        "sensor_range": [
-          0.86578125,
-          34.44046875
-        ],
-        "intercept": 4.240016649463711,
-        "slope": 1.2876443998850888,
-        "hac_lag_hours": 24,
-        "hac_coefficient_standard_errors": {
-          "intercept": 0.600828217515991,
-          "slope": 0.1469011642928178
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
         },
-        "residual_standard_deviation": 4.208545524285076,
-        "cov_intercept_slope": -0.061015619836817414
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
       },
       "samples": [
         {
@@ -421,6 +760,86 @@
   },
   {
     "id": "m1-pump-adc-recovery",
+    "inputs": {
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
+        },
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
+      },
+      "observations": {
+        "sensor_column": "PM25_M1",
+        "reference_column": "PM25_SEPA",
+        "unit": "µg/m³",
+        "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+        "rows": [
+          {
+            "timestamp": "2025-09-09 18:00:00",
+            "sensor_value": 9.24473214285714,
+            "reference_value": 15.24
+          },
+          {
+            "timestamp": "2025-09-09 19:00:00",
+            "sensor_value": 8.95828125,
+            "reference_value": 16.68
+          },
+          {
+            "timestamp": "2025-09-09 20:00:00",
+            "sensor_value": 25.67296875,
+            "reference_value": 43.45
+          }
+        ]
+      }
+    },
     "request": {
       "series_id": "m1-pump-adc-recovery",
       "sensor_column": "PM25_M1",
@@ -439,29 +858,62 @@
     },
     "expected": {
       "series_id": "m1-pump-adc-recovery",
-      "processing": "paqmon-pump-adc/1",
+      "processing": "paqmon-pump-adc/2",
       "request_sha256": "cee6975eeb5ac92b6f6413ed0edafafd248bfd115b5e6d98d8a48ce4747a0fd0",
-      "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-      "sensor_column": "PM25_M1",
-      "reference_column": "PM25_SEPA",
-      "unit": "µg/m³",
-      "training": {
-        "start": "2025-08-19 12:00:00",
-        "end": "2025-09-01 08:00:00",
-        "observation_count": 309,
-        "sensor_range": [
-          0.86578125,
-          34.44046875
-        ],
-        "intercept": 4.240016649463711,
-        "slope": 1.2876443998850888,
-        "hac_lag_hours": 24,
-        "hac_coefficient_standard_errors": {
-          "intercept": 0.600828217515991,
-          "slope": 0.1469011642928178
+      "model": {
+        "object": {
+          "site": "AQMS Bor Institute IRM",
+          "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+          "reference": "GRIMM EDM180",
+          "fraction": "PM2.5"
         },
-        "residual_standard_deviation": 4.208545524285076,
-        "cov_intercept_slope": -0.061015619836817414
+        "variables": {
+          "sensor": {
+            "column": "PM25_M1",
+            "unit": "µg/m³"
+          },
+          "reference": {
+            "column": "PM25_SEPA",
+            "unit": "µg/m³"
+          },
+          "intercept": {
+            "unit": "µg/m³"
+          },
+          "slope": {
+            "unit": "1"
+          }
+        },
+        "relation": "reference = intercept + slope * sensor",
+        "coefficients": {
+          "intercept": 4.240016649463711,
+          "slope": 1.2876443998850888
+        },
+        "uncertainty": {
+          "method": "Newey-West HAC, Bartlett, n/(n-2)",
+          "lag_hours": 24,
+          "coefficient_covariance": {
+            "intercept_intercept": 0.3609945469634431,
+            "intercept_slope": -0.061015619836817414,
+            "slope_slope": 0.021579952070585443
+          },
+          "residual_standard_deviation": 4.208545524285076
+        },
+        "applicability": {
+          "sampling_interval_hours": 1,
+          "sensor_range": [
+            0.86578125,
+            34.44046875
+          ],
+          "use": "offline_temporal_holdout_method_test_only"
+        },
+        "source": {
+          "doi": "10.5281/zenodo.23077840",
+          "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+          "fit": "ordinary_least_squares",
+          "training_start": "2025-08-19 12:00:00",
+          "training_end": "2025-09-01 08:00:00",
+          "observation_count": 309
+        }
       },
       "samples": [
         {

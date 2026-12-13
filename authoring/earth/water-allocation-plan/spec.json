@@ -1,17 +1,64 @@
 {
+  "key": "water-allocation-plan",
+  "component": "urn:noema:component:water-allocation-plan",
+  "version": "3.0.0",
+  "group": "earth",
   "title": "多水源分级优先资源分配",
   "promise": "在多水源、多用户和有限输水通道下，先逐级最大化高优先级用户总供水量，再在所有等级服务量最优的前提下最小化取水与输送成本，输出可执行的水源—用户分配方案。",
   "scope": "确定性单时段线性网络流。资源量单位 m³，成本为输入定义的 currency/m³。优先级数值越小越优先，同级以总供水量最大为目标。以词典序多次优化实现严格级别优先，不使用任意巨大权重。未建模时间动态、损耗、非线性成本、水质混配和用户间公平约束。",
   "verification": "check 独立核对源容量、需水上限、通道容量、逐边流量、总分配量及成本。oracle 对照手工推导的小型网络最优流和优先级结果。",
-  "input_concept": "PrioritizedWaterAllocationRequest",
-  "output_concept": "PrioritizedWaterAllocationPlan",
   "sources": [
     "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
     "https://developers.google.com/optimization/flow/mincostflow"
   ],
-  "packages": [
-    {"distribution": "scipy", "version": "1.18.1"}
-  ],
   "license": "Implementation MIT. Qualification networks are explicitly authored synthetic engineering fixtures and contain no external asset data.",
-  "environment": "Python 3.12; SciPy 1.18.1; sequential HiGHS linear programs implement lexicographic priority, followed by minimum-cost flow."
+  "environment": "Python 3.12; SciPy 1.18.1; sequential HiGHS linear programs implement lexicographic priority, followed by minimum-cost flow.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationPlan"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "profile:grid",
+    "python_version": "3.12.3",
+    "packages": {
+      "scipy": "1.18.1"
+    },
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "axis": "verification",
+    "comparison": "lexicographic water-allocation reference network"
+  },
+  "regression": {
+    "profile": "grid",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:water-allocation-plan",
+      "graph": "urn:noema:component:water-allocation-plan:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。优先级不能用单一成本权重替代；固定顺序优化环境和不可达需求反例。",
+    "boundary": "确定性单时段分级配水",
+    "evidence_limits": "固定网络不验证跨时段调度或公平性。"
+  }
 }

@@ -92,6 +92,21 @@ class CompositionTests(unittest.TestCase):
                     evidence["result"]["status"], parameters["reference"]["status"]
                 )
 
+    def test_meter_follows_delivered_power_and_losses_not_dispatch(self):
+        _, evidence, _ = self.runs["half-hour-delay-capability-energy-guard"]
+        result = evidence["result"]
+        self.assertAlmostEqual(result["dispatch"]["net_cost"], -12.5)
+        trace = result["exchange"]
+        self.assertEqual(trace["clock_s"], [0, 1800, 3600, 5400])
+        self.assertEqual(result["tariff"]["clock_s"], trace["clock_s"])
+        self.assertEqual(result["tariff"]["buy_price_per_kwh"], [1, 100, 20])
+        for actual, reference in zip(
+            trace["grid_p_mw"],
+            [0.001000003438, 0.002500031372, -0.000199995107],
+            strict=True,
+        ):
+            self.assertAlmostEqual(actual, reference, delta=1e-10)
+
     def test_re_solved_ac_sign_reversals_are_rejected(self):
         original, _, parameters = self.runs["two-interval-dispatch-inverter-network"]
         runner, validator = self.upstream[-1]
@@ -128,6 +143,9 @@ class CompositionTests(unittest.TestCase):
                 (("limits", "voltage"), 1),
             ],
             "half-hour-delay-capability-energy-guard": [
+                (("exchange", "grid_p_mw", 1), 0.0025),
+                (("exchange", "mode"), "disabled"),
+                (("tariff", "buy_price_per_kwh", 0), 0),
                 (("controller", 0, "source_step"), 0),
                 (("soc_kwh", 2), 0.8),
                 (("inverter", "battery_q_kvar", 0), 3),

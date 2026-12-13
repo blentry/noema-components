@@ -1,6 +1,10 @@
 [
   {
     "id": "same-day-ifc-baseline-feedback-clock-fault",
+    "inputs": {"policy": {
+      "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
+      "digest": "sha256:7985a5d087e4035c572a8166ffd286b6b36cb434c53da9e1a0b6e9243a4b6386"
+    }},
     "request": {
       "ifc_path": "resources/Two-Zone-IFC4.ifc",
       "duration_s": 86400,
@@ -9,6 +13,8 @@
       "sensor_clock_error_s": -900
     },
     "expected": {
+      "controller": "proportional-zone-temperature",
+      "policy_digest": "sha256:7985a5d087e4035c572a8166ffd286b6b36cb434c53da9e1a0b6e9243a4b6386",
       "model": "BOPTEST bestest_hydronic_heat_pump v0.8.0",
       "weather": "FMU bundled Brussels TMY",
       "ifc_floor_area_m2": 192.0,
@@ -36,5 +42,49 @@
     "atol": 1e-06,
     "rtol": 1e-07,
     "basis": "Locally replayed pinned BOPTEST v0.8.0 bestest_hydronic_heat_pump FMU with the same bundled Brussels weather trajectory in all three independent initial-state runs. Baseline uses the official inactive-override initialization values. Feedback reuses the heat-pump-control-policy proportional strategy. Clock-fault injects a -900 s measurement timestamp offset beginning at 10:00 simulation time; the controller rejects readings older than 300 s and holds the last accepted temperature. Comfort is the trapezoidal integral of occupied operative temperature outside 20 to 26 \u00b0C, in K\u00b7h. Electric energy is the trapezoidal integral of compressor, fan, and emission-pump power. IFC area 192 m2 is the sum of explicit 48 m2 and 144 m2 quantities in the included IFC4 fixture. References are local replay data, not site calibration."
+  },
+  {
+    "id": "same-day-threshold-feedback-clock-fault",
+    "inputs": {"policy": {
+      "implementation": "urn:noema:component:heat-pump-threshold-policy:3.0.0/delivery/policy",
+      "digest": "sha256:ecdfdf84cb29406b5052d61ea20e78ce02e0c51d291ec122ee304b9386cbcd74"
+    }},
+    "request": {
+      "ifc_path": "resources/Two-Zone-IFC4.ifc",
+      "duration_s": 86400,
+      "step_s": 900,
+      "clock_fault_at_s": 36000,
+      "sensor_clock_error_s": -900
+    },
+    "expected": {
+      "controller": "threshold-zone-temperature",
+      "policy_digest": "sha256:ecdfdf84cb29406b5052d61ea20e78ce02e0c51d291ec122ee304b9386cbcd74",
+      "model": "BOPTEST bestest_hydronic_heat_pump v0.8.0",
+      "weather": "FMU bundled Brussels TMY",
+      "ifc_floor_area_m2": 192.0,
+      "scenarios": {
+        "baseline": {
+          "electricity_kwh": 75.51887977158586,
+          "electricity_kwh_per_m2": 0.393327498810343,
+          "occupied_comfort_degree_hours": 0.0,
+          "rejected_sensor_samples": 0
+        },
+        "feedback": {
+          "electricity_kwh": 38.015935107169206,
+          "electricity_kwh_per_m2": 0.1979996620165063,
+          "occupied_comfort_degree_hours": 12.846038254950432,
+          "rejected_sensor_samples": 0
+        },
+        "clock_fault": {
+          "electricity_kwh": 38.92157144346165,
+          "electricity_kwh_per_m2": 0.2027165179346961,
+          "occupied_comfort_degree_hours": 12.845832503775783,
+          "rejected_sensor_samples": 56
+        }
+      }
+    },
+    "atol": 1e-6,
+    "rtol": 1e-7,
+    "basis": "Separate local reference using the original coupling code with the threshold policy loaded in place of the proportional policy. Same pinned BOPTEST v0.8.0 FMU, weather, IFC area, 900 s clock and 10:00 fault. Strict binary switching, no proportional modulation. Tests reproduction only, not field calibration or qualification of another strategy."
   }
 ]

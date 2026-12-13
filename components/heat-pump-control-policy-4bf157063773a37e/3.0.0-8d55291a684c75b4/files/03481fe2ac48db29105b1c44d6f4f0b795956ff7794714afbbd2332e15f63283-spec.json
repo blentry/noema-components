@@ -1,0 +1,86 @@
+{
+  "key": "heat-pump-control-policy",
+  "component": "urn:noema:component:heat-pump-control-policy",
+  "version": "3.0.0",
+  "group": "building",
+  "title": "热泵温度反馈控制策略",
+  "promise": "根据逐时预测室温、占用状态与设定温度生成 BOPTEST 水系统热泵可执行的压缩机、风机、水泵和室温设定值控制序列；另给出可供反馈回路逐次求值的默认策略实现及摘要。",
+  "scope": "确定性比例调制策略。预测室温和占用状态由调用方提供，时间相对仿真起点且从 0 秒开始。策略不估计建筑状态，不优化电价或舒适度，也不声称适用于未经校准的真实建筑。",
+  "verification": "独立 checker 从 request 和参数重算每个时刻的设定值及比例控制量，并检查时序、单位、执行范围和 BOPTEST 输入结构。oracle 将预先推导的样例序列与输出逐项比较。",
+  "sources": [
+    "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:HeatPumpControlRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:HeatPumpControlSchedule"
+    },
+    {
+      "name": "policy", "concept": "urn:noema:concept:HeatPumpFeedbackPolicy",
+      "projectFrom": "report", "pointer": "/value/policy"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "profile:building",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "exports": {
+    "policy": [
+      "run.py"
+    ]
+  },
+  "resources": {
+    "run.py": ["check"],
+    "LICENSE": ["run"],
+    "resources/SHA256SUMS": [
+      "run",
+      "check"
+    ]
+  },
+  "delivery": {
+    "policy": {
+      "entry": "run.py", "function": "run", "license": "LICENSE",
+      "environment": {"python": "3.12.3", "packages": {}},
+      "files": ["run.py", "LICENSE"], "dependencies": {}
+    }
+  },
+  "qualification": {
+    "axis": "verification",
+    "comparison": "proportional heating schedule and BOPTEST command conversion"
+  },
+  "regression": {
+    "profile": "building",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:heat-pump-threshold-policy",
+      "graph": "urn:noema:component:heat-pump-threshold-policy:3.0.0"
+    },
+    {
+      "component": "urn:noema:component:heat-pump-control-policy",
+      "graph": "urn:noema:component:heat-pump-control-policy:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "保留原比例策略的三个固定算例，另以具名输出交付同一实现的精确标识与源码摘要，供反馈回路在比例和阈值两种控制器间选择。",
+    "boundary": "室温反馈到热泵控制命令",
+    "evidence_limits": "调制、饱和和死区案例不证明物理系统性能。"
+  }
+}

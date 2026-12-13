@@ -5,8 +5,10 @@ from __future__ import annotations
 import hashlib
 import math
 from pathlib import Path
+import runpy
 
-GRAVITY_MPS2 = 9.80665
+SHARED = Path(__file__).resolve().parents[1] / "longitudinal-balance/resources/balance.py"
+Balance = runpy.run_path(str(SHARED))["Balance"]
 MPH_TO_MPS = 0.44704
 UDDS_SHA256 = "cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6"
 
@@ -69,16 +71,17 @@ def _validate(request):
 
 
 def run(inputs, parameters):
-    if not isinstance(inputs, dict) or set(inputs) != {"request"}:
-        raise ValueError("inputs must contain exactly one object named request")
+    if not isinstance(inputs, dict) or set(inputs) != {"request", "balance"}:
+        raise ValueError("inputs require request and its longitudinal balance model")
     request = inputs["request"]
     vehicle, grade = _validate(request)
+    balance = Balance(inputs["balance"])
+    balance.require_masses(vehicle["mass_kg"], vehicle["rotating_mass_kg"])
     trace = _read_udds()
 
-    effective_mass = vehicle["mass_kg"] + vehicle["rotating_mass_kg"]
     grade_angle = math.atan(grade)
-    rolling_force = vehicle["mass_kg"] * GRAVITY_MPS2 * vehicle["rolling_resistance_coefficient"] * math.cos(grade_angle)
-    grade_force = vehicle["mass_kg"] * GRAVITY_MPS2 * math.sin(grade_angle)
+    projection = math.sin(grade_angle)
+    rolling_force = balance.weight_N * vehicle["rolling_resistance_coefficient"] * math.cos(grade_angle)
     distance_m = 0.0
     wheel_positive_j = 0.0
     recovered_battery_j = 0.0
@@ -95,8 +98,8 @@ def run(inputs, parameters):
         acceleration = (v1 - v0) / dt
         distance = midpoint_speed * dt
         aero_force = 0.5 * vehicle["air_density_kg_m3"] * vehicle["drag_area_m2"] * midpoint_speed**2
-        wheel_force = effective_mass * acceleration + rolling_force + aero_force + grade_force
-        wheel_work = wheel_force * distance
+        wheel_force = balance.wheel_force(acceleration, rolling_force + aero_force, projection)
+        wheel_work, positive_work = balance.wheel_work(wheel_force, distance)
         peak_drive_force_n = max(peak_drive_force_n, max(0.0, wheel_force))
         drive_power = max(0.0, wheel_force * midpoint_speed)
         peak_drive_power_w = max(peak_drive_power_w, drive_power)
@@ -112,7 +115,7 @@ def run(inputs, parameters):
             feasible = False
             violations.append("maximum braking force exceeded")
 
-        wheel_positive_j += max(0.0, wheel_work)
+        wheel_positive_j += positive_work
         if wheel_work < 0:
             recoverable = min(
                 -wheel_work * vehicle["regenerative_efficiency"],

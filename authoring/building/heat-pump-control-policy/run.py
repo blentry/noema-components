@@ -1,6 +1,8 @@
 """Create a bounded heat-pump control schedule from predicted zone conditions."""
 
+from hashlib import sha256
 import math
+from pathlib import Path
 
 
 DEFAULT_PARAMETERS = {
@@ -84,6 +86,10 @@ def run(inputs, parameters):
     return {
         "result": {
             "controller": "proportional-zone-temperature",
+            "policy": {
+                "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
+                "digest": "sha256:" + sha256(Path(__file__).read_bytes()).hexdigest(),
+            },
             "schedule": schedule,
             "units": {
                 "time_s": "s",

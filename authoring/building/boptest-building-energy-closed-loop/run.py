@@ -2,6 +2,7 @@
 
 import ctypes
 import importlib.util
+import json
 import math
 import tempfile
 import tarfile
@@ -18,7 +19,7 @@ COMPONENT = Path(__file__).resolve().parent
 FMU = COMPONENT.parent / "boptest-heat-pump-simulation" / "resources" / "bestest_hydronic_heat_pump-v0.8.0.fmu"
 LIBGFORTRAN = COMPONENT.parent / "boptest-heat-pump-simulation" / "resources" / "conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2"
 LIBGFORTRAN_SHA256 = "7ba731a80e351a1d24620ab6a28a65ccaa3e70abf900704e2c5008dc44e3a300"
-DEFAULT_POLICY = COMPONENT.parent / "heat-pump-control-policy" / "run.py"
+SOURCES = json.loads((COMPONENT / "resources/SOURCES.json").read_bytes())
 STEP_S = 900
 DURATION_S = 86400
 MAX_SENSOR_AGE_S = 300
@@ -61,13 +62,21 @@ def _runtime(runtime_archive):
     return handle, temporary
 
 
-def _policy_function(path):
+def _policy_function(selection):
+    if not isinstance(selection, dict) or set(selection) != {"implementation", "digest"}:
+        raise ValueError("An explicit policy implementation and digest are required")
+    binding = SOURCES["controllers"].get(selection["implementation"])
+    if binding is None or binding["digest"] != selection["digest"]:
+        raise ValueError("Policy is outside the pinned feedback interface")
+    path = COMPONENT.parent / binding["entry"]
+    if "sha256:" + _sha256(path) != selection["digest"]:
+        raise ValueError("Policy source digest mismatch")
     spec = importlib.util.spec_from_file_location("building_heat_pump_policy", path)
     if spec is None or spec.loader is None:
-        raise ValueError("policy_run_py must name the reusable heat-pump policy run.py")
+        raise ValueError("Missing heat-pump policy entry")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.run
+    return module.run, binding["controller"]
 
 
 def _ifc_floor_area(path):
@@ -159,18 +168,16 @@ def _comfort_deviation(temperature_k, occupied):
     return max(0.0, COMFORT_LOW_C - temperature_c, temperature_c - COMFORT_HIGH_C)
 
 
-def _run_scenario(unzip_directory, description, scenario, request, policy, policy_parameters):
+def _run_scenario(unzip_directory, description, scenario, request, policy, selection):
     fmu, variables = _instantiate(unzip_directory, description, scenario, DURATION_S)
     readings = []
     controls_trace = []
+    policy_calls = 0
     accepted_measurement = None
     electric_energy_ws = 0.0
     comfort_degree_seconds = 0.0
     try:
         initial_temperature = _read(fmu, variables, "reaTZon_y")
-        initial_power = sum(_read(fmu, variables, name) for name in (
-            "reaPHeaPum_y", "reaPFan_y", "reaPPumEmi_y",
-        ))
         initial = {
             "time_s": 0,
             "zone_temperature_k": initial_temperature,
@@ -213,8 +220,11 @@ def _run_scenario(unzip_directory, description, scenario, request, policy, polic
                         "predicted_zone_temperature_c": accepted_measurement,
                         "occupied": occupied,
                     }]}},
-                    policy_parameters,
+                    {},
                 )["result"]
+                if policy_result["policy"] != selection:
+                    raise ValueError("Controller returned a different implementation")
+                policy_calls += 1
                 controls = policy_result["schedule"][0]["controls"]
             _write_controls(fmu, variables, controls, scenario != "baseline")
             controls_trace.append({
@@ -262,6 +272,7 @@ def _run_scenario(unzip_directory, description, scenario, request, policy, polic
 
         return {
             "scenario": scenario,
+            "policy_calls": policy_calls,
             "series": readings,
             "control_trace": controls_trace,
             "metrics": {
@@ -283,6 +294,10 @@ def _run_scenario(unzip_directory, description, scenario, request, policy, polic
 
 def run(inputs, parameters):
     request = inputs["request"]
+    if parameters:
+        raise ValueError("Policy and plant overrides are not part of the qualified protocol")
+    selection = inputs.get("policy")
+    policy, controller = _policy_function(selection)
     if "inventory" in inputs:
         inventory = inputs["inventory"]
         if inventory["schema"] != "IFC4" or inventory["area_unit"] != "m2":
@@ -298,15 +313,13 @@ def run(inputs, parameters):
         raise ValueError("the pinned qualification requires a 900 s step and 86400 s duration")
     if fault_at % STEP_S or not 0 < fault_at < duration_s or not clock_error:
         raise ValueError("clock fault must have a non-zero offset at an interior 900 s boundary")
-    policy_path = Path(parameters.get("policy_run_py", DEFAULT_POLICY)).expanduser().resolve()
-    policy = _policy_function(policy_path)
-    policy_parameters = parameters.get("policy_parameters", {})
-    fmu_path = Path(parameters.get("boptest_fmu", FMU)).expanduser().resolve()
-    runtime_archive = Path(parameters.get("libgfortran_archive", LIBGFORTRAN)).expanduser().resolve()
-    runtime_library, temporary_runtime = _runtime(runtime_archive)
+    fmu_digest = _sha256(FMU)
+    if fmu_digest != SOURCES["building_simulator"]["model_sha256"]:
+        raise ValueError("FMU source digest mismatch")
+    runtime_library, temporary_runtime = _runtime(LIBGFORTRAN)
     try:
         with tempfile.TemporaryDirectory(prefix="boptest-joint-fmu-") as directory:
-            extracted = extract(str(fmu_path), unzipdir=directory)
+            extracted = extract(str(FMU), unzipdir=directory)
             description = read_model_description(extracted, validate=False)
             if description.fmiVersion != "2.0":
                 raise RuntimeError("the pinned BOPTEST FMU must use FMI 2.0")
@@ -318,9 +331,8 @@ def run(inputs, parameters):
                 "sensor_clock_error_s": clock_error,
             }
             scenarios = [
-                _run_scenario(extracted, description, "baseline", full_request, policy, policy_parameters),
-                _run_scenario(extracted, description, "feedback", full_request, policy, policy_parameters),
-                _run_scenario(extracted, description, "clock_fault", full_request, policy, policy_parameters),
+                _run_scenario(extracted, description, name, full_request, policy, selection)
+                for name in ("baseline", "feedback", "clock_fault")
             ]
     finally:
         del runtime_library
@@ -332,7 +344,9 @@ def run(inputs, parameters):
             "weather": "FMU bundled Brussels TMY",
             "duration_s": duration_s,
             "step_s": step_s,
-            "policy_sha256": _sha256(policy_path),
+            "used_policy": selection,
+            "controller": controller,
+            "fmu_digest": "sha256:" + fmu_digest,
             "occupied_hours": "08:00-18:00 relative to FMU simulation day",
             "comfort_band_c": [COMFORT_LOW_C, COMFORT_HIGH_C],
             "maximum_sensor_age_s": MAX_SENSOR_AGE_S,

@@ -6,8 +6,8 @@ import csv
 import hashlib
 import math
 from datetime import datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
-
 
 _CSV = Path(__file__).resolve().parent / "resources" / "PAQMON_Bor_calibration_dataset_2025.csv"
 _CSV_SHA256 = "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7"
@@ -32,7 +32,7 @@ def _window(rows: list[dict], start: str, end: str, sensor_column: str, referenc
     selected = [row for row in rows if left <= _time(row["Date"]) <= right]
     if len(selected) < 3 or any(
         _time(after["Date"]) - _time(before["Date"]) != timedelta(hours=1)
-        for before, after in zip(selected, selected[1:])
+        for before, after in pairwise(selected)
     ):
         raise ValueError("Calibration windows must be uninterrupted hourly sequences")
     for row in selected:
@@ -101,69 +101,97 @@ def _audit_training(x: list[float], y: list[float]) -> dict:
     return {
         "intercept": b0,
         "slope": b1,
-        "xbar": xbar,
-        "sxx": sxx,
         "residual_sd": residual_sd,
         "covariance": covariance,
     }
+
+
+def _matches(value, expected):
+    if isinstance(expected, dict):
+        return (
+            isinstance(value, dict)
+            and value.keys() == expected.keys()
+            and all(_matches(value[key], item) for key, item in expected.items())
+        )
+    if isinstance(expected, list):
+        return (
+            isinstance(value, list)
+            and len(value) == len(expected)
+            and all(_matches(a, b) for a, b in zip(value, expected))
+        )
+    if type(expected) is float:
+        return type(value) in (int, float) and math.isclose(value, expected, rel_tol=2e-10, abs_tol=2e-10)
+    return type(value) is type(expected) and value == expected
 
 
 def check(outputs: dict, parameters: dict) -> bool:
     del parameters
     try:
         request = outputs["request"]
-        result = outputs["result"]
-        if not request["training_end"] < request["holdout_start"]:
+        if _time(request["training_end"]) >= _time(request["holdout_start"]):
             return False
         if request["sensor_unit"] != "µg/m³" or request["reference_unit"] != "µg/m³":
             return False
+        sensor, reference = request["sensor_column"], request["reference_column"]
+        fraction, device = sensor.split("_")
+        if device not in ("M1", "M3", "N48") or reference != fraction + "_SEPA":
+            return False
+        pollutant = {"PM10": "PM10", "PM25": "PM2.5"}[fraction]
         rows = _dataset_rows()
-        training = _window(rows, request["training_start"], request["training_end"], request["sensor_column"], request["reference_column"])
-        holdout = _window(rows, request["holdout_start"], request["holdout_end"], request["sensor_column"], request["reference_column"])
+        training = _window(rows, request["training_start"], request["training_end"], sensor, reference)
+        holdout = _window(rows, request["holdout_start"], request["holdout_end"], sensor, reference)
         if _time(training[-1]["Date"]) >= _time(holdout[0]["Date"]):
             return False
 
-        xs = [float(row[request["sensor_column"]]) for row in training]
-        ys = [float(row[request["reference_column"]]) for row in training]
+        xs = [float(row[sensor]) for row in training]
+        ys = [float(row[reference]) for row in training]
         calibration = _audit_training(xs, ys)
-        train_result = result["training"]
-        holdout_result = result["holdout"]
-        if result["model"] != "reference = intercept + slope * sensor":
-            return False
-        if result["source"] != "Zenodo 10.5281/zenodo.23077840, PAQMON Bor 2025 hourly collocation measurements":
-            return False
-        if result["sensor_column"] != request["sensor_column"] or result["reference_column"] != request["reference_column"]:
-            return False
-        if train_result["start"] != training[0]["Date"] or train_result["end"] != training[-1]["Date"]:
-            return False
-        if train_result["observation_count"] != len(training) or train_result["sensor_range"] != [min(xs), max(xs)]:
-            return False
-
-        def close(actual, expected):
-            return isinstance(actual, (int, float)) and not isinstance(actual, bool) and math.isfinite(actual) and math.isclose(actual, expected, rel_tol=2e-10, abs_tol=2e-10)
-
-        covariance = calibration["covariance"]
-        if not close(train_result["intercept"], calibration["intercept"]):
-            return False
-        if not close(train_result["slope"], calibration["slope"]):
-            return False
-        if train_result["hac_lag_hours"] != 24:
-            return False
-        if not close(train_result["hac_coefficient_standard_errors"]["intercept"], math.sqrt(covariance[0])):
-            return False
-        if not close(train_result["hac_coefficient_standard_errors"]["slope"], math.sqrt(covariance[2])):
-            return False
-        if not close(train_result["residual_standard_deviation"], calibration["residual_sd"]):
-            return False
+        v0, v01, v1 = calibration["covariance"]
+        model = {
+            "object": {
+                "site": "AQMS Bor Institute IRM",
+                "sensor": f"PAQMON 1.0 {device} (NOVA SDS011)",
+                "reference": "GRIMM EDM180",
+                "fraction": pollutant,
+            },
+            "variables": {
+                "sensor": {"column": sensor, "unit": "µg/m³"},
+                "reference": {"column": reference, "unit": "µg/m³"},
+                "intercept": {"unit": "µg/m³"},
+                "slope": {"unit": "1"},
+            },
+            "relation": "reference = intercept + slope * sensor",
+            "coefficients": {"intercept": calibration["intercept"], "slope": calibration["slope"]},
+            "uncertainty": {
+                "method": "Newey-West HAC, Bartlett, n/(n-2)",
+                "lag_hours": 24,
+                "coefficient_covariance": {
+                    "intercept_intercept": v0, "intercept_slope": v01, "slope_slope": v1,
+                },
+                "residual_standard_deviation": calibration["residual_sd"],
+            },
+            "applicability": {
+                "sampling_interval_hours": 1,
+                "sensor_range": [min(xs), max(xs)],
+                "use": "offline_temporal_holdout_method_test_only",
+            },
+            "source": {
+                "doi": "10.5281/zenodo.23077840",
+                "csv_sha256": _CSV_SHA256,
+                "fit": "ordinary_least_squares",
+                "training_start": training[0]["Date"],
+                "training_end": training[-1]["Date"],
+                "observation_count": len(training),
+            },
+        }
 
         errors = []
         covered = 0
         expected_predictions = []
         for row in holdout:
-            sensor_value = float(row[request["sensor_column"]])
-            reference_value = float(row[request["reference_column"]])
+            sensor_value = float(row[sensor])
+            reference_value = float(row[reference])
             estimate = calibration["intercept"] + calibration["slope"] * sensor_value
-            v0, v01, v1 = covariance
             mean_variance = v0 + 2 * sensor_value * v01 + sensor_value * sensor_value * v1
             predictive_sd = math.sqrt(mean_variance + calibration["residual_sd"] ** 2)
             error = estimate - reference_value
@@ -189,40 +217,37 @@ def check(outputs: dict, parameters: dict) -> bool:
         mae = sum(abs(value) for value in errors) / n_holdout
         rmse = math.sqrt(sum(value * value for value in errors) / n_holdout)
         max_error = max(abs(value) for value in errors)
-        if holdout_result["start"] != holdout[0]["Date"] or holdout_result["end"] != holdout[-1]["Date"]:
-            return False
-        if holdout_result["observation_count"] != n_holdout:
-            return False
-        actual_predictions = result["holdout_predictions"]
-        if len(actual_predictions) != len(expected_predictions):
-            return False
-        for actual, expected in zip(actual_predictions, expected_predictions, strict=True):
-            if actual["timestamp"] != expected["timestamp"]:
-                return False
-            for field in (
-                "sensor_value", "reference_value", "prediction",
-                "prediction_standard_error", "prediction_interval_lower", "prediction_interval_upper",
-            ):
-                if not close(actual[field], expected[field]):
-                    return False
-            if actual["covered"] != expected["covered"]:
-                return False
-        for name, expected in (
-            ("bias_prediction_minus_reference", bias),
-            ("mae", mae),
-            ("rmse", rmse),
-            ("maximum_absolute_error", max_error),
-        ):
-            if not close(holdout_result[name], expected):
-                return False
-        interval = holdout_result["prediction_interval"]
-        return (
-            interval["method"] == "HAC coefficient covariance plus training residual variance; normal 1.96 multiplier"
-            and interval["nominal_coverage"] == 0.95
-            and interval["covered_observations"] == covered
-            and interval["coverage_denominator"] == n_holdout
-            and close(interval["empirical_coverage"], covered / n_holdout)
-            and result["interpretation"] == "offline_temporal_holdout_method_test_only"
-        )
-    except (KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError):
+        return _matches(outputs["result"], {
+            "model": model,
+            "observations": {
+                "sensor_column": sensor,
+                "reference_column": reference,
+                "unit": "µg/m³",
+                "csv_sha256": _CSV_SHA256,
+                "rows": [
+                    {"timestamp": row["Date"], "sensor_value": float(row[sensor]),
+                     "reference_value": float(row[reference])}
+                    for row in holdout
+                ],
+            },
+            "hac_coefficient_standard_errors": {"intercept": math.sqrt(v0), "slope": math.sqrt(v1)},
+            "holdout": {
+                "start": holdout[0]["Date"],
+                "end": holdout[-1]["Date"],
+                "observation_count": n_holdout,
+                "bias_prediction_minus_reference": bias,
+                "mae": mae,
+                "rmse": rmse,
+                "maximum_absolute_error": max_error,
+                "prediction_interval": {
+                    "method": "HAC coefficient covariance plus training residual variance; normal 1.96 multiplier",
+                    "nominal_coverage": 0.95,
+                    "covered_observations": covered,
+                    "coverage_denominator": n_holdout,
+                    "empirical_coverage": covered / n_holdout,
+                },
+            },
+            "holdout_predictions": expected_predictions,
+        })
+    except (AttributeError, KeyError, TypeError, ValueError, ZeroDivisionError, OverflowError):
         return False

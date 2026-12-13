@@ -14,6 +14,10 @@ def check(outputs, parameters):
         if outputs["request"]["sensor_clock_error_s"] != inputs["request"]["sensor_clock_error_s"]:
             return False
         result = outputs["result"]
+        if (result["used_policy"] != inputs["policy"] or outputs["policy"] != inputs["policy"]
+                or result["used_policy"]["digest"] != reference["policy_digest"]
+                or result["controller"] != reference["controller"]):
+            return False
         if result["model"] != reference["model"] or result["weather"] != reference["weather"]:
             return False
         if result["ifc_floor_area_m2"] != reference["ifc_floor_area_m2"]:

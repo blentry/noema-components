@@ -33,6 +33,23 @@ def check(outputs, parameters):
     try:
         request = parameters["inputs"]["request"]
         reference = parameters["reference"]
+        schedule = request["battery_request"]
+        reference = dict(
+            reference,
+            exchange={
+                "mode": "controlled",
+                "status": reference["status"],
+                "storage_bus": request["storage_bus"],
+                "network": request["network"],
+                "clock_s": reference["clock_s"],
+                "grid_p_mw": [row["grid_p_mw"] for row in reference["network"]["snapshots"]],
+            },
+            tariff={
+                "clock_s": reference["clock_s"],
+                "buy_price_per_kwh": schedule["buy_price_per_kwh"],
+                "sell_price_per_kwh": schedule["sell_price_per_kwh"],
+            },
+        )
         atol = parameters.get("atol", 1e-8)
         rtol = parameters.get("rtol", 5e-6)
         return (

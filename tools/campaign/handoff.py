@@ -1,4 +1,4 @@
-"""Exercise the engineering-study clarification across two real MCP sessions."""
+"""Exercise a declared clarification fixture across two real MCP sessions."""
 
 import argparse
 import asyncio
@@ -6,13 +6,14 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from catalog import STUDY, digest, load
-from declaration import NAMESPACE, objective
-from qualify import connect, require, write
+from catalog import digest, load, write
+from declaration import objective
+from noema.rdf import NOEMA as NAMESPACE
+from qualify import connect, require
 
 
 def fixture(study):
-    case = next(c for c in study.cases if c["id"] == "dominance")
+    case = next(c for c in study.cases if c["id"] == study.spec["clarification"]["case"])
     frozen = json.loads((study.directory / "handoff.json").read_bytes())
     require(case["expected"]["frontier"] == [frozen["expected"]], frozen)
     return case, frozen["request"], frozen["answer"]
@@ -30,8 +31,9 @@ async def refused(call, job, answer, expected):
 async def main(root, library):
     root.mkdir(parents=True, exist_ok=True)
     store = root / ".noema/store"
-    catalog = load([STUDY])
-    study = catalog[STUDY]
+    (study,) = (s for s in load().values() if "clarification" in s.spec)
+    config = study.spec["clarification"]
+    catalog = load([study.key])
     case, request, reply = fixture(study)
     scope = sorted(s.graph for s in catalog.values())
     async with connect(root, library, store) as call:
@@ -41,7 +43,7 @@ async def main(root, library):
         (Path(project["tasks_dir"]) / "handoff.md").write_text(
             "# 恒温箱方案比较\n\n补充功耗上限后恢复执行。固定答复、来源和选型见 handoff.json。\n"
         )
-        base = project["project_id"] + "/handoff/" + STUDY
+        base = project["project_id"] + "/handoff/" + study.key + "/" + study.version
         goal = base + "/goal"
         await call("publish", kind="goal", document=objective(study, goal))
         options = {"goal": goal, "knowledge_graphs": scope, "max_calls": 1}
@@ -60,29 +62,40 @@ async def main(root, library):
         (handoff,) = waiting["handoffs"]
         require(
             handoff["request"] == waiting["request"]
-            and handoff["key"] == "answer"
-            and handoff["question"] != handoff["key"],
+            and handoff["key"] == config["answer"]["name"]
+            and handoff["question"] == config["question"]
+            and handoff["context"] == {study.inp: request}
+            and handoff["concept"] == config["answer"]["concept"]
+            and handoff["acceptance_basis"] == config["acceptanceBasis"]
+            and handoff["respondent_roles"] == [config["respondentRole"]]
+            and handoff["on_unable"] == config["onUnable"],
             handoff,
         )
+        answer = {
+            "request": waiting["request"],
+            "respondent": study.decision["author"],
+            "role": config["respondentRole"],
+            "basis": reply["P"]["basis"],
+            "conditions": [],
+            "value": reply,
+        }
         wrong = await refused(
             call,
             job,
-            {"request": base + "/wrong", "value": reply},
-            "Answer does not identify an outstanding request",
+            dict(answer, request=base + "/wrong"),
+            "Answer does not identify a request in this execution",
         )
         require(await call("resume", **job) == waiting, "Wrong request changed wait")
 
     async with connect(root, library, store) as call:
         require(await call("resume", **job) == waiting, "Wait changed on restart")
-        answer = {"request": waiting["request"], "value": reply}
         done = await call("resume", **job, answer=answer)
         require(done["status"] == "completed" and done["accepted"] is True, done)
         report = done["data"][study.output]
         require(report["request"] == dict(study.request(case), decision=reply), report)
         result = report["value"]
         require(
-            result["frontier"] == ["A"]
-            and result["status"] == "eligible"
+            result["status"] == "eligible"
             and all(result[k] == v for k, v in case["expected"].items()),
             result,
         )
@@ -112,10 +125,13 @@ async def main(root, library):
             for graph in journal
             if graph["@id"] == job["execution"]
             for node in graph["@graph"]
-            if node["@id"] == answer["request"]
-            for value in node[NAMESPACE + "answerValue"]
+            if {"@id": NAMESPACE + "ActionReceipt"}
+            in node.get("http://www.w3.org/1999/02/22-rdf-syntax-ns#type", [])
+            and {"@id": answer["request"]} in node.get("http://www.w3.org/ns/prov#used", [])
+            and node.get(NAMESPACE + "respondent") == [{"@id": answer["respondent"]}]
+            for value in node[NAMESPACE + "value"]
         ]
-        require(receipts == [reply], "Exported answer differs from fixed reply")
+        require(receipts == [answer], "Exported answer differs from fixed reply")
         write(root / "export.json", exported)
         write(
             root / "handoff.json",
@@ -136,7 +152,9 @@ async def main(root, library):
                 "export": exported,
             },
         )
-        print(f"OK {STUDY} chosen A, {done['steps']} steps, {exported['graphs']} graphs")
+        print(
+            f"OK {study.key} chosen {result['frontier']}, {done['steps']} steps, {exported['graphs']} graphs"
+        )
 
 
 if __name__ == "__main__":

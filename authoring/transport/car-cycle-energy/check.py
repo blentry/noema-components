@@ -51,6 +51,7 @@ def check(outputs, parameters):
         peak_drive_force = 0.0
         peak_drive_power = 0.0
         peak_braking_force = 0.0
+        positive_j = recovered_j = 0.0
         violations = set()
         for (t0, v0), (t1, v1) in zip(zip(time_values, speeds), zip(time_values[1:], speeds[1:])):
             duration = t1 - t0
@@ -61,6 +62,10 @@ def check(outputs, parameters):
             drive_force = max(0.0, required_force)
             drive_power = drive_force * speed
             braking_force = max(0.0, -required_force)
+            positive_j += drive_power * duration
+            recovered_j += duration * min(
+                braking_force * speed * vehicle["regenerative_efficiency"], vehicle["max_regen_power_W"]
+            )
             peak_drive_force = max(peak_drive_force, drive_force)
             peak_drive_power = max(peak_drive_power, drive_power)
             peak_braking_force = max(peak_braking_force, braking_force)
@@ -80,19 +85,16 @@ def check(outputs, parameters):
             return False
         if result["feasibility_violations"] != sorted(violations):
             return False
-        for name in (
-            "wheel_positive_traction_energy_Wh",
-            "battery_traction_energy_Wh",
-            "battery_regeneration_energy_Wh",
-            "auxiliary_energy_Wh",
-            "net_battery_energy_Wh",
-            "net_energy_kWh_per_100km",
-        ):
-            if not math.isfinite(result[name]):
+        energies_j = {
+            "wheel_positive_traction_energy_Wh": positive_j,
+            "battery_traction_energy_Wh": positive_j / vehicle["drive_efficiency"],
+            "battery_regeneration_energy_Wh": recovered_j,
+            "auxiliary_energy_Wh": vehicle.get("auxiliary_power_W", 0.0) * time_values[-1],
+        }
+        for name, value in energies_j.items():
+            if not math.isclose(result[name], value / 3600, rel_tol=1e-10, abs_tol=1e-8):
                 return False
-        if result["wheel_positive_traction_energy_Wh"] < 0 or result["battery_traction_energy_Wh"] < 0:
-            return False
-        if result["battery_regeneration_energy_Wh"] < 0 or result["auxiliary_energy_Wh"] < 0:
+        if not all(math.isfinite(result[k]) and result[k] >= 0 for k in energies_j):
             return False
         battery_balance = (
             result["battery_traction_energy_Wh"]
@@ -113,5 +115,5 @@ def check(outputs, parameters):
             if result["peak_braking_force_N"] > vehicle["max_brake_force_N"] + 1e-7:
                 return False
         return True
-    except (KeyError, TypeError, ValueError, IndexError, OverflowError, OSError):
+    except (KeyError, TypeError, ValueError, IndexError, OverflowError, ZeroDivisionError, OSError):
         return False

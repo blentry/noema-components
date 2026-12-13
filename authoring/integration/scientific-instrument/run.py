@@ -56,67 +56,75 @@ def _validate(request):
             raise ValueError(f"{field} must be a relative standard uncertainty in [0, 1)")
 
 
-def _calibration(request, upstream):
-    training = upstream["training"]
-    holdout = upstream["holdout"]
-    rows = upstream["holdout_predictions"]
-    start = datetime.fromisoformat(request["holdout_start"])
-    times = [str(start + timedelta(hours=i)) for i in range(3)]
+def _validate_model(model, sensor):
+    fraction, device = sensor.split("_")
+    coefficients = model["coefficients"]
+    uncertainty = model["uncertainty"]
+    covariance = uncertainty["coefficient_covariance"]
+    limits = model["applicability"]
     if (
-        upstream["source"]
-        != "Zenodo 10.5281/zenodo.23077840, PAQMON Bor 2025 hourly collocation measurements"
-        or upstream["model"] != "reference = intercept + slope * sensor"
-        or upstream["sensor_column"] != request["sensor_column"]
-        or upstream["reference_column"] != request["sensor_column"].split("_")[0] + "_SEPA"
-        or upstream["sensor_unit"] != "µg/m³"
-        or upstream["reference_unit"] != "µg/m³"
-        or training["start"] != "2025-08-19 12:00:00"
-        or training["end"] != "2025-09-01 08:00:00"
-        or training["observation_count"] != 309
-        or training["hac_lag_hours"] != 24
-        or holdout["start"] != times[0]
-        or holdout["end"] != times[-1]
-        or holdout["observation_count"] != 3
-        or [r["timestamp"] for r in rows] != times
+        model["object"] != {
+            "site": "AQMS Bor Institute IRM",
+            "sensor": f"PAQMON 1.0 {device} (NOVA SDS011)",
+            "reference": "GRIMM EDM180",
+            "fraction": {"PM25": "PM2.5", "PM10": "PM10"}[fraction],
+        }
+        or model["variables"] != {
+            "sensor": {"column": sensor, "unit": "µg/m³"},
+            "reference": {"column": fraction + "_SEPA", "unit": "µg/m³"},
+            "intercept": {"unit": "µg/m³"},
+            "slope": {"unit": "1"},
+        }
+        or model["relation"] != "reference = intercept + slope * sensor"
+        or model["source"] != {
+            "doi": "10.5281/zenodo.23077840",
+            "csv_sha256": CSV_SHA256,
+            "fit": "ordinary_least_squares",
+            "training_start": "2025-08-19 12:00:00",
+            "training_end": "2025-09-01 08:00:00",
+            "observation_count": 309,
+        }
+        or type(limits["sampling_interval_hours"]) is not int
+        or limits["sampling_interval_hours"] != 1
+        or limits["use"] != "offline_temporal_holdout_method_test_only"
+        or uncertainty["method"] != "Newey-West HAC, Bartlett, n/(n-2)"
+        or uncertainty["lag_hours"] != 24
     ):
-        raise ValueError("Mismatched PAQMON calibration, units or observation times")
+        raise ValueError("PAQMON model does not describe the requested Bor calibration")
 
-    # The port gives both diagonal standard errors and pointwise prediction SEs.
-    # Recover the missing cross term at the largest x to limit cancellation.
-    se = training["hac_coefficient_standard_errors"]
-    residual = training["residual_standard_deviation"]
-    low, high = training["sensor_range"]
-    if not all(
-        _number(v)
-        for v in (
-            low,
-            high,
-            training["intercept"],
-            training["slope"],
-            se["intercept"],
-            se["slope"],
-            residual,
-        )
-    ) or not (0 < low < high and min(se["intercept"], se["slope"], residual) > 0):
-        raise ValueError("Invalid calibration range or uncertainty")
-    for row in rows:
-        if not all(
-            _number(row[k]) and row[k] > 0
-            for k in ("sensor_value", "reference_value", "prediction_standard_error")
+    low, high = limits["sensor_range"]
+    residual = uncertainty["residual_standard_deviation"]
+    var_a = covariance["intercept_intercept"]
+    var_b = covariance["slope_slope"]
+    cross = covariance["intercept_slope"]
+    values = (low, high, coefficients["intercept"], coefficients["slope"], residual, var_a, var_b, cross)
+    if not all(map(_number, values)) or not (0 < low < high and min(residual, var_a, var_b) > 0):
+        raise ValueError("Invalid PAQMON coefficients, range or uncertainty")
+    if abs(cross) > math.sqrt(var_a) * math.sqrt(var_b):
+        raise ValueError("Invalid HAC coefficient covariance")
+
+
+def _observations(observations, request):
+    sensor = request["sensor_column"]
+    if (
+        observations["sensor_column"] != sensor
+        or observations["reference_column"] != sensor.split("_")[0] + "_SEPA"
+        or observations["unit"] != "µg/m³"
+        or observations["csv_sha256"] != CSV_SHA256
+    ):
+        raise ValueError("Observations do not describe the requested Bor channel")
+    rows = observations["rows"]
+    first = datetime.fromisoformat(request["holdout_start"])
+    if not isinstance(rows, list) or len(rows) != 3:
+        raise ValueError("Three PAQMON observations are required")
+    for hour, row in enumerate(rows):
+        if set(row) != {"timestamp", "sensor_value", "reference_value"}:
+            raise ValueError("Supply raw observations, not fitted predictions")
+        if row["timestamp"] != str(first + timedelta(hours=hour)) or not all(
+            _number(row[k]) and row[k] > 0 for k in ("sensor_value", "reference_value")
         ):
-            raise ValueError("Invalid holdout observation")
-    a, b = se["intercept"], se["slope"]
-    anchor = max(rows, key=lambda r: r["sensor_value"])
-    x = anchor["sensor_value"]
-    cross = (anchor["prediction_standard_error"] ** 2 - residual**2 - a**2 - (b * x) ** 2) / (2 * x)
-    if abs(cross) > a * b:
-        raise ValueError("Invalid HAC covariance")
-    for row in rows:
-        x = row["sensor_value"]
-        variance = residual**2 + a**2 + 2 * x * cross + (b * x) ** 2
-        if not math.isclose(row["prediction_standard_error"] ** 2, variance, rel_tol=1e-10):
-            raise ValueError("Inconsistent PAQMON prediction uncertainty")
-    return {**training, "cov_intercept_slope": cross}
+            raise ValueError("Mismatched or invalid PAQMON observation")
+    return rows
 
 
 def _pump_hour(speed, drive, on):
@@ -131,17 +139,19 @@ def _pump_hour(speed, drive, on):
     return speed, math.fsum(angles) * DISPLACEMENT_M3_RAD
 
 
-def _measurement(request, fit, decoded, volume, lsb, reference):
-    se = fit["hac_coefficient_standard_errors"]
-    slope = fit["slope"]
-    value = fit["intercept"] + slope * decoded
+def _measurement(request, model, decoded, volume, lsb, reference):
+    coefficients = model["coefficients"]
+    uncertainty = model["uncertainty"]
+    covariance = uncertainty["coefficient_covariance"]
+    slope = coefficients["slope"]
+    value = coefficients["intercept"] + slope * decoded
     parts = {
         "fit": math.sqrt(
-            se["intercept"] ** 2
-            + 2 * decoded * fit["cov_intercept_slope"]
-            + (se["slope"] * decoded) ** 2
+            covariance["intercept_intercept"]
+            + 2 * decoded * covariance["intercept_slope"]
+            + decoded**2 * covariance["slope_slope"]
         ),
-        "residual": fit["residual_standard_deviation"],
+        "residual": uncertainty["residual_standard_deviation"],
         "volume": abs(slope * decoded) * request["u_volume_rel"],
         "gain": abs(slope * decoded) * request["u_gain_rel"],
         "adc": abs(slope) * lsb / (math.sqrt(12) * request["gain_v_per_ug"] * volume),
@@ -159,7 +169,7 @@ def _measurement(request, fit, decoded, volume, lsb, reference):
     }
 
 
-def _sample(request, fit, row, speed, drive):
+def _sample(request, model, row, speed, drive):
     end_speed, volume = _pump_hour(speed, drive, request["on_s_per_min"])
     flow = volume * 1000 / 60
     sensor = row["sensor_value"]
@@ -182,9 +192,9 @@ def _sample(request, fit, row, speed, drive):
     measurement = None
     if not faults:
         decoded = (code + 0.5) * lsb / (request["gain_v_per_ug"] * volume)
-        low, high = fit["sensor_range"]
+        low, high = model["applicability"]["sensor_range"]
         if low <= sensor <= high and low <= decoded <= high:
-            measurement = _measurement(request, fit, decoded, volume, lsb, row["reference_value"])
+            measurement = _measurement(request, model, decoded, volume, lsb, row["reference_value"])
         else:
             faults.append("outside_calibration")
     return {
@@ -205,12 +215,16 @@ def _sample(request, fit, row, speed, drive):
 def run(inputs, parameters):
     request = inputs["request"]
     _validate(request)
-    upstream = inputs["upstream"]
-    fit = _calibration(request, upstream)
+    try:
+        model = inputs["model"]
+        _validate_model(model, request["sensor_column"])
+        rows = _observations(inputs["observations"], request)
+    except (KeyError, TypeError, OverflowError) as error:
+        raise ValueError("Missing or malformed PAQMON model or observations") from error
     samples = []
     speed = 0.0
-    for row, drive in zip(upstream["holdout_predictions"], request["drive_v"], strict=True):
-        sample = _sample(request, fit, row, speed, drive)
+    for row, drive in zip(rows, request["drive_v"], strict=True):
+        sample = _sample(request, model, row, speed, drive)
         samples.append(sample)
         speed = sample["end_speed_rad_s"]
 
@@ -224,13 +238,9 @@ def run(inputs, parameters):
     return {
         "result": {
             "series_id": request["series_id"],
-            "processing": "paqmon-pump-adc/1",
+            "processing": "paqmon-pump-adc/2",
             "request_sha256": hashlib.sha256(payload.encode()).hexdigest(),
-            "csv_sha256": CSV_SHA256,
-            "sensor_column": upstream["sensor_column"],
-            "reference_column": upstream["reference_column"],
-            "unit": upstream["sensor_unit"],
-            "training": fit,
+            "model": model,
             "samples": samples,
             "valid_count": len(valid),
             "covered_count": covered,

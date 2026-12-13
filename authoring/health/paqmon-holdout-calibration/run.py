@@ -6,12 +6,11 @@ import csv
 import hashlib
 import math
 from datetime import datetime, timedelta
+from itertools import pairwise
 from pathlib import Path
-
 
 _CSV = Path(__file__).resolve().parent / "resources" / "PAQMON_Bor_calibration_dataset_2025.csv"
 _CSV_SHA256 = "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7"
-_SOURCE = "Zenodo 10.5281/zenodo.23077840, PAQMON Bor 2025 hourly collocation measurements"
 _HAC_LAG_HOURS = 24
 _NORMAL_95_FACTOR = 1.96
 
@@ -38,7 +37,7 @@ def _select(rows: list[dict], start: str, end: str, sensor: str, reference: str)
     selected = [row for row in rows if beginning <= _parse_time(row["Date"]) <= ending]
     if len(selected) < 3:
         raise ValueError("Each calibration and holdout window must contain at least three observations")
-    for earlier, later in zip(selected, selected[1:]):
+    for earlier, later in pairwise(selected):
         if _parse_time(later["Date"]) - _parse_time(earlier["Date"]) != timedelta(hours=1):
             raise ValueError("Selected windows must contain uninterrupted hourly observations")
     for row in selected:
@@ -107,26 +106,53 @@ def _fit_hac(sensor_values: list[float], reference_values: list[float]) -> dict:
         raise ValueError("Calibration fit produced invalid covariance or coefficients")
 
     return {
-        "count": count,
-        "mean_sensor": mean_x,
-        "sensor_sum_squares": sxx,
-        "intercept": intercept,
-        "slope": slope,
-        "residual_sd": residual_sd,
-        "covariance": (covariance00, covariance01, covariance11),
+        "coefficients": {"intercept": intercept, "slope": slope},
+        "uncertainty": {
+            "method": "Newey-West HAC, Bartlett, n/(n-2)",
+            "lag_hours": _HAC_LAG_HOURS,
+            "coefficient_covariance": {
+                "intercept_intercept": covariance00,
+                "intercept_slope": covariance01,
+                "slope_slope": covariance11,
+            },
+            "residual_standard_deviation": residual_sd,
+        },
     }
 
 
-def _prediction(fit: dict, sensor_value: float) -> tuple[float, float, float, float]:
-    intercept, slope = fit["intercept"], fit["slope"]
-    covariance00, covariance01, covariance11 = fit["covariance"]
-    mean_variance = (
-        covariance00 + 2.0 * sensor_value * covariance01 + sensor_value * sensor_value * covariance11
-    )
-    mean_se = math.sqrt(max(0.0, mean_variance))
-    prediction_se = math.sqrt(mean_variance + fit["residual_sd"] ** 2)
-    estimate = intercept + slope * sensor_value
-    return estimate, mean_se, prediction_se, _NORMAL_95_FACTOR * prediction_se
+def _model(training: list[dict], sensor: str, reference: str) -> dict:
+    fraction, device = sensor.split("_")
+    x = [float(row[sensor]) for row in training]
+    y = [float(row[reference]) for row in training]
+    return {
+        "object": {
+            "site": "AQMS Bor Institute IRM",
+            "sensor": f"PAQMON 1.0 {device} (NOVA SDS011)",
+            "reference": "GRIMM EDM180",
+            "fraction": {"PM25": "PM2.5", "PM10": "PM10"}[fraction],
+        },
+        "variables": {
+            "sensor": {"column": sensor, "unit": "µg/m³"},
+            "reference": {"column": reference, "unit": "µg/m³"},
+            "intercept": {"unit": "µg/m³"},
+            "slope": {"unit": "1"},
+        },
+        "relation": "reference = intercept + slope * sensor",
+        **_fit_hac(x, y),
+        "applicability": {
+            "sampling_interval_hours": 1,
+            "sensor_range": [min(x), max(x)],
+            "use": "offline_temporal_holdout_method_test_only",
+        },
+        "source": {
+            "doi": "10.5281/zenodo.23077840",
+            "csv_sha256": _CSV_SHA256,
+            "fit": "ordinary_least_squares",
+            "training_start": training[0]["Date"],
+            "training_end": training[-1]["Date"],
+            "observation_count": len(training),
+        },
+    }
 
 
 def _validate_request(request: dict) -> None:
@@ -142,11 +168,13 @@ def _validate_request(request: dict) -> None:
     holdout_end = _parse_time(request["holdout_end"])
     if not (training_start <= training_end < holdout_start <= holdout_end):
         raise ValueError("Training and holdout windows must be chronological and non-overlapping")
-    available = {
-        "PM10_SEPA", "PM25_SEPA", "PM10_M1", "PM25_M1", "PM10_M3", "PM25_M3", "PM10_N48", "PM25_N48"
+    pairs = {
+        f"{fraction}_{device}": f"{fraction}_SEPA"
+        for fraction in ("PM10", "PM25") for device in ("M1", "M3", "N48")
     }
-    if request["sensor_column"] not in available or request["reference_column"] not in {"PM10_SEPA", "PM25_SEPA"}:
-        raise ValueError("Requested columns are outside the pinned PM calibration dataset")
+    sensor = request["sensor_column"]
+    if not isinstance(sensor, str) or sensor not in pairs or pairs[sensor] != request["reference_column"]:
+        raise ValueError("Pair a raw PAQMON channel with the same GRIMM particle fraction")
     for field in ("sensor_unit", "reference_unit"):
         if request[field] != "µg/m³":
             raise ValueError("PAQMON concentration columns use µg/m³")
@@ -164,73 +192,67 @@ def run(inputs: dict, parameters: dict) -> dict:
     if _parse_time(training[-1]["Date"]) >= _parse_time(holdout[0]["Date"]):
         raise ValueError("Training rows must precede every holdout row")
 
-    train_x = [float(row[sensor_column]) for row in training]
-    train_y = [float(row[reference_column]) for row in training]
-    fit = _fit_hac(train_x, train_y)
+    model = _model(training, sensor_column, reference_column)
+    coefficients = model["coefficients"]
+    uncertainty = model["uncertainty"]
+    covariance = uncertainty["coefficient_covariance"]
+    residual_variance = uncertainty["residual_standard_deviation"] ** 2
     errors = []
     covered = 0
-    for row in holdout:
-        sensor_value = float(row[sensor_column])
-        reference_value = float(row[reference_column])
-        prediction, _, prediction_se, half_width = _prediction(fit, sensor_value)
-        error = prediction - reference_value
-        errors.append(error)
-        if abs(error) <= half_width:
-            covered += 1
-
-    count = len(errors)
-    bias = sum(errors) / count
-    mae = sum(abs(error) for error in errors) / count
-    rmse = math.sqrt(sum(error * error for error in errors) / count)
-    mean_absolute_error = mae
-    max_absolute_error = max(abs(error) for error in errors)
-    covariance00, _, covariance11 = fit["covariance"]
     holdout_predictions = []
     for row in holdout:
         sensor_value = float(row[sensor_column])
-        prediction, _, prediction_se, half_width = _prediction(fit, sensor_value)
+        reference_value = float(row[reference_column])
+        prediction = coefficients["intercept"] + coefficients["slope"] * sensor_value
+        prediction_se = math.sqrt(
+            covariance["intercept_intercept"]
+            + 2 * sensor_value * covariance["intercept_slope"]
+            + sensor_value**2 * covariance["slope_slope"]
+            + residual_variance
+        )
+        half_width = _NORMAL_95_FACTOR * prediction_se
+        error = prediction - reference_value
+        errors.append(error)
+        inside = abs(error) <= half_width
+        covered += inside
         holdout_predictions.append(
             {
                 "timestamp": row["Date"],
                 "sensor_value": sensor_value,
-                "reference_value": float(row[reference_column]),
+                "reference_value": reference_value,
                 "prediction": prediction,
                 "prediction_standard_error": prediction_se,
                 "prediction_interval_lower": prediction - half_width,
                 "prediction_interval_upper": prediction + half_width,
-                "covered": abs(prediction - float(row[reference_column])) <= half_width,
+                "covered": inside,
             }
         )
+    count = len(errors)
     return {
         "result": {
-            "source": _SOURCE,
-            "sensor_column": sensor_column,
-            "reference_column": reference_column,
-            "sensor_unit": request["sensor_unit"],
-            "reference_unit": request["reference_unit"],
-            "model": "reference = intercept + slope * sensor",
-            "training": {
-                "start": training[0]["Date"],
-                "end": training[-1]["Date"],
-                "observation_count": fit["count"],
-                "sensor_range": [min(train_x), max(train_x)],
-                "intercept": fit["intercept"],
-                "slope": fit["slope"],
-                "hac_lag_hours": _HAC_LAG_HOURS,
-                "hac_coefficient_standard_errors": {
-                    "intercept": math.sqrt(covariance00),
-                    "slope": math.sqrt(covariance11),
-                },
-                "residual_standard_deviation": fit["residual_sd"],
+            "model": model,
+            "observations": {
+                "sensor_column": sensor_column,
+                "reference_column": reference_column,
+                "unit": request["sensor_unit"],
+                "csv_sha256": _CSV_SHA256,
+                "rows": [
+                    {k: row[k] for k in ("timestamp", "sensor_value", "reference_value")}
+                    for row in holdout_predictions
+                ],
+            },
+            "hac_coefficient_standard_errors": {
+                "intercept": math.sqrt(covariance["intercept_intercept"]),
+                "slope": math.sqrt(covariance["slope_slope"]),
             },
             "holdout": {
                 "start": holdout[0]["Date"],
                 "end": holdout[-1]["Date"],
                 "observation_count": count,
-                "bias_prediction_minus_reference": bias,
-                "mae": mean_absolute_error,
-                "rmse": rmse,
-                "maximum_absolute_error": max_absolute_error,
+                "bias_prediction_minus_reference": sum(errors) / count,
+                "mae": sum(abs(error) for error in errors) / count,
+                "rmse": math.sqrt(sum(error * error for error in errors) / count),
+                "maximum_absolute_error": max(abs(error) for error in errors),
                 "prediction_interval": {
                     "method": "HAC coefficient covariance plus training residual variance; normal 1.96 multiplier",
                     "nominal_coverage": 0.95,
@@ -240,6 +262,5 @@ def run(inputs: dict, parameters: dict) -> dict:
                 },
             },
             "holdout_predictions": holdout_predictions,
-            "interpretation": "offline_temporal_holdout_method_test_only",
         }
     }

@@ -1,4 +1,4 @@
-"""Audit a replay from its request and report alone, without model code or files."""
+"""Audit both supplied inputs and the replay against independent Bor references."""
 
 import hashlib
 import json
@@ -10,26 +10,24 @@ from datetime import datetime, timedelta
 # the Decimal normal-equation and rolling-window computation in test_component.
 B1 = {
     "PM25_M1": {
+        "sensor": "PAQMON 1.0 M1 (NOVA SDS011)",
+        "reference_column": "PM25_SEPA",
+        "fraction": "PM2.5",
         "sensor_range": [0.86578125, 34.44046875],
         "intercept": 4.240016649463711,
         "slope": 1.2876443998850888,
-        "hac_coefficient_standard_errors": {
-            "intercept": 0.600828217515991,
-            "slope": 0.1469011642928178,
-        },
+        "covariance": (0.3609945469634431, -0.061015619836817414, 0.021579952070585443),
         "residual_standard_deviation": 4.208545524285076,
-        "cov_intercept_slope": -0.061015619836817414,
     },
     "PM10_N48": {
+        "sensor": "PAQMON 1.0 N48 (NOVA SDS011)",
+        "reference_column": "PM10_SEPA",
+        "fraction": "PM10",
         "sensor_range": [2.02796875, 56.37328125],
         "intercept": 5.909589458971129,
         "slope": 2.721653841694753,
-        "hac_coefficient_standard_errors": {
-            "intercept": 2.8836321180683777,
-            "slope": 0.4105137786615505,
-        },
+        "covariance": (8.315334192355518, -0.7593609350129628, 0.1685215624709845),
         "residual_standard_deviation": 17.309162347437702,
-        "cov_intercept_slope": -0.7593609350129628,
     },
 }
 
@@ -104,9 +102,8 @@ def _valid_request(r):
 def _estimate(r, fit, x, dx, reference):
     # dx is the width in raw concentration of the observed ADC bin.
     a, b = fit["intercept"], fit["slope"]
-    se = fit["hac_coefficient_standard_errors"]
-    covariance = fit["cov_intercept_slope"]
-    fit_variance = se["intercept"] ** 2 + x * (2 * covariance + x * se["slope"] ** 2)
+    va, cab, vb = fit["covariance"]
+    fit_variance = va + x * (2 * cab + x * vb)
     variances = {
         "fit": fit_variance,
         "residual": fit["residual_standard_deviation"] ** 2,
@@ -203,18 +200,46 @@ def _audit(r, records):
     payload = json.dumps(r, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return {
         "series_id": r["series_id"],
-        "processing": "paqmon-pump-adc/1",
+        "processing": "paqmon-pump-adc/2",
         "request_sha256": hashlib.sha256(payload.encode()).hexdigest(),
-        "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-        "sensor_column": sensor,
-        "reference_column": {"PM25_M1": "PM25_SEPA", "PM10_N48": "PM10_SEPA"}[sensor],
-        "unit": "µg/m³",
-        "training": {
-            "start": "2025-08-19 12:00:00",
-            "end": "2025-09-01 08:00:00",
-            "observation_count": 309,
-            "hac_lag_hours": 24,
-            **fit,
+        "model": {
+            "object": {
+                "site": "AQMS Bor Institute IRM",
+                "sensor": fit["sensor"],
+                "reference": "GRIMM EDM180",
+                "fraction": fit["fraction"],
+            },
+            "variables": {
+                "sensor": {"column": sensor, "unit": "µg/m³"},
+                "reference": {"column": fit["reference_column"], "unit": "µg/m³"},
+                "intercept": {"unit": "µg/m³"},
+                "slope": {"unit": "1"},
+            },
+            "relation": "reference = intercept + slope * sensor",
+            "coefficients": {"intercept": fit["intercept"], "slope": fit["slope"]},
+            "uncertainty": {
+                "method": "Newey-West HAC, Bartlett, n/(n-2)",
+                "lag_hours": 24,
+                "coefficient_covariance": {
+                    "intercept_intercept": fit["covariance"][0],
+                    "intercept_slope": fit["covariance"][1],
+                    "slope_slope": fit["covariance"][2],
+                },
+                "residual_standard_deviation": fit["residual_standard_deviation"],
+            },
+            "applicability": {
+                "sampling_interval_hours": 1,
+                "sensor_range": fit["sensor_range"],
+                "use": "offline_temporal_holdout_method_test_only",
+            },
+            "source": {
+                "doi": "10.5281/zenodo.23077840",
+                "csv_sha256": "6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
+                "fit": "ordinary_least_squares",
+                "training_start": "2025-08-19 12:00:00",
+                "training_end": "2025-09-01 08:00:00",
+                "observation_count": 309,
+            },
         },
         "samples": samples,
         "valid_count": len(errors),
@@ -228,6 +253,25 @@ def check(outputs, parameters):
     try:
         request = outputs["request"]
         result = outputs["result"]
-        return _valid_request(request) and _matches(result, _audit(request, result["samples"]))
+        if not _valid_request(request):
+            return False
+        expected = _audit(request, result["samples"])
+        model = expected["model"]
+        observations = {
+            "sensor_column": request["sensor_column"],
+            "reference_column": model["variables"]["reference"]["column"],
+            "unit": "µg/m³",
+            "csv_sha256": model["source"]["csv_sha256"],
+            "rows": [
+                {key: sample[key] for key in ("timestamp", "sensor_value", "reference_value")}
+                for sample in expected["samples"]
+            ],
+        }
+        return (
+            _matches(outputs["model"], model)
+            and outputs["model"] == result["model"]
+            and _matches(outputs["observations"], observations)
+            and _matches(result, expected)
+        )
     except (KeyError, IndexError, TypeError, ValueError, ArithmeticError):
         return False

@@ -1,6 +1,8 @@
 """Independent checks for the heat-pump control schedule."""
 
+from hashlib import sha256
 import math
+from pathlib import Path
 
 
 CONTROL_KEYS = {
@@ -19,6 +21,11 @@ def check(outputs, parameters):
     try:
         request = outputs["request"]
         result = outputs["result"]
+        if result["policy"] != {
+            "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
+            "digest": "sha256:" + sha256(Path(__file__).with_name("run.py").read_bytes()).hexdigest(),
+        }:
+            return False
         samples = request["samples"]
         schedule = result["schedule"]
         settings = {

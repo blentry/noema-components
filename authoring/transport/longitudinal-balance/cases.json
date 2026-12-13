@@ -1,0 +1,30 @@
+[
+  {
+    "id": "rotational-inertia-uphill",
+    "request": {"mass_kg": 1000, "rotating_mass_kg": 100},
+    "expected": {
+      "probe": {"acceleration_mps2": 1, "resistance_N": 50, "projection": 0.01, "distance_m": 10},
+      "inertial_mass_kg": 1100,
+      "weight_N": 9806.65,
+      "wheel_force_N": 1248.0665,
+      "positive_work_J": 12480.665
+    },
+    "basis": "With a = 1 m/s^2, R = 50 N, grade projection 0.01 and dx = 10 m, inertia needs 1100 N, gravity 98.0665 N. Only the 1000 kg translational mass contributes to weight. Wheel work = (1100 + 50 + 98.0665) * 10 J. Analytical example, not measured data.",
+    "atol": 1e-8,
+    "rtol": 1e-12
+  },
+  {
+    "id": "braking-without-rotational-inertia",
+    "request": {"mass_kg": 200000, "rotating_mass_kg": 0},
+    "expected": {
+      "probe": {"acceleration_mps2": -2, "resistance_N": 20000, "projection": 0, "distance_m": 10},
+      "inertial_mass_kg": 200000,
+      "weight_N": 1961330,
+      "wheel_force_N": -380000,
+      "positive_work_J": 0
+    },
+    "basis": "At a = -2 m/s^2 with 20,000 N of resistance on level ground, F = -400000 + 20000 N. Over 10 m this gives -3,800,000 J of signed mechanical work and zero positive work. Analytical example, not measured data.",
+    "atol": 1e-8,
+    "rtol": 1e-12
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "standalone-arithmetic",
+    "request": {"filename": "double.pyz", "probe": {"n": 11}},
+    "inputs": {"source": {
+      "entry": "__main__.py", "license": "LICENSE", "origin": "urn:noema:fixture:doubler",
+      "environment": {"python": "3.12.3", "packages": {}},
+      "files": {
+        "__main__.py": "import json,sys\nprint(json.dumps({\"twice\": 2 * json.load(sys.stdin)[\"n\"]}))\n",
+        "LICENSE": "Test fixture, local only.\n"
+      },
+      "digests": {
+        "__main__.py": "sha256:3ca1c833becf26f467b9a54629b90fc4e122ef95f03e820ca66f4c0bd041baf9",
+        "LICENSE": "sha256:c74d06a0d256c10f078d76de581f0d3c9dffdfc2102a5b42e4f8901167990fd1"
+      }
+    }},
+    "expected": {"observed": {"twice": 22}, "members": ["LICENSE", "__main__.py"]},
+    "basis": "A self-contained main program doubles the supplied integer 11. The independent answer is 22."
+  },
+  {
+    "id": "nested-embedded-coefficient",
+    "request": {"filename": "scale.pyz", "probe": {"n": -4}},
+    "inputs": {"source": {
+      "entry": "__main__.py", "license": "LICENSE", "origin": "urn:noema:fixture:scaler",
+      "environment": {"python": "3.12.3", "packages": {}},
+      "files": {
+        "__main__.py": "import json,sys,zipfile\nwith zipfile.ZipFile(sys.argv[0]) as z:\n    k = int(z.read(\"resources/k.txt\"))\nprint(json.dumps({\"scaled\": k * json.load(sys.stdin)[\"n\"]}))\n",
+        "resources/k.txt": "7\n",
+        "LICENSE": "Test fixture, local only.\n"
+      },
+      "digests": {
+        "__main__.py": "sha256:026fdba7118ae6a1e3a19da0366ece992a7e56386e2b115610d2b6afa907497e",
+        "resources/k.txt": "sha256:10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58",
+        "LICENSE": "sha256:c74d06a0d256c10f078d76de581f0d3c9dffdfc2102a5b42e4f8901167990fd1"
+      }
+    }},
+    "expected": {"observed": {"scaled": -28}, "members": ["LICENSE", "__main__.py", "resources/k.txt"]},
+    "basis": "The application must read a nested resource from its own archive. Multiplying -4 by the supplied coefficient 7 gives -28."
+  }
+]

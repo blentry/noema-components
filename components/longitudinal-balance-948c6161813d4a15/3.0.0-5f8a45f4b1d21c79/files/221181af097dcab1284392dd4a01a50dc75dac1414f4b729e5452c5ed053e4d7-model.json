@@ -1,0 +1,34 @@
+{
+  "variables": {
+    "m": {"unit": "kg", "meaning": "Actual mass supported against gravity, strictly positive"},
+    "mr": {"unit": "kg", "meaning": "Additional equivalent mass of rotating parts, nonnegative"},
+    "g": {"unit": "m/s2", "meaning": "Conventional standard gravity", "value": 9.80665},
+    "M": {"unit": "kg", "meaning": "Effective longitudinal inertial mass"},
+    "G": {"unit": "N", "meaning": "Weight of the actual mass"},
+    "a": {"unit": "m/s2", "meaning": "Signed acceleration along the path"},
+    "R": {"unit": "N", "meaning": "Non-grade resistance, positive when opposing motion"},
+    "s": {"unit": "1", "meaning": "Signed gravity projection factor, positive uphill"},
+    "F": {"unit": "N", "meaning": "Signed wheel force, positive for traction"},
+    "dx": {"unit": "m", "meaning": "Nonnegative path increment"},
+    "W": {"unit": "J", "meaning": "Signed wheel work on this increment"},
+    "W_pos": {"unit": "J", "meaning": "Positive wheel work on this increment"}
+  },
+  "relations": {
+    "inertia": "M = m + mr",
+    "weight": "G = m*g",
+    "force_balance": "F = M*a + R + G*s",
+    "wheel_work": "W = F*dx",
+    "positive_work": "W_pos = max(0, W)"
+  },
+  "assumptions": [
+    "One-dimensional forward motion, constant masses and representative forces on each increment.",
+    "The caller supplies R separately from grade and chooses s = sin(theta) or a documented small-slope approximation.",
+    "Sum W_pos after clipping each increment. Negative work is not an electrical energy credit."
+  ],
+  "sources": [
+    "Newton's second law along the path; work of a constant force along a displacement.",
+    "3rd CGPM (1901), declaration on mass and weight: conventional standard gravity.",
+    "The USDOT/TSC Train Performance Simulator, https://rosap.ntl.bts.gov/view/dot/10808",
+    "FASTSim technical user guide, https://www.nrel.gov/docs/fy15osti/63623.pdf"
+  ]
+}

@@ -1,13 +1,78 @@
 {
+  "key": "food-nutrition-balance",
+  "component": "urn:noema:component:food-nutrition-balance",
+  "version": "3.0.0",
+  "group": "health",
   "title": "食品配方营养衡算",
   "promise": "按配方中每种原料的质量和 USDA SR Legacy 每 100 克营养成分记录，计算整份配方及每 100 克配方的营养总量。",
   "scope": "只接受随组件提供的五种 SR Legacy 食品记录，并计算输入原料质量对应的能量、蛋白质、脂肪、碳水化合物、膳食纤维和钠。输出是数据库值按质量线性加和的配方估算，不处理烹饪得率、水分变化、可利用度、过敏原或膳食适宜性。",
   "verification": "check.py 独立核对配方总质量和每 100 克归一化关系。oracle.py 将完整数值结果与 cases.json 固定参考比较。五种食物的输入营养值来自 USDA FoodData Central SR Legacy 2018-04 CSV 记录，材料按 SHA-256 固定。",
-  "input_concept": "FoodRecipeMassCompositionRequest",
-  "output_concept": "FoodRecipeNutrientBalance",
   "sources": [
     "https://fdc.nal.usda.gov/download-datasets.html",
     "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
     "https://fdc.nal.usda.gov/about-us.html"
-  ]
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:FoodRecipeMassCompositionRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:FoodRecipeNutrientBalance"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ],
+    "resources/foods.json": [
+      "run",
+      "check"
+    ],
+    "resources/manifest.json": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "verification",
+    "comparison": "SR Legacy mass-weighted recipe calculation"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:food-nutrition-balance",
+      "graph": "urn:noema:component:food-nutrition-balance:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。质量倍增时总量与单位质量结果应分别变化和保持，固定同一营养记录集复核。",
+    "boundary": "按 SR Legacy 记录进行质量加权",
+    "evidence_limits": "配方案例不验证食物实际成分或烹调损耗。"
+  }
 }

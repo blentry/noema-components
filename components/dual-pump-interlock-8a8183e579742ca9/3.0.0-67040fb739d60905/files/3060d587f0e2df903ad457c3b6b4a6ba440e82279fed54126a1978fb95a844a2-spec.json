@@ -1,0 +1,89 @@
+{
+  "key": "dual-pump-interlock",
+  "component": "urn:noema:component:dual-pump-interlock",
+  "version": "3.0.0",
+  "group": "devices",
+  "title": "双泵低压命令故障联锁逻辑",
+  "promise": "实现并验证双泵自动/手动请求选择、总安全许可和逐泵故障闭锁，生成 iCE40HX1K-TQ144 布局布线结果及配置位流。",
+  "scope": "两个 3.3 V 逻辑命令通道的组合逻辑。auto_mode 为真时选择 auto_request，否则选择 manual_request。safety_ok 必须为真且相应 pump_fault 必须为假，泵命令才可为真。允许两台泵同时请求。接口不包含传感器诊断、失电默认状态分析、时序状态机、继电器/电机驱动、隔离、EMC、安规或现场验证。",
+  "verification": "Icarus Verilog 对 8 个布尔输入的全部 256 种组合仿真并与独立布尔参考比较；Yosys 0.33 综合到 iCE40 原语；nextpnr-ice40 0.6 使用固定 PCF 在 HX1K-TQ144 上放置布线；IceStorm icepack 生成配置位流。check.py 独立重算全部观测值并核对工具报告结构、位流摘要和输入输出安全不变量。",
+  "sources": [
+    "https://github.com/YosysHQ/yosys",
+    "https://github.com/YosysHQ/nextpnr",
+    "https://github.com/YosysHQ/icestorm",
+    "https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/EB82-iCEstick_User_Manual.ashx?document_id=50701"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:DualPumpInterlockRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:DualPumpInterlockImplementation"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {
+      "yosys": "yosys",
+      "iverilog": "iverilog",
+      "vvp": "vvp",
+      "nextpnr-ice40": "nextpnr-ice40",
+      "icepack": "icepack"
+    },
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "pump.pcf": [
+      "run",
+      "check"
+    ],
+    "pump.v": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "verification",
+    "comparison": "dual-pump-interlock"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "native_packages": [
+    "yosys:0.33-5build2",
+    "iverilog:12.0-2build2",
+    "nextpnr-ice40:0.6-3build5",
+    "nextpnr-ice40-chipdb:0.6-3build5",
+    "fpga-icestorm:0~20230218gitd20a5e9-1",
+    "fpga-icestorm-chipdb:0~20230218gitd20a5e9-1"
+  ],
+  "compared": [
+    {
+      "component": "urn:noema:component:dual-pump-interlock",
+      "graph": "urn:noema:component:dual-pump-interlock:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。组合命令可供设备回放独立调用，固定逻辑、引脚与验证工具以保留完整真值表。",
+    "boundary": "双泵组合逻辑命令",
+    "evidence_limits": "256 种输入不验证物理驱动或时序安全。"
+  }
+}

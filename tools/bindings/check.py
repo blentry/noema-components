@@ -10,7 +10,7 @@ import json, sys
 sys.path.insert(0, sys.argv[1])
 import criterion
 values = json.load(sys.stdin)
-success = criterion.check(values, {"inputs": {"request": values["request"]}})
+success = criterion.check(values, {"inputs": {k: v for k, v in values.items() if k != "result"}})
 if type(success) is not bool:
     raise TypeError("A domain invariant must return bool")
 print(json.dumps(success))
@@ -19,18 +19,19 @@ print(json.dumps(success))
 
 def check(outputs, parameters):
     report = outputs["report"]
-    request = report["request"]
+    # Qualification repeats this check with the delivered outputs alone.
+    supplied = {"request": report["request"], **report.get("inputs", {})}
     if (
-        outputs.get("request", request) != request
+        ("request" in outputs and any(outputs.get(k) != v for k, v in supplied.items()))
         or report["scope"] != parameters["scope"]
     ):
         return False
-    values = {"request": request, "result": report["value"]}
+    values = {**supplied, "result": report["value"]}
     profile = parameters.get("profile")
     if not profile:
         from .criterion import check as verify
 
-        return verify(values, {"inputs": {"request": request}})
+        return verify(values, {"inputs": supplied})
     runtime = Path(
         os.environ.get("NOEMA_RUNTIME", Path.home() / ".local/share/noema/runtime")
     )

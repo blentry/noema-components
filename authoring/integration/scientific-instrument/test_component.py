@@ -33,19 +33,14 @@ def _independent_fit(rows, sensor, reference):
     cov11 = factor * sum(b * b for a, b in windows)
     cov01 = factor * sum(a * b for a, b in windows)
     return {
-        "start": rows[0]["Date"],
-        "end": rows[-1]["Date"],
-        "observation_count": n,
-        "sensor_range": [min(x), max(x)],
-        "intercept": intercept,
-        "slope": slope,
-        "hac_lag_hours": 24,
-        "hac_coefficient_standard_errors": {
-            "intercept": cov00.sqrt(),
-            "slope": cov11.sqrt(),
+        "coefficients": {"intercept": float(intercept), "slope": float(slope)},
+        "sensor_range": [float(min(x)), float(max(x))],
+        "coefficient_covariance": {
+            "intercept_intercept": float(cov00),
+            "intercept_slope": float(cov01),
+            "slope_slope": float(cov11),
         },
-        "residual_standard_deviation": (sum(e * e for e in errors) / (n - 2)).sqrt(),
-        "cov_intercept_slope": cov01,
+        "residual_standard_deviation": float((sum(e * e for e in errors) / (n - 2)).sqrt()),
     }
 
 
@@ -73,8 +68,12 @@ def _evaluate(request):
     parent = calibrate(projection, {})
     if not check_upstream(projection | parent, {}):
         raise AssertionError("PAQMON upstream check failed")
-    inputs = {"request": request, "upstream": parent["result"]}
-    return {"request": request, **run(inputs, {})}
+    inputs = _inputs(request, parent["result"])
+    return inputs | run(inputs, {})
+
+
+def _inputs(request, upstream):
+    return {"request": request, **{name: upstream[name] for name in ("model", "observations") if name in upstream}}
 
 
 class InstrumentTests(unittest.TestCase):
@@ -86,6 +85,10 @@ class InstrumentTests(unittest.TestCase):
     def test_replay_all_frozen_cases(self):
         for case in self.cases:
             with self.subTest(case=case["id"]):
+                supplied = {"request": case["request"], **case["inputs"]}
+                fixed = supplied | run(supplied, {})
+                self.assertTrue(check(fixed, {}))
+                self.assertTrue(oracle(fixed, _parameters(case)))
                 outputs = _evaluate(copy.deepcopy(case["request"]))
                 self.assertIs(check(outputs, {}), True)
                 self.assertIs(oracle(outputs, _parameters(case)), True)
@@ -97,10 +100,19 @@ class InstrumentTests(unittest.TestCase):
             ctx.prec = 50
             for case in self.cases:
                 result = case["expected"]
-                self.assertEqual(result["csv_sha256"], hashlib.sha256(raw).hexdigest())
-                sensor, ref = result["sensor_column"], result["reference_column"]
+                model = result["model"]
+                source = model["source"]
+                self.assertEqual(source["csv_sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertEqual(source["training_start"], rows[0]["Date"])
+                self.assertEqual(source["training_end"], rows[308]["Date"])
+                self.assertEqual(source["observation_count"], 309)
+                sensor = model["variables"]["sensor"]["column"]
+                ref = model["variables"]["reference"]["column"]
                 fit = _independent_fit(rows[:309], sensor, ref)
-                self.assertEqual(result["training"], json.loads(json.dumps(fit, default=float)))
+                self.assertEqual(model["coefficients"], fit["coefficients"])
+                self.assertEqual(model["applicability"]["sensor_range"], fit["sensor_range"])
+                for field in ("coefficient_covariance", "residual_standard_deviation"):
+                    self.assertEqual(model["uncertainty"][field], fit[field])
                 holdout = {row["Date"]: row for row in rows[309:]}
                 for sample in result["samples"]:
                     record = holdout[sample["timestamp"]]
@@ -190,39 +202,116 @@ class InstrumentTests(unittest.TestCase):
             {"expected": {}},
         ):
             with self.subTest(change=change), self.assertRaises(ValueError):
-                run({"request": self.base | change, "upstream": upstream}, {})
-        for change in (
-            {"sensor_unit": "mg/m³"},
-            {"reference_column": "PM10_SEPA"},
-            {"training": dict(upstream["training"], end=self.base["holdout_start"])},
-            {"holdout_predictions": upstream["holdout_predictions"][::-1]},
-        ):
-            with self.assertRaises(ValueError):
-                run({"request": self.base, "upstream": upstream | change}, {})
+                run(_inputs(self.base | change, upstream), {})
+        upstream["observations"]["rows"].reverse()
+        with self.assertRaises(ValueError):
+            run(_inputs(self.base, upstream), {})
 
-    def test_uses_invoked_model_and_keeps_reference_out_of_fit(self):
+    def test_detached_model_with_only_raw_observations_from_another_window(self):
+        model = calibrate(prepare({"request": self.base}, {}), {})["result"]["model"]
+        detached = json.loads(json.dumps(model, allow_nan=False))
+        case = next(case for case in self.cases if case["id"] == "m1-range")
+        request = case["request"]
+        self.assertNotEqual(request["holdout_start"], self.base["holdout_start"])
+        raw = [
+            {k: row[k] for k in ("timestamp", "sensor_value", "reference_value")}
+            for row in case["expected"]["samples"]
+        ]
+        observations = {
+            "sensor_column": "PM25_M1",
+            "reference_column": "PM25_SEPA",
+            "unit": "µg/m³",
+            "csv_sha256": model["source"]["csv_sha256"],
+            "rows": raw,
+        }
+        inputs = {"request": request, "model": detached, "observations": observations}
+        output = run(inputs, {})
+        self.assertEqual(output["result"]["model"], model)
+        self.assertTrue(check(inputs | output, {}))
+        self.assertTrue(oracle(inputs | output, _parameters(case)))
+        for key, bad in (("sensor_column", "PM10_N48"), ("reference_column", "PM10_SEPA"),
+                         ("csv_sha256", "changed"), ("unit", "mg/m³")):
+            mixed = dict(inputs, observations=observations | {key: bad})
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                run(mixed, {})
+            self.assertFalse(check(mixed | output, {}))
+
+    def test_missing_or_incompatible_model_fails_even_with_complete_predictions(self):
+        original = calibrate(prepare({"request": self.base}, {}), {})["result"]
+        for path, value in (
+            (("model",), None),
+            (("model", "object", "sensor"), "M3"),
+            (("model", "variables", "sensor", "unit"), "mg/m³"),
+            (("model", "variables", "reference", "column"), "PM10_SEPA"),
+            (("model", "relation"), "sensor = intercept + slope * reference"),
+            (("model", "source", "training_end"), self.base["holdout_start"]),
+            (("model", "source", "csv_sha256"), "stale"),
+            (("model", "applicability", "sampling_interval_hours"), True),
+            (("model", "applicability", "sensor_range"), [50, 10]),
+            (("model", "coefficients", "slope"), None),
+            (("model", "coefficients", "intercept"), float("nan")),
+            (("model", "uncertainty", "coefficient_covariance", "intercept_slope"), None),
+            (("model", "uncertainty", "coefficient_covariance", "intercept_slope"), 2.0),
+        ):
+            upstream = copy.deepcopy(original)
+            target = upstream
+            for key in path[:-1]:
+                target = target[key]
+            if value is None:
+                del target[path[-1]]
+            else:
+                target[path[-1]] = value
+            with self.subTest(path=path, value=value), self.assertRaises(ValueError):
+                run(_inputs(self.base, upstream), {})
+
+    def test_uses_supplied_model_and_keeps_reference_out_of_fit(self):
         upstream = calibrate(prepare({"request": self.base}, {}), {})["result"]
-        inputs = {"request": self.base, "upstream": upstream}
+        inputs = _inputs(self.base, upstream)
         first = run(inputs, {})["result"]["samples"][0]["measurement"]
-        upstream["holdout_predictions"][0]["reference_value"] += 50
+        inputs["observations"]["rows"][0]["reference_value"] += 50
         changed = run(inputs, {})["result"]["samples"][0]["measurement"]
         self.assertEqual(first["calibrated"], changed["calibrated"])
         self.assertEqual(first["combined_u"], changed["combined_u"])
         self.assertAlmostEqual(changed["error"], first["error"] - 50)
-        upstream["training"]["intercept"] += 2
+        inputs["observations"]["rows"][0]["reference_value"] -= 50
+        upstream["model"]["coefficients"]["intercept"] += 2
         altered = run(inputs, {})
         self.assertAlmostEqual(
             altered["result"]["samples"][0]["measurement"]["calibrated"], first["calibrated"] + 2
         )
-        self.assertFalse(check({"request": self.base, **altered}, {}))
+        self.assertFalse(check(inputs | altered, {}))
+        self.assertFalse(oracle({"request": self.base, **altered}, _parameters(self.cases[0])))
+
+    def test_covariance_and_sensor_range_drive_measurements(self):
+        upstream = calibrate(prepare({"request": self.base}, {}), {})["result"]
+        inputs = _inputs(self.base, upstream)
+        first = run(inputs, {})["result"]["samples"][0]["measurement"]
+        covariance = upstream["model"]["uncertainty"]["coefficient_covariance"]
+        cross = covariance["intercept_slope"]
+        covariance["intercept_slope"] = 0.0
+        altered = run(inputs, {})
+        point = altered["result"]["samples"][0]["measurement"]
+        self.assertEqual(point["calibrated"], first["calibrated"])
+        self.assertAlmostEqual(
+            point["combined_u"] ** 2 - first["combined_u"] ** 2,
+            -2 * first["decoded"] * cross,
+        )
+        self.assertFalse(check(inputs | altered, {}))
+        self.assertFalse(oracle({"request": self.base, **altered}, _parameters(self.cases[0])))
+        covariance["intercept_slope"] = cross
+        upstream["model"]["applicability"]["sensor_range"][1] = 10
+        limited = run(inputs, {})
+        self.assertEqual(limited["result"]["decision"], "unknown")
+        self.assertIsNone(limited["result"]["samples"][-1]["measurement"])
+        self.assertFalse(check(inputs | limited, {}))
 
     def test_mutation_rejection_by_both_checkers(self):
         case = self.cases[0]
         original = _evaluate(self.base)
         for path, bad in (
-            (("csv_sha256",), "stale"),
+            (("model", "source", "csv_sha256"), "stale"),
             (("request_sha256",), "wrong"),
-            (("training", "cov_intercept_slope"), 0),
+            (("model", "uncertainty", "coefficient_covariance", "intercept_slope"), 0),
             (("decision",), "rejected"),
             (("samples", 0, "timestamp"), "2025-09-10 11:00:00"),
             (("samples", 0, "adc_code"), False),

@@ -1,4 +1,5 @@
 import importlib.util
+from hashlib import sha256
 import json
 import unittest
 from pathlib import Path
@@ -40,6 +41,14 @@ class PolicyCases(unittest.TestCase):
         envelope = {"request": case["request"], "result": output["result"]}
         envelope["result"]["schedule"][0]["controls"]["oveHeaPumY_u"] = 0.1
         self.assertFalse(self.check_module.check(envelope, {}))
+
+    def test_exported_strategy_identifies_the_executable_bytes(self):
+        request = self.cases[0]["request"]
+        output = self.run_module.run({"request": request}, {})
+        policy = output["result"]["policy"]
+        self.assertEqual(policy["digest"], "sha256:" + sha256((COMPONENT / "run.py").read_bytes()).hexdigest())
+        policy["digest"] = "sha256:" + "0" * 64
+        self.assertFalse(self.check_module.check({**output, "request": request}, {}))
 
 
 if __name__ == "__main__":

@@ -94,18 +94,33 @@ def run(inputs, parameters):
     limits["terminal_soc"] = math.isclose(
         energy[-1], cell["terminal_soc_kwh"], abs_tol=1e-8, rel_tol=0
     )
+    clock = [tick * period for tick in range(steps + 1)]
+    status = "pass" if all(limits.values()) else "rejected"
     return {
         "result": {
+            "exchange": {
+                "mode": "controlled",
+                "status": status,
+                "storage_bus": request["storage_bus"],
+                "network": request["network"],
+                "clock_s": clock,
+                "grid_p_mw": [row["grid_p_mw"] for row in network["snapshots"]],
+            },
+            "tariff": {
+                "clock_s": clock,
+                "buy_price_per_kwh": schedule["buy_price_per_kwh"],
+                "sell_price_per_kwh": schedule["sell_price_per_kwh"],
+            },
             "dispatch": dispatch,
             "inverter": inverter,
             "network": network,
-            "clock_s": [tick * period for tick in range(steps + 1)],
+            "clock_s": clock,
             "controller": control,
             "soc_kwh": energy,
             "loss_kw": losses,
             "temperature_c": temperatures,
             "operating_window": window,
             "limits": limits,
-            "status": "pass" if all(limits.values()) else "rejected",
+            "status": status,
         }
     }

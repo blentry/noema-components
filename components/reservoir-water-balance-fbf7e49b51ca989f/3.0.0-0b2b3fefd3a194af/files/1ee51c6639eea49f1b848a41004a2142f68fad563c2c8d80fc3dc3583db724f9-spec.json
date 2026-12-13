@@ -1,0 +1,61 @@
+{
+  "key": "reservoir-water-balance",
+  "component": "urn:noema:component:reservoir-water-balance",
+  "version": "3.0.0",
+  "group": "earth",
+  "title": "水库逐时水量平衡",
+  "promise": "按离散时段对水库储量进行质量守恒核算，计入入流、计划下泄、取水、面雨量、蒸发、库容上限溢流，并在供水低于最低运行库容时明确拒绝不可行计划。",
+  "scope": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。",
+  "verification": "check 独立核对每一步水量守恒、溢流容量、最低储量、初始状态和输入时间序列。oracle 比较解析体积平衡参考算例。",
+  "sources": [
+    "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-routing-concepts-and-equations"
+  ],
+  "license": "Implementation: MIT. No external hydrology assets. HEC-HMS documentation is cited as a continuity-equation reference and is not redistributed.",
+  "environment": "Python 3.12; standard library only.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:ReservoirWaterBalanceRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:ReservoirWaterBalanceResult"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "axis": "verification",
+    "comparison": "reservoir-water-balance"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:reservoir-water-balance",
+      "graph": "urn:noema:component:reservoir-water-balance:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留连续方程核算，明确以小时步长和含降雨蒸发的溢流两例分别检查守恒与容量边界。",
+    "boundary": "固定面积单库收支及溢流",
+    "evidence_limits": "不验证洪水预报或水位库容曲线。"
+  }
+}

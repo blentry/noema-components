@@ -1,0 +1,1831 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:scientific-instrument/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "离线模型 paqmon-pump-adc/2。B1 为 2025-08-19 12 时至 09-01 08 时的 309 条小时记录。B2 选 09-09 18 时或 09-11 16 时起连续三条，沿用原时间标签。PM25_M1 配 PM25_SEPA，PM10_N48 配 PM10_SEPA，单位 µg/m³。每小时以恒定的原始读数作为等效输入。泵从静止开始，每分钟以 0 至 12 V 驱动 1 至 60 个整秒，余下时间短接制动。忽略电枢电感，R=4 Ω，转矩及反电动势常数在 SI 制下均为 0.02，转动惯量 0.0004 kg·m²，黏性阻尼 0.0001 N·m·s/rad，每弧度理想排量 10⁻⁷ m³。每小时读出并复位零偏为零的质量积分器。3.3 V、2 至 24 位单极 ADC 向下取整，按量化区间中点解码。泵、积分器及 ADC 是虚拟试验台。结论限于选定小时、均匀输入、声明的最低平均流量和仪器参数。现场代表性、真实硬件及计量溯源需要另行验证。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1077"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c36093b20d9aca172f60033fe6da281c7d3dd1075786f0b5cb3e1e9d8bc96af7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input/observations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "429"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3dc146eec690e64564f61c699dc08c501ab8d64036488d5eed12553f44c98d6d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "223"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1ce62b9c0b0bfbb2556b82c25d10474ada4088be11f05580b572bf1ec364ee83"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b8dd3f87f44f33a0904b55e574d613a7426bd2911c4d03b722683e6e7c067c70"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-11,\"case_scope\":\"urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/scope\",\"comparison\":\"scientific-instrument\",\"rtol\":1e-11}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. M1 PM2.5, all three reference points within their prediction bands."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "3322"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f0493031a34cc1dc46759d47c56b17dcb8eac36c7e06d061ae33663a76149137"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:scientific-instrument"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-duty-cycle/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1077"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c36093b20d9aca172f60033fe6da281c7d3dd1075786f0b5cb3e1e9d8bc96af7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input/observations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "429"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3dc146eec690e64564f61c699dc08c501ab8d64036488d5eed12553f44c98d6d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "231"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cee6975eeb5ac92b6f6413ed0edafafd248bfd115b5e6d98d8a48ce4747a0fd0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b8dd3f87f44f33a0904b55e574d613a7426bd2911c4d03b722683e6e7c067c70"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-11,\"case_scope\":\"urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/scope\",\"comparison\":\"scientific-instrument\",\"rtol\":1e-11}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. Stopped pump, ADC clipping, then a valid sample after integrator reset."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2511"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:32a121497b60c7d63437aa68352d79686dcb86dd9e76a765da0f7c3946ef18ce"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:scientific-instrument"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-pump-adc-recovery/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1077"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c36093b20d9aca172f60033fe6da281c7d3dd1075786f0b5cb3e1e9d8bc96af7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input/observations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "419"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0aa142893f9aef93382ae1d4e849552616b3a6bf7dbc17b2863d4bc114fb5b6c"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "218"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4ecb8e015804f6f86e20dbdf8e356a76479bb5032bb7873d5dde61fcb1960237"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b8dd3f87f44f33a0904b55e574d613a7426bd2911c4d03b722683e6e7c067c70"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-11,\"case_scope\":\"urn:noema:component:scientific-instrument:3.0.0/case/m1-range/scope\",\"comparison\":\"scientific-instrument\",\"rtol\":1e-11}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. M1 B2 high observation exceeds the B1 range. Only two reportable points."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2975"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b371b5c64dff9c4b6e81842486be9ed057de588a7b842764d70f2a763bd59578"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:scientific-instrument"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/m1-range/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "1073"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:aae1746406d8387a3dea244b87931a759774cc383963bddb6f85859acd0b5850"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input/observations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "431"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:37d0445f75aa7acf42136b4a16759170b1992db00c32896809a2513244fe6f12"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "229"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c8568eb5316434ed8d8615574c5100afc0447d542dc25ba588c36350f0bb8473"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b8dd3f87f44f33a0904b55e574d613a7426bd2911c4d03b722683e6e7c067c70"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-11,\"case_scope\":\"urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/scope\",\"comparison\":\"scientific-instrument\",\"rtol\":1e-11}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "PAQMON Bor 2025, doi:10.5281/zenodo.23077840, CC BY 4.0. Independent 50-digit Decimal reference from the CSV using B1 normal equations, 25-term rolling influence sums for the lag-24 HAC matrix, a geometric motor transition and angular impulse, integer ADC bins and variance propagation. N48 PM10, independent comparison fails in hour three."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "3226"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6b2d3b79d19c07277e17f7cd95b465f8fda26199bbe86ef9bbe9db5d1545c8cc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:scientific-instrument"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/case/n48-reference-miss/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5b66c401bc9de2b539799aa3483fe3835c17b1266ec86ebe0c9b27684a80e05e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:scientific-instrument/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "在 Bor 的三个连续小时内回放 PAQMON 原始浓度，计算直流泵的模拟采气体积，把质量积分传感器的电压量化成 ADC 码，再用上游 B1 校准模型换算浓度，原样交付该模型。逐小时追踪样品、传播不确定度，对照同时段 GRIMM 参考值并报告故障和集成判定。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "分别核对 model 和 observations 的对象、通道、来源、单位、训练窗、量程、完整 HAC 协方差、残差和留出时序。模型不重新拟合，原始观测可以来自另一次运行。集成检查用固定源行、独立计算的 B1 参数、周期稳态解和角动量平衡复核采气量、码值及统计量。以一阶传播合并系数协方差、残差及相互独立的附加体积、增益和量化标准不确定度，量化误差假设在正负半个最低有效位之间均匀分布。1.96 倍为单点近似预测带。仅当三点均有效且各自的预测带都覆盖参考时，集成判定才通过。流量不足、零码、饱和或有效点未覆盖参考时拒绝，单独超出训练量程时判为未知。故障和越界点停报浓度，保留原始记录。固定案例用独立高精度计算复核整个结果。数据改编自 Alexander Uzhinskiy、Dušan Topalović、Nikola Mirkov、Viša Tasić，Dataset for Sensor-Specific Calibration of Low-Cost PM2.5 and PM10 Measurements，Zenodo 2026，CC BY 4.0。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ParticulateLinearCalibrationWithHAC"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "model"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ParticulateHourlyCollocationObservations"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "observations"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ParticulateInstrumentSamplingReplayRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:ParticulateInstrumentAcquisitionAndUncertaintyReport"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/model",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "model"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "model"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/observations",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "observations"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "observations"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:dfe35ae724073c1c3c4dab7c9170945a1b11bbc0f96acdca24a1c20a4a725c52\"},\"options\":{},\"packages\":{},\"path\":\"scientific-instrument/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/model",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "model"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "model"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/observations",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "observations"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "observations"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:scientific-instrument/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/model",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "model"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "model"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/observations",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "observations"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "observations"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument:3.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:scientific-instrument",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://creativecommons.org/licenses/by/4.0/"
+          },
+          {
+            "@value": "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling"
+          },
+          {
+            "@value": "https://doi.org/10.1080/01621459.1987.10478472"
+          },
+          {
+            "@value": "https://doi.org/10.5281/zenodo.23077840"
+          },
+          {
+            "@value": "https://physics.nist.gov/cuu/Uncertainty/combination.html"
+          },
+          {
+            "@value": "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:efa2143112e0be1b3c09c41a749e3e892cd4656d2c1214d335f9497603f4f2f2"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "scientific instrument"
+          },
+          {
+            "@value": "颗粒物科学仪器的泵送采样、信号采集与独立参考复核"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "离线模型 paqmon-pump-adc/2。B1 为 2025-08-19 12 时至 09-01 08 时的 309 条小时记录。B2 选 09-09 18 时或 09-11 16 时起连续三条，沿用原时间标签。PM25_M1 配 PM25_SEPA，PM10_N48 配 PM10_SEPA，单位 µg/m³。每小时以恒定的原始读数作为等效输入。泵从静止开始，每分钟以 0 至 12 V 驱动 1 至 60 个整秒，余下时间短接制动。忽略电枢电感，R=4 Ω，转矩及反电动势常数在 SI 制下均为 0.02，转动惯量 0.0004 kg·m²，黏性阻尼 0.0001 N·m·s/rad，每弧度理想排量 10⁻⁷ m³。每小时读出并复位零偏为零的质量积分器。3.3 V、2 至 24 位单极 ADC 向下取整，按量化区间中点解码。泵、积分器及 ADC 是虚拟试验台。结论限于选定小时、均匀输入、声明的最低平均流量和仪器参数。现场代表性、真实硬件及计量溯源需要另行验证。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/model"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/observations"
+          },
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:ParticulateInstrumentAcquisitionAndUncertaintyReport"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:ParticulateHourlyCollocationObservations"
+          },
+          {
+            "@id": "urn:noema:concept:ParticulateInstrumentSamplingReplayRequest"
+          },
+          {
+            "@id": "urn:noema:concept:ParticulateLinearCalibrationWithHAC"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:scientific-instrument:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:scientific-instrument/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ParticulateHourlyCollocationObservations",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ParticulateInstrumentAcquisitionAndUncertaintyReport",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ParticulateInstrumentSamplingReplayRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:ParticulateLinearCalibrationWithHAC",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:scientific-instrument:3.0.0"
+  }
+]

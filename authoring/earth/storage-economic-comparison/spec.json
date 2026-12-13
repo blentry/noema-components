@@ -1,0 +1,46 @@
+{
+  "key": "storage-economic-comparison",
+  "component": "urn:noema:component:storage-economic-comparison",
+  "version": "3.0.0",
+  "group": "earth",
+  "title": "按同一电价比较储能实际运行与停用基线",
+  "promise": "对给定的受控运行和停用储能两条送端功率轨迹，按同一购售电价逐段结算，比较购电净成本，报告基线减实际的节省额并保留运行判定。",
+  "scope": "两条轨迹须具有相同馈线、负荷、储能接入点和相对时间轴。clock_s 为区间边界秒，grid_p_mw 正购负售，乘时长换为 kWh。价格同一货币每 kWh，允许负价，购价不低于售电价。只对给定轨迹算能量电费，不重新优化，不推定运行可行，不含需量费、退化或资本支出。",
+  "verification": "检查器独立拆分进出电量，按相同区间和价格复核两条轨迹的逐段账单、合计、节省额及运行判定。用两母线解析送端功率固定半小时延迟限幅与整小时反送两例，另测试固定轨迹改价、负价、错时、错负荷和调换角色。",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/elements/ext_grid.html",
+    "urn:noema:component:storage-inverter-grid:3.0.0",
+    "urn:noema:component:storage-disabled-baseline:3.0.0"
+  ],
+  "license": "MIT. Synthetic two-bus feeder and tariffs.",
+  "environment": "Python 3.12 standard library.",
+  "inputs": [
+    {"name": "request", "concept": "urn:noema:concept:GridIntervalEnergyTariff"},
+    {"name": "active", "concept": "urn:noema:concept:StorageControlledGridExchange"},
+    {"name": "baseline", "concept": "urn:noema:concept:StorageDisabledGridExchange"}
+  ],
+  "outputs": [
+    {"name": "report", "concept": "urn:noema:concept:StorageGridCostComparison"}
+  ],
+  "dependencies": {"python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"},
+  "execution": {
+    "mode": "process", "runner": "python-process-runner",
+    "python": "/usr/bin/python3", "python_version": "3.12.3",
+    "packages": {}, "commands": {}, "options": {}
+  },
+  "resources": {},
+  "qualification": {"axis": "integration", "comparison": "storage-economic-comparison"},
+  "regression": {"profile": "core", "env": {}},
+  "compared": [
+    {"component": "urn:noema:component:battery-dispatch", "graph": "urn:noema:component:battery-dispatch:3.0.0"},
+    {"component": "urn:noema:component:storage-inverter-grid", "graph": "urn:noema:component:storage-inverter-grid:3.0.0"},
+    {"component": "urn:noema:component:storage-disabled-baseline", "graph": "urn:noema:component:storage-disabled-baseline:3.0.0"}
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "complement",
+    "reason": "调度目标不含延迟、限幅和线路损耗。独立结算两条实际送端轨迹，不绑定轨迹提供者，改结算价时不需要运行调度和潮流。",
+    "boundary": "同负荷同时段同价的送端电费比较",
+    "evidence_limits": "电费差不是项目收益，也不证明控制方案合格。"
+  }
+}

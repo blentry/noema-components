@@ -169,6 +169,8 @@ def run(inputs: dict[str, Any], parameters: dict[str, Any]) -> dict[str, Any]:
                 algorithm="nr",
                 calculate_voltage_angles=True,
                 init="flat",
+                # Resolve milliwatt-scale feeder losses before billing small loads.
+                tolerance_mva=1e-10,
                 enforce_q_lims=False,
                 numba=False,
             )

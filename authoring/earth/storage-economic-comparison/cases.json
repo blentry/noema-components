@@ -1,0 +1,291 @@
+[
+  {
+    "id": "delayed-half-hour-meter",
+    "request": {
+      "clock_s": [
+        0,
+        1800,
+        3600,
+        5400
+      ],
+      "buy_price_per_kwh": [
+        1,
+        100,
+        20
+      ],
+      "sell_price_per_kwh": [
+        0,
+        80,
+        10
+      ]
+    },
+    "inputs": {
+      "active": {
+        "mode": "controlled",
+        "status": "pass",
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [
+          0,
+          1800,
+          3600,
+          5400
+        ],
+        "grid_p_mw": [
+          0.0010000034380426696,
+          0.0025000313721393634,
+          -0.000199995107415373
+        ]
+      },
+      "baseline": {
+        "mode": "disabled",
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [
+          0,
+          1800,
+          3600,
+          5400
+        ],
+        "grid_p_mw": [
+          0.0010000034380426696,
+          0.0010000034380426696,
+          0.0010000034380426696
+        ]
+      }
+    },
+    "expected": {
+      "operating_status": "pass",
+      "active_interval_cost": [
+        0.5000017190213348,
+        125.00156860696816,
+        -0.9999755370768649
+      ],
+      "baseline_interval_cost": [
+        0.5000017190213348,
+        50.00017190213348,
+        10.000034380426698
+      ],
+      "active_cost": 124.50159478891264,
+      "baseline_cost": 60.50020800158151,
+      "savings": -64.00138678733113
+    },
+    "basis": "Analytical two-bus high-voltage branch with one step delay and clipped active power [0,-1.5,1.2] kW. Signed meter MW times 500, then [1,100,10] for import/import/export. The disabled meter is 1.00000343804267 kW bought at [1,100,20]. The planned -12.5 excludes control and AC losses.",
+    "atol": 1e-10,
+    "rtol": 1e-10
+  },
+  {
+    "id": "hourly-export-credit",
+    "request": {
+      "clock_s": [
+        0,
+        3600,
+        7200
+      ],
+      "buy_price_per_kwh": [
+        1,
+        100
+      ],
+      "sell_price_per_kwh": [
+        0,
+        90
+      ]
+    },
+    "inputs": {
+      "active": {
+        "mode": "controlled",
+        "status": "pass",
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [
+          0,
+          3600,
+          7200
+        ],
+        "grid_p_mw": [
+          0.0030020627294198026,
+          -0.0006178991695429502
+        ]
+      },
+      "baseline": {
+        "mode": "disabled",
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [
+          0,
+          3600,
+          7200
+        ],
+        "grid_p_mw": [
+          0.0010000034380426696,
+          0.0010000034380426696
+        ]
+      }
+    },
+    "expected": {
+      "operating_status": "pass",
+      "active_interval_cost": [
+        3.0020627294198023,
+        -55.61092525886552
+      ],
+      "baseline_interval_cost": [
+        1.0000034380426697,
+        100.00034380426696
+      ],
+      "active_cost": -52.608862529445716,
+      "baseline_cost": 101.00034724230963,
+      "savings": 153.60920977175533
+    },
+    "basis": "Analytical two-bus references with hourly charging then export. Import 3.00206272942 kWh at 1; export 0.617899169543 kWh at 90, not the purchase price 100. Baseline imports both hours.",
+    "atol": 1e-10,
+    "rtol": 1e-10
+  }
+]

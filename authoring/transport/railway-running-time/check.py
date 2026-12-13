@@ -40,6 +40,10 @@ def check(outputs, parameters):
             section_boundaries.append(boundary)
         section_index = 0
         resistance_coefficients = train["davis_resistance_N"]
+        rotating_mass = train.get("rotating_mass_kg", 0)
+        if isinstance(rotating_mass, bool) or rotating_mass < 0 or not math.isfinite(rotating_mass):
+            return False
+        inertia = train["mass_kg"] + rotating_mass
         for left, right in zip(profile, profile[1:]):
             dx = right["distance_m"] - left["distance_m"]
             v0 = left["speed_mps"]
@@ -63,7 +67,7 @@ def check(outputs, parameters):
                 + resistance_coefficients["C"] * midpoint * midpoint
             )
             acceleration = (v1 * v1 - v0 * v0) / (2.0 * dx)
-            required_force = acceleration * train["mass_kg"] + resistance
+            required_force = acceleration * inertia + resistance
             required_force += train["mass_kg"] * GRAVITY_MPS2 * section["grade"]
             if required_force >= 0:
                 traction_limit = train["max_tractive_effort_N"]

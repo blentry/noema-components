@@ -1,0 +1,777 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "充分发展、稳态、不可压缩牛顿流体的平行板流。求解 μu''=-G，壁面无滑移。每单位跨度的截面速度场参考案例，不代表入口发展段或复杂几何 CFD。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "100"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ed5f45a06cae6de9d4e569381030d677f36a3c0cf912b9a6e9d2361115a4b6ef"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:82187f20595daf8e1ddfca6132bbfaefe8aa9cdc05ccf7b82ddf8af7ad006ce3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-12,\"case_scope\":\"urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/scope\",\"comparison\":\"poiseuille-channel-fe\",\"rtol\":1e-10}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "解析平行板泊肃叶解 u=G(H²-y²)/(2μ)，给出中心速度 1.25 m/s 和单位跨度流量 2GH³/(3μ)=0.0083333333333 m²/s，H=5 mm、μ=0.001 Pa·s、G=100 Pa/m。组件另输出 P1 离散值及其偏差。 P1 均匀网格节点解等于二次解析解在节点上的取值。分段线性积分恰为解析流量的 (1−1/N²) 倍。本例独立比较真实离散积分和中心速度。误差限只覆盖浮点舍入。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "73"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a53c781213b7f28e562f1a002890f87931684a7fcfa2966da96268e21293de68"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/case/laminar-plane-channel-32-element-reference/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a49e7522fa76c34080bc9c080443168ac2fb7c0e710864fc0a958464d9b7d19c"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"mechanics\",\"scope\":\"urn:noema:component:poiseuille-channel-fe/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "check.py 独立重组粘性刚度矩阵和压力梯度载荷，复算壁面条件和代数残差，逐节点检查速度绝对误差不超过 1e-10 m/s。oracle.py 比较中心速度和线性单元离散剖面的单位跨度流量。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:PlanePoiseuilleFlowRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/out/report/field/0",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/center_velocity_m_per_s"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "m/s"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:PlanePoiseuilleFlowSolution"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/out/report/field/0"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:bb668f0f748160a64ad51ca08b7eea2842731b0b129dc95f48363b64204ad887\"},\"options\":{},\"packages\":{\"numpy\":\"2.5.5\",\"scipy\":\"1.18.1\"},\"path\":\"poiseuille-channel-fe/run.py\",\"python\":\"profile:mechanics\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:poiseuille-channel-fe/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:poiseuille-channel-fe",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://www.grc.nasa.gov/www/k-12/airplane/pois.html"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d8ca8c73af7098e14c525e2efd04ad3d0ebcf32bb8a6d61b9b3df1f1408d8bd6"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "poiseuille channel fe"
+          },
+          {
+            "@value": "平行板泊肃叶流有限元与解析复验"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "充分发展、稳态、不可压缩牛顿流体的平行板流。求解 μu''=-G，壁面无滑移。每单位跨度的截面速度场参考案例，不代表入口发展段或复杂几何 CFD。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:PlanePoiseuilleFlowSolution"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:PlanePoiseuilleFlowRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:poiseuille-channel-fe/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:PlanePoiseuilleFlowRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:PlanePoiseuilleFlowSolution",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:poiseuille-channel-fe:3.0.0"
+  }
+]

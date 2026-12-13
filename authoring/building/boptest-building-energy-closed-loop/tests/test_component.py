@@ -23,18 +23,19 @@ class BoptestClosedLoopTests(unittest.TestCase):
         cls.runner = load("closed_loop_run", COMPONENT / "run.py")
         cls.checker = load("closed_loop_check", COMPONENT / "check.py")
         cls.oracle = load("closed_loop_oracle", COMPONENT / "oracle.py")
-        cls.case = json.loads((COMPONENT / "cases.json").read_text())[0]
+        cls.case, cls.alternative = json.loads((COMPONENT / "cases.json").read_text())
         cls.request = dict(cls.case["request"])
         cls.request["ifc_path"] = "resources/Two-Zone-IFC4.ifc"
-        cls.output = cls.runner.run({"request": cls.request}, {})
-        cls.envelope = {"request": cls.request, "result": cls.output["result"]}
+        cls.inputs = {"request": cls.request, **cls.case["inputs"]}
+        cls.output = cls.runner.run(cls.inputs, {})
+        cls.envelope = {**cls.inputs, **cls.output}
 
     def test_ifc_baseline_feedback_and_clock_fault_match_replay_reference(self):
         envelope = copy.deepcopy(self.envelope)
         self.assertTrue(self.checker.check(envelope, {}))
         self.assertTrue(self.oracle.check(envelope, {
             "reference": self.case["expected"],
-            "inputs": {"request": self.request},
+            "inputs": self.inputs,
             "scope": "BOPTEST bundled Brussels full-day baseline-feedback-clock-error replay",
             "atol": self.case["atol"],
             "rtol": self.case["rtol"],
@@ -51,6 +52,43 @@ class BoptestClosedLoopTests(unittest.TestCase):
         envelope = copy.deepcopy(self.envelope)
         envelope["result"]["scenarios"][1]["series"][1]["time_s"] = 901
         self.assertFalse(self.checker.check(envelope, {}))
+
+    def test_different_controller_cannot_inherit_proportional_results(self):
+        envelope = copy.deepcopy(self.envelope)
+        envelope["policy"] = {"controller": "threshold", "digest": "sha256:" + "0" * 64}
+        self.assertFalse(self.checker.check(envelope, {}))
+        self.assertFalse(self.oracle.check(envelope, {
+            "reference": self.case["expected"],
+            "inputs": {"request": self.request, "policy": envelope["policy"]},
+            "scope": "BOPTEST bundled Brussels full-day baseline-feedback-clock-error replay",
+            "atol": self.case["atol"], "rtol": self.case["rtol"],
+        }))
+
+    def test_same_plant_new_policy_requires_its_own_case(self):
+        inputs = {"request": self.request, **self.alternative["inputs"]}
+        alternate = {**inputs, **self.runner.run(inputs, {})}
+        self.assertTrue(self.checker.check(alternate, {}))
+        params = {
+            "inputs": inputs,
+            "scope": "BOPTEST bundled Brussels full-day baseline-feedback-clock-error replay",
+            "reference": self.alternative["expected"],
+        }
+        self.assertTrue(self.oracle.check(alternate, params))
+        self.assertFalse(self.oracle.check(alternate, dict(params, reference=self.case["expected"])))
+        self.assertEqual([s["policy_calls"] for s in alternate["result"]["scenarios"]], [0, 96, 96])
+        original = self.output["result"]["scenarios"]
+        changed = alternate["result"]["scenarios"]
+        self.assertEqual(original[0], changed[0])
+        self.assertNotEqual(original[1]["series"], changed[1]["series"])
+        alternate["result"]["scenarios"] = original
+        self.assertFalse(self.checker.check(alternate, {}))
+
+    def test_no_implicit_default_or_swapped_digest(self):
+        with self.assertRaises(ValueError):
+            self.runner.run({"request": self.request}, {})
+        wrong = dict(self.inputs["policy"], digest=self.alternative["inputs"]["policy"]["digest"])
+        with self.assertRaises(ValueError):
+            self.runner.run(dict(self.inputs, policy=wrong), {})
 
     def test_checker_rejects_unmarked_stale_sensor_data(self):
         envelope = copy.deepcopy(self.envelope)

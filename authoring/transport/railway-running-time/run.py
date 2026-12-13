@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
+import runpy
 
-GRAVITY_MPS2 = 9.80665
+SHARED = Path(__file__).resolve().parents[1] / "longitudinal-balance/resources/balance.py"
+Balance = runpy.run_path(str(SHARED))["Balance"]
 
 
 def _number(value, name, *, minimum=None, strict=False):
@@ -19,7 +22,7 @@ def _number(value, name, *, minimum=None, strict=False):
     return value
 
 
-def _validate_request(request):
+def _validate_request(request, balance):
     if not isinstance(request, dict):
         raise ValueError("inputs.request must be an object")
 
@@ -29,6 +32,8 @@ def _validate_request(request):
         raise ValueError("request requires a train object and a non-empty route")
 
     mass = _number(train.get("mass_kg"), "train.mass_kg", minimum=0, strict=True)
+    rotating = _number(train.get("rotating_mass_kg", 0), "train.rotating_mass_kg", minimum=0)
+    balance.require_masses(mass, rotating)
     tractive_force = _number(
         train.get("max_tractive_effort_N"),
         "train.max_tractive_effort_N",
@@ -86,7 +91,7 @@ def _validate_request(request):
 
     return {
         "train": {
-            "mass_kg": mass,
+            "balance": balance,
             "max_tractive_effort_N": tractive_force,
             "max_tractive_power_W": max_power,
             "max_brake_force_N": brake_force,
@@ -130,11 +135,9 @@ def _make_cells(route, step_m):
 
 def _braking_safe(start_speed, end_speed, cell, train):
     midpoint_speed = 0.5 * (start_speed + end_speed)
-    deceleration = (
-        train["max_brake_force_N"]
-        + _resistance(midpoint_speed, train["davis"])
-        + train["mass_kg"] * GRAVITY_MPS2 * cell["grade"]
-    ) / train["mass_kg"]
+    deceleration = -train["balance"].acceleration(
+        -train["max_brake_force_N"], _resistance(midpoint_speed, train["davis"]), cell["grade"]
+    )
     if deceleration <= 0:
         return False
     available_drop = 2.0 * deceleration * cell["length_m"]
@@ -143,11 +146,9 @@ def _braking_safe(start_speed, end_speed, cell, train):
 
 def _driving_reachable(start_speed, end_speed, cell, train):
     midpoint_speed = 0.5 * (start_speed + end_speed)
-    net_acceleration = (
-        _available_traction(midpoint_speed, train)
-        - _resistance(midpoint_speed, train["davis"])
-        - train["mass_kg"] * GRAVITY_MPS2 * cell["grade"]
-    ) / train["mass_kg"]
+    net_acceleration = train["balance"].acceleration(
+        _available_traction(midpoint_speed, train), _resistance(midpoint_speed, train["davis"]), cell["grade"]
+    )
     speed_square_change = end_speed * end_speed - start_speed * start_speed
     return speed_square_change <= 2.0 * net_acceleration * cell["length_m"] + 1e-10
 
@@ -191,9 +192,10 @@ def _maximum_reachable_speed(start_speed, cap_speed, cell, train):
 
 def run(inputs, parameters):
     """Return a deterministic distance-domain speed profile and running-time result."""
-    if not isinstance(inputs, dict) or set(inputs) != {"request"}:
-        raise ValueError("inputs must contain exactly one object named request")
-    request = _validate_request(inputs["request"])
+    if not isinstance(inputs, dict) or set(inputs) != {"request", "balance"}:
+        raise ValueError("inputs require request and its longitudinal balance model")
+    balance = Balance(inputs["balance"])
+    request = _validate_request(inputs["request"], balance)
     train = request["train"]
     route = request["route"]
     cells = _make_cells(route, request["step_m"])
@@ -236,22 +238,14 @@ def run(inputs, parameters):
         cell_time = 2.0 * cell["length_m"] / speed_sum
         acceleration = (end_speed * end_speed - start_speed * start_speed) / (2.0 * cell["length_m"])
         midpoint_speed = 0.5 * speed_sum
-        required_tractive_force = (
-            train["mass_kg"] * acceleration
-            + _resistance(midpoint_speed, train["davis"])
-            + train["mass_kg"] * GRAVITY_MPS2 * cell["grade"]
+        wheel_force = balance.wheel_force(
+            acceleration, _resistance(midpoint_speed, train["davis"]), cell["grade"]
         )
-        if required_tractive_force >= 0:
-            tractive_force = required_tractive_force
-            brake_force = 0.0
-            if tractive_force > _available_traction(midpoint_speed, train) + 1e-5:
-                raise ValueError("computed speed step exceeds the traction envelope")
-        else:
-            tractive_force = 0.0
-            brake_force = -required_tractive_force
-            if brake_force > train["max_brake_force_N"] + 1e-5:
-                raise ValueError("computed speed step exceeds the brake-force limit")
-        work_j = tractive_force * cell["length_m"]
+        if wheel_force > _available_traction(midpoint_speed, train) + 1e-5:
+            raise ValueError("computed speed step exceeds the traction envelope")
+        if -wheel_force > train["max_brake_force_N"] + 1e-5:
+            raise ValueError("computed speed step exceeds the brake-force limit")
+        _, work_j = balance.wheel_work(wheel_force, cell["length_m"])
         section_index = cell["section_index"]
         section_times[section_index] += cell_time
         section_energy_j[section_index] += work_j

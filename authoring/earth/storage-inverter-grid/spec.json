@@ -1,15 +1,116 @@
 {
+  "key": "storage-inverter-grid",
+  "component": "urn:noema:component:storage-inverter-grid",
+  "version": "3.0.0",
+  "group": "earth",
   "title": "储能调度、逆变器与交流馈线联合运行窗口",
-  "promise": "连接电池调度、逆变器限幅和交流潮流。按电网实际收到的功率重建电量和温度，输出各时段控制记录、保护动作、设备与网络限值判定和全程运行结论。",
+  "promise": "连接电池调度、逆变器限幅和交流潮流。按电网实际收到的功率重建电量和温度，输出控制、保护、限值、运行结论，并分别交付含线损的送端交换功率轨迹（MW，正为购电）与原调度电价（货币每 kWh）。",
   "scope": "等时段调度，默认有功优先，整拍延迟，正 P/Q 表示向母线注入。平衡两母线、同电压等级、纯串联线路，负荷和储能位于同一 PQ 母线。电池损耗驱动单节点热模型。传感器失效、逆变器跳闸或采样过温触发持续闭锁。结论限于给定离线工况，现场保护配合和设备安全需要独立证据。",
   "verification": "check.py 根据调度约束、能力圆、能量饱和、热平衡和送端电流方程独立核对轨迹。oracle.py 比较四组固定解析参考，覆盖延迟、限幅、故障闭锁和过温拒绝。测试调用三个真实上游，分别翻转 P/Q 并重算潮流，核验接口检查仍能拒收。",
-  "input_concept": "StorageInverterACGridIntegrationRequest",
-  "output_concept": "StorageInverterACGridIntegrationEvidence",
   "sources": [
     "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
     "https://pandapower.readthedocs.io/en/stable/elements/sgen.html",
     "https://docs.pypsa.org/latest/user-guide/optimization/storage/"
   ],
   "license": "Component code MIT. Two-bus network fixture is authored for the qualification case and contains no external data.",
-  "environment": "Python 3.12 standard library for prepare, run, check and oracle. Separate upstream components battery-dispatch, inverter-capability-limit and ac-grid-storage-power-flow use the grid environment with scipy 1.18.1 and pandapower 3.5.6."
+  "environment": "Python 3.12 standard library for prepare, run, check and oracle. Separate upstream components battery-dispatch, inverter-capability-limit and ac-grid-storage-power-flow use the grid environment with scipy 1.18.1 and pandapower 3.5.6.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:StorageInverterACGridIntegrationRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:StorageInverterACGridIntegrationEvidence"
+    },
+    {
+      "name": "exchange",
+      "concept": "urn:noema:concept:StorageControlledGridExchange",
+      "projectFrom": "report",
+      "pointer": "/value/exchange"
+    },
+    {
+      "name": "tariff",
+      "concept": "urn:noema:concept:GridIntervalEnergyTariff",
+      "projectFrom": "report",
+      "pointer": "/value/tariff"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
+    "battery-dispatch": "urn:noema:component:battery-dispatch:3.0.0",
+    "inverter-capability-limit": "urn:noema:component:inverter-capability-limit:3.0.0",
+    "ac-grid-storage-power-flow": "urn:noema:component:ac-grid-storage-power-flow:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "calls": [
+    {
+      "as": "dispatch",
+      "component": "battery-dispatch",
+      "prepare": {
+        "source": "prepare.py",
+        "function": "battery"
+      },
+      "receive": "value"
+    },
+    {
+      "as": "inverter",
+      "component": "inverter-capability-limit",
+      "prepare": {
+        "source": "prepare.py",
+        "function": "inverter"
+      },
+      "receive": "value"
+    },
+    {
+      "as": "network",
+      "component": "ac-grid-storage-power-flow",
+      "prepare": {
+        "source": "prepare.py",
+        "function": "network"
+      },
+      "receive": "value"
+    }
+  ],
+  "resources": {
+    "resources/PIN.md": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "integration",
+    "comparison": "storage-inverter-grid"
+  },
+  "regression": {
+    "profile": "grid",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:storage-inverter-grid",
+      "graph": "urn:noema:component:storage-inverter-grid:2.0.0"
+    },
+    {
+      "component": "urn:noema:component:storage-disabled-baseline",
+      "graph": "urn:noema:component:storage-disabled-baseline:3.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "保留调度、限幅、延迟、闭锁和潮流联算。与停用基线共享工况，但独立交付实际送端轨迹与原电价，允许只改结算价。",
+    "boundary": "等间隔储能与两母线馈线联算",
+    "evidence_limits": "四个离线工况不证明现场保护配合。"
+  }
 }

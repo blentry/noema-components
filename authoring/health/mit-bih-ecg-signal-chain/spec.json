@@ -1,10 +1,12 @@
 {
+  "key": "mit-bih-ecg-signal-chain",
+  "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+  "version": "3.0.0",
+  "group": "health",
   "title": "MIT-BIH 心电模拟前端与逐搏检测集成回放",
   "promise": "接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。",
   "scope": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。",
   "verification": "跨组件案例先调用 mit-bih-ecg-playback.run 获取含预热的采样片段，再把上游结果作为 acquired_segment 传入信号链。check.py 从原始 ADC 文件独立解码并核对所传波形，重算前端、量化、检测事件，再用 MIT-BIH 注释执行逐搏一对一对照和误报/漏报统计。",
-  "input_concept": "EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest",
-  "output_concept": "EcgSignalChainBeatEventQualification",
   "sources": [
     "https://physionet.org/content/mitdb/1.0.0/",
     "https://physionet.org/content/mitdb/1.0.0/100.hea",
@@ -12,5 +14,104 @@
     "https://physionet.org/content/mitdb/1.0.0/100.atr",
     "https://physionet.org/physiotools/wag/annot-5.htm",
     "https://physionet.org/physiotools/wag/signal-5.htm"
-  ]
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:EcgSignalChainBeatEventQualification",
+      "fields": [
+        {
+          "pointer": "/value/sample_rate_hz",
+          "unitCode": "Hz",
+          "valueType": "number"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
+    "mit-bih-ecg-playback": "urn:noema:component:mit-bih-ecg-playback:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "transform": {
+    "source": "bindings/prepare.py",
+    "function": "condition"
+  },
+  "calls": [
+    {
+      "as": "segment",
+      "component": "mit-bih-ecg-playback",
+      "prepare": {
+        "source": "bindings/prepare.py",
+        "function": "acquisition"
+      },
+      "receive": "value"
+    }
+  ],
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/100.atr": [
+      "run",
+      "check"
+    ],
+    "resources/100.dat": [
+      "run",
+      "check"
+    ],
+    "resources/100.hea": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ],
+    "resources/manifest.json": [
+      "run",
+      "check"
+    ],
+    "resources/record-100-beat-annotations.json": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "integration",
+    "comparison": "independently calculated terminal ECG events and annotation comparison",
+    "acquisition": true
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。前端处理必须使用回放交出的同一窗口，组合采集、条件输入和独立标注比较。",
+    "boundary": "模拟前端、量化和逐搏事件",
+    "evidence_limits": "固定时窗不证明临床检测性能。"
+  }
 }

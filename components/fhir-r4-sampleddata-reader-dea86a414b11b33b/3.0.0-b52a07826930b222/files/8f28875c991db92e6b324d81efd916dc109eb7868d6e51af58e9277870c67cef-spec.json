@@ -1,0 +1,79 @@
+{
+  "key": "fhir-r4-sampleddata-reader",
+  "component": "urn:noema:component:fhir-r4-sampleddata-reader",
+  "version": "3.0.0",
+  "group": "health",
+  "title": "FHIR R4 设备采样数据离线解析",
+  "promise": "读取 FHIR R4 Observation.component 中的 SampledData，将交错编码样本还原为带样本偏移、单位和通道代码的数值或质量标记。",
+  "scope": "解析 Observation.component[*].valueSampledData。支持正维数的交错通道、毫秒采样间隔、origin 与 factor 换算、E/L/U 特殊样本标记和样本窗口读取。只透传单位标识，不进行单位转换、ECG 滤波、诊断、节律分类或设备合规判定。",
+  "verification": "check.py 独立从请求中的 FHIR R4 Observation 重建交错顺序、样本偏移、origin + raw × factor 数值及 E/L/U 标记。oracle.py 逐字段比较 cases.json 中的参考输出。官方 Observation 示例用于接口结构核对，另有明示为构造值的多维和特殊标记算例。",
+  "sources": [
+    "https://hl7.org/fhir/R4/datatypes-definitions.html#SampledData",
+    "https://hl7.org/fhir/R4/observation.html",
+    "https://hl7.org/fhir/R4/observation-example-sample-data.json.html",
+    "https://hl7.org/fhir/license.html"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:FhirR4SampledDataObservationRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:FhirR4SampledDataDecodedWindow"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ],
+    "resources/ekg-sample-data.json": [
+      "run",
+      "check"
+    ],
+    "resources/manifest.json": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "verification",
+    "comparison": "FHIR R4 SampledData window decode"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:fhir-r4-sampleddata-reader",
+      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。交错通道和特殊标记都会影响窗口解码，使用明确的样本材料及首尾对照。",
+    "boundary": "R4 SampledData 离线解码",
+    "evidence_limits": "所列窗口不代表完整 FHIR 实现。"
+  }
+}

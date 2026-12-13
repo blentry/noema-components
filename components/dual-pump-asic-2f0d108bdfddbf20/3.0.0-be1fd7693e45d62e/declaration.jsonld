@@ -1,0 +1,849 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:dual-pump-asic/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "固定 sky130hd-dual-pump-20ns 配置，单个使能寄存器，64 × 64 µm，TT 25 °C、1.80 V、20 ns 时钟，输入与输出延时各 1 ns。任一泵故障、复位、掉电或失去安全许可都会异步关闭两路命令。两组请求清零后可在时钟上升沿重新使能。时序约束将复位、电源、安全及故障输入设为假路径。范围限于数字核心和指定工艺角，排除异步释放时序、焊盘、封装、泵驱动、功能安全认证和晶圆厂签核。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "37"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7f92603f6f8d775f66ff59c9e80442e272b831c55e407d30a0b5b72be0975dac"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d0315fbf83294561349bddb0bf52a30a345272c1d92ceac2c281cd1191919077"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/oracle",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope\",\"comparison\":\"dual-pump-asic\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "手工按 20 ns 时钟和测试激励推导每行 [时间 ps, 使能位, 两位泵命令的整数值]。任一故障、掉电、安全许可撤销或复位立即清零。恢复后，只有两组请求均为零且 rearm 有效的上升沿才置位。使能后命令取所选的自动或手动请求。版图约束为 64 × 64 µm 和 15 个信号引脚加 VDD、VSS。布线、天线及所用后端规则检查均要求零违规，LVS 应匹配，提取后受约束路径的建立与保持裕量均须非负。"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "479"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e4789069bb5646cd64cdc8042c51b6df96c1256cef49be13d464afde3257c293"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "constraint.sdc"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2ddcd4e92cfe4ed6ddc070265a69bfe3bae549076e0d0db971b7785cefdf6b3f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a13bc2e1dedad8eec1416daa46751c8587823f31350f57e097b4d1a6d2531b54"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "dual_pump_controller.v"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f25d04a9a1ca3633b12b4bbaca88e594db20641763fc045e74c69fceed70bcc5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "implement.tcl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:75ccc69a2f71404756d8a047b2f6483f2568a0818b4ae9c525edf006b6359bcb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "io_constraints.tcl"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:300596adb85cbb48ecbedf29841eaca1497e591dfe14cb1eaafa38191d753eb4"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "tb_dual_pump_controller.v"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:c4ad6d59ce64b92a50d20228c679dae4c068551037b04f118f6d71ae30bc7af9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion",
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:dual-pump-asic/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion/asset/5"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "从双泵控制器 RTL 生成已布线的 SKY130hd 核心 GDSII，交付可解码的版图字节、SHA-256、布线与时序统计，以及 RTL 和布线后门级仿真结果。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Icarus 对 RTL 和按 Liberty 重建的布线后逻辑网表各检查 27 个时刻。Yosys 综合后，OpenROAD 完成电源网、布局、单时钟负载检查、全局和详细布线、天线检查、OpenRCX 寄生提取及 OpenSTA 时序检查。KLayout 合并真实标准单元 GDS，在交付字节上运行 ORFS SKY130hd 默认 BEOL 和网格角度规则，并对照 CDL 做 LVS。独立检查器重读 GDS，核对顶层、引脚、单元、过孔与尺寸。固定参考逐时刻核对两个仿真序列。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:DualPumpAsicRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:DualPumpAsicImplementation"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{\"iverilog\":\"iverilog\",\"vvp\":\"vvp\",\"yosys\":\"yosys\",\"yosys-abc\":\"yosys-abc\"},\"entry\":{\"@id\":\"urn:noema:blob:sha256:438ef7d76b6283d046f0f6480a87745d3f85ba6c0b800c2a9b2556ca25ef3e13\"},\"options\":{},\"packages\":{},\"path\":\"dual-pump-asic/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"dual-pump-asic/constraint.sdc\":{\"@id\":\"urn:noema:blob:sha256:2ddcd4e92cfe4ed6ddc070265a69bfe3bae549076e0d0db971b7785cefdf6b3f\"},\"dual-pump-asic/dual_pump_controller.v\":{\"@id\":\"urn:noema:blob:sha256:f25d04a9a1ca3633b12b4bbaca88e594db20641763fc045e74c69fceed70bcc5\"},\"dual-pump-asic/implement.tcl\":{\"@id\":\"urn:noema:blob:sha256:75ccc69a2f71404756d8a047b2f6483f2568a0818b4ae9c525edf006b6359bcb\"},\"dual-pump-asic/io_constraints.tcl\":{\"@id\":\"urn:noema:blob:sha256:300596adb85cbb48ecbedf29841eaca1497e591dfe14cb1eaafa38191d753eb4\"},\"dual-pump-asic/tb_dual_pump_controller.v\":{\"@id\":\"urn:noema:blob:sha256:c4ad6d59ce64b92a50d20228c679dae4c068551037b04f118f6d71ae30bc7af9\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:dual-pump-asic/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic:3.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:dual-pump-asic",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/122fe36e0a435d654791eea9ac736360b24ab3b3/flow/platforms/sky130hd"
+          },
+          {
+            "@value": "https://github.com/The-OpenROAD-Project/OpenROAD/tree/7304ba78ade7cb9f78466c6d0231432d72dadd3b"
+          },
+          {
+            "@value": "https://github.com/YosysHQ/yosys/tree/yosys-0.33"
+          },
+          {
+            "@value": "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd"
+          },
+          {
+            "@value": "https://github.com/steveicarus/iverilog/tree/v12_0"
+          },
+          {
+            "@value": "https://pypi.org/project/klayout/0.30.14/"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:cc053ef2f82fcf0be2e8cf0bd153234f0190ddd389fe1b817bb3a84d7d6f654f"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "dual pump asic"
+          },
+          {
+            "@value": "双泵命令联锁控制器的 SKY130hd 标准单元版图"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "固定 sky130hd-dual-pump-20ns 配置，单个使能寄存器，64 × 64 µm，TT 25 °C、1.80 V、20 ns 时钟，输入与输出延时各 1 ns。任一泵故障、复位、掉电或失去安全许可都会异步关闭两路命令。两组请求清零后可在时钟上升沿重新使能。时序约束将复位、电源、安全及故障输入设为假路径。范围限于数字核心和指定工艺角，排除异步释放时序、焊盘、封装、泵驱动、功能安全认证和晶圆厂签核。"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:DualPumpAsicImplementation"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:DualPumpAsicRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic:3.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:dual-pump-asic/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:3.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "3.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:DualPumpAsicImplementation",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:DualPumpAsicRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:dual-pump-asic:3.0.0"
+  }
+]

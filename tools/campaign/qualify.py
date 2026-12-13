@@ -1,4 +1,4 @@
-"""Publish in a staging library or qualify a clone, through the public Noema MCP."""
+"""Register and admit a batch in staging, or qualify a clone through the public Noema MCP."""
 
 import argparse
 import asyncio
@@ -10,19 +10,11 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from time import monotonic
 
-from catalog import ALIASES, digest, load, raw
+from catalog import digest, load, raw, write
 from declaration import Revision, objective
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
-
-def write(path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".part")
-    tmp.write_text(
-        json.dumps(obj, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    )
-    tmp.replace(path)
+from review import review_batch
 
 
 @asynccontextmanager
@@ -56,46 +48,43 @@ def require(condition, message):
         raise RuntimeError(str(message)[:1800])
 
 
+def extra_digests(case, field):
+    if not case.get("inputs"):
+        return {}
+    return {field: {name: digest(raw(value)) for name, value in case["inputs"].items()}}
+
+
 async def publish(call, study, document):
-    before = await call("discover", output=study.output)
-    other = [c["graph"] for c in before["candidates"] if c["component"] != study.component]
-    require(not other, f"Review existing providers before release: {other}")
-    draft = {"kind": "knowledge", "document": document}
-    preview = await call("publish", **draft, preview=True)
-    compared = [c["graph"] for c in preview["reuse_candidates"]]
-    unexpected = set(compared) - {c["graph"] for c in before["candidates"]}
-    require(not unexpected, f"Additional comparison needed for {study.key}: {unexpected}")
-    reason = study.spec["promise"]
-    revision = study.key in ALIASES or "revision_reason" in study.spec
-    if study.chain:
-        reason += " 复用上游实算结果并检查跨组件接口。"
-    elif revision:
-        reason += " " + study.spec.get(
-            "revision_reason", "修订端口与独立验证，资格材料随版本固定。"
-        )
-    release = await call(
-        "publish",
-        **draft,
-        review=preview["review"],
-        decision={
-            "author": "urn:noema:author:local-engineering",
-            "choice": "compose" if study.chain else "revise" if revision else "create",
-            "reason": reason,
-            "boundary": study.spec["scope"],
-            "evidence_limits": "仅覆盖所列固定材料的本机计算和对照。" + study.spec["verification"],
-        },
-    )
+    registered = await call("publish", kind="knowledge", document=document)
+    require(registered["graph"] == study.graph and registered["kind"] == "knowledge", registered)
+    preview = await call("admit", graph=study.graph, preview=True)
     require(
-        release.get("review") == preview["review"]
-        and not release.get("preview")
+        preview["graph"] == study.graph and preview["preview"]
+        and preview["digest"] == registered["digest"] and preview["status"] == "preview",
+        preview,
+    )
+    candidates = preview["reuse_candidates"]
+    missing = study.unreviewed(candidates)
+    require(not missing, f"{study.key}: author comparison needed for {missing}")
+    release = await call("admit", graph=study.graph, review=preview["review"], decision=study.decision)
+    require(
+        not release.get("preview")
+        and release["graph"] == study.graph
+        and release["digest"] == registered["digest"]
+        and release["review"] == preview["review"]
+        and release["reuse_candidates"] == candidates
+        and release["admission"]["decision"] == study.decision
+        and release["admission"]["review"] == preview["review"]
+        and release["admission"]["reuse_candidates"] == candidates
         and "library.json" in release["library_files"],
         release,
     )
     return {
         "review": release["review"],
-        "compared": compared,
+        "compared": [{k: c[k] for k in ("component", "graph")} for c in candidates],
         "graph": release["graph"],
         "digest": release["digest"],
+        "admission_digest": release["admission"]["digest"],
         "files": release["library_files"],
     }
 
@@ -136,7 +125,9 @@ async def execute(call, study, scope, base, root, result):
             "run",
             plan=plan["plan_graph"],
             execution=execution,
-            inputs={study.input: request},
+            inputs={study.inputs[name]: value for name, value in {
+                study.inp: request, **case.get("inputs", {})
+            }.items()},
         )
         require(
             run["status"] == "completed" and run.get("accepted") is True,
@@ -161,6 +152,7 @@ async def execute(call, study, scope, base, root, result):
                 "artifact": str(path.relative_to(root)),
                 "artifact_sha256": digest(path.read_bytes()),
                 "request_sha256": digest(raw(request)),
+                **extra_digests(case, "inputs_sha256"),
                 "case": study.case_id(case),
                 "assessment": assessment,
             }
@@ -178,7 +170,7 @@ async def main(args):
         uid = project["project_id"] + "/qualification/"
         if not task.exists():
             task.write_text(
-                "# 首批组件资格验收\n\n逐项按固定输入与参考核对。本轮界限由 freeze.json 预先记录。"
+                "# 组件资格验收\n\n逐项按固定输入与参考核对。本轮界限由 freeze.json 预先记录。"
                 "各修订、目标、计划、执行与判断见 receipts/。交付物存放在 artifacts/。"
                 "仿真和实物的证据范围分别审阅。\n\n"
             )
@@ -188,13 +180,8 @@ async def main(args):
             document = item.document()
             revisions[key] = item, document
             scopes[key] = sorted(
-                {
-                    study.graph,
-                    *item.pins,
-                    *(g for dep in item.pins for g in scopes[dep]),
-                }
+                {study.graph, *(g for dep in study.dependencies for g in scopes[dep])}
             )
-            scopes[study.graph] = scopes[key]
         freeze = {
             key: {
                 "revision": s.graph,
@@ -206,6 +193,7 @@ async def main(args):
                     {k: c[k] for k in ("id", "basis", "atol", "rtol") if k in c}
                     | {
                         "input": digest(raw(s.request(c))),
+                        **extra_digests(c, "inputs"),
                         "reference": digest(raw(c["expected"])),
                     }
                     for c in s.cases
@@ -216,10 +204,21 @@ async def main(args):
         if args.lock:
             locked = json.loads(args.lock.read_bytes())
             require(
-                all(locked[k] == v for k, v in freeze.items()),
+                (args.keys or locked.keys() == freeze.keys())
+                and all(locked.get(k) == v for k, v in freeze.items()),
                 "Frozen implementation or case has changed",
             )
-        write(root / "freeze.json", freeze)
+        frozen = root / "freeze.json"
+        if frozen.exists():
+            require(json.loads(frozen.read_bytes()) == freeze, f"Different campaign at {root}")
+        if args.publish:
+            review_batch(
+                catalog,
+                {k: doc for k, (_, doc) in revisions.items()},
+                library,
+                root / "review.json",
+            )
+        write(frozen, freeze)
         if args.publish:
             for revision, _ in revisions.values():
                 for checksum, path in revision.files.items():
@@ -242,8 +241,10 @@ async def main(args):
                     for case in result["cases"]:
                         roots.extend([case["execution"], case["assessment"]["assessment_graph"]])
                 write(root / "receipts" / (key + ".json"), result)
-                with task.open("a") as out:
-                    out.write(f"- {key} · {base} · receipts/{key}.json\n")
+                line = f"- {key} · {base} · receipts/{key}.json\n"
+                if line not in task.read_text():
+                    with task.open("a") as out:
+                        out.write(line)
                 print(
                     f"OK {key} {len(result['cases'])} {monotonic() - start:.1f}s",
                     flush=True,
@@ -255,6 +256,8 @@ async def main(args):
                     root / "errors" / (key + ".json"),
                     {**result, "error": traceback.format_exc()},
                 )
+                if args.publish:
+                    break
         if roots and not failures:
             exported = await call(
                 "export-bundle",
@@ -278,4 +281,7 @@ if __name__ == "__main__":
     parser.add_argument("--only-publish", action="store_true")
     parser.add_argument("--lock", type=Path)
     parser.add_argument("keys", nargs="*")
-    asyncio.run(main(parser.parse_intermixed_args()))
+    args = parser.parse_intermixed_args()
+    if args.only_publish and not args.publish:
+        parser.error("--only-publish requires --publish")
+    asyncio.run(main(args))

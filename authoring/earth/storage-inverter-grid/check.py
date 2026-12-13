@@ -276,6 +276,27 @@ def check(outputs, parameters):
         _dispatch(schedule, result["dispatch"], count, hours)
         _inverter(request, result, count, parameters.get("priority", "active"))
         _trace(request, result, count, hours)
+        _require(
+            result["exchange"]
+            == {
+                "mode": "controlled",
+                "status": result["status"],
+                "network": request["network"],
+                "storage_bus": request["storage_bus"],
+                "clock_s": result["clock_s"],
+                "grid_p_mw": [
+                    row["grid_p_mw"] for row in result["network"]["snapshots"]
+                ],
+            }
+        )
+        _require(
+            result["tariff"]
+            == {
+                "clock_s": result["clock_s"],
+                "buy_price_per_kwh": schedule["buy_price_per_kwh"],
+                "sell_price_per_kwh": schedule["sell_price_per_kwh"],
+            }
+        )
         return True
     except (
         ArithmeticError,

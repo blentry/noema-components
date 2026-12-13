@@ -1,10 +1,12 @@
 {
+  "key": "scientific-instrument",
+  "component": "urn:noema:component:scientific-instrument",
+  "version": "3.0.0",
+  "group": "health",
   "title": "颗粒物科学仪器的泵送采样、信号采集与独立参考复核",
-  "promise": "在 Bor 的三个连续小时内回放 PAQMON 原始浓度，计算直流泵的模拟采气体积，把质量积分传感器的电压量化成 ADC 码，再用上游 B1 校准系数换算浓度。逐小时追踪样品、传播不确定度，对照同时段 GRIMM 参考值并报告故障和集成判定。",
-  "scope": "离线模型 paqmon-pump-adc/1。B1 为 2025-08-19 12 时至 09-01 08 时的 309 条小时记录。B2 选 09-09 18 时或 09-11 16 时起连续三条，沿用原时间标签。PM25_M1 配 PM25_SEPA，PM10_N48 配 PM10_SEPA，单位 µg/m³。每小时以恒定的原始读数作为等效输入。泵从静止开始，每分钟以 0 至 12 V 驱动 1 至 60 个整秒，余下时间短接制动。忽略电枢电感，R=4 Ω，转矩及反电动势常数在 SI 制下均为 0.02，转动惯量 0.0004 kg·m²，黏性阻尼 0.0001 N·m·s/rad，每弧度理想排量 10⁻⁷ m³。每小时读出并复位零偏为零的质量积分器。3.3 V、2 至 24 位单极 ADC 向下取整，按量化区间中点解码。泵、积分器及 ADC 是虚拟试验台。结论限于选定小时、均匀输入、声明的最低平均流量和仪器参数。现场代表性、真实硬件及计量溯源需要另行验证。",
-  "verification": "prepare.py 生成独立时间窗请求。Invoke 运行 health/paqmon-holdout-calibration，保留其 CSV 与校准检查。集成检查只读取原请求和结果，用固定源行、独立计算的 B1 系数与完整 HAC 协方差、周期稳态解和角动量平衡复核采气量、码值及统计量。以一阶传播合并系数协方差、残差及相互独立的附加体积、增益和量化标准不确定度，量化误差假设在正负半个最低有效位之间均匀分布。1.96 倍为单点近似预测带。仅当三点均有效且各自的预测带都覆盖参考时，集成判定才通过。流量不足、零码、饱和或有效点未覆盖参考时拒绝，单独超出训练量程时判为未知。故障和越界点停报浓度，保留原始记录。固定案例用独立高精度计算复核整个结果。数据改编自 Alexander Uzhinskiy、Dušan Topalović、Nikola Mirkov、Viša Tasić，Dataset for Sensor-Specific Calibration of Low-Cost PM2.5 and PM10 Measurements，Zenodo 2026，CC BY 4.0。",
-  "input_concept": "ParticulateInstrumentSamplingReplayRequest",
-  "output_concept": "ParticulateInstrumentAcquisitionAndUncertaintyReport",
+  "promise": "在 Bor 的三个连续小时内回放 PAQMON 原始浓度，计算直流泵的模拟采气体积，把质量积分传感器的电压量化成 ADC 码，再用上游 B1 校准模型换算浓度，原样交付该模型。逐小时追踪样品、传播不确定度，对照同时段 GRIMM 参考值并报告故障和集成判定。",
+  "scope": "离线模型 paqmon-pump-adc/2。B1 为 2025-08-19 12 时至 09-01 08 时的 309 条小时记录。B2 选 09-09 18 时或 09-11 16 时起连续三条，沿用原时间标签。PM25_M1 配 PM25_SEPA，PM10_N48 配 PM10_SEPA，单位 µg/m³。每小时以恒定的原始读数作为等效输入。泵从静止开始，每分钟以 0 至 12 V 驱动 1 至 60 个整秒，余下时间短接制动。忽略电枢电感，R=4 Ω，转矩及反电动势常数在 SI 制下均为 0.02，转动惯量 0.0004 kg·m²，黏性阻尼 0.0001 N·m·s/rad，每弧度理想排量 10⁻⁷ m³。每小时读出并复位零偏为零的质量积分器。3.3 V、2 至 24 位单极 ADC 向下取整，按量化区间中点解码。泵、积分器及 ADC 是虚拟试验台。结论限于选定小时、均匀输入、声明的最低平均流量和仪器参数。现场代表性、真实硬件及计量溯源需要另行验证。",
+  "verification": "分别核对 model 和 observations 的对象、通道、来源、单位、训练窗、量程、完整 HAC 协方差、残差和留出时序。模型不重新拟合，原始观测可以来自另一次运行。集成检查用固定源行、独立计算的 B1 参数、周期稳态解和角动量平衡复核采气量、码值及统计量。以一阶传播合并系数协方差、残差及相互独立的附加体积、增益和量化标准不确定度，量化误差假设在正负半个最低有效位之间均匀分布。1.96 倍为单点近似预测带。仅当三点均有效且各自的预测带都覆盖参考时，集成判定才通过。流量不足、零码、饱和或有效点未覆盖参考时拒绝，单独超出训练量程时判为未知。故障和越界点停报浓度，保留原始记录。固定案例用独立高精度计算复核整个结果。数据改编自 Alexander Uzhinskiy、Dušan Topalović、Nikola Mirkov、Viša Tasić，Dataset for Sensor-Specific Calibration of Low-Cost PM2.5 and PM10 Measurements，Zenodo 2026，CC BY 4.0。",
   "sources": [
     "https://doi.org/10.5281/zenodo.23077840",
     "https://creativecommons.org/licenses/by/4.0/",
@@ -12,5 +14,59 @@
     "https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf",
     "https://physics.nist.gov/cuu/Uncertainty/combination.html",
     "https://doi.org/10.1080/01621459.1987.10478472"
-  ]
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:ParticulateInstrumentSamplingReplayRequest"
+    },
+    {
+      "name": "model",
+      "concept": "urn:noema:concept:ParticulateLinearCalibrationWithHAC"
+    },
+    {
+      "name": "observations",
+      "concept": "urn:noema:concept:ParticulateHourlyCollocationObservations"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:ParticulateInstrumentAcquisitionAndUncertaintyReport"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "axis": "integration",
+    "comparison": "scientific-instrument"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:scientific-instrument",
+      "graph": "urn:noema:component:scientific-instrument:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "采样链需要模型和独立原始观测，而非特定校准程序。开放两项输入，使既有模型可用于另一留出时窗；保留对对象、统计方法和原始行的专业复核。",
+    "boundary": "Bor 指定小时的虚拟仪器回放与不确定度传播",
+    "evidence_limits": "四组回放不证明真实硬件性能或现场代表性。"
+  }
 }

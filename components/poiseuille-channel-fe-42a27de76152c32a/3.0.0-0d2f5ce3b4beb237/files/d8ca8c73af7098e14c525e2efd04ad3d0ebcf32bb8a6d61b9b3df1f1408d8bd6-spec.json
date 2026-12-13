@@ -1,0 +1,71 @@
+{
+  "key": "poiseuille-channel-fe",
+  "component": "urn:noema:component:poiseuille-channel-fe",
+  "version": "3.0.0",
+  "group": "fields",
+  "title": "平行板泊肃叶流有限元与解析复验",
+  "promise": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。",
+  "scope": "充分发展、稳态、不可压缩牛顿流体的平行板流。求解 μu''=-G，壁面无滑移。每单位跨度的截面速度场参考案例，不代表入口发展段或复杂几何 CFD。",
+  "verification": "check.py 独立重组粘性刚度矩阵和压力梯度载荷，复算壁面条件和代数残差，逐节点检查速度绝对误差不超过 1e-10 m/s。oracle.py 比较中心速度和线性单元离散剖面的单位跨度流量。",
+  "sources": [
+    "https://www.grc.nasa.gov/www/k-12/airplane/pois.html"
+  ],
+  "license": "Implementation authored for this component. No third-party code or datasets. NumPy and SciPy are BSD 3-Clause.",
+  "environment": "CPython 3.12.3, NumPy 2.5.5, SciPy 1.18.1.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:PlanePoiseuilleFlowRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:PlanePoiseuilleFlowSolution",
+      "fields": [
+        {
+          "pointer": "/value/center_velocity_m_per_s",
+          "unitCode": "m/s",
+          "valueType": "number"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "profile:mechanics",
+    "python_version": "3.12.3",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "axis": "verification",
+    "comparison": "poiseuille-channel-fe"
+  },
+  "regression": {
+    "profile": "mechanics",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:poiseuille-channel-fe",
+      "graph": "urn:noema:component:poiseuille-channel-fe:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。中心速度是剖面校验量，显式声明速度单位和运行环境，保持正负偏差的对称判据。",
+    "boundary": "平行板稳态层流速度和流量",
+    "evidence_limits": "32 单元对照不涵盖湍流或入口效应。"
+  }
+}

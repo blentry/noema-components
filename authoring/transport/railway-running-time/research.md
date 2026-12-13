@@ -6,4 +6,4 @@
 - W. J. Davis 的 1926 年论文 *The Tractive Resistance of Electric Locomotives and Cars* 是该官方模拟器报告引用的列车阻力经验公式来源。FRA/ROSA P 将收录材料标记为公有领域。此组件不复用该论文的车辆系数，调用者提供 SI 系数。来源：[FRA/ROSA P 记录及扫描件](https://rosap.ntl.bts.gov/view/dot/79072)。
 - 案例中的期望时分和能量并非取自上述报告。它们按用例逐条列明的匀加速、恒定阻力、匀制动公式独立推导。这个参照适合查计算和单位错误，不代表现实列车性能验证。
 
-没有下载或携带外部材料，因此组件没有需由集成人员 pin 的 `resources/` 文件。源代码使用 Python 标准库，组件代码按 MIT License 提供。
+报告只作为建模背景。运行依赖的受力和轮周功关系由[纵向模型](../longitudinal-balance/README.md)交付，实现由同一修订的 `exports.balance` 供给。源代码使用 Python 标准库，组件代码按 MIT License 提供。

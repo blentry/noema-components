@@ -1,0 +1,245 @@
+[
+  {
+    "id": "disabled-half-hour",
+    "request": {
+      "battery_request": {
+        "interval_hours": 0.5,
+        "battery": {
+          "capacity_kwh": 4,
+          "initial_soc_kwh": 0,
+          "minimum_soc_kwh": 0,
+          "maximum_soc_kwh": 4,
+          "terminal_soc_kwh": 0,
+          "charge_limit_kw": 2,
+          "discharge_limit_kw": 2,
+          "charge_efficiency": 0.8,
+          "discharge_efficiency": 1
+        },
+        "load_kw": [
+          1,
+          1,
+          1
+        ],
+        "generation_kw": [
+          0,
+          0,
+          0
+        ],
+        "buy_price_per_kwh": [
+          1,
+          100,
+          20
+        ],
+        "sell_price_per_kwh": [
+          0,
+          80,
+          10
+        ]
+      },
+      "inverter": {
+        "s_rated_kva": 2.5,
+        "charge_limit_kw": 1.5,
+        "discharge_limit_kw": 2,
+        "q_inject_limit_kvar": 3,
+        "q_absorb_limit_kvar": 1
+      },
+      "q_command_kvar": [
+        3,
+        -3,
+        0
+      ],
+      "network": {
+        "sn_mva": 1,
+        "buses": [
+          {
+            "id": "grid",
+            "vn_kv": 11,
+            "slack": true,
+            "vm_pu": 1,
+            "va_degree": 0
+          },
+          {
+            "id": "load-bus",
+            "vn_kv": 11,
+            "min_vm_pu": 0.9,
+            "max_vm_pu": 1.1
+          }
+        ],
+        "lines": [
+          {
+            "id": "feeder",
+            "from_bus": "grid",
+            "to_bus": "load-bus",
+            "length_km": 1,
+            "r_ohm_per_km": 0.4,
+            "x_ohm_per_km": 0.3,
+            "c_nf_per_km": 0,
+            "max_i_ka": 0.2
+          }
+        ],
+        "loads": [
+          {
+            "id": "site",
+            "bus": "load-bus",
+            "p_mw": 0.001,
+            "q_mvar": 0.0002
+          }
+        ]
+      },
+      "storage_bus": "load-bus",
+      "controller": {
+        "sample_period_s": 1800,
+        "delay_steps": 1
+      },
+      "faults": [
+        "none",
+        "none",
+        "none"
+      ],
+      "thermal": {
+        "initial_c": 20,
+        "ambient_c": [
+          20,
+          21,
+          20
+        ],
+        "resistance_k_per_kw": 10,
+        "capacity_kwh_per_k": 0.1,
+        "max_c": 35
+      }
+    },
+    "expected": {
+      "clock_s": [
+        0,
+        1800,
+        3600,
+        5400
+      ],
+      "grid_p_mw": [
+        0.0010000034380426696,
+        0.0010000034380426696,
+        0.0010000034380426696
+      ]
+    },
+    "basis": "Zero P and Q at storage. For the 11 kV, 0.4+j0.3 ohm feeder and 1+j0.2 kVA load, the high-voltage root gives a sending-end loss of 3.43804266948 mW in each interval.",
+    "atol": 2e-10,
+    "rtol": 1e-10
+  },
+  {
+    "id": "disabled-reverse-flow",
+    "request": {
+      "battery_request": {
+        "interval_hours": 1,
+        "battery": {
+          "capacity_kwh": 4,
+          "initial_soc_kwh": 0,
+          "minimum_soc_kwh": 0,
+          "maximum_soc_kwh": 4,
+          "terminal_soc_kwh": 0,
+          "charge_limit_kw": 2,
+          "discharge_limit_kw": 2,
+          "charge_efficiency": 0.9,
+          "discharge_efficiency": 0.9
+        },
+        "load_kw": [
+          2,
+          0
+        ],
+        "generation_kw": [
+          0,
+          1
+        ],
+        "buy_price_per_kwh": [
+          1,
+          100
+        ],
+        "sell_price_per_kwh": [
+          0,
+          90
+        ]
+      },
+      "inverter": {
+        "s_rated_kva": 100,
+        "charge_limit_kw": 2,
+        "discharge_limit_kw": 2,
+        "q_inject_limit_kvar": 60,
+        "q_absorb_limit_kvar": 60
+      },
+      "q_command_kvar": [
+        25,
+        -25
+      ],
+      "network": {
+        "sn_mva": 1,
+        "buses": [
+          {
+            "id": "grid",
+            "vn_kv": 11,
+            "slack": true,
+            "vm_pu": 1,
+            "va_degree": 0
+          },
+          {
+            "id": "load-bus",
+            "vn_kv": 11,
+            "min_vm_pu": 0.9,
+            "max_vm_pu": 1.1
+          }
+        ],
+        "lines": [
+          {
+            "id": "feeder",
+            "from_bus": "grid",
+            "to_bus": "load-bus",
+            "length_km": 1,
+            "r_ohm_per_km": 0.4,
+            "x_ohm_per_km": 0.3,
+            "c_nf_per_km": 0,
+            "max_i_ka": 0.2
+          }
+        ],
+        "loads": [
+          {
+            "id": "site",
+            "bus": "load-bus",
+            "p_mw": [
+              0.002,
+              -0.001
+            ],
+            "q_mvar": 0.0002
+          }
+        ]
+      },
+      "storage_bus": "load-bus",
+      "controller": {
+        "sample_period_s": 3600,
+        "delay_steps": 0
+      },
+      "faults": [
+        "none",
+        "none"
+      ],
+      "thermal": {
+        "initial_c": 20,
+        "ambient_c": 20,
+        "resistance_k_per_kw": 10,
+        "capacity_kwh_per_k": 0.1,
+        "max_c": 35
+      }
+    },
+    "expected": {
+      "clock_s": [
+        0,
+        3600,
+        7200
+      ],
+      "grid_p_mw": [
+        0.0020000133555617495,
+        -0.000999996562002792
+      ]
+    },
+    "basis": "With P=2 and -1 kW and Q=0.2 kvar, solve u^2+(2(rP+xQ)-V^2)u+(r^2+x^2)(P^2+Q^2)=0 in MW/Mvar/kV. Meter P+r(P^2+Q^2)/u on the high-voltage branch; losses reduce export.",
+    "atol": 2e-10,
+    "rtol": 1e-10
+  }
+]

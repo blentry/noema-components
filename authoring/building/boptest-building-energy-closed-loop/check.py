@@ -1,5 +1,6 @@
 """Independent consistency, comfort, energy, area, and clock-fault checks."""
 
+import json
 import math
 from pathlib import Path
 
@@ -65,6 +66,13 @@ def check(outputs, parameters):
     try:
         request = outputs["request"]
         result = outputs["result"]
+        sources = json.loads((Path(__file__).parent / "resources/SOURCES.json").read_bytes())
+        selected = outputs["policy"]
+        implementation = sources["controllers"][selected["implementation"]]
+        if (result["used_policy"] != selected or selected["digest"] != implementation["digest"]
+                or result["controller"] != implementation["controller"]
+                or result["fmu_digest"] != "sha256:" + sources["building_simulator"]["model_sha256"]):
+            return False
         band = result["comfort_band_c"]
         floor_area, space_count = _ifc_area(request["ifc_path"])
         if result["duration_s"] != DURATION_S or result["step_s"] != STEP_S:
@@ -100,6 +108,8 @@ def check(outputs, parameters):
             controls = scenario["control_trace"]
             expected_count = DURATION_S // STEP_S + 1
             if len(series) != expected_count or len(controls) != expected_count - 1:
+                return False
+            if scenario["policy_calls"] != (0 if scenario["scenario"] == "baseline" else len(controls)):
                 return False
             times = [row["time_s"] for row in series]
             if times != list(range(0, DURATION_S + STEP_S, STEP_S)):
@@ -232,10 +242,12 @@ def check(outputs, parameters):
                     occupied = control["occupied"]
                     setpoint_c = 20.0 if occupied else 17.0
                     temperature_c = control["controller_temperature_c"]
-                    expected_fraction = min(
-                        1.0,
-                        0.5 * max(0.0, setpoint_c - temperature_c - 0.3),
-                    )
+                    if result["controller"] == "proportional-zone-temperature":
+                        expected_fraction = min(1.0, 0.5 * max(0.0, setpoint_c - temperature_c - 0.3))
+                    elif result["controller"] == "threshold-zone-temperature":
+                        expected_fraction = float(temperature_c < setpoint_c)
+                    else:
+                        return False
                     expected_running = expected_fraction > 0.0
                     expected_controls = control["controls"]
                     if any(expected_controls[name] is not True for name in (

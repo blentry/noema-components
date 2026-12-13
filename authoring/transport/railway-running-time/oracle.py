@@ -21,10 +21,11 @@ def _uniform_reference(request):
         return None
 
     mass = train["mass_kg"]
+    inertia = mass + train.get("rotating_mass_kg", 0)
     grade_load = mass * GRAVITY_MPS2 * route[0]["grade"]
     constant_resistance = resistance["A"] + grade_load
-    acceleration = (train["max_tractive_effort_N"] - constant_resistance) / mass
-    braking_deceleration = (train["max_brake_force_N"] + constant_resistance) / mass
+    acceleration = (train["max_tractive_effort_N"] - constant_resistance) / inertia
+    braking_deceleration = (train["max_brake_force_N"] + constant_resistance) / inertia
     length = route[0]["length_m"]
     if acceleration <= 0 or braking_deceleration <= 0:
         return None

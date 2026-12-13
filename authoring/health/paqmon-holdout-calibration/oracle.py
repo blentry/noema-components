@@ -29,9 +29,21 @@ def _matches(actual, expected, atol: float, rtol: float) -> bool:
 
 def check(outputs: dict, parameters: dict) -> bool:
     request = parameters["inputs"]["request"]
+    # The frozen reference already contains each original pair once, alongside its prediction.
+    reference = parameters["reference"]
+    raw = {
+        "sensor_column": request["sensor_column"],
+        "reference_column": request["reference_column"],
+        "unit": request["sensor_unit"],
+        "csv_sha256": reference["model"]["source"]["csv_sha256"],
+        "rows": [
+            {k: row[k] for k in ("timestamp", "sensor_value", "reference_value")}
+            for row in reference["holdout_predictions"]
+        ],
+    }
     return outputs.get("request") == request and _matches(
         outputs.get("result"),
-        parameters["reference"],
+        dict(reference, observations=raw),
         float(parameters.get("atol", 0.0)),
         float(parameters.get("rtol", 0.0)),
     )

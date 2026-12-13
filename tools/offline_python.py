@@ -177,9 +177,9 @@ def acquire(directory, source, building, kit):
     return locks, artifacts
 
 
-def write_lock(path, pins, artifacts):
-    path.write_text(
-        "".join(f"{pin} --hash=sha256:{artifacts[pin]['sha256']}\n" for pin in sorted(set(pins)))
+def lock_text(pins, artifacts):
+    return "".join(
+        f"{pin} --hash=sha256:{artifacts[pin]['sha256']}\n" for pin in sorted(set(pins))
     )
 
 
@@ -309,7 +309,7 @@ def prepare(kit, source, building):
         locks, artifacts = acquire(wheels, source, building, kit)
         lock_dir = work / "locks"
         lock_dir.mkdir()
-        write_lock(lock_dir / "build.lock", locks["build"], artifacts)
+        (lock_dir / "build.lock").write_text(lock_text(locks["build"], artifacts))
         uv = unpack_uv(wheels, artifacts[UV], work)
         python = install(uv, wheels, lock_dir / "build.lock", work / "build")
         (owl,) = [pin for pin in locks["core"] if pin.startswith("owlready2==")]
@@ -330,7 +330,7 @@ def prepare(kit, source, building):
         locks["core"].extend([core_pin, UV])
         for profile in PROFILES:
             locks[profile].append(PIP)
-            write_lock(lock_dir / f"{profile}.lock", locks[profile], artifacts)
+            (lock_dir / f"{profile}.lock").write_text(lock_text(locks[profile], artifacts))
 
         manifest = {
             "target": "Ubuntu 24.04 x86_64 CPython 3.12.3",
@@ -368,16 +368,37 @@ def prepare(kit, source, building):
 
 
 def verify(kit):
-    covered = set()
+    covered = {}
     for line in (kit / "SHA256SUMS").read_text().splitlines():
         sha256, name = line.split("  ", 1)
+        if name in covered or Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError(f"Invalid checksum entry {name}")
         check(kit / name, sha256)
-        covered.add(name)
+        covered[name] = sha256
     manifest = json.loads((kit / "manifest.json").read_text())
+    profiles = manifest["profiles"]
+    wheels = manifest["wheels"]
+    if (
+        profiles.keys() != {*PROFILES, "build"}
+        or manifest["core"] not in profiles["core"]
+        or not set(BUILD) <= set(profiles["build"])
+        or not {PIP, UV} <= set(profiles["core"])
+        or {pin for pins in profiles.values() for pin in pins} != wheels.keys()
+        or wheels[manifest["core"]]["inputs"]["uv.lock"] != covered["uv.lock"]
+    ):
+        raise ValueError("Inconsistent Python profile manifest")
     expected = {"manifest.json", "offline_python.py", "uv.lock"}
-    expected.update(f"locks/{profile}.lock" for profile in (*PROFILES, "build"))
-    expected.update("wheels/" + wheel["file"] for wheel in manifest["wheels"].values())
-    if covered != expected:
+    for profile, pins in profiles.items():
+        lock = f"locks/{profile}.lock"
+        expected.add(lock)
+        if not pins or (kit / lock).read_text() != lock_text(pins, wheels):
+            raise ValueError(f"Unexpected Python lock: {profile}")
+    for wheel in wheels.values():
+        path = "wheels/" + wheel["file"]
+        if path in expected or covered.get(path) != wheel["sha256"]:
+            raise ValueError(f"Inconsistent wheel checksum: {path}")
+        expected.add(path)
+    if covered.keys() != expected:
         raise ValueError("Incomplete Python kit checksums")
     return manifest
 

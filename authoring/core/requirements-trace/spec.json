@@ -1,24 +1,59 @@
 {
-  "slug": "requirements-trace",
-  "version": "1.1.0",
+  "key": "requirements-trace",
+  "component": "urn:noema:component:requirements-to-verification-matrix",
+  "version": "3.0.0",
+  "group": "software",
   "title": "需求到验证方法的追踪矩阵",
   "promise": "把需求及其验收条件连接到可观察的验证方法，保留缺项供下一轮澄清。",
   "scope": "对已整理的系统或产品需求执行字段完整性、唯一性和追踪完整性检查，生成可交接的验证矩阵。",
   "verification": "独立检查每条输入需求恰好对应一个矩阵行，内容原样保留；验收条件、验证方法或证据种类缺失时逐项标为 gap，不能伪报为闭合。",
-  "input_concept": "EngineeringRequirementSet",
-  "output_concept": "RequirementVerificationMatrix",
   "sources": [
     "https://www.nasa.gov/reference/systems-engineering-handbook/",
     "https://www.omg.org/spec/SysML/2.0"
   ],
-  "packages": {},
-  "realization": "python",
-  "inputs": {
-    "media_type": "application/json",
-    "port_name": "request"
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:engineering-requirement-set"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "verification_matrix",
+      "concept": "urn:noema:concept:requirement-verification-matrix"
+    }
+  ],
+  "dependencies": {},
+  "execution": {
+    "mode": "bound",
+    "checker": {
+      "source": "oracle.py",
+      "function": "check"
+    }
   },
-  "outputs": {
-    "media_type": "application/json",
-    "port_name": "verification_matrix"
+  "resources": {},
+  "qualification": {
+    "axis": "verification",
+    "checker": {
+      "source": "qualification_oracle.py",
+      "function": "compare"
+    }
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:requirements-to-verification-matrix",
+      "graph": "urn:noema:component:requirements-to-verification-matrix:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留可单独调用的矩阵；完整与缺项两例要求验证行原样交付，不能把缺口裁成通过。",
+    "boundary": "需求逐行映射与缺项标记",
+    "evidence_limits": "两组结构检查不证明需求本身充分。"
   }
 }

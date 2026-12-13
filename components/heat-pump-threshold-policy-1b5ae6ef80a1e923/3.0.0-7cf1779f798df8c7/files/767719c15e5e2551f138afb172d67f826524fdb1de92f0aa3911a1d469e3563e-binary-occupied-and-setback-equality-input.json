@@ -1,0 +1,1 @@
+{"samples":[{"occupied":true,"predicted_zone_temperature_c":18.0,"time_s":0},{"occupied":true,"predicted_zone_temperature_c":20.0,"time_s":900},{"occupied":false,"predicted_zone_temperature_c":16.9,"time_s":1800},{"occupied":false,"predicted_zone_temperature_c":17.1,"time_s":2700}]}

@@ -45,9 +45,11 @@ def run(inputs, parameters):
 
 def deliver(inputs, parameters):
     invocation = inputs["receipt"]
+    extras = {k: v for k, v in inputs.items() if k not in {"request", "receipt"}}
     return {
         "report": {
             "request": inputs["request"],
+            **({"inputs": extras} if extras else {}),
             "value": invocation["result"]["result"],
             "environment": invocation["environment"],
             "scope": parameters["scope"],

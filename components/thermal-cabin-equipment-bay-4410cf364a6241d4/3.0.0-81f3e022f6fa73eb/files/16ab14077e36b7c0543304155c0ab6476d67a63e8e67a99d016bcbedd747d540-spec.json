@@ -1,0 +1,73 @@
+{
+  "key": "thermal-cabin-equipment-bay",
+  "component": "urn:noema:component:thermal-cabin-equipment-bay",
+  "version": "3.0.0",
+  "group": "software",
+  "title": "客舱与航天器设备舱单节点热平衡",
+  "promise": "用一个可重放的瞬态热容节点，核算民航客舱或航天器设备舱在内部发热、环境传热、通风和辐射下的温度变化与热量账目。",
+  "scope": "集中参数、单热节点、给定边界条件的瞬态热平衡。适合早期热负荷与边界敏感性计算，不解析空间温度梯度、流场、相变、多层结构或控制器闭环。客舱和设备舱的输入参数必须按各自实际构型给定。",
+  "verification": "check.py 逐时间步重算能量守恒残差和温度正值。oracle.py 独立求解每个隐式中点热平衡方程，并用 NIST Stefan–Boltzmann 常数重新核对 cases.json 参考输出。案例为明确参数下的解析模型计算，不宣称为飞机或航天器试验数据。",
+  "sources": [
+    "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/",
+    "https://physics.nist.gov/cgi-bin/cuu/Value?sigma%7Csearch_for=stefan+boltzmann",
+    "https://www.govinfo.gov/content/pkg/CFR-2026-title14-vol1/xhtml/CFR-2026-title14-vol1-part25.html"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:TransportCabinThermalBalanceRequest"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:TransportCabinThermalBalanceResult",
+      "fields": [
+        {
+          "pointer": "/value/final_temperature_K",
+          "unitCode": "K",
+          "valueType": "number"
+        }
+      ]
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "axis": "verification",
+    "comparison": "single-node midpoint thermal model"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:thermal-cabin-equipment-bay",
+      "graph": "urn:noema:component:thermal-cabin-equipment-bay:2.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。两类舱体使用同一节点能量账目，保留统一热平衡入口并明确末温单位为开尔文。",
+    "boundary": "单节点传导、通风与辐射热平衡",
+    "evidence_limits": "两组热容案例不代表实际空间温度场。"
+  }
+}

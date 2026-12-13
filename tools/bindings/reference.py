@@ -20,6 +20,9 @@ def corrupt(value):
 def check(outputs, parameters):
     report = outputs["report"]
     request = parameters["inputs"]["request"]
+    extras = {k: v for k, v in parameters["inputs"].items() if k != "request"}
+    if report.get("inputs", {}) != extras:
+        return False
     if parameters["scope"] != parameters["case_scope"]:
         raise ValueError("The fixed case and the comparator refer to different scopes")
     actual = report["request"]
@@ -35,10 +38,11 @@ def check(outputs, parameters):
             return False
     elif actual != request:
         return False
-    values = {"request": actual, "result": report["value"]}
+    supplied = {"request": actual, **extras}
+    values = {**supplied, "result": report["value"]}
     params = {
         **parameters,
-        "inputs": {"request": actual},
+        "inputs": supplied,
         "scope": parameters["comparison"],
     }
     if comparator.check(values, params) is not True:

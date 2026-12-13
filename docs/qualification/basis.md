@@ -1,21 +1,21 @@
-# 51 个组件、103 个固定案例的资格依据
+# 56 个组件、113 个固定案例的资格依据
 
-这批案例能回答的是，在规定输入、工具版本和边界下，组件应交付什么，怎样发现结果偏离参考。按[覆盖矩阵](../research/process-component-review/coverage.md)归类，12 条路线都有可核对的实例。下文把 46 个组件的 85 例归入主路线，5 个跨领域组合的 18 例单列。上游被重复调用时只计一次。每条路线还缺哪些证据，见各节末尾。
+这批案例能回答的是，在规定输入、工具版本和边界下，组件应交付什么，怎样发现结果偏离参考。按[覆盖矩阵](../research/process-component-review/coverage.md)归类，12 条路线都有可核对的实例。下文把 51 个组件的 94 例归入主路线，5 个跨领域组合的 19 例单列。上游被重复调用时只计一次。每条路线还缺哪些证据，见各节末尾。
 
-冻结依据为 [freeze.json](freeze.json)，SHA-256 为 `ea60e3ea69ae750f378c615413e5b3155fd34c6e90f65bcbb65722d219c82115`。平板流、FAO‑56 和 BESTEST 为 `1.1.1`，其余 48 项为 `1.1.0`。与首轮冻结清单相比，三项声明及版本变化。103 组案例的输入、参考值、来源和容差一致。执行结果见各项目的 `receipts/`、`artifacts/` 和 `evidence/`。
+本说明对应 `3.0.0` 声明。封包时以 [freeze.json](freeze.json) 为冻结依据，文件摘要见包根 `inventory.json` 的 `freeze.json` 项。按声明分组验收时，同一上游在不同组分别出具回执，本批共需 118 份。执行结果见各项目的 `receipts/`、`artifacts/` 和 `evidence/`。清单本身不表示案例已通过。
 
 ## 怎样查证
 
-1. 表内组件名是冻结键，链接指向同名源目录。`spec.json` 的 `sources` 列出原始资料网址，`scope` 给出范围，`verification` 说明设计意图。下文按所用数据、章节或模型点名来源。[公开依据索引](../research/process-component-review/sources.md)列的是调研选项，具体接线以 [catalog.py](../../tools/campaign/catalog.py) 和 [declaration.py](../../tools/campaign/declaration.py) 为准。
-2. 在同目录 `cases.json` 按表内 `id` 查 `request`、`parameters`、`basis`、`expected`。按 [qualify.py](../../tools/campaign/qualify.py) 核对 `case_source` 原文件摘要，`input` 为合并参数后的请求摘要，进程组件还注入入口源文件引用，`reference` 为预期结果摘要。后二者按键排序、紧凑 UTF-8 JSON 计算。正式案例 IRI 为冻结的 `revision` 加 `/case/` 和编码后的 `id`。`car-cycle-energy`、`requirements-trace`、`python-process-runner` 的修订名分别使用 `longitudinal-drive-cycle-energy`、`requirements-to-verification-matrix`、`offline-python-process-runner`。
-3. 先看 `run.py` 和 `check.py` 的结构、物理关系或交付检查，再看 `oracle.py` 对哪些字段与固定参考做比较。需求矩阵用 `oracle.py` 做运行检查、`qualification_oracle.py` 做资格比较。矩阵和进程直接绑定，其余 49 项经[参考适配器](../../tools/bindings/reference.py)核对请求及案例范围，要求原参考通过、整体扰动的参考被拒绝。整体扰动只能证明比较器对部分差异敏感。各字段覆盖仍取决于比较器代码。
+1. 表内组件名是冻结键，链接指向同名源目录。`spec.json` 的 `sources` 列出原始资料，`scope` 给出范围，`verification` 说明验证方法。`dependencies` 固定图修订，`calls` 和 `imports` 分别声明调用与所需材料组。对照[公开依据索引](../research/process-component-review/sources.md)和[批次操作](../../tools/campaign/README.md)查阅作者选择及发布过程。
+2. 在同目录 `cases.json` 按表内 `id` 查 `request`、`parameters`、`inputs`、`basis`、`expected`。按 [qualify.py](../../tools/campaign/qualify.py) 核对 `case_source` 原文件摘要。`input` 为合并参数和固定文件引用后的主请求摘要，`inputs` 按额外输入名逐项固定，`reference` 为预期结果摘要。三者均按键排序、紧凑 UTF-8 JSON 计算。正式案例 IRI 为冻结的 `revision` 加 `/case/` 和编码后的 `id`。`car-cycle-energy`、`requirements-trace`、`python-process-runner` 的修订名分别使用 `longitudinal-drive-cycle-energy`、`requirements-to-verification-matrix`、`offline-python-process-runner`。
+3. 先看 `run.py` 和 `check.py` 的结构、物理关系或交付检查，再看 `oracle.py` 对哪些字段与固定参考做比较。需求矩阵用 `oracle.py` 做运行检查、`qualification_oracle.py` 做资格比较。矩阵和进程直接绑定，其余 54 项经[参考适配器](../../tools/bindings/reference.py)核对请求及案例范围，要求原参考通过、整体扰动的参考被拒绝。整体扰动只能证明比较器对部分差异敏感。各字段覆盖仍取决于比较器代码。
 4. **资格通过与工况结论分开读。** 例如测量丢帧的正确输出可能是 `rejected`。完整复现该拒绝才符合案例。`unknown`、`review`、`waiting` 也要看它们属于结果内哪个字段。
 
 ## 数值怎么判
 
-表中 `a/r` 依次为绝对、相对容差，前者沿用被比字段的单位，后者无量纲。除另注外，按 Python `math.isclose` 比较，差的绝对值须小于等于 `max(a, r × max(abs(实值), abs(参考)))`。交通路线四项用加法界 `a + r × abs(独立计算基准)`，各量取值见对应比较器。精确指列出的离散值、字段、摘要或结构按代码相等，不推定整个输出逐字节相同。
+表中 `a/r` 依次为绝对、相对容差，前者沿用被比字段的单位，后者无量纲。除另注外，按 Python `math.isclose` 比较，差的绝对值须小于等于 `max(a, r × max(abs(实值), abs(参考)))`。交通路线下表的四个应用用加法界 `a + r × abs(独立计算基准)`，各量取值见对应比较器。精确指列出的离散值、字段、摘要或结构按代码相等，不推定整个输出逐字节相同。
 
-**下列容差均为项目判据。** 公开材料有的给出数值、测量、器件范围或公式，有的只给输入和工具。没有把项目选取的误差带算作出版方、行业或监管方规定的验收带。60 例显式给出两项，3 例仅给 `atol`，40 例均省略。表中“默认”指比较器补入，“内定”指代码固定。运行检查另有残差、时序或物理边界，不能拿参考比较容差替代。尤其要区分以下三种证据。
+**下列容差均为项目判据。** 公开材料有的给出数值、测量、器件范围或公式，有的只给输入和工具。没有把项目选取的误差带算作出版方、行业或监管方规定的验收带。67 例显式给出两项，3 例仅给 `atol`，43 例均省略。表中“默认”指比较器补入，“内定”指代码固定。运行检查另有残差、时序或物理边界，不能拿参考比较容差替代。尤其要区分以下三种证据。
 
 - 公开参考可直接核对选定量，例如 T3 的点温、PGLib 的取整目标、EPANET 仓库的二进制结果。公开数值的末位精度限制了能作出的判断。
 - 解析推导、手算或另一套实现可以检查算法。共同的假设、源数据或底层库仍可能引入共同误差。
@@ -61,7 +61,7 @@
 | 场与网格 [poisson-mesh-study](../../authoring/mechanics/poisson-mesh-study/) · 1<br>`unit-square-manufactured-poisson-three-level-study` | Gmsh、SciPy 提供工具。单位方形制造解 `sin(πx)sin(πy)`，三级网格重组方程，查零边界、残差和场误差。 | 固定比较仅取最细网格探针，`0.001/0`。 |
 | 流固耦合 [turek-horn-fsi1](../../authoring/mechanics/turek-horn-fsi1/) · 1<br>`turek-hron-fsi1-published-steady-reference` | Turek–Hron 2006，DOI `10.1007/3-540-34596-5_15`，经 Nutils 9.1 示例转录，名义网格 4 mm。 | 梁尖位移 0.0227、0.8209 mm，阻力与升力 14.295、0.7638 N/m，`1e-6/0.03`。 |
 
-平行板流的[节点检查](../../authoring/mechanics/poiseuille-channel-fe/check.py)在 `1.1.1` 中对正向和负向偏差统一执行 `max(abs(速度−解析值)) ≤ 1e-10 m/s`。单个网格或单个点温不足以确定空间和时间收敛阶。FSI1 仅覆盖二维稳态，缺瞬态、材料散布及实体试验。
+平行板流的[节点检查](../../authoring/mechanics/poiseuille-channel-fe/check.py)对正向和负向偏差统一执行 `max(abs(速度−解析值)) ≤ 1e-10 m/s`。单个网格或单个点温不足以确定空间和时间收敛阶。FSI1 仅覆盖二维稳态，缺瞬态、材料散布及实体试验。
 
 ## 07 电网、储能与能源设备
 
@@ -70,6 +70,8 @@
 | [battery-dispatch](../../authoring/earth/battery-dispatch/) · 4<br>`idle-terminal-preserved`<br>`two-period-efficiency-arbitrage`<br>`renewable-surplus-charging`<br>`negative-wholesale-price` | 闲置、效率套利、余电、负价。检查功率平衡、充放电、荷电量递推与终值、购售电和成本。 | PyPSA 储能方程、SciPy MILP，项目手算小例，默认 `1e-8/1e-8`。 |
 | [inverter-capability-limit](../../authoring/earth/inverter-capability-limit/) · 4<br>`active-priority-circle`<br>`reactive-priority-circle`<br>`charge-direction-and-active-priority`<br>`reactive-command-cannot-exceed-nameplate` | 检查有功或无功优先、充电符号和铭牌上限。输出满足能力圆，限幅状态与几何解一致。 | EPRI OpenDSS PVSystem 为背景，项目能力圆，默认 `1e-8/1e-8`。 |
 | [ac-grid-storage-power-flow](../../authoring/earth/ac-grid-storage-power-flow/) · 1<br>`dispatch-profile-on-two-bus-feeder` | 将 −2、+1.62 kW 固定调度送入两母线网络。查快照收敛、含线损平衡、电压和平衡节点功率。 | pandapower AC、storage、sgen 接口，独立复功率方程，`2e-8/2e-5`。 |
+| [storage-disabled-baseline](../../authoring/earth/storage-disabled-baseline/) · 2<br>`disabled-half-hour`<br>`disabled-reverse-flow` | 保留同一馈线、负荷和时钟，储能有功及无功置零；记录计及线损的电网交换量，覆盖反向送电。 | 以两母线复功率方程的高电压根复算电表功率，MW 用 `2e-10/1e-10`，时钟精确匹配。 |
+| [storage-economic-comparison](../../authoring/earth/storage-economic-comparison/) · 2<br>`delayed-half-hour-meter`<br>`hourly-export-credit` | 同一结算价分别计算实际运行和停用基线。按区间将电表 MW 换算为 kWh，买卖分别计价；节省额为基线减运行费用。 | 用独立两母线解及手算电费逐段对照，含延迟限幅后的负节省额约 −64.0014 和分开计价的正节省额约 153.6092。内定 `1e-10/1e-10`，不含投资与寿命成本。 |
 | [pglib-ac-operating-point](../../authoring/earth/pglib-ac-operating-point/) · 2<br>`pglib-case5-ac-opf`<br>`pglib-case5-ac-power-flow` | PYPOWER 求解，检查母线注入、损耗和适用限值。最优潮流比较成本，固定潮流比较电压、相角、平衡机出力。 | PGLib v23.07 `case5_pjm` 的 `BASELINE.md` 取整目标 17552 美元/h，`0.2/0`。后者对照 pandapower，`2e-5/0`。 |
 
 固定网络与已知小例只支持相应快照和目标值。缺不平衡网络、瞬态、保护配合及一般优化问题的全局最优证明。储能组合另查控制与热边界。
@@ -80,6 +82,7 @@
 |---|---|---|
 | [ifc-space-inventory](../../authoring/building/ifc-space-inventory/) · 1<br>`two-space-area-inventory` | IfcOpenShell 重读 IFC4 夹具，检查空间标识、单位、正面积和空间数。 | 48、144 m² 分项内定 `1e-8/1e-10`，总计 192 m² 用 `1e-8/1e-9`。 |
 | [heat-pump-control-policy](../../authoring/building/heat-pump-control-policy/) · 3<br>`occupied-proportional-modulation`<br>`full-capacity-clamp`<br>`setback-deadband` | BOPTEST 输入接口。项目设占用 20 °C、回退 17 °C、死区 0.3 °C、增益 0.5/°C。 | 手算设定值、压缩机、风机和泵控制序列，内定 `1e-9/1e-9`。 |
+| [heat-pump-threshold-policy](../../authoring/building/heat-pump-threshold-policy/) · 1<br>`binary-occupied-and-setback-equality` | 占用 20 °C、回退 17 °C。严格低于目标才满功率开启，等于目标时关闭。 | 手列开关表，精确比较四个时刻的开关状态和开尔文设定值。 |
 | [boptest-heat-pump-simulation](../../authoring/building/boptest-heat-pump-simulation/) · 1<br>`official-initialize-baseline-0-to-1800-seconds` | BOPTEST v0.8.0 `results_initialize_initial.csv` 的选定点。检查热量平衡、COP 及能量积分。 | 0 至 1800 s 的温度、压缩机功率、冷凝和蒸发热流、COP，`0.001/1e-6`。 |
 | [energyplus-5zone-annual](../../authoring/building/energyplus-5zone-annual/) · 1<br>`official-five-zone-annual-run` | EnergyPlus 26.2.0 `5ZoneAirCooled.idf` 与 Chicago O’Hare TMY3。检查 8760 小时连续性与年度积分。 | 本地复跑年度电、热、冷量及小时抽点，`1e-5/1e-6`。官方提供模型。 |
 | [bestest-600-910-energyplus](../../authoring/building/bestest-600-910-energyplus/) · 1<br>`same-tucson-weather-bestest-600-910` | BESTEST-GSR 固定 IDF 和同一 Tucson 天气。EnergyPlus 8.8 本地计算 600、910，另读 GSR 发布摘要和 OpenStudio 3.11 历史表。 | 版本、天气摘要、上游与历史汇总精确核对。本地年冷热量、温度范围及小时抽点默认 `1e-8/1e-8`。900 仅见于资料。 |
@@ -88,6 +91,8 @@
 缺 BIM 拓扑到热区的完整转换、现场计量校准、管网运维及规范验收表。年度模型、管网和下文的一日闭环分别取证。
 
 ## 09 汽车、铁路、民航、航天与船舶
+
+[longitudinal-balance](../../authoring/transport/longitudinal-balance/) · 2 例。`rotational-inertia-uphill` 按解析式核对 1100 kg 惯性质量、1248.0665 N 轮周力和 12480.665 J 正功；`braking-without-rotational-inertia` 核对 −380000 N 制动力对应零正功。资格比较器独立代入生成模型的系数，按 `math.isclose` 的 `1e-8/1e-12` 核对。汽车和铁路先各自提取质量，再调用模型生成器，分别由加速度求力、由力求加速度，均按段累计轮周正功。该模型不推定电池能量或实车表现。
 
 | 分支、组件与案例 | 实际计算和参考来源 | 项目判据（加法界） |
 |---|---|---|
@@ -125,13 +130,14 @@ FHIR 示例和 ECG 采样分别验证，医疗组合没有调用 FHIR。固定�
 | GIS 投影 [france-lambert93-reprojection](../../authoring/earth/france-lambert93-reprojection/) · 1<br>`natural-earth-metropolitan-france-to-lambert93` | Natural Earth v5.1.2、EPSG:2154、OGR/Fiona 转换参考。查 GeoPackage、XY 顺序、法国本土范围及 Lille、Lyon、Paris。 | 1 个面要素、3 个点。城市坐标 `0.05/0` m，边界同值内定。 |
 | GIS 测地 [wgs84-geodesic-polygon-area](../../authoring/earth/wgs84-geodesic-polygon-area/) · 2<br>`one-degree-equatorial-square`<br>`published-antarctic-polygon` | WGS84 赤道方形用 pyproj/PROJ 独立计算，南极多边形取 GeographicLib 公开例。比较面积、周长、顶点数及椭球。 | 依次默认 `1e-5/1e-10`、`0.1/1e-9`。绝对项分别沿用 m² 或 m。 |
 
-FAO 规格 `1.1.1` 已更正验证说明。[检查代码](../../authoring/earth/fao56-reference-eto/check.py)要求实际蒸气压非负，并复算带符号的 ETo。第三例明确要求负值。水量、分配、农业和空间转换各有独立输入，缺流域联算、作物实测和跨站点外推证据。投影数值吻合也不能提高原始地理数据的位置精度。
+FAO 的[检查代码](../../authoring/earth/fao56-reference-eto/check.py)要求实际蒸气压非负，并复算带符号的 ETo。第三例明确要求负值。水量、分配、农业和空间转换各有独立输入，缺流域联算、作物实测和跨站点外推证据。投影数值吻合也不能提高原始地理数据的位置精度。
 
 ## 12 软件、AI、数据与数字服务
 
 | 分支、组件与案例 | 来源与交付 | 精确判据 |
 |---|---|---|
 | 执行 [python-process-runner](../../authoring/core/python-process-runner/) · 1<br>`isolated-standard-library-call` | Python `subprocess`、`importlib.metadata`，固定入口在临时目录完成整数乘法。 | 值为 42，入口摘要、解释器及依赖版本与请求一致。 |
+| 独立程序 [python-offline-product](../../authoring/core/python-offline-product/) · 2<br>`standalone-arithmetic`<br>`nested-embedded-coefficient` | 固定构建请求与具名源码树，交付含许可、清单及入口的 `.pyz`。 | 核对文件内容及成员、摘要，独立运行得到 22 和 −28。两例仅验证标准库打包与执行，纵向模型的物理判据另查。 |
 | 软件构建 [roman-wheel](../../authoring/digital/roman-wheel/) · 2<br>`encode-v1`<br>`roundtrip-v2` | Python wheel 规范、Exercism 罗马数字语料。核查包成员与 RECORD，安装后检验 v1 编码、v2 往返。 | 版本、编码、解码、27 个规范样例计数与预期 wheel 摘要。 |
 | 数字服务 [roman-local-service](../../authoring/digital/roman-local-service/) · 1<br>`local-version-upgrade-and-restore` | 分两次调用上项生成 `previous` 和 `candidate`，验证字节后离线安装，回环 HTTP 探测。 | 版本 1→2→1，健康与编码均 200，解码 404→200→404，`MCMXCIV` 对应 1994。 |
 | 数据 [survey-data-product](../../authoring/digital/survey-data-product/) · 2<br>`inventory-and-missingness`<br>`radiation-joined-by-site` | Software Carpentry `sql-novice-survey` 四份 CSV。检查 SQLite 完整性、外键与 SQL 报表，直接读 CSV 独立统计。 | 核对来源和数据库摘要、表计数、缺失人员 2 行、缺失日期 1 行与站点辐射汇总。 |
@@ -171,9 +177,9 @@ FAO 规格 `1.1.1` 已更正验证说明。[检查代码](../../authoring/earth/
 
 ### 建筑能源系统
 
-[boptest-building-energy-closed-loop](../../authoring/building/boptest-building-energy-closed-loop/) · 1 例 `same-day-ifc-baseline-feedback-clock-fault`。直接调用 `ifc-space-inventory` 得到 192 m²。组合固定 `heat-pump-control-policy` 的代码和 `boptest-heat-pump-simulation` 的 FMU 等资源，在同一 FMI 仿真内逐步反馈。IFC 面积只用于归一化。BOPTEST v0.8.0 自带 Brussels 天气，三次独立初始化，各 86400 s，步长 900 s。占用期 08:00 至 18:00，舒适度累计超出 20–26 °C 范围的 K·h。
+[boptest-building-energy-closed-loop](../../authoring/building/boptest-building-energy-closed-loop/) · 2 例 `same-day-ifc-baseline-feedback-clock-fault`、`same-day-threshold-feedback-clock-fault`。调用 `ifc-space-inventory` 得到 192 m²。按额外输入 `policy` 分别选比例或阈值策略，核对代码摘要，与 `boptest-heat-pump-simulation` 的 FMU 在同一 FMI 仿真内逐步反馈。IFC 面积只用于归一化。BOPTEST v0.8.0 自带 Brussels 天气，每例三次独立初始化，各 86400 s，步长 900 s。占用期 08:00 至 18:00，舒适度累计超出 20–26 °C 范围的 K·h。
 
-项目本地复跑参考按 `1e-6/1e-7` 比较用电、单位面积用电、占用不适积分与拒收数。基线、反馈、时钟故障分别约 75.519、31.355、35.780 kWh，拒收 0、0、56 次。故障从 10:00 起偏移 −900 s，过期超过 300 s 时保持上次有效读数。此处不能据一天的能耗差作全年节能承诺，缺现场占用、空间热拓扑与气象校准。
+项目本地复跑参考按 `1e-6/1e-7` 比较用电、单位面积用电、占用不适积分与拒收数。基线、反馈、时钟故障用电，比例策略分别约 75.519、31.355、35.780 kWh，阈值策略分别约 75.519、38.016、38.922 kWh，均拒收 0、0、56 次。故障从 10:00 起偏移 −900 s，过期超过 300 s 时保持上次有效读数。两种策略分别取证，不能据一天的能耗差作全年节能承诺，缺现场占用、空间热拓扑与气象校准。
 
 ### 医疗设备软件与硬件
 
@@ -191,7 +197,7 @@ FAO 规格 `1.1.1` 已更正验证说明。[检查代码](../../authoring/earth/
 
 ### 科学仪器
 
-[scientific-instrument](../../authoring/integration/scientific-instrument/) · 4 例。`paqmon-holdout-calibration` 提供分窗校准与留出信息。项目模拟每分钟启停的采样泵、逐小时质量积分器和 3.3 V ADC，按码区间中点解码。PAQMON Bor 2025 的 B1 拟合，B2 连取三小时，保留时间与 CSV 摘要。依据 Zenodo `10.5281/zenodo.23077840`、CTMS、Analog Devices MT-001。参考用 50 位 Decimal、滞后 24 的 HAC 协方差、角冲量及量化区间独立推导。
+[scientific-instrument](../../authoring/integration/scientific-instrument/) · 4 例。仪器分别接收协议 `request`、模型 `model` 和观测 `observations`。固定案例逐口提供材料；组合时后两项可从 `paqmon-holdout-calibration` 的报告投影，也可沿用先前模型更换时窗。仪器核对传感器、单位、关系、适用范围和来源，使用模型的系数与不确定度。项目模拟每分钟启停的采样泵、逐小时质量积分器和 3.3 V ADC，按码区间中点解码。PAQMON Bor 2025 的 B1 拟合，B2 连取三小时，保留时间与 CSV 摘要。依据 Zenodo `10.5281/zenodo.23077840`、CTMS、Analog Devices MT-001。参考用 50 位 Decimal、滞后 24 的 HAC 协方差、角冲量及量化区间独立推导。
 
 合并拟合、残差、体积、增益与量化标准不确定度，按估计值上下各 `1.96 × 合成标准不确定度` 判单点覆盖。三点均有效且均覆盖才通过。浮点全结果 `1e-11/1e-11`，整数、状态和缺值精确匹配。该倍数是项目近似预测带，不能推断三点联合覆盖率。缺真实泵、ADC、采样代表性与计量溯源链。
 
