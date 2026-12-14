@@ -1,7 +1,8 @@
 {
   "key": "ifc-space-inventory",
   "component": "urn:noema:component:ifc-space-inventory",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "read",
   "group": "building",
   "title": "IFC 建筑空间面积清单",
   "promise": "读取 IFC4/IFC4.3 建筑模型中的 IfcSpace 标识、名称、楼层和 Qto_SpaceBaseQuantities 面积，独立汇总空间总面积供能耗归一化使用。",
@@ -14,7 +15,22 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:IFCBuildingSpaceInventoryRequest"
+      "concept": "urn:noema:concept:IFCBuildingSpaceInventoryRequest",
+      "schema": {
+        "description": "读取单个 IfcProject，各 IfcSpace 必须带净或毛楼面面积及可换算的面积单位。",
+        "type": "object",
+        "properties": {
+          "ifc_path": {
+            "description": "带楼面面积的 IFC 文件路径。内置样例按组件资源目录解析，外部文件使用绝对路径。",
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "ifc_path"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -27,14 +43,48 @@
           "unitCode": "m2",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "读取 IFC4/IFC4.3 建筑模型中的 IfcSpace 标识、名称、楼层和 Qto_SpaceBaseQuantities 面积，独立汇总空间总面积供能耗归一化使用。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "floor_area_m2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "floor_area_m2"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "read",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -55,6 +105,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "IFC4 explicit space floor area quantities in square metres"
   },
@@ -65,13 +116,13 @@
   "compared": [
     {
       "component": "urn:noema:component:ifc-space-inventory",
-      "graph": "urn:noema:component:ifc-space-inventory:2.0.0"
+      "graph": "urn:noema:component:ifc-space-inventory:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。面积清单可脱离热泵求解单独核对；将显式总面积的单位与固定 IFC 材料一并声明。",
+    "reason": "固定首用结构与原有资格输入，明确IFC 建筑空间面积清单的参数和交付边界。面积清单可脱离热泵求解单独核对；将显式总面积的单位与固定 IFC 材料一并声明。",
     "boundary": "IfcSpace 显式面积读取和汇总",
     "evidence_limits": "两空间案例不证明几何推算或缺失面积填补。"
   }

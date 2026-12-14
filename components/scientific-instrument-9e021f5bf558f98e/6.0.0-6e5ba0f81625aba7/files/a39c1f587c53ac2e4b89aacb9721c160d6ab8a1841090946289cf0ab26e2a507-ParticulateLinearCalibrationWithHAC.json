@@ -1,0 +1,113 @@
+{
+  "description": "Bor 同址校准。保留对象、截距和斜率、HAC 协方差、训练范围、训练时窗及 CSV 摘要。",
+  "type": "object",
+  "properties": {
+    "object": {
+      "type": "object"
+    },
+    "variables": {
+      "type": "object"
+    },
+    "relation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coefficients": {
+      "type": "object",
+      "properties": {
+        "intercept": {
+          "type": "number"
+        },
+        "slope": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "intercept",
+        "slope"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "properties": {
+        "coefficient_covariance": {
+          "type": "object",
+          "properties": {
+            "intercept_intercept": {
+              "type": "number"
+            },
+            "intercept_slope": {
+              "type": "number"
+            },
+            "slope_slope": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "intercept_intercept",
+            "intercept_slope",
+            "slope_slope"
+          ],
+          "additionalProperties": false
+        },
+        "residual_standard_deviation": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "coefficient_covariance",
+        "residual_standard_deviation"
+      ]
+    },
+    "applicability": {
+      "type": "object",
+      "properties": {
+        "sensor_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "sensor_range"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "training_start": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "training_end": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "csv_sha256": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "training_start",
+        "training_end",
+        "csv_sha256"
+      ]
+    }
+  },
+  "required": [
+    "object",
+    "variables",
+    "relation",
+    "coefficients",
+    "uncertainty",
+    "applicability",
+    "source"
+  ]
+}

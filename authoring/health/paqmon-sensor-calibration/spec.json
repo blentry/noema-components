@@ -1,7 +1,8 @@
 {
   "key": "paqmon-sensor-calibration",
   "component": "urn:noema:component:paqmon-sensor-calibration",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "PAQMON 颗粒物传感器校准拟合与不确定度",
   "promise": "用低成本颗粒物传感器读数拟合参考仪器读数的线性校准关系，输出斜率、截距、系数标准误、残差离散度和指定传感器读数的校准估计。",
@@ -14,20 +15,104 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:PairedSensorReferenceCalibrationRequest"
+      "concept": "urn:noema:concept:PairedSensorReferenceCalibrationRequest",
+      "schema": {
+        "description": "给出传感器和参考通道、单位、对齐的两列实测值、预测自变量及来源。每列至少三个点。",
+        "type": "object",
+        "properties": {
+          "sensor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sensor_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sensor_values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3
+          },
+          "reference_values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3
+          },
+          "predict_at_sensor_values": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 0
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "sensor",
+          "reference",
+          "sensor_unit",
+          "reference_unit",
+          "sensor_values",
+          "reference_values",
+          "predict_at_sensor_values",
+          "source"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:LinearSensorCalibrationFitWithUncertainty"
+      "concept": "urn:noema:concept:LinearSensorCalibrationFitWithUncertainty",
+      "schema": {
+        "description": "用低成本颗粒物传感器读数拟合参考仪器读数的线性校准关系，输出斜率、截距、系数标准误、残差离散度和指定传感器读数的校准估计。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -62,6 +147,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "PAQMON single-variable collocation regression"
   },
@@ -72,13 +158,13 @@
   "compared": [
     {
       "component": "urn:noema:component:paqmon-sensor-calibration",
-      "graph": "urn:noema:component:paqmon-sensor-calibration:2.0.0"
+      "graph": "urn:noema:component:paqmon-sensor-calibration:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。独立同方差配对拟合与时间相关留出验证的误差假设不同；保留可单独使用的配对基线。",
+    "reason": "固定首用结构与原有资格输入，明确PAQMON 颗粒物传感器校准拟合与不确定度的参数和交付边界。独立同方差配对拟合与时间相关留出验证的误差假设不同；保留可单独使用的配对基线。",
     "boundary": "单传感器普通最小二乘拟合",
     "evidence_limits": "固定配对数据不验证时间相关误差或计量溯源。"
   }

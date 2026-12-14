@@ -1,0 +1,18 @@
+[
+  {
+    "id":"two-inertia-position",
+    "request":{
+      "nominal":{"drive_inertia":0.018,"load_inertia":0.032,"drive_damping":0.06,"load_damping":0.035,"stiffness":8,"coupling_damping":0.025},
+      "q":[0,0.25,36,0.36],"w":[0.0001,10000,0.0001,10000],
+      "dt_s":0.005,"steps":400,"limit":5.0,
+      "limits":{"overshoot_fraction":0.1,"settling_s":1.05,"steady_fraction":0.008},
+      "cases":[
+        {"id":"nominal","drive_inertia":0.018,"load_inertia":0.032,"drive_damping":0.06,"load_damping":0.035,"stiffness":8,"coupling_damping":0.025,"reference":0.32,"pulse":[0,0,0]},
+        {"id":"full","drive_inertia":0.019,"load_inertia":0.036,"drive_damping":0.05,"load_damping":0.025,"stiffness":6,"coupling_damping":0.018,"reference":-0.36,"pulse":[29,48,0.06]},
+        {"id":"light","drive_inertia":0.017,"load_inertia":0.028,"drive_damping":0.07,"load_damping":0.045,"stiffness":10,"coupling_damping":0.035,"reference":0.22,"pulse":[26,43,0.05]}
+      ]
+    },
+    "expected":{"drive_twist_acceleration":-444.44444444444446,"load_twist_acceleration":250,"load_acceleration_per_torque":[31.25,27.77777777777778,35.714285714285715]},
+    "basis":"For unit drive twist and zero speed the shaft transfers 8 N m. Divide opposite torques by 0.018 and 0.032 kg m^2. A separate 1 N m load pulse gives accelerations 1000/32, 1000/36 and 1000/28 rad/s^2 respectively."
+  }
+]

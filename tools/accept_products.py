@@ -6,16 +6,16 @@ import base64
 import json
 import math
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "campaign"))
-from catalog import digest, load, write  # noqa: E402
-from declaration import Revision  # noqa: E402
-from qualify import connect, require  # noqa: E402
+from catalog import digest, load, write
+from declaration import Revision
+from qualify import connect, require
 
 BALANCE = "longitudinal-balance"
 BUILDER = "python-offline-product"
@@ -41,7 +41,7 @@ async def register(call, catalog, root):
         document = revision.document()
         for ref, path in revision.files.items():
             if ref not in uploaded:
-                require((await call("blob", file=str(path)))["ref"] == ref, path)
+                require((await call("blob", file=str(path)))["ref"] == "urn:noema:blob:" + ref, path)
                 uploaded.add(ref)
         receipt = await call("publish", kind="knowledge", document=document)
         require(receipt["graph"] == study.graph, receipt)
@@ -70,7 +70,7 @@ async def propose(call, base, scope, target, inputs):
     return options, draft["inputs"], proposal
 
 
-async def execute(call, options, values, proposal, path):
+async def check_variant(call, options, values, proposal, path):
     expected = [s.graph for s in path]
     choices = [c for c in proposal["candidates"] if [x["graph"] for x in c["calls"]] == expected]
     require(
@@ -79,21 +79,23 @@ async def execute(call, options, values, proposal, path):
     )
     candidate = choices[0]["calls"]
     plan = await call("check-plan", **options, candidate=candidate)
-    require(plan["status"] == "ready", plan)
-    execution = options["goal"] + "/run/" + path[0].key
-    run = await call("run", plan=plan["plan_graph"], execution=execution, inputs=values)
-    require(
-        run["status"] == "completed" and run.get("accepted") is True,
-        {key: value for key, value in run.items() if key != "data"},
-    )
-    return run["data"][path[-1].output], {
+    require(plan["status"] == "ready" and not plan.get("unverified"), plan)
+    return values, path[-1].output, {
         "goal": options["goal"],
         "proposal": proposal["proposal_graph"],
         "calls": candidate,
         "plan": plan["plan_graph"],
-        "execution": execution,
-        "judgment": run["judgment"],
+        "execution": options["goal"] + "/run/" + path[0].key,
     }
+
+
+async def execute(call, values, output, record):
+    run = await call("run", plan=record["plan"], execution=record["execution"], inputs=values)
+    require(
+        run["status"] == "completed" and run.get("accepted") is True,
+        {key: value for key, value in run.items() if key != "data"},
+    )
+    return run["data"][output], {**record, "judgment": run["judgment"]}
 
 
 async def longitudinal(call, base, catalog, root):
@@ -130,7 +132,8 @@ async def longitudinal(call, base, catalog, root):
     )
     fixed = {"concept": solver.input, "value": MASSES, "protocol": "constant-mass"}
     route = await propose(call, base + "/fixed", scope, builder.output, [fixed, build])
-    report, record = await execute(call, *route, [solver, builder])
+    variant = await check_variant(call, *route, [solver, builder])
+    report, record = await execute(call, *variant)
     product = report["value"]
     tree = await material(call, solver, root / "solver")
     archive = base64.b64decode(product["archive_base64"], validate=True)
@@ -175,9 +178,11 @@ async def feedback(call, base, catalog, root):
         },
     ]
     route = await propose(call, base + "/loop", scope, loop.output, inputs)
+    # Check both against the same history before either policy creates a reusable output.
+    variants = {key: await check_variant(call, *route, [catalog[key], loop]) for key in POLICIES}
     records = {}
     for key, case in zip(POLICIES, loop.cases, strict=True):
-        report, record = await execute(call, *route, [catalog[key], loop])
+        report, record = await execute(call, *variants[key])
         result = report["value"]
         selection = result["used_policy"]
         require(selection == case["inputs"]["policy"] == report["inputs"]["policy"], selection)
@@ -268,6 +273,7 @@ def verify_program(root, record):
             )
         rejected = subprocess.run(
             cmd,
+            check=False,
             env={},
             cwd=temp,
             input=json.dumps(dict(probe, mass_flow_kg_s=4)),

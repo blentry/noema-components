@@ -2,8 +2,8 @@
   {
     "id": "same-day-ifc-baseline-feedback-clock-fault",
     "inputs": {"policy": {
-      "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
-      "digest": "sha256:7985a5d087e4035c572a8166ffd286b6b36cb434c53da9e1a0b6e9243a4b6386"
+      "implementation": "urn:noema:component:heat-pump-control-policy:6.0.0/delivery/policy",
+      "digest": "sha256:d9fdb4236e47906432fb9eee111c8c52f03ec3069b7f718e7b41f4b5b73348de"
     }},
     "request": {
       "ifc_path": "resources/Two-Zone-IFC4.ifc",
@@ -14,7 +14,7 @@
     },
     "expected": {
       "controller": "proportional-zone-temperature",
-      "policy_digest": "sha256:7985a5d087e4035c572a8166ffd286b6b36cb434c53da9e1a0b6e9243a4b6386",
+      "policy_digest": "sha256:d9fdb4236e47906432fb9eee111c8c52f03ec3069b7f718e7b41f4b5b73348de",
       "model": "BOPTEST bestest_hydronic_heat_pump v0.8.0",
       "weather": "FMU bundled Brussels TMY",
       "ifc_floor_area_m2": 192.0,
@@ -46,8 +46,8 @@
   {
     "id": "same-day-threshold-feedback-clock-fault",
     "inputs": {"policy": {
-      "implementation": "urn:noema:component:heat-pump-threshold-policy:3.0.0/delivery/policy",
-      "digest": "sha256:ecdfdf84cb29406b5052d61ea20e78ce02e0c51d291ec122ee304b9386cbcd74"
+      "implementation": "urn:noema:component:heat-pump-threshold-policy:6.0.0/delivery/policy",
+      "digest": "sha256:9d52bbed8b33198ceb0d93435a45e8d839fa68c3b3eaac072021533abc866615"
     }},
     "request": {
       "ifc_path": "resources/Two-Zone-IFC4.ifc",
@@ -58,7 +58,7 @@
     },
     "expected": {
       "controller": "threshold-zone-temperature",
-      "policy_digest": "sha256:ecdfdf84cb29406b5052d61ea20e78ce02e0c51d291ec122ee304b9386cbcd74",
+      "policy_digest": "sha256:9d52bbed8b33198ceb0d93435a45e8d839fa68c3b3eaac072021533abc866615",
       "model": "BOPTEST bestest_hydronic_heat_pump v0.8.0",
       "weather": "FMU bundled Brussels TMY",
       "ifc_floor_area_m2": 192.0,

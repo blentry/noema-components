@@ -21,9 +21,9 @@ def check(outputs, parameters):
     try:
         request = outputs["request"]
         net = request["network"]
-        schedule = request["battery_request"]
-        n = len(schedule["load_kw"])
-        seconds = _number(request["controller"]["sample_period_s"])
+        clock = request["clock_s"]
+        n = len(clock) - 1
+        seconds = _number(clock[-1]) / n
         exchange = outputs["result"]["exchange"]
         (source,) = (b for b in net["buses"] if b.get("slack") is True)
         (site,) = (b for b in net["buses"] if b.get("slack") is not True)
@@ -36,9 +36,10 @@ def check(outputs, parameters):
         voltage = kv * _number(source.get("vm_pu", 1))
         if (
             min(n, seconds, length, kv, voltage) <= 0
-            or not math.isclose(
-                seconds, _number(schedule["interval_hours"]) * 3600, abs_tol=1e-9, rel_tol=0
-            )
+            or set(request) != {"network", "storage_bus", "clock_s"}
+            or not isinstance(clock, list)
+            or any(not math.isclose(_number(v), i * seconds, abs_tol=1e-9, rel_tol=0)
+                   for i, v in enumerate(clock))
             or site["id"] != request["storage_bus"]
             or source["id"] == site["id"]
             or _number(site["vn_kv"]) != kv
@@ -51,7 +52,7 @@ def check(outputs, parameters):
             or exchange["network"] != net
             or exchange["storage_bus"] != site["id"]
             or exchange["mode"] != "disabled"
-            or exchange["clock_s"] != [i * seconds for i in range(n + 1)]
+            or exchange["clock_s"] != clock
             or len(exchange["grid_p_mw"]) != n
         ):
             return False

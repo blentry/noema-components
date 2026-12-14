@@ -22,7 +22,7 @@ def check(outputs, parameters):
         request = outputs["request"]
         result = outputs["result"]
         if result["policy"] != {
-            "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
+            "implementation": "urn:noema:component:heat-pump-control-policy:6.0.0/delivery/policy",
             "digest": "sha256:" + sha256(Path(__file__).with_name("run.py").read_bytes()).hexdigest(),
         }:
             return False

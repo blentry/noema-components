@@ -1,0 +1,57 @@
+{
+  "description": "独立 Python 应用源码树。files 与 digests 使用同组相对路径，入口和许可证必须存在。",
+  "type": "object",
+  "properties": {
+    "origin": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entry": {
+      "const": "__main__.py"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packages": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "python",
+        "packages"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "digests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    }
+  },
+  "required": [
+    "origin",
+    "entry",
+    "license",
+    "environment",
+    "files",
+    "digests"
+  ],
+  "additionalProperties": false
+}

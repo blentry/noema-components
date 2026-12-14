@@ -1,0 +1,194 @@
+{
+  "key": "thermal-cabin-equipment-bay",
+  "component": "urn:noema:component:thermal-cabin-equipment-bay",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "software",
+  "title": "客舱与航天器设备舱单节点热平衡",
+  "promise": "用一个可重放的瞬态热容节点，核算民航客舱或航天器设备舱在内部发热、环境传热、通风和辐射下的温度变化与热量账目。",
+  "scope": "集中参数、单热节点、给定边界条件的瞬态热平衡。适合早期热负荷与边界敏感性计算，不解析空间温度梯度、流场、相变、多层结构或控制器闭环。客舱和设备舱的输入参数必须按各自实际构型给定。",
+  "verification": "check.py 逐时间步重算能量守恒残差和温度正值。oracle.py 独立求解每个隐式中点热平衡方程，并用 NIST Stefan–Boltzmann 常数重新核对 cases.json 参考输出。案例为明确参数下的解析模型计算，不宣称为飞机或航天器试验数据。",
+  "sources": [
+    "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/",
+    "https://physics.nist.gov/cgi-bin/cuu/Value?sigma%7Csearch_for=stefan+boltzmann",
+    "https://www.govinfo.gov/content/pkg/CFR-2026-title14-vol1/xhtml/CFR-2026-title14-vol1-part25.html"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:TransportCabinThermalBalanceRequest",
+      "schema": {
+        "description": "单热容节点。绝对温度 K、热流 W，通风 kg/s。按时间顺序给各工况的持续秒数与热边界。",
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "enum": [
+              "civil_aircraft_cabin",
+              "spacecraft_equipment_bay"
+            ]
+          },
+          "thermal_capacity_J_K": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "initial_temperature_K": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "air_heat_capacity_J_kg_K": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "time_steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "duration_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "internal_heat_W": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "absorbed_solar_W": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "conductance_W_K": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "boundary_temperature_K": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "ventilation_mass_flow_kg_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "supply_temperature_K": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "emissivity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "radiating_area_m2": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "radiative_environment_K": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "duration_s"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "scenario",
+          "thermal_capacity_J_K",
+          "initial_temperature_K",
+          "time_steps"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:TransportCabinThermalBalanceResult",
+      "fields": [
+        {
+          "pointer": "/value/final_temperature_K",
+          "unitCode": "K",
+          "valueType": "number"
+        }
+      ],
+      "schema": {
+        "description": "用一个可重放的瞬态热容节点，核算民航客舱或航天器设备舱在内部发热、环境传热、通风和辐射下的温度变化与热量账目。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "final_temperature_K": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "final_temperature_K"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "single-node midpoint thermal model"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:thermal-cabin-equipment-bay",
+      "graph": "urn:noema:component:thermal-cabin-equipment-bay:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确客舱与航天器设备舱单节点热平衡的参数和交付边界。两类舱体使用同一节点能量账目，保留统一热平衡入口并明确末温单位为开尔文。",
+    "boundary": "单节点传导、通风与辐射热平衡",
+    "evidence_limits": "两组热容案例不代表实际空间温度场。"
+  }
+}

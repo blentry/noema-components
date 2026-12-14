@@ -1,7 +1,8 @@
 {
   "key": "roman-local-service",
   "component": "urn:noema:component:roman-local-service",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "external",
   "group": "software",
   "title": "本机服务版本切换与恢复",
   "promise": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。",
@@ -14,21 +15,64 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:LocalServiceUpgradeRequest"
+      "concept": "urn:noema:concept:LocalServiceUpgradeRequest",
+      "schema": {
+        "description": "回环服务的固定双向转换探针，核对安装、切换和恢复。",
+        "type": "object",
+        "properties": {
+          "roman": {
+            "const": "MCMXCIV"
+          },
+          "number": {
+            "const": 1994
+          }
+        },
+        "required": [
+          "roman",
+          "number"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:LocalServiceUpgradeReplayResult"
+      "concept": "urn:noema:concept:LocalServiceUpgradeReplayResult",
+      "schema": {
+        "description": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "roman-wheel": "urn:noema:component:roman-wheel:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "roman-wheel": "urn:noema:component:roman-wheel:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -77,6 +121,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "integration",
     "comparison": "roman-local-service"
   },
@@ -87,13 +132,13 @@
   "compared": [
     {
       "component": "urn:noema:component:roman-local-service",
-      "graph": "urn:noema:component:roman-local-service:2.0.0"
+      "graph": "urn:noema:component:roman-local-service:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。升级和回退必须使用各自构建的字节，分两次调用同一打包修订并分别接收产物。",
+    "reason": "固定首用结构与原有资格输入，明确本机服务版本切换与恢复的参数和交付边界。升级和回退必须使用各自构建的字节，分两次调用同一打包修订并分别接收产物。",
     "boundary": "本机服务升级、探测与恢复",
     "evidence_limits": "回环探针不证明生产可用性。"
   }

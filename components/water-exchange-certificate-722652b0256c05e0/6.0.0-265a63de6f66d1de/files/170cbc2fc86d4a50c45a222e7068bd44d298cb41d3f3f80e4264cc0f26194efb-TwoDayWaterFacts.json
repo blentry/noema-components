@@ -1,0 +1,65 @@
+{
+  "description": "两日无损配水。初始库容不超过任一天需求。价格为同一币种每 m³。首日未执行填写 null，已执行填写不可更改的回执及两份实测水量。",
+  "type": "object",
+  "properties": {
+    "demand_m3": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "initial_storage_m3": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "first_unit_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reservoir_unit_cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "executed_first_day": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "receipt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reservoir_m3": {
+              "type": "number",
+              "minimum": 0
+            },
+            "purchase_m3": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "receipt",
+            "reservoir_m3",
+            "purchase_m3"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "demand_m3",
+    "initial_storage_m3",
+    "first_unit_cost",
+    "reservoir_unit_cost",
+    "executed_first_day"
+  ],
+  "additionalProperties": false
+}

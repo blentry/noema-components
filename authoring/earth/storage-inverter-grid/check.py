@@ -30,15 +30,10 @@ def _profile(value, count):
     )
 
 
-def _dispatch(schedule, plan, count, hours):
-    cell = schedule["battery"]
-    for field in (
-        "load_kw",
-        "generation_kw",
-        "buy_price_per_kwh",
-        "sell_price_per_kwh",
-    ):
-        _series(schedule[field], count)
+def _dispatch(cell, feeder, prices, plan, count, hours):
+    profiles = [_profile(load["p_mw"], count) for load in feeder["network"].get("loads", [])]
+    for field in ("buy_price_per_kwh", "sell_price_per_kwh"):
+        _series(prices[field], count)
     for field in (
         "charge_kw",
         "discharge_kw",
@@ -70,9 +65,9 @@ def _dispatch(schedule, plan, count, hours):
     for i in range(count):
         charge, discharge = plan["charge_kw"][i], plan["discharge_kw"][i]
         buy, sell = plan["grid_import_kw"][i], plan["grid_export_kw"][i]
-        load, generation = schedule["load_kw"][i], schedule["generation_kw"][i]
-        bid, offer = schedule["buy_price_per_kwh"][i], schedule["sell_price_per_kwh"][i]
-        _require(min(load, generation) >= 0 and bid >= offer)
+        demand_kw = math.fsum(row[i] * 1000 for row in profiles)
+        bid, offer = prices["buy_price_per_kwh"][i], prices["sell_price_per_kwh"][i]
+        _require(bid >= offer)
         _require(
             min(charge, discharge, buy, sell) >= -1e-8
             and min(charge, discharge) <= 1e-8
@@ -81,7 +76,7 @@ def _dispatch(schedule, plan, count, hours):
         _require(discharge <= cell["discharge_limit_kw"] + 1e-8)
         _close(plan["battery_p_kw"][i], discharge - charge)
         _close(plan["grid_p_kw"][i], buy - sell)
-        _close(buy - sell + generation + discharge, load + charge)
+        _close(buy - sell + discharge - charge, demand_kw)
         _close(soc[i + 1] - soc[i], hours * (charge * eta_c - discharge / eta_d))
         cost += hours * (buy * bid - sell * offer)
     _close(plan["net_cost"], cost)
@@ -185,7 +180,7 @@ def _feeder(request, snapshots, count):
     return voltage_ok, loading_ok
 
 
-def _trace(request, result, count, hours):
+def _trace(request, feeder, result, count, hours):
     controller = request["controller"]
     delay = controller["delay_steps"]
     _require(type(delay) is int and delay >= 0)
@@ -198,9 +193,9 @@ def _trace(request, result, count, hours):
     rows = result["network"]["snapshots"]
     for series in (faults, rows, result["controller"], result["operating_window"]):
         _require(isinstance(series, list) and len(series) == count)
-    voltages, loadings = _feeder(request, rows, count)
+    voltages, loadings = _feeder(feeder, rows, count)
 
-    cell = request["battery_request"]["battery"]
+    cell = request["battery"]
     low, high = cell["minimum_soc_kwh"], cell["maximum_soc_kwh"]
     eta_c, eta_d = cell["charge_efficiency"], cell["discharge_efficiency"]
     thermal = request["thermal"]
@@ -269,34 +264,31 @@ def _trace(request, result, count, hours):
 def check(outputs, parameters):
     try:
         request, result = outputs["request"], outputs["result"]
-        schedule = request["battery_request"]
-        count = len(schedule["load_kw"])
-        hours = _number(schedule["interval_hours"])
+        feeder, prices = outputs["feeder"], outputs["dispatch_prices"]
+        count = len(feeder["clock_s"]) - 1
+        hours = _number(request["controller"]["sample_period_s"]) / 3600
         _require(count > 0 and hours > 0)
-        _dispatch(schedule, result["dispatch"], count, hours)
+        _require(set(feeder) == {"network", "storage_bus", "clock_s"})
+        _require(set(prices) == {"clock_s", "buy_price_per_kwh", "sell_price_per_kwh"})
+        for source in (feeder, prices):
+            _require(_series(source["clock_s"], count + 1) == result["clock_s"])
+        _dispatch(request["battery"], feeder, prices, result["dispatch"], count, hours)
         _inverter(request, result, count, parameters.get("priority", "active"))
-        _trace(request, result, count, hours)
+        _trace(request, feeder, result, count, hours)
         _require(
             result["exchange"]
             == {
                 "mode": "controlled",
                 "status": result["status"],
-                "network": request["network"],
-                "storage_bus": request["storage_bus"],
+                "network": feeder["network"],
+                "storage_bus": feeder["storage_bus"],
                 "clock_s": result["clock_s"],
                 "grid_p_mw": [
                     row["grid_p_mw"] for row in result["network"]["snapshots"]
                 ],
             }
         )
-        _require(
-            result["tariff"]
-            == {
-                "clock_s": result["clock_s"],
-                "buy_price_per_kwh": schedule["buy_price_per_kwh"],
-                "sell_price_per_kwh": schedule["sell_price_per_kwh"],
-            }
-        )
+        _require(result["tariff"] == prices)
         return True
     except (
         ArithmeticError,

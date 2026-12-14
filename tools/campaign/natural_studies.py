@@ -1,20 +1,38 @@
-"""Exercise storage and instrument composition through MCP in an independent project."""
+"""Ask for final results over MCP, branching on changed facts only."""
 
 import argparse
 import asyncio
 import json
 import math
+from copy import deepcopy
 from pathlib import Path
 
-from catalog import AUTHORING, write
+from catalog import AUTHORING, digest, raw, write
 from qualify import connect, require
+from study import advance
 
 CONCEPT = "urn:noema:concept:"
-SCENARIO = CONCEPT + "StorageInverterACGridIntegrationRequest"
+EQUIPMENT = CONCEPT + "StorageEquipmentAndControl"
+FEEDER = CONCEPT + "StorageFeederWindow"
+DISPATCH = CONCEPT + "StorageDispatchPrices"
 ACTIVE = CONCEPT + "StorageControlledGridExchange"
 BASE = CONCEPT + "StorageDisabledGridExchange"
 TARIFF = CONCEPT + "GridIntervalEnergyTariff"
 BILL = CONCEPT + "StorageGridCostComparison"
+BUDGET = CONCEPT + "StorageCostCeiling"
+CHECKER = "urn:noema:component:storage-cost-ceiling"
+QUESTION = {
+    "methods": {
+        CHECKER + ":6.0.0": "Recompute the metered invoice and compare active cost with the supplied ceiling."
+    },
+    "decide": [
+        {
+            "relation": "urn:noema:relation:within-cost-ceiling",
+            "arguments": {"bill": BILL, "budget": BUDGET},
+            "scope": CHECKER + "/scope",
+        }
+    ],
+}
 SAMPLING = CONCEPT + "ParticulateInstrumentSamplingReplayRequest"
 CALIBRATE = CONCEPT + "SensorCalibrationIndependentTemporalHoldoutRequest"
 MODEL = CONCEPT + "ParticulateLinearCalibrationWithHAC"
@@ -27,124 +45,174 @@ def fixture(directory, case_id):
     return next(case for case in cases if case["id"] == case_id)
 
 
-def value(concept, obj):
-    return {"concept": concept, "value": obj}
-
-
-def previous(source, concept):
-    return {"concept": concept, "execution": source["execution"], "key": concept}
-
-
 def close(actual, expected, atol=1e-10):
-    require(math.isclose(actual, expected, abs_tol=atol, rel_tol=1e-10), (actual, expected))
+    require(
+        math.isclose(actual, expected, abs_tol=atol, rel_tol=1e-10), (actual, expected)
+    )
 
 
-def choose(proposal, available):
-    # Recomputing a baseline can give the same numbers. Demand its actual prior delivery.
-    history = {(s["execution"], s["concept"]) for s in available if "execution" in s}
-    eligible = []
-    for candidate in proposal["candidates"]:
-        used = {
-            (binding["execution"], binding["data_key"])
-            for step in candidate["steps"]
-            for binding in step["inputs"]
-            if "execution" in binding
-        }
-        if used == history:
-            eligible.append(candidate)
-    require(eligible, f"No route consumes the requested history: {history}")
-    return min(eligible, key=lambda c: (len(c["calls"]), c["id"]))
+def verify_route(receipt, count, *sources):
+    expected = sorted((concept, prior["execution"]) for concept, prior in sources)
+    found = sorted((item["concept"], item["execution"]) for item in receipt["reused"])
+    require(
+        receipt["count"] == count and found == expected,
+        (receipt["goal"], receipt["calls"], found),
+    )
+
+
+def invoice(run):
+    report = run["data"][BILL]
+    return {k: report[k] for k in ("request", "inputs", "value")}
+
+
+def verified_budget(run):
+    (answer,) = run["decisions"]
+    (proof,) = answer["evidence"]
+    require(
+        all(answer[k] == v for k, v in QUESTION["decide"][0].items())
+        and answer["verdict"] == proof["verdict"] == "pass"
+        and proof["graph"] in QUESTION["methods"]
+        and proof["execution"] == run["execution"]
+        and proof["checks"]
+        and proof["basis"]
+        and not proof["conditions"],
+        answer,
+    )
+    return answer["verdict"]
 
 
 async def storage(study):
-    scenario = fixture("earth/storage-inverter-grid", "half-hour-delay-capability-energy-guard")[
-        "request"
-    ]
-    first = await study("storage", [BILL, ACTIVE, BASE], [value(SCENARIO, scenario)])
-    data = first["data"]
-    active, baseline = data[ACTIVE], data[BASE]
-    require(data[BILL]["inputs"] == {"active": active, "baseline": baseline}, data[BILL])
+    case = fixture(
+        "earth/storage-inverter-grid", "half-hour-delay-capability-energy-guard"
+    )
+    feeder, prices = case["inputs"]["feeder"], case["inputs"]["dispatch_prices"]
+    facts = {EQUIPMENT: case["request"], FEEDER: feeder, DISPATCH: prices}
+    first, run = await study("storage", facts, target=BILL)
+    verify_route(first, 3)
+    initial = invoice(run)
+    require(initial["request"] == prices, initial["request"])
+    active, baseline = (initial["inputs"][key] for key in ("active", "baseline"))
     require(active["clock_s"] == baseline["clock_s"] == [0, 1800, 3600, 5400], active)
-    require(active["network"] == baseline["network"] == scenario["network"], baseline)
+    require(active["network"] == baseline["network"] == feeder["network"], baseline)
     for p, ref in zip(
-        active["grid_p_mw"], [0.001000003438, 0.002500031372, -0.000199995107], strict=True
+        active["grid_p_mw"],
+        [0.001000003438, 0.002500031372, -0.000199995107],
+        strict=True,
     ):
         close(p, ref)
     for p in baseline["grid_p_mw"]:
         close(p, 0.001000003438)
-    bill = data[BILL]["value"]
-    close(bill["active_cost"], 124.501594789, 1e-5)
-    close(bill["baseline_cost"], 60.500208002, 1e-5)
-    close(bill["savings"], -64.001386787, 1e-5)
-    require(first["count"] == 3 and bill["operating_status"] == "pass", bill)
+    original = initial["value"]
+    close(original["active_cost"], 124.501594789, 1e-5)
+    close(original["baseline_cost"], 60.500208002, 1e-5)
+    close(original["savings"], -64.001386787, 1e-5)
+    require(original["operating_status"] == "pass", original)
 
-    prices = {"buy_price_per_kwh": [100, 1, 1], "sell_price_per_kwh": [80, 0, 0]}
-    tariff = dict(prices, clock_s=[0, 1800, 3600, 5400])
-    fixed = await study(
-        "reprice",
-        [BILL],
-        [previous(first, ACTIVE), previous(first, BASE), value(TARIFF, tariff)],
-        first,
-    )
-    priced = fixed["data"][BILL]
-    require(fixed["count"] == 1 and priced["inputs"] == data[BILL]["inputs"], priced)
-    require(priced["request"] == tariff, priced)
-    close(priced["value"]["active_cost"], 51.250187588, 1e-5)
-    close(priced["value"]["baseline_cost"], 51.000175340, 1e-5)
-
-    changed = dict(scenario, battery_request=scenario["battery_request"] | prices)
-    scheduled = await study(
-        "redispatch",
-        [BILL, ACTIVE],
-        [value(SCENARIO, changed), previous(first, BASE)],
-        first,
-    )
-    new = scheduled["data"][BILL]
-    require(scheduled["count"] == 2 and new["inputs"]["baseline"] == baseline, new)
-    require(new["request"] == tariff and new["inputs"]["active"] != active, new)
-    # No profitable energy shift now. Delayed Q = [0, 2.5, -1] kvar still changes losses.
-    for p, ref in zip(
-        new["inputs"]["active"]["grid_p_mw"],
-        [0.001000003438, 0.001000020793, 0.001000008066],
-        strict=True,
+    # Keep the two prices different: a wrong connection must change the answer.
+    tariff = dict(prices, buy_price_per_kwh=[100, 1, 1], sell_price_per_kwh=[80, 0, 0])
+    schedule = dict(prices, buy_price_per_kwh=[90, 2, 2], sell_price_per_kwh=[75, 0, 0])
+    loaded = deepcopy(feeder)
+    loaded["network"]["loads"][0]["p_mw"] = [0.002, 0.001, 0.001]
+    previous = first
+    results = {"original": original}
+    bills = {}
+    for name, changes in (
+        ("reprice", {TARIFF: tariff}),
+        ("redispatch", {DISPATCH: schedule}),
+        ("reload", {FEEDER: loaded}),
+        ("rejudge", {BUDGET: {"max_active_cost": 102}}),
     ):
-        close(p, ref)
-    close(new["value"]["active_cost"], 51.000186332, 1e-5)
-    close(new["value"]["baseline_cost"], priced["value"]["baseline_cost"])
-    return {"original": bill, "reprice": priced["value"], "redispatch": new["value"]}
+        question = QUESTION if name == "rejudge" else {}
+        receipt, run = await study(name, changes, prior=previous, **question)
+        bills[name] = updated = invoice(run)
+        require(updated["request"] == tariff, updated["request"])
+        facts = facts | changes
+        cold, fresh = await study(
+            "cold-" + name, facts, target=BILL, cold=True, **question
+        )
+        verify_route(cold, 4 if question else 3)
+        require(
+            raw(updated) == raw(invoice(fresh)),
+            f"{name}: independent recomputation differs",
+        )
+        receipt["recalculation"] = {
+            "execution": cold["execution"],
+            "bill": digest(raw(updated)),
+        }
+        if name == "reprice":
+            verify_route(receipt, 1, (ACTIVE, first), (BASE, first))
+            require(updated["inputs"] == initial["inputs"], updated)
+            close(updated["value"]["active_cost"], 51.250187588, 1e-5)
+            close(updated["value"]["baseline_cost"], 51.000175340, 1e-5)
+        elif name == "redispatch":
+            verify_route(receipt, 2, (BASE, first))
+            require(updated["inputs"]["baseline"] == baseline, updated)
+            require(updated["inputs"]["active"] != active, updated)
+            close(updated["value"]["active_cost"], 51.000186332, 1e-5)
+            close(
+                updated["value"]["baseline_cost"], results["reprice"]["baseline_cost"]
+            )
+        elif name == "reload":
+            verify_route(receipt, 3)
+            for key, meter in updated["inputs"].items():
+                old = bills["redispatch"]["inputs"][key]
+                require(
+                    meter["network"] == loaded["network"]
+                    and meter["grid_p_mw"] != old["grid_p_mw"],
+                    meter,
+                )
+        else:
+            verify_route(receipt, 1, (BILL, previous))
+            require(updated == bills["reload"], updated)
+            require(
+                updated["value"]["active_cost"] <= facts[BUDGET]["max_active_cost"],
+                updated,
+            )
+            receipt["verdict"] = verified_budget(run)
+            require(receipt["verdict"] == verified_budget(fresh), name)
+        results[name] = updated["value"]
+        previous = receipt
+    return results
 
 
 async def instrument(study):
     first = fixture("integration/scientific-instrument", "m1-duty-cycle")
-    calibration = fixture("health/paqmon-holdout-calibration", "pm25-m1-independent-b2")["request"]
-    calibration = dict(calibration, holdout_end="2025-09-09 20:00:00")
-    replay = await study(
+    calibration = fixture(
+        "health/paqmon-holdout-calibration", "pm25-m1-independent-b2"
+    )["request"]
+    replay, run = await study(
         "instrument",
-        [REPLAY, MODEL, OBS],
-        [value(SAMPLING, first["request"]), value(CALIBRATE, calibration)],
+        {
+            SAMPLING: first["request"],
+            CALIBRATE: dict(calibration, holdout_end="2025-09-09 20:00:00"),
+        },
+        target=REPLAY,
     )
-    data = replay["data"]
-    report = data[REPLAY]
-    require(replay["count"] == 2 and data[OBS] == first["inputs"]["observations"], report)
-    require(report["inputs"] == {"model": data[MODEL], "observations": data[OBS]}, report)
+    verify_route(replay, 2)
+    report = run["data"][REPLAY]
+    require(report["inputs"]["observations"] == first["inputs"]["observations"], report)
+    model = report["inputs"]["model"]
     require(
-        report["value"]["decision"] == "pass" and report["value"]["model"] == data[MODEL], report
+        report["value"]["decision"] == "pass" and report["value"]["model"] == model,
+        report,
     )
     close(report["value"]["rmse"], first["expected"]["rmse"])
 
     later = fixture("integration/scientific-instrument", "m1-range")
     observations = later["inputs"]["observations"]
-    reused = await study(
-        "detached",
-        [REPLAY],
-        [value(SAMPLING, later["request"]), previous(replay, MODEL), value(OBS, observations)],
-        replay,
+    reused, run = await study(
+        "detached", {SAMPLING: later["request"], OBS: observations}, prior=replay
     )
-    updated = reused["data"][REPLAY]
-    require(reused["count"] == 1 and updated["inputs"]["model"] == data[MODEL], updated)
-    require(updated["inputs"]["observations"] == observations != data[OBS], updated)
+    verify_route(reused, 1, (MODEL, replay))
+    updated = run["data"][REPLAY]
+    require(
+        updated["inputs"] == {"model": model, "observations": observations}, updated
+    )
     result = updated["value"]
-    require(result["decision"] == "unknown" and result["samples"][2]["measurement"] is None, result)
+    require(
+        result["decision"] == "unknown" and result["samples"][2]["measurement"] is None,
+        result,
+    )
     close(result["rmse"], later["expected"]["rmse"])
     return {"first": report["value"]["decision"], "detached": result["decision"]}
 
@@ -152,70 +220,40 @@ async def instrument(study):
 async def main(root, library):
     root.mkdir(parents=True, exist_ok=True)
     require((library / "library.json").is_file(), "Supply a populated library")
+    require(not any(root.iterdir()), "Use an empty engineering directory")
     async with connect(root, library, root / ".noema/store") as call:
         project = await call("open-project")
         note = Path(project["tasks_dir"]) / "natural-studies.md"
         note.write_text(
-            "# 两个新目标的仿真验收\n\n按同一馈线改价，区分沿用轨迹与重新调度；"
+            "# 两个新目标的仿真验收\n\n按同一馈线改价、改负荷和预算，另开独立工程重算；"
             "用 Bor 校准模型回放两个时窗。仅检验固定工况，不作现场合格判断。详见 natural/。\n\n"
         )
         receipts = {}
 
-        async def study(name, requires, available, prior=None):
-            prefix = project["project_id"] + "/natural/" + name
-            goal = prefix + "/goal"
-            options = {"revises": prior["goal"]} if prior else {}
-            draft = await call(
-                "draft-goal",
-                goal=goal,
-                requires=requires,
-                available=available,
-                simulation=True,
-                **options,
-            )
-            require(not draft["missing_values"], draft["missing_values"])
-            require(
-                draft["inputs"] == {s["concept"]: s["value"] for s in available if "value" in s},
-                draft,
-            )
-            await call("publish", kind="goal", document=draft["document"])
-            proposal = await call("propose", goal=goal)
+        async def study(name, facts, *, cold=False, **options):
             path = root / "natural" / name
-            write(path / "draft.json", draft)
-            write(path / "proposal.json", proposal)
-            require(proposal["status"] == "proposed" and proposal["candidates"], proposal)
-            chosen = choose(proposal, available)
-            candidate = chosen["calls"]
-            plan = await call("check-plan", goal=goal, candidate=candidate)
-            write(path / "plan.json", plan)
-            require(plan["status"] == "ready" and not plan.get("unverified"), plan)
-            run = await call(
-                "run", plan=plan["plan_graph"], execution=prefix + "/run", inputs=draft["inputs"]
-            )
-            write(path / "run.json", run)
-            require(
-                run["status"] == "completed" and run["accepted"] is True,
-                {k: v for k, v in run.items() if k != "data"},
-            )
-            receipt = {
-                "goal": goal,
-                "proposal": proposal["proposal_graph"],
-                "candidate": chosen["id"],
-                "plan": plan["plan_graph"],
-                "calls": candidate,
-                "count": len(candidate),
-                "steps": run["steps"],
-                "execution": run["execution"],
-                "judgment": run["judgment"],
-                "reused": [s for s in available if "execution" in s],
-            }
-            receipts[name] = receipt
+            if cold:
+                fresh = root / "controls" / name
+                fresh.mkdir(parents=True)
+                async with connect(
+                    fresh, library, fresh / ".noema/store"
+                ) as independent:
+                    await independent("open-project")
+                    result = await advance(independent, path, facts, **options)
+            else:
+                result = await advance(call, path, facts, **options)
+            require(result[1]["accepted"] is True, result[0])
+            receipts[name] = receipt = result[0]
             with note.open("a") as out:
-                out.write(f"- {name}: {goal}, {plan['plan_graph']}, {run['execution']}\n")
-            print(f"{name}: {len(candidate)} calls, {run['steps']} steps", flush=True)
-            return dict(receipt, data=run["data"])
+                out.write(
+                    f"- {name}: {receipt['goal']}, {receipt['plan']}, {receipt['execution']}\n"
+                )
+            return result
 
-        results = {"storage": await storage(study), "instrument": await instrument(study)}
+        results = {
+            "storage": await storage(study),
+            "instrument": await instrument(study),
+        }
         write(root / "natural.json", {"receipts": receipts, **results})
         print(json.dumps(results, ensure_ascii=False))
 

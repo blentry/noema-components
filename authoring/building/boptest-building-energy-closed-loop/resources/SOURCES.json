@@ -4,8 +4,8 @@
     "sha256": "63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2",
     "origin": "Authored locally for this component with IfcOpenShell 0.8.3.post2",
     "declared_quantities_m2": {
-      "Zone One": 48.0,
-      "Zone Two": 144.0
+      "Zone One": 48,
+      "Zone Two": 144
     }
   },
   "building_simulator": {
@@ -17,15 +17,15 @@
     "weather": "Brussels TMY included in pinned FMU resources"
   },
   "controllers": {
-    "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy": {
+    "urn:noema:component:heat-pump-control-policy:6.0.0/delivery/policy": {
       "entry": "heat-pump-control-policy/run.py",
       "controller": "proportional-zone-temperature",
-      "digest": "sha256:7985a5d087e4035c572a8166ffd286b6b36cb434c53da9e1a0b6e9243a4b6386"
+      "digest": "sha256:d9fdb4236e47906432fb9eee111c8c52f03ec3069b7f718e7b41f4b5b73348de"
     },
-    "urn:noema:component:heat-pump-threshold-policy:3.0.0/delivery/policy": {
+    "urn:noema:component:heat-pump-threshold-policy:6.0.0/delivery/policy": {
       "entry": "heat-pump-threshold-policy/run.py",
       "controller": "threshold-zone-temperature",
-      "digest": "sha256:ecdfdf84cb29406b5052d61ea20e78ce02e0c51d291ec122ee304b9386cbcd74"
+      "digest": "sha256:9d52bbed8b33198ceb0d93435a45e8d839fa68c3b3eaac072021533abc866615"
     }
   },
   "clock_fault_policy": {

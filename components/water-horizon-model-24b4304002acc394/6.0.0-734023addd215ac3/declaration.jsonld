@@ -1,0 +1,1907 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:water-horizon-model/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "两个 24 h 时段，单库无补水、蒸发、漏损或额外取用，初始正库存不超过任一日需求；外购足额，价格有限非负，水量 m³，单价 currency/m³。不预测未来价格；回执是给定事实，不触发购水。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/model"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/price_range"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/schedule"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/input/price",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "15"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/price"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2797b67dcbf2da8743b1eaeb42250b12e450222b4b6f31398e017df813ff5ca0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "182"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:bf7b21387d1ed6be2107b7a2a722adfe39b8ad1d3eaa2cf6b5673c853676e819"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:42af2e3e7643e5b55b8dd9d8af02fd3290c0f7bc5d5f1e0913a334a133a1b662"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope\",\"comparison\":\"water-horizon-model\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Day one's paid 30 is fixed. Day two still prefers 10 at 1 over 10 at 2. The cheaper retrospective substitution violates the receipt."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "122"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7d386c2723f5830b7038bc70a54241d528b81a0edbc5073b7a0a7ee2db5ef12b"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:water-horizon-model"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/model"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/price_range"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/schedule"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/input/price",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "15"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/price"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:df906ddfe0c2819e78f8619b2422bec0821a5ea8d8e0104f01478b7e7a8dec3e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "115"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:42af2e3e7643e5b55b8dd9d8af02fd3290c0f7bc5d5f1e0913a334a133a1b662"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope\",\"comparison\":\"water-horizon-model\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Each reservoir cubic metre saves 7 on day two versus 2 on day one. Buy 10 on day one and draw 10 on day two; cost 30 + 10."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "121"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2f60591eeff0b979cb535d2af733626912d482aafeffa402bb48ce9bc31df802"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:water-horizon-model"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:279329de452160c4ba2afe056a9dbc7db47327d7040ea2fffc57728e7d1f9923"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:water-horizon-model/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "把两天的全额供水放在同一优先层，调用原分级分配与逐时水库守恒，交付日供水方案、存量、点价区间及可另行求证的连续模型。固定已经发生的首日取水和采购。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "按两天各自守恒、共享库存、已发生行动、账面成本及模型系数独立核查，数值容差绝对 1e-8、相对 1e-9。固定高价和已执行后降价案例。最优性由其他组件判断。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/in/price",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:SecondDayWaterTariff"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"次日实际外购单价，币种每 m³。用确定值求联合方案。\",\"properties\":{\"unit_cost\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"unit_cost\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:TwoDayWaterFacts"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"两日无损配水。初始库容不超过任一天需求。价格为同一币种每 m³。首日未执行填写 null，已执行填写不可更改的回执及两份实测水量。\",\"properties\":{\"demand_m3\":{\"items\":{\"exclusiveMinimum\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"executed_first_day\":{\"anyOf\":[{\"additionalProperties\":false,\"properties\":{\"purchase_m3\":{\"minimum\":0,\"type\":\"number\"},\"receipt\":{\"minLength\":1,\"type\":\"string\"},\"reservoir_m3\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"receipt\",\"reservoir_m3\",\"purchase_m3\"],\"type\":\"object\"},{\"type\":\"null\"}]},\"first_unit_cost\":{\"minimum\":0,\"type\":\"number\"},\"initial_storage_m3\":{\"exclusiveMinimum\":0,\"type\":\"number\"},\"reservoir_unit_cost\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"demand_m3\",\"initial_storage_m3\",\"first_unit_cost\",\"reservoir_unit_cost\",\"executed_first_day\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/out/model",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:FiniteLinearProgram"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/model"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "model"
+          }
+        ],
+        "https://w3id.org/noema/projectFrom": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。\",\"properties\":{\"constraints\":{\"additionalProperties\":{\"additionalProperties\":false,\"properties\":{\"rhs\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"sense\":{\"enum\":[\"<=\",\"=\",\">=\"]},\"terms\":{\"additionalProperties\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"propertyNames\":{\"pattern\":\"\\\\S\"},\"type\":\"object\"},\"unit\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"terms\",\"sense\",\"rhs\",\"unit\"],\"type\":\"object\"},\"propertyNames\":{\"pattern\":\"\\\\S\"},\"type\":\"object\"},\"objective\":{\"additionalProperties\":false,\"properties\":{\"offset\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"terms\":{\"additionalProperties\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"propertyNames\":{\"pattern\":\"\\\\S\"},\"type\":\"object\"},\"unit\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"terms\",\"offset\",\"unit\"],\"type\":\"object\"},\"variables\":{\"additionalProperties\":{\"additionalProperties\":false,\"properties\":{\"domain\":{\"enum\":[\"integer\",\"continuous\"]},\"lower\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"unit\":{\"minLength\":1,\"type\":\"string\"},\"upper\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]}},\"required\":[\"domain\",\"lower\",\"upper\",\"unit\"],\"type\":\"object\"},\"minProperties\":1,\"propertyNames\":{\"pattern\":\"\\\\S\"},\"type\":\"object\"}},\"required\":[\"variables\",\"constraints\",\"objective\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/out/price_range",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:SecondDayWaterPriceRange"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/price_range"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price_range"
+          }
+        ],
+        "https://w3id.org/noema/projectFrom": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"次日外购单价闭区间，币种每 m³。下界不超过上界。有确切报价时两个边界相同。\",\"properties\":{\"lower\":{\"minimum\":0,\"type\":\"number\"},\"upper\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"lower\",\"upper\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:WaterHorizonReport"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"把两天的全额供水放在同一优先层，调用原分级分配与逐时水库守恒，交付日供水方案、存量、点价区间及可另行求证的连续模型。固定已经发生的首日取水和采购。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"properties\":{\"model\":{\"type\":\"object\"},\"price_range\":{\"type\":\"object\"},\"schedule\":{\"type\":\"object\"}},\"required\":[\"model\",\"schedule\",\"price_range\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/out/schedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:TwoDayWaterSchedule"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/schedule"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "schedule"
+          }
+        ],
+        "https://w3id.org/noema/projectFrom": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"按首日、次日的顺序给出库水量和外购量，单位 m³。cost 是计划申报的总费用。\",\"properties\":{\"cost\":{\"type\":\"number\"},\"purchase_m3\":{\"items\":{\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"reservoir_m3\":{\"items\":{\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"required\":[\"reservoir_m3\",\"purchase_m3\",\"cost\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/allocation",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "allocation"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/balance",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "balance"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/price",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/allocation"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/balance"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:d53f05aa3eae03611c6f5a95754b9fbff05f5ea456ab467446b08056d2d8d195\"},\"options\":{},\"packages\":{},\"path\":\"water-horizon-model/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"finite-linear-solve/linear_model.py\":{\"@id\":\"urn:noema:blob:sha256:467d9046d9009f1eec88f9d29d19d809fb68e55c14969445379fe3e263759693\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/price",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:water-horizon-model/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:water-allocation-plan"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:water-allocation-plan:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/input/price",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "allocation"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-allocation"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0bd8f7837b824441a0637f798d555fad0e2d1952e3581e1654ef0485318e4b71"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/allocation",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "allocation"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/price",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "balance"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/allocation"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/invoke-balance"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0bd8f7837b824441a0637f798d555fad0e2d1952e3581e1654ef0485318e4b71"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "allocation"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-balance"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-allocation/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "balance"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/receive-balance/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:d53f05aa3eae03611c6f5a95754b9fbff05f5ea456ab467446b08056d2d8d195"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/price",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "price"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "price"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:finite-linear-solve:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:water-allocation-plan:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-horizon-model",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "urn:noema:component:finite-linear-solve:6.0.0"
+          },
+          {
+            "@value": "urn:noema:component:reservoir-water-balance:6.0.0"
+          },
+          {
+            "@value": "urn:noema:component:water-allocation-plan:6.0.0"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6e7e17e91efc1de231e4975b10b1c914d05e7eea747222d3ad83204925d5f2a3"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "water horizon model"
+          },
+          {
+            "@value": "两日共库分级供水与联合成本模型"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "两个 24 h 时段，单库无补水、蒸发、漏损或额外取用，初始正库存不超过任一日需求；外购足额，价格有限非负，水量 m³，单价 currency/m³。不预测未来价格；回执是给定事实，不触发购水。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/prepare-allocation"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/price"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/model"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/price_range"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/report"
+          },
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/out/schedule"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:FiniteLinearProgram"
+          },
+          {
+            "@id": "urn:noema:concept:SecondDayWaterPriceRange"
+          },
+          {
+            "@id": "urn:noema:concept:TwoDayWaterSchedule"
+          },
+          {
+            "@id": "urn:noema:concept:WaterHorizonReport"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:SecondDayWaterTariff"
+          },
+          {
+            "@id": "urn:noema:concept:TwoDayWaterFacts"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:water-horizon-model:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-horizon-model/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:finite-linear-solve:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:reservoir-water-balance:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:water-allocation-plan:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/usesSource": [
+          {
+            "@id": "urn:noema:blob:sha256:0726250054153d91c918ff1e022c9cba16397f3d58b48a67ada59e0196eab10f"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:170cbc2fc86d4a50c45a222e7068bd44d298cb41d3f3f80e4264cc0f26194efb"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:a8b3897141e004d0726f7da50f49dff52297eb0e57f6d1514b5e2437146915fb"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:c6a0c040dc6c82d14f06f93cd004ac0e3681345b8637ac2899306b1926e2bf00"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:FiniteLinearProgram",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:SecondDayWaterPriceRange",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:SecondDayWaterTariff",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:TwoDayWaterFacts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:TwoDayWaterSchedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:WaterHorizonReport",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:water-horizon-model:6.0.0"
+  }
+]

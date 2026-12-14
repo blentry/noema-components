@@ -12,7 +12,16 @@ import offline_mf6
 import offline_native
 import offline_python
 import verify_publication as audit
-from replay import checksum, groups, inventory, load, unique
+from replay import (
+    METHOD_SUITES,
+    PREVIOUS_INVENTORY,
+    checksum,
+    groups,
+    inventory,
+    load,
+    release,
+    unique,
+)
 
 
 def layers(kit, repo):
@@ -83,15 +92,81 @@ def copy_core(core, destination, inputs):
     audit.core_pins(destination)
 
 
-def check_drafts(library):
+def copy_method_suites(core, destination):
+    # Keep tests off the implementation path: imports must resolve to the rebuilt wheel.
+    paths = [
+        "tests/__init__.py",
+        "tests/evidence/__init__.py",
+        "tests/execution/__init__.py",
+        "tests/knowledge/__init__.py",
+        "tests/planning/__init__.py",
+        "tests/support/__init__.py",
+        "tests/support/vocabulary.py",
+        "tests/support/assessment.py",
+        "tests/support/planning.py",
+        "tests/support/workflow.py",
+        *(suite.replace(".", "/") + ".py" for suite in METHOD_SUITES),
+    ]
+    for path in paths:
+        (destination / path).parent.mkdir(exist_ok=True, parents=True)
+        shutil.copyfile(core / path, destination / path)
+
+
+def copy_baseline(previous, stage):
+    folder = stage / "verification/previous"
+    folder.mkdir()
+    shutil.copyfile(previous / "inventory.json", folder / "inventory.json")
+    if checksum(folder / "inventory.json") != PREVIOUS_INVENTORY:
+        raise ValueError("Expected the frozen kit-2 inventory")
+    shutil.copyfile(previous / "freeze.json", folder / "freeze.json")
+    shutil.copyfile(previous / "library/library.json", folder / "library.json")
+    shutil.copyfile(previous / "verification/prior.json", stage / "verification/prior.json")
+
+
+def check_staging(project, releases, frozen, cohort):
+    reviews = load(project / "review.json")
+    if reviews.keys() != frozen.keys() or (project / "errors").exists():
+        raise ValueError("Incomplete staging review")
+    audit.inventory(project / "receipts", {key + ".json" for key in frozen})
+    for key, item in frozen.items():
+        release = releases[item["revision"]]
+        spec = release.spec
+        review = reviews[key]
+        receipt = load(project / "receipts" / (key + ".json"))
+        candidates = [{k: c[k] for k in ("component", "graph")} for c in review["candidates"]]
+        stage = cohort(key)
+        references = {c["graph"] for c in candidates + review["compared"]}
+        references.update(spec["dependencies"].values())
+        if (
+            type(review["cohort"]) is not int
+            or review["cohort"] != stage
+            or any(cohort(releases[g].spec["key"]) > stage for g in references if g in releases)
+            or review["graph"] != release.name
+            or review["draft"] != item["draft"]
+            or review["decision"] != spec["decision"]
+            or review["compared"] != spec["compared"]
+            or review["missing"]
+            or any(c not in spec["compared"] for c in candidates)
+            or receipt["graph"] != release.name
+            or receipt["component"] != spec["component"]
+            or receipt["cases"] != []
+        ):
+            raise ValueError(f"Staging review or publication differs: {key}")
+        audit.publication_receipt(receipt["publication"], release, releases)
+    print(f"Checked {len(reviews)} staging reviews and admission receipts")
+
+
+def check_drafts(library, project=None):
     sys.path[:0] = [str(library / "tools/campaign"), str(library.parent / "core/src")]
     try:
-        from catalog import load as studies
+        from catalog import cohort, load as studies
         from declaration import Revision
     finally:
         del sys.path[:2]
 
     releases, frozen = audit.library(library, check_graphs=True)
+    if project is not None:
+        check_staging(project, releases, frozen, cohort)
     catalog = studies(authoring=library / "authoring")
     if catalog.keys() != frozen.keys():
         raise ValueError("Catalog differs from freeze")
@@ -131,19 +206,27 @@ def copy_library(repo, library, publication):
                 ".ruff_cache",
             ),
         )
-    for script in ("verify_publication.py", "accept_products.py"):
+    for script in (
+        "verify_publication.py",
+        "accept_products.py",
+        "motion_study.py",
+        "motion_product.py",
+        "compare_policies.py",
+    ):
         shutil.copyfile(repo / "tools" / script, library / "tools" / script)
     shutil.copytree(repo / "docs", library / "docs")
     shutil.copyfile(repo / "README.md", library / "README.md")
 
 
-def seal(kit, core, freeze, staging=None):
+def seal(kit, core, freeze, staging, baseline):
     kit, core = kit.resolve(), core.resolve()
     repo = Path(__file__).resolve().parents[1]
     inputs = layers(kit, repo)
     with TemporaryDirectory(dir=kit) as temp:
         stage = Path(temp)
         copy_core(core, stage / "core", inputs)
+        copy_method_suites(core, stage / "verification")
+        copy_baseline(baseline, stage)
         copy_library(repo, stage / "library", staging or repo)
         shutil.copyfile(repo / "tools/replay.py", stage / "replay.py")
         shutil.copyfile(freeze, stage / "freeze.json")
@@ -154,7 +237,8 @@ def seal(kit, core, freeze, staging=None):
         ).read_bytes():
             raise ValueError("Reviewed freeze differs from library freeze")
         shutil.copyfile(repo / "docs/qualification/offline.md", stage / "README.md")
-        check_drafts(stage / "library")
+        print(json.dumps(release(stage)))
+        check_drafts(stage / "library", freeze.parent if staging is not None else None)
         groups(stage)
         for entry in stage.iterdir():
             entry.rename(kit / entry.name)
@@ -169,5 +253,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--staging", type=Path, help="read library.json and components from staging"
     )
+    parser.add_argument(
+        "--baseline", type=Path, required=True, help="previous sealed kit directory"
+    )
     args = parser.parse_args()
-    seal(args.kit, args.core, args.freeze, args.staging)
+    seal(args.kit, args.core, args.freeze, args.staging, args.baseline)

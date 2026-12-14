@@ -8,16 +8,17 @@ def run(inputs, parameters):
     dispatch = inputs["dispatch"]
     inverter = inputs["inverter"]
     network = inputs["network"]
-    schedule = request["battery_request"]
-    cell = schedule["battery"]
+    feeder = inputs["feeder"]
+    cell = request["battery"]
     controller = request["controller"]
     thermal = request["thermal"]
-    steps = len(schedule["load_kw"])
-    hours = schedule["interval_hours"]
+    steps = len(feeder["clock_s"]) - 1
     period = controller["sample_period_s"]
+    hours = period / 3600
     if (
         dispatch["interval_hours"] != hours
-        or not math.isclose(period, hours * 3600, abs_tol=1e-9, rel_tol=0)
+        or feeder["clock_s"] != [i * period for i in range(steps + 1)]
+        or feeder["clock_s"] != inputs["dispatch_prices"]["clock_s"]
         or len(network["snapshots"]) != steps
         or len(inverter["battery_p_kw"]) != steps
         or len(request["faults"]) != steps
@@ -33,7 +34,7 @@ def run(inputs, parameters):
     losses = []
     control = []
     trip = "none"
-    buses = request["network"]["buses"]
+    buses = feeder["network"]["buses"]
     limits = {
         "soc": True,
         "temperature": temperatures[0] < thermal["max_c"],
@@ -101,16 +102,12 @@ def run(inputs, parameters):
             "exchange": {
                 "mode": "controlled",
                 "status": status,
-                "storage_bus": request["storage_bus"],
-                "network": request["network"],
+                "storage_bus": feeder["storage_bus"],
+                "network": feeder["network"],
                 "clock_s": clock,
                 "grid_p_mw": [row["grid_p_mw"] for row in network["snapshots"]],
             },
-            "tariff": {
-                "clock_s": clock,
-                "buy_price_per_kwh": schedule["buy_price_per_kwh"],
-                "sell_price_per_kwh": schedule["sell_price_per_kwh"],
-            },
+            "tariff": inputs["dispatch_prices"],
             "dispatch": dispatch,
             "inverter": inverter,
             "network": network,

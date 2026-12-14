@@ -1,0 +1,19 @@
+{
+  "description": "次日外购单价闭区间，币种每 m³。下界不超过上界。有确切报价时两个边界相同。",
+  "type": "object",
+  "properties": {
+    "lower": {
+      "type": "number",
+      "minimum": 0
+    },
+    "upper": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "lower",
+    "upper"
+  ],
+  "additionalProperties": false
+}

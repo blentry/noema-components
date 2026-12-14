@@ -1,0 +1,864 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:ifc-space-inventory/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "读取本机可访问的 IFC SPF 文件。接受 Qto_SpaceBaseQuantities 中 NetFloorArea 或 GrossFloorArea，保留采用的面积类型和项目单位换算。该组件不计算几何边界，不从空间形体推断缺失面积，也不检查建筑法规合规性。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "42"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0e2ff175dd17c79b2beee11a49e5aaa9ab65b549bd0d066e3fff043303fedb3f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:414adadc58df0047d1f96fb24e4e39a84cbef3d76311bc7483f3e726f857d52d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/scope\",\"comparison\":\"IFC4 explicit space floor area quantities in square metres\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "The test IFC4 model was authored for this component with IfcQuantityArea GrossFloorArea values 48 m2 and 144 m2 under the model unit assignment. References are the two explicit quantity values and their arithmetic sum."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "133"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1bd9eae5edeb3d80f1fd46a872ef1b43a8c029986ed8cac908aac2ba2036e3cb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:ifc-space-inventory/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/case/two-space-area-inventory/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f8d58cef62048ae0db908468e78219f233e6a8777057cd8922780848134941f4"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/SHA256SUMS"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f6280ffd5866cc9eb868799d2fb9af920df8d5be015f6ed17290fc0dfcf2ed9a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/Two-Zone-IFC4.ifc"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "read"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"building\",\"scope\":\"urn:noema:component:ifc-space-inventory/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion/asset/2"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "读取 IFC4/IFC4.3 建筑模型中的 IfcSpace 标识、名称、楼层和 Qto_SpaceBaseQuantities 面积，独立汇总空间总面积供能耗归一化使用。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "独立 checker 使用 IfcOpenShell 重新读取请求中的 IFC 文件，核对 GlobalId 唯一性、IfcSpace 数量、每个选用面积与汇总值，并拒绝缺少单位、非正或非有限面积。oracle 对照随附两空间 IFC4 夹具独立写入的 48 m² 与 144 m² 面积参考。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IFCBuildingSpaceInventoryRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"读取单个 IfcProject，各 IfcSpace 必须带净或毛楼面面积及可换算的面积单位。\",\"properties\":{\"ifc_path\":{\"description\":\"带楼面面积的 IFC 文件路径。内置样例按组件资源目录解析，外部文件使用绝对路径。\",\"minLength\":1,\"type\":\"string\"}},\"required\":[\"ifc_path\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/out/report/field/0",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/floor_area_m2"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "m2"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:IFCBuildingSpaceAreaInventory"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/out/report/field/0"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"读取 IFC4/IFC4.3 建筑模型中的 IfcSpace 标识、名称、楼层和 Qto_SpaceBaseQuantities 面积，独立汇总空间总面积供能耗归一化使用。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"properties\":{\"floor_area_m2\":{\"type\":\"number\"}},\"required\":[\"floor_area_m2\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:566b829416392955d447eb6d64ea828675f52af1a05d011fc628df87dbc20147\"},\"options\":{},\"packages\":{\"ifcopenshell\":\"0.8.3.post2\"},\"path\":\"ifc-space-inventory/run.py\",\"python\":\"profile:building\",\"python_version\":\"3.12.3\",\"resources\":{\"ifc-space-inventory/resources/SHA256SUMS\":{\"@id\":\"urn:noema:blob:sha256:f6280ffd5866cc9eb868799d2fb9af920df8d5be015f6ed17290fc0dfcf2ed9a\"},\"ifc-space-inventory/resources/Two-Zone-IFC4.ifc\":{\"@id\":\"urn:noema:blob:sha256:63f8388e0621e618b0f8c7a8fe22b84dfa6ae712cbd4c6477730f180a542c4f2\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:ifc-space-inventory/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:566b829416392955d447eb6d64ea828675f52af1a05d011fc628df87dbc20147"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "read"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "read"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:ifc-space-inventory",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://github.com/IfcOpenShell/IfcOpenShell"
+          },
+          {
+            "@value": "https://ifcopenshell.org/ifcopenshell-python/"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:fcd293c5f13df0a9f1c5b529402875158042492333a575f69a8a7346cb5b7fd6"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "IFC 建筑空间面积清单"
+          },
+          {
+            "@value": "ifc space inventory"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "读取本机可访问的 IFC SPF 文件。接受 Qto_SpaceBaseQuantities 中 NetFloorArea 或 GrossFloorArea，保留采用的面积类型和项目单位换算。该组件不计算几何边界，不从空间形体推断缺失面积，也不检查建筑法规合规性。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "read"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:IFCBuildingSpaceAreaInventory"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:IFCBuildingSpaceInventoryRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:ifc-space-inventory/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IFCBuildingSpaceAreaInventory",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:IFCBuildingSpaceInventoryRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:ifc-space-inventory:6.0.0"
+  }
+]

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from catalog import digest, load, raw, write
+from catalog import COHORTS, cohort, digest, load, raw, write
 from declaration import Revision
 from noema import graph_workspace as ws
 from noema import ontology
@@ -49,14 +49,26 @@ def compare(catalog, documents, library=None):
             store.add(marker)
         drafts[key] = quads, marker
 
+    # Hide later contributions even when rechecking an already populated library.
+    stages = {catalog[key].graph: cohort(key) for keys in COHORTS for key in keys if key in catalog}
+    later = [q for q in store.quads_for_pattern(None, ws.KIND, Literal("knowledge"), ws.REGISTRY)
+             if q.subject.value in stages]
+    for marker in later:
+        store.remove(marker)
     result = {}
-    for key, (quads, marker) in drafts.items():
-        # Hide only this draft from candidate discovery. Later drafts are visible too.
+    visible = 0
+    for key in sorted(drafts, key=cohort):
+        quads, marker = drafts[key]
+        if cohort(key) > visible:
+            store.extend(m for m in later if visible < stages[m.subject.value] <= cohort(key))
+            visible = cohort(key)
+        # Peers in the same stage must consider one another in both directions.
         store.remove(marker)
         candidates = related(store, quads)
         store.add(marker)
         study = catalog[key]
         result[key] = {
+            "cohort": cohort(key),
             "graph": study.graph,
             "draft": digest(raw(documents[key])),
             "decision": study.decision,

@@ -1,0 +1,1852 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:water-price-proof/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "沿用两日换水证书边界。价格为闭合非负有限区间，点价用左右相等表示。判定针对同一固定供水方案，不以区间平均值代替真价，不假定价格分布。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/certificate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "559"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/certificate"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/facts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "115"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/facts"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/schedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "54"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/schedule"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "21"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ad7ed87a9c3e816b6b4deec1682289904986c2c60c56d2c345ad3676247d40dd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:29a40b21853197b993038fc43ce0d7c4deca4ed58456d0e14910b22f910c0136"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope\",\"comparison\":\"water-price-proof\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Even at p=4, using reservoir water on day one costs 50, a premium of 10. Saving for day two is optimal throughout [4,7]."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "113"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f002296cca662455a50f96d88735fe2b4140cfdc63122584e30c0e762c88c119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input/schedule"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:water-price-proof"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/certificate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "559"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/certificate"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/facts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "115"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/facts"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/schedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "54"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/schedule"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "21"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:256857da5f52559ef940f037d4d45d4f6ac7e5c71ee106fa4c38dc81e1c52a99"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:29a40b21853197b993038fc43ce0d7c4deca4ed58456d0e14910b22f910c0136"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope\",\"comparison\":\"water-price-proof\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "At p=3 any split exhausting ten cubic metres of water costs 40. A distinct equal cost plan disproves uniqueness, not optimality."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "173"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d814b188ffd8e37f4617353b395399487bc9045618b8829e2ecdb8cb00f51ecd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input/schedule"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:water-price-proof"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/certificate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "559"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/certificate"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/facts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "115"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/facts"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/schedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "54"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/schedule"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "21"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:832d1e9cddab82b8d5857d6efbe0b8a7a84af33af308bc5a6cdb561876adda2f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:29a40b21853197b993038fc43ce0d7c4deca4ed58456d0e14910b22f910c0136"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope\",\"comparison\":\"water-price-proof\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "At p=2 the competing cost is 30; at p=5 it is 60. Universality fails, but neither endpoint reveals the actual price."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "190"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ef89747fcd8d60eb065f3f11fd54cebcf6220a01ba355afa15d2cc53d6709a37"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input/schedule"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:water-price-proof"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:04e12d7a9569d58689b2f4667d0ca5890a2c2e85faada081f27560b87b36d899"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:water-price-proof/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "先验证换水证书与本次事实、方案和回执一致，再判断成本一致、整个价格区间是否最优及未知实际价格下是否最优；存在严格更优方案时给出具体价格与方案。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "复用上游独立检查器验证证书；运行检查再以价格端点和最大节省额的折点核对两种量词、供水替代及账目。固定全通过、跨界和并列三例。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/in/certificate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:WaterExchangeCertificate"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "certificate"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"由同一工况、执行回执和计划生成的交换证书。含首日行动一致性、成本截距斜率和可行顶点。\",\"properties\":{\"corners\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"intercept\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"reservoir_m3\":{\"items\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"slope\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]}},\"required\":[\"reservoir_m3\",\"intercept\",\"slope\"],\"type\":\"object\"},\"minItems\":1,\"type\":\"array\"},\"cost_form\":{\"additionalProperties\":false,\"properties\":{\"intercept\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"slope\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]}},\"required\":[\"intercept\",\"slope\"],\"type\":\"object\"},\"facts\":{\"type\":\"object\"},\"feasible\":{\"properties\":{\"matches_receipt\":{\"type\":\"boolean\"},\"storage_m3\":{\"items\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"maxItems\":3,\"minItems\":3,\"type\":\"array\"},\"verdict\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"verdict\",\"storage_m3\",\"matches_receipt\"],\"type\":\"object\"},\"optimal_prices\":{\"anyOf\":[{\"additionalProperties\":false,\"properties\":{\"lower\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"upper\":{\"anyOf\":[{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},{\"type\":\"null\"}]}},\"required\":[\"lower\",\"upper\"],\"type\":\"object\"},{\"type\":\"null\"}]},\"schedule\":{\"type\":\"object\"},\"supply\":{\"properties\":{\"delivered_m3\":{\"items\":{\"anyOf\":[{\"type\":\"number\"},{\"pattern\":\"^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\\\.[0-9]*)?|\\\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$\",\"type\":\"string\"}]},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"verdict\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"verdict\",\"delivered_m3\"],\"type\":\"object\"}},\"required\":[\"facts\",\"schedule\",\"supply\",\"feasible\",\"cost_form\",\"optimal_prices\",\"corners\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/in/facts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:TwoDayWaterFacts"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "facts"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"两日无损配水。初始库容不超过任一天需求。价格为同一币种每 m³。首日未执行填写 null，已执行填写不可更改的回执及两份实测水量。\",\"properties\":{\"demand_m3\":{\"items\":{\"exclusiveMinimum\":0,\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"executed_first_day\":{\"anyOf\":[{\"additionalProperties\":false,\"properties\":{\"purchase_m3\":{\"minimum\":0,\"type\":\"number\"},\"receipt\":{\"minLength\":1,\"type\":\"string\"},\"reservoir_m3\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"receipt\",\"reservoir_m3\",\"purchase_m3\"],\"type\":\"object\"},{\"type\":\"null\"}]},\"first_unit_cost\":{\"minimum\":0,\"type\":\"number\"},\"initial_storage_m3\":{\"exclusiveMinimum\":0,\"type\":\"number\"},\"reservoir_unit_cost\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"demand_m3\",\"initial_storage_m3\",\"first_unit_cost\",\"reservoir_unit_cost\",\"executed_first_day\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:SecondDayWaterPriceRange"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"次日外购单价闭区间，币种每 m³。下界不超过上界。有确切报价时两个边界相同。\",\"properties\":{\"lower\":{\"minimum\":0,\"type\":\"number\"},\"upper\":{\"minimum\":0,\"type\":\"number\"}},\"required\":[\"lower\",\"upper\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/in/schedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:TwoDayWaterSchedule"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "schedule"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"按首日、次日的顺序给出库水量和外购量，单位 m³。cost 是计划申报的总费用。\",\"properties\":{\"cost\":{\"type\":\"number\"},\"purchase_m3\":{\"items\":{\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"reservoir_m3\":{\"items\":{\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"}},\"required\":[\"reservoir_m3\",\"purchase_m3\",\"cost\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:WaterPriceProof"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"先验证换水证书与本次事实、方案和回执一致，再判断成本一致、整个价格区间是否最优及未知实际价格下是否最优；存在严格更优方案时给出具体价格与方案。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"properties\":{\"all_prices\":{\"properties\":{\"verdict\":{\"enum\":[\"pass\",\"fail\",\"unknown\",\"conditional\",\"conflict\"]}},\"required\":[\"verdict\"],\"type\":\"object\"},\"cost\":{\"properties\":{\"verdict\":{\"enum\":[\"pass\",\"fail\",\"unknown\",\"conditional\",\"conflict\"]}},\"required\":[\"verdict\"],\"type\":\"object\"},\"counterexample\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"null\"}]},\"optimal\":{\"properties\":{\"verdict\":{\"enum\":[\"pass\",\"fail\",\"unknown\",\"conditional\",\"conflict\"]}},\"required\":[\"verdict\"],\"type\":\"object\"},\"tie\":{\"anyOf\":[{\"type\":\"object\"},{\"type\":\"null\"}]}},\"required\":[\"cost\",\"all_prices\",\"optimal\",\"counterexample\",\"tie\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/certificate",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "certificate"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "certificate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/facts",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "facts"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "facts"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/schedule",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "schedule"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "schedule"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/request"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/input/schedule"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:630d141739efc3ae792a035a8506bd6d77763e2ac4791b8597e0b144a7137efc\"},\"options\":{},\"packages\":{},\"path\":\"water-price-proof/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"water-exchange-certificate/check.py\":{\"@id\":\"urn:noema:blob:sha256:98382cc590a4edd099810643200f6eeb63d186a8df34797e290045748e921acf\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/certificate",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "certificate"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "certificate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/facts",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "facts"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "facts"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/schedule",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "schedule"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "schedule"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/request"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/input/schedule"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:water-price-proof/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:630d141739efc3ae792a035a8506bd6d77763e2ac4791b8597e0b144a7137efc"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/certificate",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "certificate"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "certificate"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/facts",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "facts"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "facts"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/schedule",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "schedule"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "schedule"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/request"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify/input/schedule"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:water-exchange-certificate:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:water-price-proof",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "urn:noema:component:water-exchange-certificate:6.0.0"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:87ec77b33034d417f90b337f401407a56a67ce7f8b89cba0ee0da3b4b491ed72"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "water price proof"
+          },
+          {
+            "@value": "给定价格或价格区间的供水成本与最优性判断"
+          }
+        ],
+        "https://w3id.org/noema/assertions": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "[{\"arguments\":{\"facts\":\"facts\",\"price\":\"request\",\"schedule\":\"schedule\"},\"output\":\"report\",\"pointer\":\"/value/cost\",\"relation\":\"urn:noema:relation:cost-consistent\",\"scope\":\"urn:noema:scope:two-day-water\"},{\"arguments\":{\"facts\":\"facts\",\"price\":\"request\",\"schedule\":\"schedule\"},\"output\":\"report\",\"pointer\":\"/value/all_prices\",\"relation\":\"urn:noema:relation:optimal-for-all-prices\",\"scope\":\"urn:noema:scope:two-day-water\"},{\"arguments\":{\"facts\":\"facts\",\"price\":\"request\",\"schedule\":\"schedule\"},\"output\":\"report\",\"pointer\":\"/value/optimal\",\"relation\":\"urn:noema:relation:optimal\",\"scope\":\"urn:noema:scope:two-day-water\"}]"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "沿用两日换水证书边界。价格为闭合非负有限区间，点价用左右相等表示。判定针对同一固定供水方案，不以区间平均值代替真价，不假定价格分布。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/certificate"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/facts"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/request"
+          },
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/in/schedule"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:WaterPriceProof"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:SecondDayWaterPriceRange"
+          },
+          {
+            "@id": "urn:noema:concept:TwoDayWaterFacts"
+          },
+          {
+            "@id": "urn:noema:concept:TwoDayWaterSchedule"
+          },
+          {
+            "@id": "urn:noema:concept:WaterExchangeCertificate"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:water-price-proof:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:water-price-proof/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          },
+          {
+            "@id": "urn:noema:component:water-exchange-certificate:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/usesSource": [
+          {
+            "@id": "urn:noema:blob:sha256:0726250054153d91c918ff1e022c9cba16397f3d58b48a67ada59e0196eab10f"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:170cbc2fc86d4a50c45a222e7068bd44d298cb41d3f3f80e4264cc0f26194efb"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:4a6489333088e7fb397babd62a0db45629911e5d4d9d048faf02d8c4d50d560d"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:c6a0c040dc6c82d14f06f93cd004ac0e3681345b8637ac2899306b1926e2bf00"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:SecondDayWaterPriceRange",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:TwoDayWaterFacts",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:TwoDayWaterSchedule",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:WaterExchangeCertificate",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:WaterPriceProof",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:water-price-proof:6.0.0"
+  }
+]

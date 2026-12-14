@@ -1,0 +1,22 @@
+[
+  {
+    "id": "signed-shadow",
+    "request": {
+      "variables": {"z": {"lower": 1, "upper": 8, "domain": "continuous", "unit": "m"}},
+      "constraints": {"cap": {"terms": {"z": 3}, "sense": "<=", "rhs": 10, "unit": "m"}},
+      "objective": {"terms": {"z": -2}, "offset": 8, "unit": "credit"}
+    },
+    "expected": {"point": {"z": "10/3"}, "cost": "4/3", "dual": {"cap": "-2/3"}},
+    "basis": "8 - 2z decreases to z=10/3. The upper row has price -2/3 per extra metre of RHS."
+  },
+  {
+    "id": "integer-and-relaxation",
+    "request": {
+      "variables": {"k": {"lower": 0, "upper": 9, "domain": "integer", "unit": "1"}},
+      "constraints": {"floor": {"terms": {"k": 4}, "sense": ">=", "rhs": 13, "unit": "1"}},
+      "objective": {"terms": {"k": 1}, "offset": 0, "unit": "credit"}
+    },
+    "expected": {"point": {"k": 4}, "cost": 4, "dual": {"floor": "1/4"}},
+    "basis": "Relaxation starts at 13/4 with marginal 1/4. The least admissible integer is 4."
+  }
+]

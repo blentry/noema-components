@@ -1,0 +1,1194 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "以同一计价单位的未舍入费用为准，等于预算算通过。按区间秒数、送端 MW 和每 kWh 购售单价核对两轨及差额。仅判电费，不判断运行许可、项目盈利或调度最优性。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/input/bill",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "515"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/bill"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4020d64fd26f8062477e1490ab593f7aad19ceeabde88144ab5ed9d073b81764"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "23"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1b7f93254818e3c0eb4f3529a99edcf51b52d5424a5950780aad2c1457bf9885"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:03e54e0fa170e525f5d4a80a5c209a767d294e072c1792e6f2bffa7cd49b806a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope\",\"comparison\":\"storage-cost-ceiling\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Over two 30-minute periods, import 1 kWh at 4 and export 0.5 kWh at 1. The net cost 3.5 equals the inclusive limit; the baseline imports 1 kWh at 4."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "71"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ec678affe71c1feb91c61d99c6f6536ab7f89a06918bbad1478a68521b9669a3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/input/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/input/bill",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "472"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/bill"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:91315ce690fb4b83e690bc3aca7f458db9656cdf066bfdc5274dd71c16cbba1c"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "21"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:28fe34e5202ee857336bafee13f14cff382297385f53a7e3b9687ff1235fcfb5"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:03e54e0fa170e525f5d4a80a5c209a767d294e072c1792e6f2bffa7cd49b806a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope\",\"comparison\":\"storage-cost-ceiling\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "The meter records 2 kWh at 3 instead of 3 kWh at 3. A saving of 3 does not imply compliance: actual cost 6 exceeds the budget by 1."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "68"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1336d861456165ae617f232639332a160026f002f5aa4ba12ef8d329244edcb2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/input/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:a11901b572fc74cc20f3a3833a1c44ab6bafca97e259f52d97e44ab8cb2268c0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:storage-cost-ceiling/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "独立检查送端电表的工况、时钟及每段进出电量，复算分段费用、合计和差额；再核对预算、余额和判定。固定算例覆盖等号、超支及反送抵扣。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/bill",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageGridCostComparison"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "bill"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。\",\"properties\":{\"inputs\":{\"additionalProperties\":false,\"properties\":{\"active\":{\"type\":\"object\"},\"baseline\":{\"type\":\"object\"}},\"required\":[\"active\",\"baseline\"],\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"value\":{\"properties\":{\"active_cost\":{\"type\":\"number\"},\"active_interval_cost\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"baseline_cost\":{\"type\":\"number\"},\"baseline_interval_cost\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"operating_status\":{\"enum\":[\"pass\",\"rejected\"]},\"savings\":{\"type\":\"number\"}},\"required\":[\"operating_status\",\"active_interval_cost\",\"baseline_interval_cost\",\"active_cost\",\"baseline_cost\",\"savings\"],\"type\":\"object\"}},\"required\":[\"request\",\"inputs\",\"value\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageCostCeiling"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"按账单币种给启用储能的总费用上限。等于上限视为通过。\",\"properties\":{\"max_active_cost\":{\"type\":\"number\"}},\"required\":[\"max_active_cost\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageBudgetVerdict"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"properties\":{\"decision\":{\"properties\":{\"verdict\":{\"enum\":[\"pass\",\"fail\",\"unknown\",\"conditional\",\"conflict\"]}},\"required\":[\"verdict\"],\"type\":\"object\"}},\"required\":[\"decision\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/input/bill",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "bill"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "bill"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/input/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:f77137605f91d4304b8712423b2334a0b330aa2101ec8e211cce5c4d6958683e\"},\"options\":{},\"packages\":{},\"path\":\"storage-cost-ceiling/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/bill",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "bill"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "bill"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:storage-cost-ceiling/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:f77137605f91d4304b8712423b2334a0b330aa2101ec8e211cce5c4d6958683e"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/bill",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "bill"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "bill"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-cost-ceiling",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "urn:noema:component:storage-economic-comparison:6.0.0"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0280076c0dec0bfcf28ef8f0dfb98db371f2041c9201496849ff5b18b16fb884"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "storage cost ceiling"
+          },
+          {
+            "@value": "储能实际净购电费预算复核"
+          }
+        ],
+        "https://w3id.org/noema/assertions": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "[{\"arguments\":{\"bill\":\"bill\",\"budget\":\"request\"},\"output\":\"report\",\"pointer\":\"/value/decision\",\"relation\":\"urn:noema:relation:within-cost-ceiling\",\"scope\":\"urn:noema:component:storage-cost-ceiling/scope\"}]"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "以同一计价单位的未舍入费用为准，等于预算算通过。按区间秒数、送端 MW 和每 kWh 购售单价核对两轨及差额。仅判电费，不判断运行许可、项目盈利或调度最优性。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/bill"
+          },
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:StorageBudgetVerdict"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:StorageCostCeiling"
+          },
+          {
+            "@id": "urn:noema:concept:StorageGridCostComparison"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-cost-ceiling/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/usesSource": [
+          {
+            "@id": "urn:noema:blob:sha256:b6fc70cbf606f3bf06aaaad67c2740b2801ae2f04c55d50db58cd15816e2df7e"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageBudgetVerdict",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageCostCeiling",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageGridCostComparison",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:storage-cost-ceiling:6.0.0"
+  }
+]

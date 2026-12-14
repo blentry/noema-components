@@ -1,0 +1,309 @@
+{
+  "key": "ac-grid-storage-power-flow",
+  "component": "urn:noema:component:ac-grid-storage-power-flow",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "earth",
+  "title": "储能接入交流电网潮流",
+  "promise": "把电池调度输出的逐时有功注入接入用户提供的交流母线与线路拓扑，逐时求解交流潮流并输出母线电压、线路负载率和电网交换功率。",
+  "scope": "基于 pandapower AC Newton-Raphson 潮流的平衡稳态快照序列。每个快照重置为给定负荷和储能功率。线路采用恒定正序阻抗，未建模保护、短路、动态、电压控制、无功限值调度、热暂态或不平衡相。输入负荷功率单位 MW/Mvar，线路电气参数沿用 pandapower 单位。storage_schedule.battery_p_kw 沿用 battery-dispatch 的符号，正值表示储能向母线注入。",
+  "verification": "check 检查每个快照的潮流收敛状态、有限电压和线路结果、输入调度序列对应关系及交流有功功率平衡（允许线路损耗）。cases.json 的两母线参考值来自独立两节点复功率方程求解，不调用 run.py。",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/storage.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/sgen.html"
+  ],
+  "license": "Implementation: MIT. No external network data assets. pandapower documentation is cited as method/API reference and is not redistributed.",
+  "environment": "Python 3.12; pandapower 3.5.6 with its declared dependencies. Newton-Raphson AC power flow, calculate_voltage_angles=True, init='flat', tolerance_mva=1e-10, enforce_q_lims=False.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:ACGridStoragePowerFlowRequest",
+      "schema": {
+        "description": "平衡交流网络。storage_bus 引用储能母线 id，注入为正，输入功率按 kW 和 kvar 给出。",
+        "type": "object",
+        "properties": {
+          "network": {
+            "description": "按唯一 id 引用母线和线路。恰好一条母线设 slack=true。",
+            "type": "object",
+            "properties": {
+              "sn_mva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "buses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_kv": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "slack": {
+                      "type": "boolean"
+                    },
+                    "vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "va_degree": {
+                      "type": "number"
+                    },
+                    "min_vm_pu": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max_vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "vn_kv"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "from_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "length_km": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "r_ohm_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "x_ohm_per_km": {
+                      "type": "number"
+                    },
+                    "max_i_ka": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "c_nf_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "g_us_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "from_bus",
+                    "to_bus",
+                    "length_km",
+                    "r_ohm_per_km",
+                    "x_ohm_per_km"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "loads": {
+                "type": "array",
+                "items": {
+                  "description": "负荷以 MW、Mvar 给出。正值表示消耗，负值表示反送。可用恒定值或每个时段一个值。",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "p_mw": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    },
+                    "q_mvar": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "bus",
+                    "p_mw"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "buses"
+            ],
+            "additionalProperties": false
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "storage_schedule": {
+            "type": "object",
+            "properties": {
+              "battery_p_kw": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "battery_q_kvar": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  }
+                ]
+              }
+            },
+            "required": [
+              "battery_p_kw"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "network",
+          "storage_bus",
+          "storage_schedule"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:ACGridStoragePowerFlowResult",
+      "schema": {
+        "description": "把电池调度输出的逐时有功注入接入用户提供的交流母线与线路拓扑，逐时求解交流潮流并输出母线电压、线路负载率和电网交换功率。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "snapshots": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "snapshots"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "profile:grid",
+    "python_version": "3.12.3",
+    "packages": {
+      "pandapower": "3.5.6"
+    },
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "ac-grid-storage-power-flow"
+  },
+  "regression": {
+    "profile": "grid",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:ac-grid-storage-power-flow",
+      "graph": "urn:noema:component:ac-grid-storage-power-flow:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确储能接入交流电网潮流的参数和交付边界。保留独立潮流求解。小负荷馈线的毫瓦级有功损耗低于默认收敛阈值，收紧节点功率残差至 1e-10 MVA，使送端交换功率可用于计费对照。",
+    "boundary": "给定注入轨迹的交流潮流",
+    "evidence_limits": "两母线案例不证明复杂网络收敛。"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id":"one-tick-step",
+    "request":{
+      "dt_s":0.1,"limit":10,"steps":4,
+      "limits":{"overshoot_fraction":0.01,"settling_s":0.1,"steady_fraction":0.01},
+      "cases":[{"id":"step","reference":1,"pulse":[0,0,0],
+        "plant":{"A":[[0]],"b":[1],"e":[1],"sense":[1],"load":[1],"state_units":["m"],"position_unit":"m","command_unit":"m/s"}}]
+    },
+    "inputs":{"controller":{"dt_s":0.1,"limit":10,"A":[[0]],"B":[[0,0]],"C":[0],"D":[10,-10]}},
+    "expected":{"verdict":"pass","load":[0,1,1,1,1],"command":[10,0,0,0],"settling_s":0.1,"steady_fraction":0,"overshoot_fraction":0},
+    "basis":"A velocity of ten for 0.1 seconds moves exactly one metre. Equality to both inclusive limits is sufficient.","atol":1e-11
+  },
+  {
+    "id":"negative-pulse-recovery",
+    "request":{
+      "dt_s":0.1,"limit":10,"steps":4,
+      "limits":{"overshoot_fraction":0.01,"settling_s":0.2,"steady_fraction":0.01},
+      "cases":[{"id":"step","reference":-1,"pulse":[1,2,-1],
+        "plant":{"A":[[0]],"b":[1],"e":[1],"sense":[1],"load":[1],"state_units":["m"],"position_unit":"m","command_unit":"m/s"}}]
+    },
+    "inputs":{"controller":{"dt_s":0.1,"limit":10,"A":[[0]],"B":[[0,0]],"C":[0],"D":[10,-10]}},
+    "expected":{"verdict":"fail","load":[0,-1,-1.1,-1,-1],"command":[-10,0,1,0],"settling_s":0.3,"steady_fraction":0.1,"overshoot_fraction":0.1},
+    "basis":"The disturbance causes a one-tick excursion of 0.1 m in the direction of a negative step at the inclusive start of the final window. Recovery at 0.3 s is late.","atol":1e-11
+  }
+]

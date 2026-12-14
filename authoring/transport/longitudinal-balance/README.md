@@ -4,7 +4,7 @@
 
 ## 模型交付
 
-`urn:noema:component:longitudinal-balance:3.0.0` 的输入是 `LongitudinalMassProperties`，须声明 `protocol: "constant-mass"`。正式端口 `report` 的概念为 `LongitudinalBalanceModel`，`report.value` 对应本地 `run.py` 返回的 `result`。其中 `variables` 给出符号、单位、含义和已绑定的量值，`relations` 给出关系，`assumptions` 和 `sources` 给出假设和依据。模型可以独立序列化。`exports.balance` 提供同一修订的标准库实现 [balance.py](resources/balance.py)。
+`urn:noema:component:longitudinal-balance:6.0.0` 的输入是 `LongitudinalMassProperties`，须声明 `protocol: "constant-mass"`。正式端口 `report` 的概念为 `LongitudinalBalanceModel`，`report.value` 对应本地 `run.py` 返回的 `result`。其中 `variables` 给出符号、单位、含义和已绑定的量值，`relations` 给出关系，`assumptions` 和 `sources` 给出假设和依据。模型可以独立序列化。`exports.balance` 提供同一修订的标准库实现 [balance.py](resources/balance.py)。
 
 `source` 输出端口从 `/value/source` 取得 `PythonZipSourceTree`。其中包括已绑定参数的 `model.json`、原样的求解器、JSON 命令入口、许可和逐文件摘要。它可直接接到 [Python 构建组件](../../core/python-offline-product/README.md)，不要求汽车或铁路工况。原始实现另可通过 `discover` 中本修订的 `delivery` 项交付到空目录；其中的 `resources/model.json` 是未绑定的模板，不能冒充某次计算生成的模型。
 

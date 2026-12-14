@@ -8,7 +8,7 @@ import sys
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 N = "https://w3id.org/noema/"
 PROV = "http://www.w3.org/ns/prov#"
@@ -169,6 +169,25 @@ def blob_refs(value):
             yield from blob_refs(decode(value["@value"]))
 
 
+def port_schemas(spec, shared):
+    """Resolve exact authoring bytes independently of the batch compiler."""
+    pins = set()
+    for port in [*spec["inputs"], *spec["outputs"]]:
+        schema = port.get("schema")
+        if isinstance(schema, dict) and schema.keys() == {"$ref"}:
+            ref = schema["$ref"]
+            require(ref in shared, f"unresolved schema {ref}")
+            pins.add(ref)
+            schema = port["schema"] = decode(shared[ref])
+        require(
+            isinstance(schema, dict)
+            and isinstance(schema.get("description"), str)
+            and schema["description"].strip(),
+            f"missing schema or description {spec['key']} {port['name']}",
+        )
+    return pins
+
+
 def declarations(root, frozen):
     authoring = root / "authoring"
     documents = [
@@ -255,6 +274,20 @@ def scopes(specs, frozen):
 
 def check_declaration(graph, folders, specs, key, item):
     folder, spec = folders[key], specs[key]
+    source = read(folder, "spec.json")
+    stated = decode(source)
+    root = folder.parents[2]
+    shared = {}
+    for port in [*stated["inputs"], *stated["outputs"]]:
+        schema = port.get("schema")
+        if isinstance(schema, dict) and schema.keys() == {"$ref"}:
+            ref = schema["$ref"]
+            require(isinstance(ref, str) and ref.startswith(BLOB), f"invalid schema {ref}")
+            pin = ref.removeprefix("urn:noema:blob:")
+            require(pin in graph.materials, f"missing schema material {ref}")
+            path = root / graph.materials[pin]
+            shared[ref] = read(path.parent, path.name, pin)
+    schemas = port_schemas(stated, shared)
     component = spec["component"]
     version = spec["version"]
     pins = set(spec["dependencies"].values())
@@ -262,12 +295,19 @@ def check_declaration(graph, folders, specs, key, item):
     graph.expect(
         component,
         version=version,
+        effect=spec["effect"],
         authorDecision=set(),
         description=spec["scope"],
         usesGraph=pins,
-        **{DCT + "source": {"urn:noema:blob:" + digest(read(folder, "spec.json"))}},
+        usesSource=schemas,
+        **{DCT + "source": {"urn:noema:blob:" + digest(source)}},
     )
     require(not graph.typed("AuthorDecision"), f"decision in component graph {key}")
+    expected = {raw(spec["assertions"]).decode()} if "assertions" in spec else set()
+    require(
+        graph.values(component, "assertions", RDF + "JSON") == expected,
+        f"different assertion contract {key}",
+    )
     claim = graph.one(component, "claim")
     graph.expect(
         claim,
@@ -276,12 +316,60 @@ def check_declaration(graph, folders, specs, key, item):
         evidenceKind="test",
         minGrade=2,
     )
-    graph.expect(graph.one(component, "requiresCheck"), type={N + "Check"}, claim={claim})
+    check = graph.one(component, "requiresCheck")
+    graph.expect(check, type={N + "Check"}, claim={claim})
+    check_effects(graph, folder, specs, spec, claim, check)
     if pins or graph.name in graph.nodes:
         graph.expect(graph.name, usesGraph=pins)
-    check_ports(graph, spec)
+    check_ports(graph, stated)
     check_dependencies(graph, folders, specs, key)
     check_cases(graph, folder, spec, item)
+
+
+def check_effects(graph, folder, specs, spec, claim, check):
+    effects = ("pure", "read", "external")
+    execution = spec["execution"]
+    qualification = spec["qualification"]
+    process = execution["mode"] == "process"
+    runner = execution.get("runner")
+    declared = spec["effect"]
+    checker = execution["checkerEffect"] if process else execution["checker"]["effect"]
+    oracle = qualification["effect"] if process else qualification["checker"]["effect"]
+    graph.expect(check, effect=checker)
+    graph.expect(graph.one(claim, "checker"), effect=checker)
+    for case in graph.typed("QualificationCase"):
+        graph.expect(graph.one(case, "checker"), effect=oracle)
+    for node in graph.typed("Bound"):
+        graph.expect(node, effect="pure" if process else declared)
+    for node in graph.typed("External"):
+        graph.expect(node, effect="external")
+    actual = [checker, oracle]
+    if graph.typed("External"):
+        actual.append("external")
+    targets = {graph_name: key for key, graph_name in spec["dependencies"].items()}
+    for node in graph.typed("Invoke"):
+        target = targets[graph.one(node, "usesGraph")]
+        effect = specs[target]["effect"]
+        sources = set()
+        if target == runner:
+            require(effect == "delegated", f"runner does not delegate {node}")
+            effect = execution.get("effect", declared)
+            entry = "urn:noema:blob:" + digest(read(folder, "run.py"))
+            sources.add(entry)
+            config = graph.name + "/workflow/configure"
+            job = decode(graph.one(config, "parameters", RDF + "JSON"))
+            require(job["entry"] == {"@id": entry}, f"wrong delegated entry {node}")
+            graph.expect(config, next={node})
+        graph.expect(node, effect=effect, delegatedSource=sources)
+        actual.append(effect)
+    if declared == "delegated":
+        require(not process and set(actual) <= {"pure", "read"}, f"unsafe delegation {graph.name}")
+    else:
+        require(
+            declared in effects
+            and all(e in effects and effects.index(e) <= effects.index(declared) for e in actual),
+            f"understated effect {graph.name}",
+        )
 
 
 def check_ports(graph, spec):
@@ -304,9 +392,15 @@ def check_interface(graph, owner, direction, relation, concepts, ports):
         name = port["name"]
         node = nodes[name]
         require(urlsplit(port["concept"]).scheme and name, f"bad port {node}")
+        require(
+            isinstance(port.get("schema"), dict)
+            and bool(port["schema"])
+            and graph.one(node, "schema", RDF + "JSON").encode() == raw(port["schema"]),
+            f"missing or different port schema {node}",
+        )
         properties = {"resource": "information", "valueType": "object", "encoding": "json"}
         for key, value in port.items():
-            if key in {"name", "concept", "fields"}:
+            if key in {"name", "concept", "fields", "schema"}:
                 continue
             if key in {
                 "hasUnit",
@@ -324,6 +418,9 @@ def check_interface(graph, owner, direction, relation, concepts, ports):
             properties[key] = value
         for key in ("projectFrom", "differentFromPort", "sameSourceAs"):
             properties[key] = {nodes[port[key]]} if key in port else set()
+        for key in ("preferGiven", "requireActivity"):
+            if key not in port:
+                require(N + key not in graph.nodes[node], f"unexpected {key} {node}")
         if "projectFrom" in port:
             require(
                 direction == "out"
@@ -354,6 +451,7 @@ def check_deliveries(graph, folder, specs, key):
         root = roots[name]
         graph.expect(
             root,
+            effect=spec["effect"],
             entryFile=key + "/" + item["entry"],
             function=item["function"],
             licenseFile=key + "/" + item["license"],
@@ -412,7 +510,8 @@ def check_dependencies(graph, folders, specs, key):
             files.extend((folders[dep], path) for path in specs[dep]["exports"][group])
     for directory, path in files:
         require(
-            digest(read(directory, path)) in graph.materials, f"unpinned {key}: {directory / path}"
+            digest(read(directory, path)) in graph.materials,
+            f"unpinned {key}: {directory / path}",
         )
 
 
@@ -521,7 +620,8 @@ def library(root, *, check_graphs=False):
     for name, key in revisions.items():
         row = rows[name]
         require(
-            row["kind"] == "knowledge" and re.fullmatch(r"sha256:[0-9a-f]{64}", row["digest"]), name
+            row["kind"] == "knowledge" and re.fullmatch(r"sha256:[0-9a-f]{64}", row["digest"]),
+            name,
         )
         admission(row, specs[key])
         data = read(root, row["path"], row["file_digest"])
@@ -529,6 +629,7 @@ def library(root, *, check_graphs=False):
         if check_graphs:
             require(rdf_digest(data) == graph.digest, f"wrong graph digest {name}")
         graph.admission = row["admission"]
+        graph.path = row["path"]
         files.add(row["path"])
         materials = unique((item["digest"], item["path"]) for item in row["materials"])
         require(set(materials) == set(blob_refs(graph.nodes)), f"material inventory {graph.name}")
@@ -544,6 +645,24 @@ def library(root, *, check_graphs=False):
     return releases, frozen
 
 
+def publication_receipt(entry, release, releases):
+    files = {"library.json"}
+    for name in release.scope:
+        files.add(releases[name].path)
+        files.update(releases[name].materials.values())
+    record = release.admission
+    require(
+        entry["graph"] == release.name
+        and entry["digest"] == release.digest
+        and entry["review"] == record["review"]
+        and entry["admission_digest"] == record["digest"]
+        and entry["compared"]
+        == [{k: c[k] for k in ("component", "graph")} for c in record["reuse_candidates"]]
+        and entry["files"] == sorted(files),
+        f"wrong admission receipt {release.name}",
+    )
+
+
 def schedule(releases, frozen):
     keys = {item["revision"]: key for key, item in frozen.items()}
     groups = {}
@@ -556,29 +675,30 @@ def schedule(releases, frozen):
 
 
 def core_pins(core):
-    # Read the pinned adapter literal, never the copy supplied by the execution.
-    tree = ast.parse(read(core, "src/noema/assessment.py"))
-    (adapter,) = (
-        ast.literal_eval(node.value)
+    # Read the core's ordered rule inputs without importing any of its code.
+    source = core / "src/noema"
+    tree = ast.parse(read(source, "assessment.py"))
+    constants = unique(
+        (target.id, ast.literal_eval(node.value))
         for node in tree.body
         if isinstance(node, ast.Assign)
-        and any(isinstance(t, ast.Name) and t.id == "_ORACLE" for t in node.targets)
+        for target in node.targets
+        if isinstance(target, ast.Name) and target.id in {"_ORACLE", "_RULE_FILES"}
     )
-    lock = decode(read(core, "src/noema/datasets/ontology/lock.json"))
-    modules = unique((m["graph"], m["sha256"]) for m in lock["modules"] + lock["noema_modules"])
-    rules = (
-        "assessment.py",
-        "claim_proofs.py",
-        "mappings.py",
-        "material_values.py",
-        "knowledge.py",
-        "selected_call.py",
-        "verifiers/__init__.py",
-        "workflow.py",
-        "scope_evidence.py",
+    rules = constants["_RULE_FILES"]
+    require(
+        isinstance(rules, tuple) and "assessment.py" in rules and len(set(rules)) == len(rules),
+        "invalid rule file list",
     )
-    rules_digest = digest(b"".join(read(core, "src/noema/" + name) for name in rules))
-    return "urn:noema:blob:" + digest(adapter), modules, rules_digest
+    rules_digest = digest(b"".join(read(source, name) for name in rules))
+    datasets = (source / "datasets").resolve()
+    lock = decode(read(datasets, "ontology/lock.json"))
+    entries = lock["modules"] + lock["noema_modules"]
+    modules = unique((m["graph"], m["sha256"]) for m in entries)
+    for entry in entries:
+        path = (datasets / "ontology" / entry["file"]).resolve().relative_to(datasets)
+        read(datasets, path, "sha256:" + entry["sha256"])
+    return "urn:noema:blob:" + digest(constants["_ORACLE"]), modules, rules_digest
 
 
 def rdf_digest(data):
@@ -644,7 +764,10 @@ class Bundle:
             require(
                 sorted(row["registry"])
                 == sorted(
-                    [[name, N + "graphPurpose", purpose], [name, N + "graphDigest", graph.digest]]
+                    [
+                        [name, N + "graphPurpose", purpose],
+                        [name, N + "graphDigest", graph.digest],
+                    ]
                 ),
                 f"wrong knowledge registry {name}",
             )
@@ -700,13 +823,23 @@ def port_map(plan, state, direction):
 
 def check_invocation(plan, state, release, inputs, outputs, *, qualification=False):
     plan.expect(
-        state, type={N + "Invoke"}, invokes={release.spec["component"]}, usesGraph={release.name}
+        state,
+        type={N + "Invoke"},
+        invokes={release.spec["component"]},
+        usesGraph={release.name},
     )
     require(
         port_map(plan, state, "input") == inputs
         and port_map(plan, state, "output") == {release.primary: outputs[release.primary]},
         f"invocation bindings {state}",
     )
+    if not qualification:
+        plan.expect(
+            plan.one(state, "output"),
+            concept={release.outputs[release.primary]},
+            portGraph={release.name},
+            sourcePort={release.name + "/out/" + quote(release.primary, safe="")},
+        )
     # Only the primary output comes from Invoke. Its projections are local Bound steps.
     remaining = {outputs[name]: name for name in release.projections}
     while remaining:
@@ -723,19 +856,19 @@ def check_invocation(plan, state, release, inputs, outputs, *, qualification=Fal
             f"projection mismatch {state}",
         )
         name = remaining.pop(key)
-        if qualification:
-            plan.expect(
-                state,
-                portGraph={release.name},
-                concept={release.outputs[name]},
-                sourcePort={release.name + "/out/" + quote(name, safe="")},
-            )
+        plan.expect(
+            state,
+            portGraph={release.name},
+            concept={release.outputs[name]},
+            sourcePort={release.name + "/out/" + quote(name, safe="")},
+        )
     return plan.one(state, "next")
 
 
 def projected(data, pointer):
     require(
-        pointer.startswith("/") and not re.search(r"~(?![01])", pointer), f"bad pointer {pointer}"
+        pointer.startswith("/") and not re.search(r"~(?![01])", pointer),
+        f"bad pointer {pointer}",
     )
     value = decode(data)
     for token in pointer[1:].split("/"):
@@ -827,23 +960,49 @@ def check_claim(run, definition, state, token, event, invocation):
     }
 
 
-def verify_run(bundle, plan, execution, path, initial, expected):
+def check_return(run, call, key, port, data, projection=None):
+    record = workflow_id(run.name, "delivery", key)
+    require(record in run.values(call, "returnedOutput"), f"missing delivery {key}")
+    run.expect(
+        record,
+        invocation={call},
+        portName=port,
+        dataKey=key,
+        artifact={"urn:noema:blob:" + digest(data)},
+        projection={projection} if projection else set(),
+        condition=set(),
+    )
+    checks = run.values(record, "evidence")
+    require(checks and checks <= run.values(call, "checkEvidence"), f"unverified return {key}")
+    if projection is None:
+        origins = sorted(run.values(record, "origin"))
+        tested = workflow_id("tested", port, run.one(record, "artifact"), origins)
+        for check in checks:
+            require(tested in run.values(check, "testedBinding"), f"untested return {key}")
+
+
+def verify_run(bundle, plan, execution, path, initial, expected, *, trial_run=None):
     run = bundle.graph(execution)
     judgment = workflow_id(execution, "judgment")
+    attempts = run.values(execution, "actionAttempt")
+    final_sequence = len(path) + len(attempts)
     run.expect(
         execution,
         type={N + "WorkflowRun"},
+        rulesDigest=bundle.rules,
+        simulation=plan.values(plan.name, "simulation", XSD + "boolean") == {"true"},
         status="completed",
         executesPlan={plan.name},
         usesGraph=plan.values(plan.name, "usesGraph") | {plan.name},
         judgment={judgment},
-        checkpoint={workflow_id(execution, "checkpoint", len(path))},
+        checkpoint={workflow_id(execution, "checkpoint", final_sequence)},
     )
     require(
         run.one(execution, "initialData", RDF + "JSON").encode() == raw(initial),
         f"initial data {execution}",
     )
     events, evidence, passed = set(), set(), set()
+    intents, receipts, charges = set(), set(), set()
     stack, claims = [], []
     root_call = None
     previous = workflow_id(execution, "checkpoint", 0)
@@ -853,17 +1012,52 @@ def verify_run(bundle, plan, execution, path, initial, expected):
         run.expect(token, state={state}, tokenId="root")
         event = workflow_id(execution, "action", i - 1, "root", state)
         events.add(event)
-        checkpoint = workflow_id(execution, "checkpoint", i)
+        sequence = i + len(charges)
+        checkpoint = workflow_id(execution, "checkpoint", sequence)
+        types = {N + "WorkflowEvent"}
+        action = run.values(event, "receipt")
+        if action:
+            # An external intent is persisted with the current step count, before dispatch.
+            require(kind in {"Bound", "Check"} and trial_run is None, f"unexpected action {state}")
+            types.add(N + "ActionIntent")
+            intents.add(event)
+            attempt = workflow_id(execution, "attempt", len(intents))
+            run.expect(
+                attempt, type={N + "ActionAttempt"}, action={event}, attemptNumber=len(intents)
+            )
+            charges.add(attempt)
+            receipt = workflow_id(event, "receipt")
+            run.expect(event, receipt={receipt})
+            run.expect(receipt, type={N + "ActionReceipt"}, observed=False)
+            receipts.add(receipt)
+            run.expect(
+                checkpoint,
+                type={N + "Checkpoint"},
+                steps=i - 1,
+                sequence=sequence,
+                previous={previous},
+                status="running",
+                event={event},
+            )
+            pending = run.one(checkpoint, "token")
+            run.expect(pending, state={state}, tokenId="root", pendingAction={event})
+            require(
+                bindings(run, pending) == bindings(run, token),
+                f"changed pending inputs {state}",
+            )
+            previous, checkpoint = (
+                checkpoint,
+                workflow_id(execution, "checkpoint", sequence + 1),
+            )
         run.expect(
             checkpoint,
             type={N + "Checkpoint"},
             steps=i,
-            sequence=i,
+            sequence=i + len(charges),
             previous={previous},
             status="completed" if i == len(path) else "running",
-            event={event},
+            event=set() if action else {event},
         )
-        types = {N + "WorkflowEvent"}
         if kind == "Guard":
             require(
                 bindings(run, token)[definition.literal(state, "guardKey")] == b"false",
@@ -884,12 +1078,25 @@ def verify_run(bundle, plan, execution, path, initial, expected):
             if definition.values(state, "claim"):
                 invocation = stack[-1][0] if stack else root_call
                 claims.append(check_claim(run, definition, state, token, event, invocation))
-        run.expect(event, type=types, sequence=i, state={state}, actionKey=event)
+        run.expect(event, type=types, sequence=sequence, state={state}, actionKey=event)
         used = run.values(event, PROV + "used")
         generated = run.values(event, PROV + "generated")
         require(definition.values(state, "source") <= used, f"missing source {state}")
         before = bindings(run, token)
         after = bindings(run, run.one(checkpoint, "token"))
+        if action:
+            value = (
+                True
+                if kind == "Check"
+                else {
+                    port: decode(after[key])
+                    for port, key in port_map(definition, state, "output").items()
+                }
+            )
+            require(
+                run.one(receipt, "value", RDF + "JSON").encode() == raw(value),
+                f"action result mismatch {state}",
+            )
         if kind == "Bound" and N + "connection" in definition.nodes[state]:
             pointer = decode(definition.one(state, "connection", RDF + "JSON"))["pointer"]
             source = port_map(definition, state, "input")["input"]
@@ -897,6 +1104,9 @@ def verify_run(bundle, plan, execution, path, initial, expected):
             require(
                 after[target] == projected(before[source], pointer), f"wrong projection {state}"
             )
+            if definition is plan:
+                port = unquote(plan.one(state, "sourcePort").rsplit("/", 1)[-1])
+                check_return(run, root_call[0], target, port, after[target], event)
         for direction, relation, values in [
             ("input", "used", before),
             ("output", "generated", after),
@@ -916,6 +1126,14 @@ def verify_run(bundle, plan, execution, path, initial, expected):
                     blob in run.values(event, PROV + relation), f"wrong artifact {state} {port}"
                 )
         if kind == "Invoke":
+            run.expect(event, parentInvocation={stack[-1][0][0]} if stack else set())
+            for entry in definition.values(state, "delegatedSource"):
+                job = decode(before[port_map(definition, state, "input")["request"]])
+                require(
+                    job["entry_source"] == {"@id": entry}
+                    and job["entry_source_digest"] == entry.removeprefix("urn:noema:blob:"),
+                    f"changed runtime program {state}",
+                )
             invocation = (
                 event,
                 definition.one(state, "invokes"),
@@ -929,9 +1147,12 @@ def verify_run(bundle, plan, execution, path, initial, expected):
                 port = definition.literal(mapping, "portName")
                 require(after[port] == before[key], f"wrong Invoke input {state}")
         if kind == "Final" and stack:
-            _, outputs = stack.pop()
+            (call, _, _), outputs = stack.pop()
+            run.expect(call, returnedBy={event})
             for port, key in outputs.items():
                 require(after[key] == before[port], f"wrong Invoke output {state}")
+                if not stack:
+                    check_return(run, call, key, port, after[key])
         for blob in used | generated:
             if blob.startswith(BLOB):
                 require(blob[len("urn:noema:blob:") :] in bundle.objects, f"missing {blob}")
@@ -945,21 +1166,43 @@ def verify_run(bundle, plan, execution, path, initial, expected):
             )
         previous, token = checkpoint, run.one(checkpoint, "token")
     proofs = {p for c in claims for p in c["proofs"]}
+    require(
+        attempts == charges == run.typed("ActionAttempt")
+        and intents == run.typed("ActionIntent")
+        and receipts == run.typed("ActionReceipt"),
+        f"unmatched external actions {execution}",
+    )
     run.expect(execution, event=events, proof=proofs)
     require(run.typed("ClaimProof") == proofs, f"unexpected proofs {execution}")
     require(
-        run.typed("WorkflowEvent") == events and run.typed("CheckEvidence") == evidence, execution
+        run.typed("WorkflowEvent") == events and run.typed("CheckEvidence") == evidence,
+        execution,
     )
     run.expect(
         judgment,
         type={N + "Judgment"},
-        accepted=True,
         evidence=evidence,
         missingCheck=set(),
         claimJudgment={c["execution_judgment"] for c in claims},
         condition=set(),
         unverified=set(),
     )
+    accepted = trial_run["accepted"] if trial_run is not None else True
+    if accepted is None:
+        require(N + "accepted" not in run.nodes[judgment], f"unresolved judgment {execution}")
+    else:
+        run.expect(judgment, accepted=accepted)
+    if trial_run is not None:
+        reports = []
+        for claim in claims:
+            subject = run.one(claim["execution_judgment"], "claimInstance")
+            report = dict(claim, scope=run.one(subject, "scope"))
+            report["judgment"] = report.pop("execution_judgment")
+            reports.append(report)
+        require(
+            raw(sorted(reports, key=lambda r: r["judgment"])) == raw(trial_run["claim_results"]),
+            f"incorrect checked claims {execution}",
+        )
     run.expect(token, passedCheck=passed, frame=set(), state={path[-1][1]})
     require(plan.values(plan.name, "requiresCheck") <= passed, f"missing checks {execution}")
     actual = bindings(run, token)
@@ -969,6 +1212,303 @@ def verify_run(bundle, plan, execution, path, initial, expected):
         if expected[key] is not None:
             require(expected[key] == value, f"checkpoint mismatch {execution} {key}")
     return evidence, [c for c in claims if c["invocation"] == root_call[0]]
+
+
+def trial_history(bundle, plan, run, records, initial):
+    bindings = run.values(run.name, "inherited")
+    history = {}
+    for link in plan.values(plan.name, "stageInput"):
+        key = plan.one(link, "dataKey")
+        original = plan.one(link, "fromKey")
+        source = bundle.graph(plan.one(link, "fromExecution"))
+        invocation = plan.one(link, "invocation")
+        item = workflow_id(source.name, "delivery", original)
+        checks = source.values(item, "evidence")
+        artifact = source.one(item, "artifact")
+        judgment = source.one(source.name, "judgment")
+        binding = workflow_id(run.name, "inherited", key)
+        require(binding in bindings and key not in history, f"wrong inherited position {key}")
+        history[key] = binding
+        source.expect(item, invocation={invocation}, condition=set(), dataKey=original)
+        source.expect(source.name, rulesDigest=bundle.rules)
+        source.expect(item, actualConcept={plan.one(link, "actualConcept")})
+        simulated = source.values(source.name, "simulation", XSD + "boolean")
+        require(
+            simulated in ({"true"}, {"false"})
+            and run.values(binding, "simulation", XSD + "boolean") == simulated
+            and (
+                simulated == {"false"} or run.one(run.name, "simulation", XSD + "boolean") == "true"
+            ),
+            f"wrong inherited mode {key}",
+        )
+        dependencies = source.values(item, "inputDependencies", RDF + "JSON")
+        if dependencies:
+            require(
+                run.values(binding, "inputDependencies", RDF + "JSON") == dependencies,
+                f"wrong inherited dependencies {key}",
+            )
+            facts = decode(source.one(item, "inputDependencies", RDF + "JSON"))
+            primary = min(facts, default=None)
+            index = json.dumps([primary, facts.get(primary)], separators=(",", ":")).encode()
+            source.expect(item, historyAnchor=sha256(index).hexdigest())
+        require(
+            checks
+            and checks <= source.values(judgment, "evidence")
+            and checks <= source.values(invocation, "checkEvidence")
+            and item in source.values(invocation, "returnedOutput")
+            and invocation in source.values(source.name, "event")
+            and source.one(invocation, "returnedBy") in source.values(source.name, "event"),
+            f"missing historical invocation {key}",
+        )
+        for check in checks:
+            source.expect(check, passed=True)
+        run.expect(
+            binding,
+            dataKey=key,
+            fromExecution={source.name},
+            fromKey={original},
+            invocation={invocation},
+            evidence=checks,
+            condition=set(),
+            artifact={artifact},
+            sourceJudgment={judgment},
+        )
+        data = raw(records["run"]["data"][key])
+        require(
+            artifact == "urn:noema:blob:" + digest(data) and key not in initial,
+            f"wrong inherited material {key}",
+        )
+        initial[key] = decode(data)
+    require(set(history.values()) == bindings, f"unexpected reused outputs {run.name}")
+    return len(history)
+
+
+def checked_rounds(summary, records):
+    rounds = records["rounds"]
+    require(isinstance(rounds, list) and rounds, "expected completed rounds")
+    for field, key in (
+        ("proposal", "proposal_graph"),
+        ("plan", "plan_graph"),
+        ("run", "execution"),
+    ):
+        names = [row[field][key] for row in rounds]
+        index = "executions" if field == "run" else field + "s"
+        require(summary[index] == names and all(names), f"wrong ordered {index}")
+    require(len(set(summary["executions"])) == len(rounds), "duplicate trial execution")
+    for row in rounds:
+        goal = row["draft"]["document"]["@id"]
+        require(
+            row["proposal"]["goal"] == row["plan"]["goal"] == goal
+            and row["run"]["plan"] == row["plan"]["plan_graph"],
+            f"mismatched plan or execution for {goal}",
+        )
+    return rounds
+
+
+def check_contents(bundle, releases):
+    for graph_name, row in bundle.rows.items():
+        if graph_name not in bundle.seen:
+            bundle.graph(graph_name)
+        if graph_name in releases:
+            require(
+                releases[graph_name].digest == row["digest"],
+                f"different library revision {graph_name}",
+            )
+    require(bundle.linked == bundle.objects.keys(), f"wrong trial objects {bundle.root}")
+
+
+def comparison_method(bundle, root):
+    # A project-local method is registered for this comparison only, never admitted.
+    component = "urn:noema:comparison:heat-pump:evaluate"
+    method = bundle.graph(component + ":1", "knowledge")
+    method.expect(component, type={N + "Component"}, effect="pure")
+    text = read(root, "tools/compare_policies.py").decode()
+    methods = {
+        n.name: ast.get_source_segment(text, n)
+        for n in ast.parse(text).body
+        if isinstance(n, ast.FunctionDef)
+    }
+    for key, node in (
+        ("measure", method.one(component, "entry")),
+        ("integrate", method.one(method.one(component, "claim"), "checker")),
+    ):
+        material = digest((methods[key] + "\n").encode())
+        method.expect(node, source={"urn:noema:blob:" + material}, function=key, effect="pure")
+        bundle.material(material)
+    method.spec = {"effect": "pure"}
+    return method
+
+
+def trial(folder, releases, pins, *, comparison=None):
+    bundle = Bundle(folder, pins)
+    records = decode(read(folder, "records.json"))
+    summary = decode(read(folder, "advance.json"))
+    name = summary["receipt"]
+    if comparison is not None:
+        method = comparison_method(bundle, comparison)
+        releases = {**releases, method.name: method}
+        require(
+            [c["graph"] for c in summary["work"]] == [method.name] * 4,
+            "expected only the four pure comparison calls",
+        )
+    rounds = checked_rounds(summary, records)
+    require(
+        raw(records["request"]) == raw(decode(read(folder, "request.json")))
+        and raw(records["draft"]) == raw(rounds[0]["draft"])
+        and len(rounds) == len(records["tasks"])
+        and not summary["unverified"]
+        and summary["status"] == "completed",
+        f"incomplete trial request {name}",
+    )
+    require(bundle.roots == [name], f"wrong receipt root {name}")
+    receipt = bundle.graph(name, "receipt")
+    receipt.expect(
+        name,
+        type={N + "Receipt"},
+        usesGraph={summary[k] for k in ("goal", "base") if summary[k]}
+        | {row["draft"]["document"]["@id"] for row in rounds}
+        | set(summary["plans"] + summary["proposals"] + summary["executions"]),
+    )
+    require(
+        raw(decode(receipt.literal(name, "workRecord")))
+        == raw({"summary": summary, "records": records}),
+        f"work record mismatch {name}",
+    )
+    totals = Counter(advance_receipts=1)
+    work = []
+    for i, plan in enumerate(summary["plans"]):
+        parent = folder if len(rounds) == 1 else folder / "rounds" / str(i)
+        require(
+            rounds[i]["execution"] == summary["executions"][i] == f"{name}/run/{i}"
+            and rdf_digest(read(parent, "plan-graph.json")) == bundle.rows[plan]["digest"],
+            f"wrong plan {name} round {i}",
+        )
+    for row in rounds:
+        calls, counts = trial_round(bundle, row, releases)
+        totals.update(counts)
+        work.extend(calls)
+    coverage = summary["coverage"]
+    require(
+        raw(work) == raw(summary["work"])
+        and coverage["steps"] == sum(row["run"]["steps"] for row in rounds)
+        and coverage["actions"] == 0
+        and coverage["explored"] == sum(row["proposal"]["explored"] for row in rounds)
+        and coverage["explored"] <= records["search_budget"]
+        and raw(summary["claim_results"])
+        == raw([claim for row in rounds for claim in row["run"]["claim_results"]]),
+        f"wrong trial work {name}",
+    )
+    goal = bundle.graph(summary["goal"], "goal")
+    (owner,) = goal.typed("Goal")
+    inputs = decode(goal.one(owner, "inputValues", RDF + "JSON"))
+    request = records["request"]
+    for key, value in request.get("given", request.get("change", {})).items():
+        require(raw(value) == raw(inputs[key]["value"]), f"wrong input {key}")
+    check_contents(bundle, releases)
+    return totals
+
+
+def trial_round(bundle, records, releases):
+    goal = bundle.graph(records["draft"]["document"]["@id"], "goal")
+    (owner,) = goal.typed("Goal")
+    initial = {
+        k: entry["value"]
+        for k, entry in decode(goal.one(owner, "inputValues", RDF + "JSON")).items()
+    }
+    for kind, status in (("proposal", "proposed"), ("plan", "ready")):
+        graph = bundle.graph(records[kind][kind + "_graph"], kind)
+        semantic = records[kind]["semantic_check"]
+        basis = bundle.graph(semantic["result_ref"])
+        sources = set(semantic["selected_graphs"]) | set(semantic["pins"])
+        require(
+            semantic["status"] == "consistent"
+            and not semantic["incomplete"]
+            and not semantic["unresolved"]
+            and not semantic["conflicts"]
+            and set(semantic["source_graphs"]) == sources
+            and semantic["cache"] == {"key": semantic["cache_key"], "hit": semantic["cache_hit"]},
+            f"incomplete semantic check {graph.name}",
+        )
+        graph.expect(
+            graph.name,
+            goalGraph={goal.name},
+            status={N + status},
+            semanticBasis={basis.name},
+            unverified=set(),
+        )
+        basis.expect(
+            basis.name,
+            reasoningStatus={N + "consistent"},
+            usesGraph=sources,
+            reasoningGraph={semantic["reasoning_graph"]},
+            evidenceGraph={semantic["evidence_graph"]},
+        )
+    plan = graph
+    name = plan.name
+    route = decode(plan.literal(plan.name, "selectedRoute"))
+    (chosen,) = (
+        row for row in records["plan"]["candidates"] if row["id"] == records["plan"]["selected"]
+    )
+    require(raw(route) == raw(chosen), f"selected route mismatch {name}")
+    result = records["run"]
+    run = bundle.graph(result["execution"])
+    reused = trial_history(bundle, plan, run, records, initial)
+    path = list(expand(plan, plan.name, releases))
+    calls = [
+        {"component": plan.one(node, "invokes"), "graph": plan.one(node, "usesGraph")}
+        for definition, node, kind in path
+        if definition is plan and kind == "Invoke"
+    ]
+    require(
+        calls == records["plan"]["submitted_calls"]
+        and len(path) == result["steps"]
+        and result["actions_used"] == 0,
+        f"actual work differs {name}",
+    )
+    for call in calls:
+        revision = releases[call["graph"]]
+        require(
+            revision.spec["effect"] in ("pure", "read"),
+            f"unrequested external work {revision.name}",
+        )
+    verify_run(
+        bundle,
+        plan,
+        run.name,
+        path,
+        initial,
+        {k: raw(v) for k, v in result["data"].items()},
+        trial_run=result,
+    )
+    if "decisions" in result:
+        judgment = run.one(run.name, "judgment")
+        decision = decode(run.literal(judgment, "decisionRecord"))
+        require(
+            raw(decision)
+            == raw(
+                {
+                    k: result[k]
+                    for k in (
+                        "decisions",
+                        "activities",
+                        "questions",
+                        "premises",
+                        "subgoals",
+                        "derivations",
+                    )
+                    if k in result
+                }
+            ),
+            f"decision record mismatch {name}",
+        )
+    return calls, {
+        "advance_rounds": 1,
+        "semantic_checks": 2,
+        "reused_outputs": reused,
+        "study_calls": len(calls),
+        "study_decisions": len(result.get("decisions", [])),
+        "study_claims": len(result["claim_results"]),
+    }
 
 
 def checked_plan(bundle, receipt, release, scope):
@@ -1206,18 +1746,7 @@ def project_audit(project, releases, frozen, counts, pins):
             f"wrong receipt {key}",
         )
         if "publication" in receipt:
-            entry = receipt["publication"]
-            record = release.admission
-            require(
-                entry["graph"] == release.name
-                and entry["digest"] == release.digest
-                and entry["review"] == record["review"]
-                and entry["admission_digest"] == record["digest"]
-                and entry["compared"]
-                == [{k: c[k] for k in ("component", "graph")} for c in record["reuse_candidates"]]
-                and "library.json" in entry["files"],
-                f"wrong admission receipt {key}",
-            )
+            publication_receipt(receipt["publication"], release, releases)
         project_id = project_id or receipt["goal"].split("/qualification/")[0]
         base = project_id + "/qualification/" + key + "/" + release.literal(component, "version")
         require(receipt["goal"] == base + "/goal", f"wrong project {key}")
@@ -1302,22 +1831,257 @@ def assignments(projects, releases, frozen):
     return {paths[group]: {key: frozen[key] for key in batch} for group, batch in batches.items()}
 
 
+def controlled_reads(root, releases, pins, library):
+    name = "boptest-building-energy-closed-loop"
+    source = library / "authoring/building" / name
+    rows = decode(read(root, "preparations.json"))
+    policies = ("heat-pump-control-policy", "heat-pump-threshold-policy")
+    require(rows.keys() == set(policies), "missing controlled reads")
+    folder = root / "preparations"
+    bundle = Bundle(folder, pins)
+    frozen = decode(read(library, FREEZE))
+    loop = releases[frozen[name]["revision"]]
+    queries = decode(read(source, "cases.json"))
+    required = set()
+    for key, fixture in zip(policies, queries, strict=True):
+        record = rows[key]
+        assessment = decode(read(folder / key, "assessment.json"))
+        required.update(record[k] for k in ("plan", "proposal", "execution", "goal"))
+        required.add(assessment["assessment_graph"])
+        plan = bundle.graph(record["plan"], "plan")
+        proposal = bundle.graph(record["proposal"], "proposal")
+        goal = bundle.graph(record["goal"], "goal")
+        (owner,) = goal.typed("Goal")
+        goal.expect(owner, simulation=True)
+        inputs = {
+            k: p["value"] for k, p in decode(goal.one(owner, "inputValues", RDF + "JSON")).items()
+        }
+        plan.expect(plan.name, status={N + "ready"}, goalGraph={goal.name}, unverified=set())
+        proposal.expect(
+            proposal.name, status={N + "proposed"}, goalGraph={goal.name}, unverified=set()
+        )
+        path = list(expand(plan, plan.name, releases))
+        calls = [plan.one(s, "usesGraph") for g, s, kind in path if g is plan and kind == "Invoke"]
+        run = decode(read(folder / key, "run.json"))
+        report = run["data"][record["output"]]
+        policy = fixture["inputs"]["policy"]
+        before = record["case"]
+        require(
+            calls == [frozen[key]["revision"], loop.name]
+            and run["accepted"] is True
+            and run["execution"] == record["execution"]
+            and run["plan"] == plan.name
+            and run["judgment"] == record["judgment"]
+            and rdf_digest(read(folder / key, "plan-graph.json")) == plan.digest
+            and report["request"] == fixture["request"]
+            and report["value"]["used_policy"]
+            == report["inputs"]["policy"]
+            == policy
+            == record["policy"]
+            and digest(raw(report)) == record["report_digest"]
+            and record["ifc"]
+            == "urn:noema:blob:" + digest(read(source, fixture["request"]["ifc_path"]))
+            and before == loop.name + "/case/" + quote(fixture["id"], safe="")
+            and raw(assessment) == raw(record["assessment"]),
+            f"wrong controlled read {key}",
+        )
+        verify_run(
+            bundle,
+            plan,
+            run["execution"],
+            path,
+            inputs,
+            {k: raw(v) for k, v in run["data"].items()},
+            trial_run=run,
+        )
+        (fixed,) = (f for f in frozen[name]["cases"] if f["id"] == fixture["id"])
+        assess(
+            bundle,
+            releases,
+            loop,
+            record,
+            fixed,
+            loop.scope,
+            {"request": raw(fixture["request"]), "policy": raw(policy)},
+            raw(fixture["expected"]),
+        )
+    require(sorted(required) == bundle.roots, "wrong controlled read roots")
+    check_contents(bundle, releases)
+    return len(rows)
+
+
+def price_answers(root, releases, pins):
+    original = root / "water/mixed"
+    source = decode(read(original, "advance.json"))
+    basis = decode(read(original, "records.json"))
+    (question,) = (q for q in source["questions"] if "condition" in q)
+    report = decode(read(root, "answers.json"))
+    expected = {"author": "pass", "ai": "conditional", "opposite": "fail"}
+    require(
+        report["base"] == source["receipt"]
+        and report["question"] == question["id"]
+        and question["condition"]["relation"] == "urn:noema:relation:at-least"
+        and question["given"] == {"urn:noema:concept:SecondDayWaterPriceThreshold": 3}
+        and report["receipts"].keys() == expected.keys(),
+        "wrong water price question",
+    )
+    receipts = {source["receipt"]}
+    for key, verdict in expected.items():
+        folder = root / "answers" / key
+        summary = decode(read(folder, "advance.json"))
+        records = decode(read(folder, "records.json"))
+        request = decode(read(folder, "request.json"))
+        (observation,) = request["observations"]
+        direction = "fail" if key == "opposite" else "pass"
+        name = summary["receipt"]
+        actual = unique(
+            (d["relation"].removeprefix("urn:noema:relation:"), d) for d in summary["decisions"]
+        )
+        selected = actual["optimal"]
+        (derived,) = (p for p in selected["evidence"] if "condition_answer" in p)
+        require(
+            name not in receipts
+            and report["receipts"][key] == {"receipt": name, "verdict": verdict}
+            and request == records["request"]
+            and request["base"] == summary["base"] == source["receipt"]
+            and observation["question"] == question["id"]
+            and observation["verdict"] == direction
+            and observation["role"] == ("ai" if key == "ai" else "author")
+            and raw(records["rounds"]) == raw(basis["rounds"])
+            and summary["executions"] == source["executions"]
+            and not summary["work"]
+            and selected["proposition"] == question["proposition"]
+            and selected["verdict"] == verdict
+            and derived["condition_answer"]["observation"] == observation
+            and derived["checks"]
+            and derived["verdict"] == direction
+            and actual["cost-consistent"]["verdict"] == "pass"
+            and actual["optimal-for-all-prices"]["verdict"] == "fail",
+            f"wrong water price answer {key}",
+        )
+        if key == "ai":
+            require(
+                observation["conditions"]
+                and selected["direction"] == direction
+                and {*observation["conditions"], question["id"]} <= set(selected["conditions"]),
+                "unconditional AI answer",
+            )
+        receipts.add(name)
+        bundle = Bundle(folder, pins)
+        node = bundle.graph(name, "receipt")
+        parent = bundle.graph(source["receipt"], "receipt")
+        require(
+            bundle.roots == [name]
+            and parent.name in node.values(name, "usesGraph")
+            and raw(decode(node.literal(name, "observationRecord"))) == raw(observation)
+            and raw(decode(node.literal(name, "workRecord")))
+            == raw({"summary": summary, "records": records})
+            and raw(decode(parent.literal(parent.name, "workRecord")))
+            == raw({"summary": source, "records": basis}),
+            f"wrong observation or original work record {key}",
+        )
+        check_contents(bundle, releases)
+    return len(expected)
+
+
+def study_audit(target, releases, pins, library_root):
+    counts = Counter()
+    names = set()
+    for project, label, expected in (
+        ("studies", "natural", 11),
+        ("factory", "factory", 2),
+        ("water", "water", 12),
+        ("comparison", "comparison", 1),
+        ("motion", "motion", 5),
+    ):
+        root = target / project
+        entries = decode(read(root, label + ".json"))["receipts"]
+        require(
+            len(entries) == expected
+            and entries.keys() == {p.name for p in (root / label).iterdir()},
+            f"incomplete trial set {label}",
+        )
+        for key, receipt in entries.items():
+            path = root / label / key
+            require(
+                receipt["receipt"] not in names
+                and receipt["receipt"] == decode(read(path, "advance.json"))["receipt"],
+                f"duplicate or substituted receipt {path}",
+            )
+            names.add(receipt["receipt"])
+            counts.update(
+                trial(
+                    path, releases, pins, comparison=library_root if label == "comparison" else None
+                )
+            )
+    counts["controlled_reads"] = controlled_reads(
+        target / "comparison", releases, pins, library_root
+    )
+    counts["price_answers"] = price_answers(target / "water", releases, pins)
+    root = target / "handoff"
+    case = decode(read(root, "handoff.json"))
+    fixture = decode(read(library_root, "authoring/core/engineering-study/handoff.json"))
+    bundle = Bundle(root, pins)
+    run = bundle.graph(case["execution"])
+    answer = case["answer"]
+    handoff = case["handoff"]
+    receipts = [
+        decode(run.one(node, "value", RDF + "JSON"))
+        for node in run.typed("ActionReceipt")
+        if answer["request"] in run.values(node, PROV + "used")
+    ]
+    require(
+        raw(receipts) == raw([answer])
+        and raw(fixture["answer"]) == raw(answer["value"])
+        and raw(fixture["request"]) == raw(case["input"])
+        and case["chosen"] == fixture["expected"]
+        and answer["request"] == handoff["request"]
+        and case["restart_preserved_wait"] is True
+        and case["identical_replay"] is True
+        and "Answer does not identify" in case["wrong_request_error"]
+        and "Conflicting replay" in case["conflict_error"]
+        and case["completed"]["accepted"] is True
+        and case["completed"]["execution"] == run.name
+        and case["completed"]["steps"] == 19,
+        "unverified clarification or replay",
+    )
+    run.expect(
+        run.name,
+        rulesDigest=bundle.rules,
+        status="completed",
+        executesPlan={case["plan"]},
+        judgment={case["completed"]["judgment"]},
+    )
+    run.expect(case["completed"]["judgment"], accepted=True, unverified=set(), missingCheck=set())
+    for graph in bundle.rows:
+        if graph != run.name:
+            bundle.graph(graph)
+    counts["handoff_steps"] = case["completed"]["steps"]
+    return counts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("library", type=Path, metavar="LIBRARY")
     parser.add_argument("projects", nargs="*", type=Path, metavar="PROJECT")
     parser.add_argument("--core", type=Path, default=Path(__file__).resolve().parents[2] / "noema")
     parser.add_argument(
+        "--studies", type=Path, help="verify all advance receipt bundles and the handoff"
+    )
+    parser.add_argument(
         "--schedule", action="store_true", help="print required groups and cases only"
     )
     args = parser.parse_args()
-    if bool(args.projects) == args.schedule:
-        parser.error("supply qualification projects or --schedule")
+    if sum(map(bool, (args.projects, args.schedule, args.studies))) != 1:
+        parser.error("supply qualification projects, --schedule or --studies")
     releases, frozen = library(args.library.resolve(), check_graphs=not args.schedule)
     if args.schedule:
         print(json.dumps(schedule(releases, frozen)))
         return
     pins = core_pins(args.core.resolve())
+    if args.studies:
+        print(json.dumps(study_audit(args.studies, releases, pins, args.library.resolve())))
+        return
     counts, projects = Counter(), set()
     for project, expected in assignments(args.projects, releases, frozen).items():
         project_id = project_audit(project, releases, expected, counts, pins)

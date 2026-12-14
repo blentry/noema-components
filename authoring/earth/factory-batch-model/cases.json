@@ -1,0 +1,34 @@
+[
+  {
+    "id":"three-hours",
+    "request":{"order_batches":2,"available_hours":3},
+    "expected":{
+      "variables":{
+        "make":{"lower":0,"upper":2,"unit":"batch","domain":"integer"},
+        "buy":{"lower":0,"upper":2,"unit":"batch","domain":"integer"}
+      },
+      "constraints":{
+        "order":{"terms":{"make":1,"buy":1},"sense":"=","rhs":2,"unit":"batch"},
+        "labour":{"terms":{"make":2},"sense":"<=","rhs":3,"unit":"h"}
+      },
+      "objective":{"terms":{"make":1,"buy":2},"offset":0,"unit":"credit"}
+    },
+    "basis":"Two batches must ship. With three hours the plant can make zero or one whole batch. The half-batch relaxation has cost 5/2 but cannot ship; the feasible split costs 3."
+  },
+  {
+    "id":"four-hours",
+    "request":{"order_batches":2,"available_hours":4},
+    "expected":{
+      "variables":{
+        "make":{"lower":0,"upper":2,"unit":"batch","domain":"integer"},
+        "buy":{"lower":0,"upper":2,"unit":"batch","domain":"integer"}
+      },
+      "constraints":{
+        "order":{"terms":{"make":1,"buy":1},"sense":"=","rhs":2,"unit":"batch"},
+        "labour":{"terms":{"make":2},"sense":"<=","rhs":4,"unit":"h"}
+      },
+      "objective":{"terms":{"make":1,"buy":2},"offset":0,"unit":"credit"}
+    },
+    "basis":"Only the in-house labour budget changes. Both batches now fit. Each batch costs at least one credit and two made in house attain that bound."
+  }
+]

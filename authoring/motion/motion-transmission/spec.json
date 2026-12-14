@@ -1,0 +1,49 @@
+{
+  "key":"motion-transmission", "component":"urn:noema:component:motion-transmission", "version":"6.0.0", "effect":"pure", "group":"fields",
+  "title":"Flexible rotary indexing stage with torsional coupling and drive-only measurement",
+  "promise":"Generate a continuous two-inertia model for sampled control design and separate finite tests. States are [drive angle, drive angular rate, load angle, load angular rate]. Measure only drive angle and score load angle.",
+  "scope":"Linear shaft spring and parallel viscous damper. Equal positive directions. Each shaft has its own viscous drag. Apply command at drive and pulse at load. No gearing, backlash or wrap.",
+  "verification":"Check both independent angular momentum equations on all six state and input basis vectors, the drive-only sensor, load target, units and every scenario. Analytic unit twist and pulse references. Performance requires separate closed-loop replay.",
+  "sources":["https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=SystemModeling","https://ctms.engin.umich.edu/CTMS/index.php?example=MotorPosition&section=SystemModeling"],
+  "inputs":[{"name":"request","concept":"urn:noema:concept:CompliantRotaryStage","schema":{
+    "type":"object","description":"Two coupled inertias, nominal tuning, finite tests. Use radians, seconds and N m.",
+    "$defs":{
+      "inertia":{"type":"number","exclusiveMinimum":0,"description":"Moment of inertia in kg m^2"},
+      "drag":{"type":"number","minimum":0,"description":"Viscous coefficient in N m s/rad"},
+      "weights":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number","minimum":0}},
+      "physics":{"type":"object","required":["drive_inertia","load_inertia","drive_damping","load_damping","coupling_damping","stiffness"],"properties":{
+        "drive_inertia":{"$ref":"#/$defs/inertia"},"load_inertia":{"$ref":"#/$defs/inertia"},
+        "drive_damping":{"$ref":"#/$defs/drag"},"load_damping":{"$ref":"#/$defs/drag"},"coupling_damping":{"$ref":"#/$defs/drag"},
+        "stiffness":{"type":"number","exclusiveMinimum":0,"description":"Torsional spring stiffness in N m/rad"}
+      }}
+    },
+    "required":["nominal","q","w","dt_s","steps","limit","limits","cases"],"additionalProperties":false,
+    "properties":{
+      "nominal":{"$ref":"#/$defs/physics","unevaluatedProperties":false},
+      "dt_s":{"type":"number","exclusiveMinimum":0,"description":"Sample period in seconds"},"steps":{"type":"integer","minimum":1,"description":"Number of intervals covering at least 0.2 s"},
+      "limit":{"type":"number","exclusiveMinimum":0,"description":"Absolute drive torque limit in N m"},
+      "q":{"$ref":"#/$defs/weights","description":"State penalties [drive angle, drive rate, load angle, load rate] relative to unit torque penalty"},
+      "w":{"$ref":"#/$defs/weights","description":"Process covariance diagonal in state order relative to unit sensor variance"},
+      "limits":{"type":"object","required":["overshoot_fraction","settling_s","steady_fraction"],"additionalProperties":false,"properties":{
+        "overshoot_fraction":{"type":"number","minimum":0},"settling_s":{"type":"number","minimum":0,"description":"Permanent entry into 2 percent band in seconds"},"steady_fraction":{"type":"number","minimum":0,"description":"Maximum relative error over last 0.2 s"}
+      }},
+      "cases":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/physics","unevaluatedProperties":false,"required":["id","reference","pulse"],"properties":{
+        "id":{"type":"string","minLength":1},"reference":{"type":"number","not":{"const":0},"description":"Signed load angle step in rad"},
+        "pulse":{"type":"array","minItems":3,"maxItems":3,"description":"[first tick, end exclusive, load torque in N m]","prefixItems":[{"type":"integer","minimum":0},{"type":"integer","minimum":0},{"type":"number"}]}
+      }}}
+    }
+  }}],
+  "outputs":[
+    {"name":"report","concept":"urn:noema:concept:CompliantRotaryStageModel","schema":{"type":"object","description":"value contains the nominal design and the finite tests.","required":["request","value"],"properties":{"value":{"type":"object","required":["design","bench"]}}}},
+    {"name":"design","concept":"urn:noema:concept:MotionDesignRequest","projectFrom":"report","pointer":"/value/design","schema":{"$ref":"urn:noema:blob:sha256:004b1dd0efb332f5f9d141f99a50d383174a6b447b4e79754982dd8b1ffb903b"}},
+    {"name":"bench","concept":"urn:noema:concept:MotionBench","projectFrom":"report","pointer":"/value/bench","schema":{"$ref":"urn:noema:blob:sha256:c241d98b26f7696004bbeaefa9bd627aedea6d6b633414e9719b8fd233b93664"}}
+  ],
+  "dependencies":{"python-process-runner":"urn:noema:component:offline-python-process-runner:6.0.0"},
+  "execution":{"mode":"process","checkerEffect":"pure","runner":"python-process-runner","python":"/usr/bin/python3","python_version":"3.12.3","packages":{},"commands":{},"options":{}},"resources":{},
+  "qualification":{"effect":"pure","axis":"verification","comparison":"motion-transmission"},"regression":{"profile":"mechanics","env":{}},
+  "compared":[
+    {"component":"urn:noema:component:motion-linear","graph":"urn:noema:component:motion-linear:6.0.0"},
+    {"component":"urn:noema:component:motion-rotary","graph":"urn:noema:component:motion-rotary:6.0.0"}
+  ],
+  "decision":{"author":"urn:noema:author:local-engineering","choice":"complement","reason":"Retain the existing design and replay interfaces. Shaft twist separates the target from the observed angle and requires four state coordinates and separate effort ports.","boundary":"Two inertias and linear torsional transmission in unwrapped SI coordinates.","evidence_limits":"Analytic balances and sampled simulations do not qualify continuous ranges or hardware."}
+}

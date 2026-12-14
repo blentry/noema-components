@@ -224,7 +224,7 @@ async def main(args):
                 for checksum, path in revision.files.items():
                     if checksum not in known:
                         stored = await call("blob", file=str(path.resolve()))
-                        require(stored["ref"] == checksum, "Changed material: " + str(path))
+                        require(stored["ref"] == "urn:noema:blob:" + checksum, "Changed material: " + str(path))
                         known.add(checksum)
         roots = []
         for key, study in catalog.items():

@@ -5,9 +5,8 @@ import math
 
 def run(inputs, parameters):
     request = inputs["request"]
-    period = request["controller"]["sample_period_s"]
     snapshots = inputs["network"]["snapshots"]
-    if len(snapshots) != len(request["battery_request"]["load_kw"]):
+    if len(snapshots) + 1 != len(request["clock_s"]):
         raise ValueError("Missing AC samples")
     for tick, row in enumerate(snapshots):
         if (
@@ -23,7 +22,7 @@ def run(inputs, parameters):
                 "mode": "disabled",
                 "network": request["network"],
                 "storage_bus": request["storage_bus"],
-                "clock_s": [i * period for i in range(len(snapshots) + 1)],
+                "clock_s": request["clock_s"],
                 "grid_p_mw": [row["grid_p_mw"] for row in snapshots],
             }
         }

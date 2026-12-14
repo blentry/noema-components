@@ -14,7 +14,7 @@ def check(outputs, parameters):
         model = outputs["result"]
         source = model["source"]
         files = source["files"]
-        if (source["origin"] != "urn:noema:component:longitudinal-balance:3.0.0/delivery/balance"
+        if (source["origin"] != "urn:noema:component:longitudinal-balance:6.0.0/delivery/balance"
                 or source["entry"] != "__main__.py" or source["license"] != "LICENSE"
                 or source["environment"] != {"python": "3.12.3", "packages": {}}
                 or set(files) != {"__main__.py", "balance.py", "model.json", "LICENSE"}

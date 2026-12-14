@@ -1,0 +1,146 @@
+{
+  "key": "dual-pump-pmod-stimulus",
+  "component": "urn:noema:component:dual-pump-pmod-stimulus",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "devices",
+  "title": "双泵联锁 iCEstick Pmod 输入测试板",
+  "promise": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
+  "scope": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。",
+  "verification": "按 requirements-v2.json 的 12 针 Pmod J2 物理引脚表核验 KiCad 焊盘网络。KiCad PCB DRC 以包含警告的完整报告运行，要求 0 violations 和 0 unconnected items。KiCad 统计报告核对 60 mm × 38 mm 板框、3 个通孔元件、37 个通孔焊盘与 1 个过孔。离线输出包须含双面铜、阻焊、丝印、板框 Gerber、Excellon 钻孔文件、需求修订和变更记录。check.py 独立解析板文件、检查报告字段、文件清单、Gerber 单位/结束记录与钻孔文件。",
+  "sources": [
+    "https://www.kicad.org/",
+    "https://gitlab.com/kicad/libraries/kicad-footprints",
+    "https://github.com/freerouting/freerouting/releases/tag/v2.6.0",
+    "https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/EB82-iCEstick_User_Manual.ashx?document_id=50701"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:PmodInputStimulusBoardRequest",
+      "schema": {
+        "description": "选择固定八路输入的 PMOD 激励板。",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "const": "dual-pump-pmod-8-input"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage",
+      "schema": {
+        "description": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {
+      "kicad-cli": "kicad-cli",
+      "freerouting-cli": "freerouting-cli"
+    },
+    "options": {}
+  },
+  "resources": {
+    "CR-001.md": [
+      "run",
+      "check"
+    ],
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "build_board.py": [
+      "run",
+      "check"
+    ],
+    "requirements-v2.json": [
+      "run",
+      "check"
+    ],
+    "resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod": [
+      "run",
+      "check"
+    ],
+    "resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod": [
+      "run",
+      "check"
+    ],
+    "resources/footprints/LICENSE.md": [
+      "run",
+      "check"
+    ],
+    "resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "KiCad PCB fabrication and DRC qualification"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {
+      "FREEROUTING_CLI": "/usr/bin/freerouting-cli"
+    }
+  },
+  "native_packages": [
+    "kicad:10.0.4~ubuntu24.04.1",
+    "kicad-footprints:10.0.4~ubuntu24.04.1",
+    "freerouting:2.6.0"
+  ],
+  "compared": [
+    {
+      "component": "urn:noema:component:dual-pump-pmod-stimulus",
+      "graph": "urn:noema:component:dual-pump-pmod-stimulus:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确双泵联锁 iCEstick Pmod 输入测试板的参数和交付边界。板件需检查实际布线与制造文件，分别声明封装材料、建板入口和布线工具。",
+    "boundary": "八路 Pmod 桌面刺激板",
+    "evidence_limits": "DRC 和制造文件对照不证明装配后的电气性能。"
+  }
+}

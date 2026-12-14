@@ -5,16 +5,17 @@ import math
 
 def run(inputs, parameters):
     request = inputs["request"]
-    schedule = request["battery_request"]
-    hours = schedule["interval_hours"]
-    period = request["controller"]["sample_period_s"]
-    steps = len(schedule["load_kw"])
+    clock = request["clock_s"]
+    steps = len(clock) - 1
     if (
-        not steps
-        or not all(type(v) in (float, int) and math.isfinite(v) and v > 0 for v in (hours, period))
-        or not math.isclose(hours * 3600, period, abs_tol=1e-9, rel_tol=0)
+        set(request) != {"network", "storage_bus", "clock_s"}
+        or not isinstance(clock, list)
+        or steps < 1
+        or not all(type(v) in (float, int) and math.isfinite(v) for v in clock)
+        or clock[1] <= 0
+        or clock != [i * clock[1] for i in range(steps + 1)]
     ):
-        raise ValueError("Expected one positive clock for dispatch and control")
+        raise ValueError("Expected only the feeder, storage bus and a uniform clock from zero")
     return {
         "request": {
             "network": request["network"],

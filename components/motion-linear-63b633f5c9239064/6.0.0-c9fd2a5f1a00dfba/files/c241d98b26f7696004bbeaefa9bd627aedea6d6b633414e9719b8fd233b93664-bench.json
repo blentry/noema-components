@@ -1,0 +1,35 @@
+{
+  "type":"object","description":"Finite family of continuous state space plants. Zero reset, simultaneous sampled feedback, zero-order hold, positive and negative steps. Same law, units and timing for every case.",
+  "$defs":{
+    "vector":{"type":"array","minItems":1,"items":{"type":"number"}},
+    "plant":{
+      "type":"object","required":["A","b","e","sense","load","state_units","position_unit","command_unit"],"additionalProperties":false,
+      "properties":{
+        "A":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/vector"},"description":"Square generator of xdot=A x+b u+e d"},
+        "b":{"$ref":"#/$defs/vector","description":"Command column"},"e":{"$ref":"#/$defs/vector","description":"Additive load disturbance column"},
+        "sense":{"$ref":"#/$defs/vector","description":"Measured drive position row"},"load":{"$ref":"#/$defs/vector","description":"Scored load position row"},
+        "state_units":{"type":"array","minItems":1,"items":{"type":"string","minLength":1}},
+        "position_unit":{"type":"string","minLength":1},"command_unit":{"type":"string","minLength":1}
+      }
+    }
+  },
+  "required":["dt_s","steps","limit","limits","cases"],"additionalProperties":false,
+  "properties":{
+    "dt_s":{"type":"number","exclusiveMinimum":0,"description":"Sample period in seconds"},
+    "steps":{"type":"integer","minimum":1,"description":"Number of commands. Horizon at least 0.2 s."},
+    "limit":{"type":"number","exclusiveMinimum":0,"description":"Absolute actuator bound in command units"},
+    "limits":{"type":"object","required":["overshoot_fraction","settling_s","steady_fraction"],"additionalProperties":false,"properties":{
+      "overshoot_fraction":{"type":"number","minimum":0,"description":"Allowed max(0, y/r - 1)"},
+      "settling_s":{"type":"number","minimum":0,"description":"Latest permanent entry in +/-2% band in seconds"},
+      "steady_fraction":{"type":"number","minimum":0,"description":"Allowed peak abs(y/r - 1) over final 0.2 seconds, endpoints included"}
+    }},
+    "cases":{"type":"array","minItems":1,"items":{
+      "type":"object","required":["id","plant","reference","pulse"],"additionalProperties":false,"properties":{
+        "id":{"type":"string","minLength":1},"plant":{"$ref":"#/$defs/plant"},
+        "reference":{"type":"number","not":{"const":0},"description":"Signed step from zero in position units"},
+        "pulse":{"type":"array","minItems":3,"maxItems":3,"description":"[first tick, end exclusive, load effort in command units]",
+          "prefixItems":[{"type":"integer","minimum":0},{"type":"integer","minimum":0},{"type":"number"}]}
+      }
+    }}
+  }
+}

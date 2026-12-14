@@ -1,0 +1,1 @@
+{"cases":[{"id":"step","plant":{"A":[[0]],"b":[1],"command_unit":"m/s","e":[1],"load":[1],"position_unit":"m","sense":[1],"state_units":["m"]},"pulse":[1,2,-1],"reference":-1}],"dt_s":0.1,"limit":10,"limits":{"overshoot_fraction":0.01,"settling_s":0.2,"steady_fraction":0.01},"steps":4}

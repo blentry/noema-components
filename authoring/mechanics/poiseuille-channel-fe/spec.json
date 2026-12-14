@@ -1,7 +1,8 @@
 {
   "key": "poiseuille-channel-fe",
   "component": "urn:noema:component:poiseuille-channel-fe",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "平行板泊肃叶流有限元与解析复验",
   "promise": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。",
@@ -15,7 +16,31 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:PlanePoiseuilleFlowRequest"
+      "concept": "urn:noema:concept:PlanePoiseuilleFlowRequest",
+      "schema": {
+        "description": "平行板半间距 m、动力黏度 Pa·s、驱动压力梯度 Pa/m 和单元数。",
+        "type": "object",
+        "properties": {
+          "half_gap_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "dynamic_viscosity_pa_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "pressure_gradient_pa_per_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "elements": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -28,14 +53,48 @@
           "unitCode": "m/s",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "center_velocity_m_per_s": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "center_velocity_m_per_s"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -48,6 +107,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "poiseuille-channel-fe"
   },
@@ -58,13 +118,13 @@
   "compared": [
     {
       "component": "urn:noema:component:poiseuille-channel-fe",
-      "graph": "urn:noema:component:poiseuille-channel-fe:2.0.0"
+      "graph": "urn:noema:component:poiseuille-channel-fe:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。中心速度是剖面校验量，显式声明速度单位和运行环境，保持正负偏差的对称判据。",
+    "reason": "固定首用结构与原有资格输入，明确平行板泊肃叶流有限元与解析复验的参数和交付边界。中心速度是剖面校验量，显式声明速度单位和运行环境，保持正负偏差的对称判据。",
     "boundary": "平行板稳态层流速度和流量",
     "evidence_limits": "32 单元对照不涵盖湍流或入口效应。"
   }

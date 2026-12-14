@@ -1,7 +1,8 @@
 {
   "key": "ctms-dc-motor-speed-loop",
   "component": "urn:noema:component:ctms-dc-motor-speed-loop",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "CTMS 直流电机速度 PID 闭环",
   "promise": "使用 CTMS 直流电机参数和连续 PID 控制器求解单位阶跃速度闭环响应，并给出可复算的时域指标。",
@@ -16,20 +17,108 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:CTMSDCMotorSpeedLoopRequest"
+      "concept": "urn:noema:concept:CTMSDCMotorSpeedLoopRequest",
+      "schema": {
+        "description": "直流电机转速闭环。plant 按 SI 制填写惯量、阻尼、电机常数、电阻、电感，pid 给三项增益。时间秒，转速 rad/s。",
+        "type": "object",
+        "properties": {
+          "plant": {
+            "type": "object",
+            "properties": {
+              "J": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "b": {
+                "type": "number",
+                "minimum": 0
+              },
+              "K": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "R": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "L": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "pid": {
+            "type": "object",
+            "properties": {
+              "Kp": {
+                "type": "number"
+              },
+              "Ki": {
+                "type": "number"
+              },
+              "Kd": {
+                "type": "number"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "setpoint_rad_s": {
+            "type": "number"
+          },
+          "stop_time_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "report_step_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:CTMSDCMotorSpeedLoopResponse"
+      "concept": "urn:noema:concept:CTMSDCMotorSpeedLoopResponse",
+      "schema": {
+        "description": "使用 CTMS 直流电机参数和连续 PID 控制器求解单位阶跃速度闭环响应，并给出可复算的时域指标。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -42,6 +131,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "ctms-dc-motor-speed-loop"
   },
@@ -52,13 +142,13 @@
   "compared": [
     {
       "component": "urn:noema:component:ctms-dc-motor-speed-loop",
-      "graph": "urn:noema:component:ctms-dc-motor-speed-loop:2.0.0"
+      "graph": "urn:noema:component:ctms-dc-motor-speed-loop:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。连续 PID 与采样故障模型的时间假设不同，固定连续系统求解环境和双倍设定值对照。",
+    "reason": "固定首用结构与原有资格输入，明确CTMS 直流电机速度 PID 闭环的参数和交付边界。连续 PID 与采样故障模型的时间假设不同，固定连续系统求解环境和双倍设定值对照。",
     "boundary": "CTMS 电机连续速度闭环",
     "evidence_limits": "阶跃对照不证明实际电机稳定裕度。"
   }

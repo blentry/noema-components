@@ -1,7 +1,8 @@
 {
   "key": "pglib-ac-operating-point",
   "component": "urn:noema:component:pglib-ac-operating-point",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "PGLib 五母线交流 OPF 与潮流",
   "promise": "读取固定的 PGLib-OPF v23.07 case5_pjm 算例，执行交流最优潮流或由 OPF 设定点执行交流潮流，并输出母线电压、发电机出力、线路潮流和成本。",
@@ -18,20 +19,83 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:PGLibSmallACOperatingPointRequest"
+      "concept": "urn:noema:concept:PGLibSmallACOperatingPointRequest",
+      "schema": {
+        "description": "固定五台机组的 PGLib 网络。opf 求最优潮流，pf 需按原始机组顺序给定有功 MW。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "pf",
+              "opf"
+            ]
+          },
+          "generator_p_mw": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "mode": {
+              "const": "pf"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "then": {
+          "required": [
+            "generator_p_mw"
+          ]
+        }
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:PGLibSmallACOperatingPointResult"
+      "concept": "urn:noema:concept:PGLibSmallACOperatingPointResult",
+      "schema": {
+        "description": "读取固定的 PGLib-OPF v23.07 case5_pjm 算例，执行交流最优潮流或由 OPF 设定点执行交流潮流，并输出母线电压、发电机出力、线路潮流和成本。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:opf",
     "python_version": "3.12.3",
@@ -66,6 +130,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "PGLib v23.07 case5_pjm AC solve"
   },
@@ -76,13 +141,13 @@
   "compared": [
     {
       "component": "urn:noema:component:pglib-ac-operating-point",
-      "graph": "urn:noema:component:pglib-ac-operating-point:2.0.0"
+      "graph": "urn:noema:component:pglib-ac-operating-point:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。固定实际 OPF/PF 使用的 PYPOWER 环境；独立基准计算所用 pandapower 不作为运行入口依赖。",
+    "reason": "固定首用结构与原有资格输入，明确PGLib 五母线交流 OPF 与潮流的参数和交付边界。固定实际 OPF/PF 使用的 PYPOWER 环境；独立基准计算所用 pandapower 不作为运行入口依赖。",
     "boundary": "case5_pjm 交流最优潮流与潮流",
     "evidence_limits": "两种模式的固定解不保证其他网络全局最优。"
   }

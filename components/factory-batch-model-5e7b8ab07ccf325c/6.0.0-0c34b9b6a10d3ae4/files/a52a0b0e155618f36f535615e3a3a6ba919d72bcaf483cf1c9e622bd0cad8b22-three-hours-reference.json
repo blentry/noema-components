@@ -1,0 +1,1 @@
+{"constraints":{"labour":{"rhs":3,"sense":"<=","terms":{"make":2},"unit":"h"},"order":{"rhs":2,"sense":"=","terms":{"buy":1,"make":1},"unit":"batch"}},"objective":{"offset":0,"terms":{"buy":2,"make":1},"unit":"credit"},"variables":{"buy":{"domain":"integer","lower":0,"unit":"batch","upper":2},"make":{"domain":"integer","lower":0,"unit":"batch","upper":2}}}

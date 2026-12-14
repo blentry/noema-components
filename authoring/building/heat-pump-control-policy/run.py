@@ -87,7 +87,7 @@ def run(inputs, parameters):
         "result": {
             "controller": "proportional-zone-temperature",
             "policy": {
-                "implementation": "urn:noema:component:heat-pump-control-policy:3.0.0/delivery/policy",
+                "implementation": "urn:noema:component:heat-pump-control-policy:6.0.0/delivery/policy",
                 "digest": "sha256:" + sha256(Path(__file__).read_bytes()).hexdigest(),
             },
             "schedule": schedule,

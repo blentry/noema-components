@@ -1,0 +1,1 @@
+{"constraints":{"floor":{"rhs":13,"sense":">=","terms":{"k":4},"unit":"1"}},"objective":{"offset":0,"terms":{"k":1},"unit":"credit"},"variables":{"k":{"domain":"integer","lower":0,"unit":"1","upper":9}}}

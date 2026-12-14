@@ -1,7 +1,8 @@
 {
   "key": "slab-heat-conduction-fe",
   "component": "urn:noema:component:slab-heat-conduction-fe",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "NAFEMS T3 瞬态杆导热基准",
   "promise": "求解两端按正弦变化温度驱动的一维热传导杆，并复验 x=80 mm、t=32 s 的 NAFEMS T3 参考温度。",
@@ -15,7 +16,67 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:NafemsT3TransientHeatRequest"
+      "concept": "urn:noema:concept:NafemsT3TransientHeatRequest",
+      "schema": {
+        "description": "瞬态一维热传导。材料参数按 SI 制，边界温度幅值用摄氏度。探针须在长度及求解时间范围内。",
+        "type": "object",
+        "properties": {
+          "length_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "area_m2": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "conductivity_w_per_m_k": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "density_kg_per_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "specific_heat_j_per_kg_k": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "boundary_amplitude_c": {
+            "type": "number"
+          },
+          "boundary_period_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "time_step_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stop_time_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "elements": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "theta": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "probe_x_m": {
+            "type": "number",
+            "minimum": 0
+          },
+          "probe_time_s": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -28,14 +89,48 @@
           "unitCode": "Cel",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "求解两端按正弦变化温度驱动的一维热传导杆，并复验 x=80 mm、t=32 s 的 NAFEMS T3 参考温度。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "probe_temperature_c": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "probe_temperature_c"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -53,6 +148,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "NAFEMS T3"
   },
@@ -63,13 +159,13 @@
   "compared": [
     {
       "component": "urn:noema:component:slab-heat-conduction-fe",
-      "graph": "urn:noema:component:slab-heat-conduction-fe:2.0.0"
+      "graph": "urn:noema:component:slab-heat-conduction-fe:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。T3 基准指定时刻与探针温度，固定求解文件并声明摄氏温度量值。",
+    "reason": "固定首用结构与原有资格输入，明确NAFEMS T3 瞬态杆导热基准的参数和交付边界。T3 基准指定时刻与探针温度，固定求解文件并声明摄氏温度量值。",
     "boundary": "NAFEMS T3 瞬态杆导热",
     "evidence_limits": "指定探针结果不是全域误差界。"
   }

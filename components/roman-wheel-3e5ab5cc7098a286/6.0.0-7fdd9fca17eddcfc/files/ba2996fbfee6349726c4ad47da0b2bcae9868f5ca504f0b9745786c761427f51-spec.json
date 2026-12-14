@@ -1,0 +1,149 @@
+{
+  "key": "roman-wheel",
+  "component": "urn:noema:component:roman-wheel",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "software",
+  "title": "构建并安装罗马数字 Python 包",
+  "promise": "构建指定版本的 wheel，以 pip 离线安装，在新解释器中运行全部公开示例并返回可安装字节。",
+  "scope": "Exercism Roman Numerals 的 1..3999 规范大写写法，1.0.0 编码，2.0.0 增加解码。本地 CPython 3.12 和 pip。",
+  "verification": "检查 wheel 成员、RECORD 每个摘要、元数据与内容，对照十进制位表和固定样例核验安装后的结果。",
+  "sources": [
+    "https://github.com/exercism/problem-specifications/blob/81954f93026566a011560c8ae3a9a58f18c6b0fd/exercises/roman-numerals/canonical-data.json",
+    "https://packaging.python.org/en/latest/specifications/binary-distribution-format/"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:RomanWheelBuildRequest",
+      "schema": {
+        "description": "选择封存版本与一组十进制整数，每项都须在规范罗马数字范围内。",
+        "type": "object",
+        "properties": {
+          "version": {
+            "enum": [
+              "1.0.0",
+              "2.0.0"
+            ]
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3999
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "version",
+          "numbers"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:InstallableRomanWheel",
+      "schema": {
+        "description": "构建指定版本的 wheel，以 pip 离线安装，在新解释器中运行全部公开示例并返回可安装字节。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "profile:building",
+    "python_version": "3.12.3",
+    "packages": {
+      "pip": "25.3"
+    },
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/EXERCISM-LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/LICENSE.txt": [
+      "run",
+      "check"
+    ],
+    "resources/canonical-data.json": [
+      "run",
+      "check"
+    ],
+    "resources/decoder.py": [
+      "run",
+      "check"
+    ],
+    "resources/encoder.py": [
+      "run",
+      "check"
+    ],
+    "resources/field_roman-1.0.0-py3-none-any.whl": [
+      "run",
+      "check"
+    ],
+    "resources/field_roman-2.0.0-py3-none-any.whl": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "roman-wheel"
+  },
+  "regression": {
+    "profile": "building",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:roman-wheel",
+      "graph": "urn:noema:component:roman-wheel:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确构建并安装罗马数字 Python 包的参数和交付边界。版本切换需要可安装字节，保留独立打包步骤并固定实际用于安装的 pip。",
+    "boundary": "指定版本的 wheel 构建与离线安装",
+    "evidence_limits": "公开示例覆盖两个固定版本，不代表其他平台兼容。"
+  }
+}

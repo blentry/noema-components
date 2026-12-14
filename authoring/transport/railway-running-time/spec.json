@@ -1,7 +1,8 @@
 {
   "key": "railway-running-time",
   "component": "urn:noema:component:railway-running-time",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "software",
   "title": "列车线路运行时分计算",
   "promise": "根据线路分段、速度限制、坡度、列车阻力和牵引/制动能力，离线重放列车纵向运行曲线，给出运行时分、速度剖面及轮周牵引能量。",
@@ -14,21 +15,158 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:RailwayTrainRunningTimeRequest"
+      "concept": "urn:noema:concept:RailwayTrainRunningTimeRequest",
+      "schema": {
+        "description": "依次填写正向区段，grade 是上坡为正的坡度比。Davis 阻力按 A+Bv+Cv²，速度 m/s、阻力 N。空间步长以 m 给出，网格不超过 200000 段。",
+        "type": "object",
+        "properties": {
+          "train": {
+            "type": "object",
+            "properties": {
+              "mass_kg": {
+                "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rotating_mass_kg": {
+                "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+                "type": "number",
+                "minimum": 0
+              },
+              "max_tractive_effort_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_tractive_power_W": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_brake_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "davis_resistance_N": {
+                "type": "object",
+                "properties": {
+                  "A": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "B": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "C": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "mass_kg",
+              "max_tractive_effort_N",
+              "max_tractive_power_W",
+              "max_brake_force_N",
+              "davis_resistance_N"
+            ],
+            "additionalProperties": false
+          },
+          "route": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "length_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "grade": {
+                  "type": "number"
+                },
+                "speed_limit_mps": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "length_m",
+                "grade",
+                "speed_limit_mps"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "initial_speed_mps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "terminal_speed_mps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "step_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "train",
+          "route"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:RailwayTrainRunningTimeResult"
+      "concept": "urn:noema:concept:RailwayTrainRunningTimeResult",
+      "schema": {
+        "description": "根据线路分段、速度限制、坡度、列车阻力和牵引/制动能力，离线重放列车纵向运行曲线，给出运行时分、速度剖面及轮周牵引能量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "longitudinal-balance": "urn:noema:component:longitudinal-balance:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "longitudinal-balance": "urn:noema:component:longitudinal-balance:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -59,6 +197,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "integration",
     "comparison": "uniform single-section analytical qualification"
   },
@@ -69,13 +208,13 @@
   "compared": [
     {
       "component": "urn:noema:component:railway-running-time",
-      "graph": "urn:noema:component:railway-running-time:2.0.0"
+      "graph": "urn:noema:component:railway-running-time:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。牵引能力给定时复用纵向平衡关系求加速度和轮周正功；线路限速、阻力与制动曲线仍由列车端处理。",
+    "reason": "固定首用结构与原有资格输入，明确列车线路运行时分计算的参数和交付边界。牵引能力给定时复用纵向平衡关系求加速度和轮周正功；线路限速、阻力与制动曲线仍由列车端处理。",
     "boundary": "单列车运行时分、速度和轮周牵引能量",
     "evidence_limits": "恒定区段解析对照不验证现场制动或供电能耗。"
   }

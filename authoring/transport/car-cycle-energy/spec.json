@@ -1,7 +1,8 @@
 {
   "key": "car-cycle-energy",
   "component": "urn:noema:component:longitudinal-drive-cycle-energy",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "software",
   "title": "汽车循环工况轮端与电池能耗",
   "promise": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。",
@@ -15,7 +16,94 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:vehicle-cycle-definition"
+      "concept": "urn:noema:concept:vehicle-cycle-definition",
+      "schema": {
+        "description": "EPA UDDS 逐秒速度。grade 是有符号坡度比，正为上坡。功率 W、力 N，效率按 0 到 1 的比值。",
+        "type": "object",
+        "properties": {
+          "cycle_id": {
+            "const": "EPA_UDDS_1Hz"
+          },
+          "grade": {
+            "type": "number"
+          },
+          "vehicle": {
+            "type": "object",
+            "properties": {
+              "mass_kg": {
+                "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rotating_mass_kg": {
+                "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+                "type": "number",
+                "minimum": 0
+              },
+              "rolling_resistance_coefficient": {
+                "type": "number",
+                "minimum": 0
+              },
+              "drag_area_m2": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "air_density_kg_m3": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "drive_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "regenerative_efficiency": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "max_drive_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_drive_power_W": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_regen_power_W": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_brake_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "auxiliary_power_W": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "mass_kg",
+              "rolling_resistance_coefficient",
+              "drag_area_m2",
+              "air_density_kg_m3",
+              "drive_efficiency",
+              "regenerative_efficiency",
+              "max_drive_force_N",
+              "max_drive_power_W",
+              "max_regen_power_W",
+              "max_brake_force_N"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "cycle_id",
+          "vehicle"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -28,15 +116,49 @@
           "unitCode": "km",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "distance_km": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "distance_km"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "longitudinal-balance": "urn:noema:component:longitudinal-balance:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "longitudinal-balance": "urn:noema:component:longitudinal-balance:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -73,6 +195,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "integration",
     "comparison": "EPA UDDS model-energy calculation"
   },
@@ -83,13 +206,13 @@
   "compared": [
     {
       "component": "urn:noema:component:longitudinal-drive-cycle-energy",
-      "graph": "urn:noema:component:longitudinal-drive-cycle-energy:2.0.0"
+      "graph": "urn:noema:component:longitudinal-drive-cycle-energy:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。给定车速反求轮端力时复用纵向平衡关系与轮周正功实现；电池净能量还需效率、回收及附件负载，仍由车辆端核算。",
+    "reason": "固定首用结构与原有资格输入，明确汽车循环工况轮端与电池能耗的参数和交付边界。给定车速反求轮端力时复用纵向平衡关系与轮周正功实现；电池净能量还需效率、回收及附件负载，仍由车辆端核算。",
     "boundary": "EPA UDDS 纵向轮端与电池账目",
     "evidence_limits": "两组模型积分对照不是实车能耗或 EPA 标签。"
   }

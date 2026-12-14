@@ -1,7 +1,8 @@
 {
   "key": "fao56-reference-eto",
   "component": "urn:noema:component:fao56-reference-eto",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "FAO-56 日尺度参考蒸散量",
   "promise": "按 FAO-56 FAO Penman–Monteith 日尺度方法，以气温、湿度、2 米风速、太阳辐射、纬度、日期和海拔计算参考作物蒸散量 ETo，并输出辐射和空气动力学中间量。",
@@ -16,20 +17,161 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:FAO56ReferenceEToRequest"
+      "concept": "urn:noema:concept:FAO56ReferenceEToRequest",
+      "schema": {
+        "description": "日尺度 FAO-56 参考蒸散。给相对湿度上下限或实际水汽压，再给太阳总辐射或日照时数。风速采用离地 2 m 处测值。",
+        "type": "object",
+        "properties": {
+          "tmin_c": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 60
+          },
+          "tmax_c": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 60
+          },
+          "rhmin_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rhmax_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "actual_vapor_pressure_kpa": {
+            "type": "number",
+            "minimum": 0
+          },
+          "wind_speed_2m_m_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "sunshine_hours": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "elevation_m": {
+            "type": "number",
+            "minimum": -500,
+            "maximum": 9000
+          },
+          "latitude_deg": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "day_of_year": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 366
+          },
+          "year_days": {
+            "enum": [
+              365,
+              366
+            ]
+          },
+          "solar_radiation_mj_m2_day": {
+            "type": "number",
+            "minimum": 0
+          },
+          "soil_heat_flux_mj_m2_day": {
+            "type": "number"
+          },
+          "angstrom_coefficients": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "tmin_c",
+          "tmax_c",
+          "wind_speed_2m_m_s",
+          "elevation_m",
+          "latitude_deg",
+          "day_of_year"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "rhmin_percent",
+                  "rhmax_percent"
+                ]
+              },
+              {
+                "required": [
+                  "actual_vapor_pressure_kpa"
+                ]
+              }
+            ]
+          },
+          {
+            "oneOf": [
+              {
+                "required": [
+                  "sunshine_hours"
+                ]
+              },
+              {
+                "required": [
+                  "solar_radiation_mj_m2_day"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:FAO56ReferenceEToResult"
+      "concept": "urn:noema:concept:FAO56ReferenceEToResult",
+      "schema": {
+        "description": "按 FAO-56 FAO Penman–Monteith 日尺度方法，以气温、湿度、2 米风速、太阳辐射、纬度、日期和海拔计算参考作物蒸散量 ETo，并输出辐射和空气动力学中间量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -39,6 +181,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "fao56-reference-eto"
   },
@@ -49,13 +192,13 @@
   "compared": [
     {
       "component": "urn:noema:component:fao56-reference-eto",
-      "graph": "urn:noema:component:fao56-reference-eto:2.0.0"
+      "graph": "urn:noema:component:fao56-reference-eto:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留 FAO-56 中间量与公式符号；固定含负值和极夜的参考对照以识别截断。",
+    "reason": "固定首用结构与原有资格输入，明确FAO-56 日尺度参考蒸散量的参数和交付边界。保留 FAO-56 中间量与公式符号；固定含负值和极夜的参考对照以识别截断。",
     "boundary": "日尺度参考作物蒸散估算",
     "evidence_limits": "公式样例不验证现场蒸散观测。"
   }

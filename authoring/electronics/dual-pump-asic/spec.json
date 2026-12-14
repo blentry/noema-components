@@ -1,7 +1,8 @@
 {
   "key": "dual-pump-asic",
   "component": "urn:noema:component:dual-pump-asic",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "devices",
   "title": "双泵命令联锁控制器的 SKY130hd 标准单元版图",
   "promise": "从双泵控制器 RTL 生成已布线的 SKY130hd 核心 GDSII，交付可解码的版图字节、SHA-256、布线与时序统计，以及 RTL 和布线后门级仿真结果。",
@@ -18,20 +19,59 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:DualPumpAsicRequest"
+      "concept": "urn:noema:concept:DualPumpAsicRequest",
+      "schema": {
+        "description": "使用固定 SKY130HD 工艺与 20 ns 约束的双泵案例。",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "const": "sky130hd-dual-pump-20ns"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:DualPumpAsicImplementation"
+      "concept": "urn:noema:concept:DualPumpAsicImplementation",
+      "schema": {
+        "description": "从双泵控制器 RTL 生成已布线的 SKY130hd 核心 GDSII，交付可解码的版图字节、SHA-256、布线与时序统计，以及 RTL 和布线后门级仿真结果。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -67,6 +107,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "dual-pump-asic"
   },
@@ -77,13 +118,13 @@
   "compared": [
     {
       "component": "urn:noema:component:dual-pump-asic",
-      "graph": "urn:noema:component:dual-pump-asic:2.0.0"
+      "graph": "urn:noema:component:dual-pump-asic:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。寄存器和物理约束决定时序结果，单独固定 RTL、测试台、约束、实现脚本及外部命令。",
+    "reason": "固定首用结构与原有资格输入，明确双泵命令联锁控制器的 SKY130hd 标准单元版图的参数和交付边界。寄存器和物理约束决定时序结果，单独固定 RTL、测试台、约束、实现脚本及外部命令。",
     "boundary": "sky130hd 数字核心指定工艺角",
     "evidence_limits": "单个 20 ns 案例不是晶圆厂签核。"
   }

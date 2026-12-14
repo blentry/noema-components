@@ -2,23 +2,16 @@
   {
     "id": "two-interval-dispatch-inverter-network",
     "request": {
-      "battery_request": {
-        "interval_hours": 1,
-        "battery": {
-          "capacity_kwh": 4,
-          "initial_soc_kwh": 0,
-          "minimum_soc_kwh": 0,
-          "maximum_soc_kwh": 4,
-          "terminal_soc_kwh": 0,
-          "charge_limit_kw": 2,
-          "discharge_limit_kw": 2,
-          "charge_efficiency": 0.9,
-          "discharge_efficiency": 0.9
-        },
-        "load_kw": [1,1],
-        "generation_kw": [0,0],
-        "buy_price_per_kwh": [1,100],
-        "sell_price_per_kwh": [0,90]
+      "battery": {
+        "capacity_kwh": 4,
+        "initial_soc_kwh": 0,
+        "minimum_soc_kwh": 0,
+        "maximum_soc_kwh": 4,
+        "terminal_soc_kwh": 0,
+        "charge_limit_kw": 2,
+        "discharge_limit_kw": 2,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.9
       },
       "inverter": {
         "s_rated_kva": 100,
@@ -28,30 +21,70 @@
         "q_absorb_limit_kvar": 60
       },
       "q_command_kvar": [25,-25],
-      "network": {
-        "sn_mva": 1,
-        "buses": [
-          {"id":"grid","vn_kv":11,"slack":true,"vm_pu":1,"va_degree":0},
-          {"id":"load-bus","vn_kv":11,"min_vm_pu":0.9,"max_vm_pu":1.1}
-        ],
-        "lines": [
-          {
-            "id": "feeder",
-            "from_bus": "grid",
-            "to_bus": "load-bus",
-            "length_km": 1,
-            "r_ohm_per_km": 0.4,
-            "x_ohm_per_km": 0.3,
-            "c_nf_per_km": 0,
-            "max_i_ka": 0.2
-          }
-        ],
-        "loads": [{"id":"site","bus":"load-bus","p_mw":0.001,"q_mvar":0.0002}]
+      "controller": {
+        "sample_period_s": 3600,
+        "delay_steps": 0
       },
-      "storage_bus": "load-bus",
-      "controller": {"sample_period_s":3600,"delay_steps":0},
-      "faults": ["none","none"],
-      "thermal": {"initial_c":20,"ambient_c":20,"resistance_k_per_kw":10,"capacity_kwh_per_k":0.1,"max_c":35}
+      "faults": [
+        "none",
+        "none"
+      ],
+      "thermal": {
+        "initial_c": 20,
+        "ambient_c": 20,
+        "resistance_k_per_kw": 10,
+        "capacity_kwh_per_k": 0.1,
+        "max_c": 35
+      }
+    },
+    "inputs": {
+      "feeder": {
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [0,3600,7200]
+      },
+      "dispatch_prices": {
+        "clock_s": [0,3600,7200],
+        "buy_price_per_kwh": [1,100],
+        "sell_price_per_kwh": [0,90]
+      }
     },
     "expected": {
       "dispatch": {
@@ -121,23 +154,16 @@
   {
     "id": "half-hour-delay-capability-energy-guard",
     "request": {
-      "battery_request": {
-        "interval_hours": 0.5,
-        "battery": {
-          "capacity_kwh": 4,
-          "initial_soc_kwh": 0,
-          "minimum_soc_kwh": 0,
-          "maximum_soc_kwh": 4,
-          "terminal_soc_kwh": 0,
-          "charge_limit_kw": 2,
-          "discharge_limit_kw": 2,
-          "charge_efficiency": 0.8,
-          "discharge_efficiency": 1
-        },
-        "load_kw": [1,1,1],
-        "generation_kw": [0,0,0],
-        "buy_price_per_kwh": [1,100,20],
-        "sell_price_per_kwh": [0,80,10]
+      "battery": {
+        "capacity_kwh": 4,
+        "initial_soc_kwh": 0,
+        "minimum_soc_kwh": 0,
+        "maximum_soc_kwh": 4,
+        "terminal_soc_kwh": 0,
+        "charge_limit_kw": 2,
+        "discharge_limit_kw": 2,
+        "charge_efficiency": 0.8,
+        "discharge_efficiency": 1
       },
       "inverter": {
         "s_rated_kva": 2.5,
@@ -147,35 +173,70 @@
         "q_absorb_limit_kvar": 1
       },
       "q_command_kvar": [3,-3,0],
-      "network": {
-        "sn_mva": 1,
-        "buses": [
-          {"id":"grid","vn_kv":11,"slack":true,"vm_pu":1,"va_degree":0},
-          {"id":"load-bus","vn_kv":11,"min_vm_pu":0.9,"max_vm_pu":1.1}
-        ],
-        "lines": [
-          {
-            "id": "feeder",
-            "from_bus": "grid",
-            "to_bus": "load-bus",
-            "length_km": 1,
-            "r_ohm_per_km": 0.4,
-            "x_ohm_per_km": 0.3,
-            "c_nf_per_km": 0,
-            "max_i_ka": 0.2
-          }
-        ],
-        "loads": [{"id":"site","bus":"load-bus","p_mw":0.001,"q_mvar":0.0002}]
+      "controller": {
+        "sample_period_s": 1800,
+        "delay_steps": 1
       },
-      "storage_bus": "load-bus",
-      "controller": {"sample_period_s":1800,"delay_steps":1},
-      "faults": ["none","none","none"],
+      "faults": [
+        "none",
+        "none",
+        "none"
+      ],
       "thermal": {
         "initial_c": 20,
         "ambient_c": [20,21,20],
         "resistance_k_per_kw": 10,
         "capacity_kwh_per_k": 0.1,
         "max_c": 35
+      }
+    },
+    "inputs": {
+      "feeder": {
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [0,1800,3600,5400]
+      },
+      "dispatch_prices": {
+        "clock_s": [0,1800,3600,5400],
+        "buy_price_per_kwh": [1,100,20],
+        "sell_price_per_kwh": [0,80,10]
       }
     },
     "expected": {
@@ -261,23 +322,16 @@
   {
     "id": "sensor-loss-latches",
     "request": {
-      "battery_request": {
-        "interval_hours": 1,
-        "battery": {
-          "capacity_kwh": 4,
-          "initial_soc_kwh": 3,
-          "minimum_soc_kwh": 0,
-          "maximum_soc_kwh": 4,
-          "terminal_soc_kwh": 0,
-          "charge_limit_kw": 2,
-          "discharge_limit_kw": 1,
-          "charge_efficiency": 0.9,
-          "discharge_efficiency": 1
-        },
-        "load_kw": [1,1,1],
-        "generation_kw": [0,0,0],
-        "buy_price_per_kwh": [10,10,10],
-        "sell_price_per_kwh": [2,2,2]
+      "battery": {
+        "capacity_kwh": 4,
+        "initial_soc_kwh": 3,
+        "minimum_soc_kwh": 0,
+        "maximum_soc_kwh": 4,
+        "terminal_soc_kwh": 0,
+        "charge_limit_kw": 2,
+        "discharge_limit_kw": 1,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 1
       },
       "inverter": {
         "s_rated_kva": 100,
@@ -287,30 +341,71 @@
         "q_absorb_limit_kvar": 60
       },
       "q_command_kvar": [1,1,-1],
-      "network": {
-        "sn_mva": 1,
-        "buses": [
-          {"id":"grid","vn_kv":11,"slack":true,"vm_pu":1,"va_degree":0},
-          {"id":"load-bus","vn_kv":11,"min_vm_pu":0.9,"max_vm_pu":1.1}
-        ],
-        "lines": [
-          {
-            "id": "feeder",
-            "from_bus": "grid",
-            "to_bus": "load-bus",
-            "length_km": 1,
-            "r_ohm_per_km": 0.4,
-            "x_ohm_per_km": 0.3,
-            "c_nf_per_km": 0,
-            "max_i_ka": 0.2
-          }
-        ],
-        "loads": [{"id":"site","bus":"load-bus","p_mw":0.001,"q_mvar":0.0002}]
+      "controller": {
+        "sample_period_s": 3600,
+        "delay_steps": 0
       },
-      "storage_bus": "load-bus",
-      "controller": {"sample_period_s":3600,"delay_steps":0},
-      "faults": ["none","sensor_loss","none"],
-      "thermal": {"initial_c":20,"ambient_c":20,"resistance_k_per_kw":10,"capacity_kwh_per_k":0.1,"max_c":35}
+      "faults": [
+        "none",
+        "sensor_loss",
+        "none"
+      ],
+      "thermal": {
+        "initial_c": 20,
+        "ambient_c": 20,
+        "resistance_k_per_kw": 10,
+        "capacity_kwh_per_k": 0.1,
+        "max_c": 35
+      }
+    },
+    "inputs": {
+      "feeder": {
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [0,3600,7200,10800]
+      },
+      "dispatch_prices": {
+        "clock_s": [0,3600,7200,10800],
+        "buy_price_per_kwh": [10,10,10],
+        "sell_price_per_kwh": [2,2,2]
+      }
     },
     "expected": {
       "dispatch": {
@@ -395,23 +490,16 @@
   {
     "id": "sampled-overtemperature-trip",
     "request": {
-      "battery_request": {
-        "interval_hours": 0.5,
-        "battery": {
-          "capacity_kwh": 4,
-          "initial_soc_kwh": 1.25,
-          "minimum_soc_kwh": 0,
-          "maximum_soc_kwh": 4,
-          "terminal_soc_kwh": 0,
-          "charge_limit_kw": 2,
-          "discharge_limit_kw": 1,
-          "charge_efficiency": 0.9,
-          "discharge_efficiency": 0.8
-        },
-        "load_kw": [1,1],
-        "generation_kw": [0,0],
-        "buy_price_per_kwh": [10,10],
-        "sell_price_per_kwh": [2,2]
+      "battery": {
+        "capacity_kwh": 4,
+        "initial_soc_kwh": 1.25,
+        "minimum_soc_kwh": 0,
+        "maximum_soc_kwh": 4,
+        "terminal_soc_kwh": 0,
+        "charge_limit_kw": 2,
+        "discharge_limit_kw": 1,
+        "charge_efficiency": 0.9,
+        "discharge_efficiency": 0.8
       },
       "inverter": {
         "s_rated_kva": 100,
@@ -421,30 +509,70 @@
         "q_absorb_limit_kvar": 60
       },
       "q_command_kvar": [0,0],
-      "network": {
-        "sn_mva": 1,
-        "buses": [
-          {"id":"grid","vn_kv":11,"slack":true,"vm_pu":1,"va_degree":0},
-          {"id":"load-bus","vn_kv":11,"min_vm_pu":0.9,"max_vm_pu":1.1}
-        ],
-        "lines": [
-          {
-            "id": "feeder",
-            "from_bus": "grid",
-            "to_bus": "load-bus",
-            "length_km": 1,
-            "r_ohm_per_km": 0.4,
-            "x_ohm_per_km": 0.3,
-            "c_nf_per_km": 0,
-            "max_i_ka": 0.2
-          }
-        ],
-        "loads": [{"id":"site","bus":"load-bus","p_mw":0.001,"q_mvar":0.0002}]
+      "controller": {
+        "sample_period_s": 1800,
+        "delay_steps": 0
       },
-      "storage_bus": "load-bus",
-      "controller": {"sample_period_s":1800,"delay_steps":0},
-      "faults": ["none","none"],
-      "thermal": {"initial_c":20,"ambient_c":20,"resistance_k_per_kw":10,"capacity_kwh_per_k":0.1,"max_c":20.8}
+      "faults": [
+        "none",
+        "none"
+      ],
+      "thermal": {
+        "initial_c": 20,
+        "ambient_c": 20,
+        "resistance_k_per_kw": 10,
+        "capacity_kwh_per_k": 0.1,
+        "max_c": 20.8
+      }
+    },
+    "inputs": {
+      "feeder": {
+        "network": {
+          "sn_mva": 1,
+          "buses": [
+            {
+              "id": "grid",
+              "vn_kv": 11,
+              "slack": true,
+              "vm_pu": 1,
+              "va_degree": 0
+            },
+            {
+              "id": "load-bus",
+              "vn_kv": 11,
+              "min_vm_pu": 0.9,
+              "max_vm_pu": 1.1
+            }
+          ],
+          "lines": [
+            {
+              "id": "feeder",
+              "from_bus": "grid",
+              "to_bus": "load-bus",
+              "length_km": 1,
+              "r_ohm_per_km": 0.4,
+              "x_ohm_per_km": 0.3,
+              "c_nf_per_km": 0,
+              "max_i_ka": 0.2
+            }
+          ],
+          "loads": [
+            {
+              "id": "site",
+              "bus": "load-bus",
+              "p_mw": 0.001,
+              "q_mvar": 0.0002
+            }
+          ]
+        },
+        "storage_bus": "load-bus",
+        "clock_s": [0,1800,3600]
+      },
+      "dispatch_prices": {
+        "clock_s": [0,1800,3600],
+        "buy_price_per_kwh": [10,10],
+        "sell_price_per_kwh": [2,2]
+      }
     },
     "expected": {
       "dispatch": {

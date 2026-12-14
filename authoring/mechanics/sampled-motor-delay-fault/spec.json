@@ -1,7 +1,8 @@
 {
   "key": "sampled-motor-delay-fault",
   "component": "urn:noema:component:sampled-motor-delay-fault",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "机电采样延迟与执行器失效响应",
   "promise": "模拟带采样控制、整数拍命令延迟和执行器归零故障的电机速度一阶模型，输出逐拍速度与跟踪偏差。",
@@ -15,20 +16,105 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:SampledMotorDelayFaultRequest"
+      "concept": "urn:noema:concept:SampledMotorDelayFaultRequest",
+      "schema": {
+        "description": "等间隔采样，时间 s、角速度 rad/s、控制电压 V。命令延迟按整拍，故障拍从 0 开始。",
+        "type": "object",
+        "properties": {
+          "sample_period_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "time_constant_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "steady_gain_rad_s_per_v": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "proportional_gain_v_per_rad_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "setpoint_rad_s": {
+            "type": "number"
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "command_delay_samples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failure": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "none",
+                  "stuck_zero"
+                ]
+              },
+              "at_sample": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:SampledMotorDelayFaultResponse"
+      "concept": "urn:noema:concept:SampledMotorDelayFaultResponse",
+      "schema": {
+        "description": "模拟带采样控制、整数拍命令延迟和执行器归零故障的电机速度一阶模型，输出逐拍速度与跟踪偏差。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -38,6 +124,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "sampled-motor-delay-fault"
   },
@@ -48,13 +135,13 @@
   "compared": [
     {
       "component": "urn:noema:component:sampled-motor-delay-fault",
-      "graph": "urn:noema:component:sampled-motor-delay-fault:2.0.0"
+      "graph": "urn:noema:component:sampled-motor-delay-fault:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。延迟与归零故障是逐拍现象，保留离散入口及无延迟、延迟、失效三组对照。",
+    "reason": "固定首用结构与原有资格输入，明确机电采样延迟与执行器失效响应的参数和交付边界。延迟与归零故障是逐拍现象，保留离散入口及无延迟、延迟、失效三组对照。",
     "boundary": "一阶速度模型的采样响应",
     "evidence_limits": "合成故障不验证真实执行器诊断。"
   }

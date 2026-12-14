@@ -1,7 +1,8 @@
 {
   "key": "bestest-600-910-energyplus",
   "component": "urn:noema:component:bestest-600-910-energyplus",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "building",
   "title": "BESTEST 600 与 910 年度热负荷仿真",
   "promise": "用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。",
@@ -17,20 +18,60 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:BESTEST600910AnnualSimulationRequest"
+      "concept": "urn:noema:concept:BESTEST600910AnnualSimulationRequest",
+      "schema": {
+        "description": "固定气象下同时运行 BESTEST 600 与 910，顺序按轻型、重型。",
+        "type": "object",
+        "properties": {
+          "case_numbers": {
+            "const": [
+              "600",
+              "910"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison"
+      "concept": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison",
+      "schema": {
+        "description": "用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -97,6 +138,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "BESTEST 600 and 910 Tucson annual simulation reproducibility"
   },
@@ -109,13 +151,13 @@
   "compared": [
     {
       "component": "urn:noema:component:bestest-600-910-energyplus",
-      "graph": "urn:noema:component:bestest-600-910-energyplus:2.0.0"
+      "graph": "urn:noema:component:bestest-600-910-energyplus:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。两栋模型必须同天气、同求解器才能比较；在年度案例中锁定 8.8 可执行文件和 Tucson 输入。",
+    "reason": "固定首用结构与原有资格输入，明确BESTEST 600 与 910 年度热负荷仿真的参数和交付边界。两栋模型必须同天气、同求解器才能比较；在年度案例中锁定 8.8 可执行文件和 Tucson 输入。",
     "boundary": "BESTEST-GSR 600、910 逐时负荷",
     "evidence_limits": "参考汇总只用于所列模型和气候，不能代替实测。"
   }

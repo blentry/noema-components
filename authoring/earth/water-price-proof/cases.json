@@ -1,0 +1,53 @@
+[
+  {
+    "id":"entirely-above-threshold",
+    "request":{"lower":4,"upper":7},
+    "inputs":{
+      "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+      "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+      "certificate":{
+        "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+        "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+        "supply":{"verdict":"pass","delivered_m3":[10,10]},"feasible":{"verdict":"pass","storage_m3":[10,10,0],"matches_receipt":true},
+        "cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":3,"upper":null},
+        "corners":[{"reservoir_m3":[0,0],"intercept":30,"slope":10},{"reservoir_m3":[10,0],"intercept":10,"slope":10},{"reservoir_m3":[0,10],"intercept":40,"slope":0}]
+      }
+    },
+    "expected":{"cost":{"verdict":"pass","range":[40,40]},"all_prices":"pass","optimal":"pass","counterexample":null,"tie":null},
+    "basis":"Even at p=4, using reservoir water on day one costs 50, a premium of 10. Saving for day two is optimal throughout [4,7]."
+  },
+  {
+    "id":"quantifier-split",
+    "request":{"lower":2,"upper":5},
+    "inputs":{
+      "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+      "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+      "certificate":{
+        "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+        "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+        "supply":{"verdict":"pass","delivered_m3":[10,10]},"feasible":{"verdict":"pass","storage_m3":[10,10,0],"matches_receipt":true},
+        "cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":3,"upper":null},
+        "corners":[{"reservoir_m3":[0,0],"intercept":30,"slope":10},{"reservoir_m3":[10,0],"intercept":10,"slope":10},{"reservoir_m3":[0,10],"intercept":40,"slope":0}]
+      }
+    },
+    "expected":{"cost":{"verdict":"pass","range":[40,40]},"all_prices":"fail","optimal":"unknown","threshold":3,"counterexample":{"price":2,"reservoir_m3":[10,0],"purchase_m3":[0,10],"cost":30},"tie":null},
+    "basis":"At p=2 the competing cost is 30; at p=5 it is 60. Universality fails, but neither endpoint reveals the actual price."
+  },
+  {
+    "id":"equal-marginal-price",
+    "request":{"lower":3,"upper":3},
+    "inputs":{
+      "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+      "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+      "certificate":{
+        "facts":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+        "schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},
+        "supply":{"verdict":"pass","delivered_m3":[10,10]},"feasible":{"verdict":"pass","storage_m3":[10,10,0],"matches_receipt":true},
+        "cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":3,"upper":null},
+        "corners":[{"reservoir_m3":[0,0],"intercept":30,"slope":10},{"reservoir_m3":[10,0],"intercept":10,"slope":10},{"reservoir_m3":[0,10],"intercept":40,"slope":0}]
+      }
+    },
+    "expected":{"cost":{"verdict":"pass","range":[40,40]},"all_prices":"pass","optimal":"pass","counterexample":null,"tie":{"price":3,"reservoir_m3":[10,0],"purchase_m3":[0,10],"cost":40}},
+    "basis":"At p=3 any split exhausting ten cubic metres of water costs 40. A distinct equal cost plan disproves uniqueness, not optimality."
+  }
+]

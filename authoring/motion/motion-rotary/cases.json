@@ -1,0 +1,17 @@
+[
+  {
+    "id":"rotary-position",
+    "request":{
+      "nominal":{"inertia":0.05,"damping":0.095},"dt_s":0.005,"steps":300,"limit":5.0,
+      "q":[196,0.64],"w":[0.0001,10000],
+      "limits":{"overshoot_fraction":0.1,"settling_s":0.6,"steady_fraction":0.008},
+      "cases":[
+        {"id":"nominal","inertia":0.05,"damping":0.095,"reference":0.32,"pulse":[0,0,0]},
+        {"id":"full","inertia":0.057,"damping":0.065,"reference":-0.36,"pulse":[29,48,0.09]},
+        {"id":"light","inertia":0.043,"damping":0.125,"reference":0.22,"pulse":[26,43,0.08]}
+      ]
+    },
+    "expected":{"decay_per_s":1.9,"unit_torque_acceleration":[20,17.54385964912281,23.25581395348837]},
+    "basis":"With zero initial speed, 1 N m angular acceleration is 20, 1000/57 and 1000/43 rad/s^2. The nominal speed exponent under zero torque is -95/50 per second."
+  }
+]

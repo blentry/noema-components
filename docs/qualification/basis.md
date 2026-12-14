@@ -1,21 +1,30 @@
-# 56 个组件、113 个固定案例的资格依据
+# 68 个组件、136 个固定案例的资格依据
 
-这批案例能回答的是，在规定输入、工具版本和边界下，组件应交付什么，怎样发现结果偏离参考。按[覆盖矩阵](../research/process-component-review/coverage.md)归类，12 条路线都有可核对的实例。下文把 51 个组件的 94 例归入主路线，5 个跨领域组合的 19 例单列。上游被重复调用时只计一次。每条路线还缺哪些证据，见各节末尾。
+这些案例限定了输入、工具版本、预期结果与容差。按[覆盖矩阵](../research/process-component-review/coverage.md)归类，12 条路线都有可核对的实例。下文把 63 个组件的 117 例归入主路线，5 个跨领域组合的 19 例单列。上游被重复调用时只计一次。每条路线还缺哪些证据，见各节末尾。
 
-本说明对应 `3.0.0` 声明。封包时以 [freeze.json](freeze.json) 为冻结依据，文件摘要见包根 `inventory.json` 的 `freeze.json` 项。按声明分组验收时，同一上游在不同组分别出具回执，本批共需 118 份。执行结果见各项目的 `receipts/`、`artifacts/` 和 `evidence/`。清单本身不表示案例已通过。
+本说明对应 `motion-verify` 的 `6.0.1` 和其余 67 项的 `6.0.0`。与此前 68 项清单相比，全部 136 例保留原始输入、参考和容差。`5.0.0` 的 63 个组件、129 例仍按原声明键、组件 IRI 和案例 ID 追踪。封包时以 [freeze.json](freeze.json) 中逐项列出的完整图 IRI 为准，文件摘要见包根 `inventory.json` 的 `freeze.json` 项。按声明分组验收时，同一上游在不同组分别出具回执。执行结果见各项目的 `receipts/`、`artifacts/` 和 `evidence/`。清单本身不表示案例已通过。
+
+| 与 `5.0.0` 对照 | 案例变化 |
+|---|---|
+| 原有 126 例 | 冻结 `cases[]` 逐项相同。实现、图摘要与资格记录仍按新修订核验。 |
+| `water-price-proof` 1 例 | `quantifier-split` 的预期结果增加 `threshold = 3`，由换水证书和两方案成本相等推出。实际点价未知时仍需补证。 |
+| `boptest-building-energy-closed-loop` 2 例 | 两项反馈策略的修订引用随版本更新，核对新版 `inputs` 和 `reference`，不移用旧版证据。 |
+| 新增 5 项、7 例 | 运动控制的设计与核查各 2 例，三台装置的物理模型各 1 例。 |
+
+分组回执共 141 份，其中 `earth` 48、`health` 29、`software` 26、`building` 12、`fields` 18、`devices` 8。组间重复项是进程执行器。按目标组合、改题、冷算对照与核查方法迁移另见[离线复验](offline.md)，不计入固定案例数。
 
 ## 怎样查证
 
 1. 表内组件名是冻结键，链接指向同名源目录。`spec.json` 的 `sources` 列出原始资料，`scope` 给出范围，`verification` 说明验证方法。`dependencies` 固定图修订，`calls` 和 `imports` 分别声明调用与所需材料组。对照[公开依据索引](../research/process-component-review/sources.md)和[批次操作](../../tools/campaign/README.md)查阅作者选择及发布过程。
 2. 在同目录 `cases.json` 按表内 `id` 查 `request`、`parameters`、`inputs`、`basis`、`expected`。按 [qualify.py](../../tools/campaign/qualify.py) 核对 `case_source` 原文件摘要。`input` 为合并参数和固定文件引用后的主请求摘要，`inputs` 按额外输入名逐项固定，`reference` 为预期结果摘要。三者均按键排序、紧凑 UTF-8 JSON 计算。正式案例 IRI 为冻结的 `revision` 加 `/case/` 和编码后的 `id`。`car-cycle-energy`、`requirements-trace`、`python-process-runner` 的修订名分别使用 `longitudinal-drive-cycle-energy`、`requirements-to-verification-matrix`、`offline-python-process-runner`。
-3. 先看 `run.py` 和 `check.py` 的结构、物理关系或交付检查，再看 `oracle.py` 对哪些字段与固定参考做比较。需求矩阵用 `oracle.py` 做运行检查、`qualification_oracle.py` 做资格比较。矩阵和进程直接绑定，其余 54 项经[参考适配器](../../tools/bindings/reference.py)核对请求及案例范围，要求原参考通过、整体扰动的参考被拒绝。整体扰动只能证明比较器对部分差异敏感。各字段覆盖仍取决于比较器代码。
+3. 先看 `run.py` 和 `check.py` 的结构、物理关系或交付检查，再看 `oracle.py` 对哪些字段与固定参考做比较。需求矩阵用 `oracle.py` 做运行检查、`qualification_oracle.py` 做资格比较。矩阵和进程直接绑定，其余组件经[参考适配器](../../tools/bindings/reference.py)核对请求及案例范围，要求原参考通过、整体扰动的参考被拒绝。整体扰动只能证明比较器对部分差异敏感。各字段覆盖仍取决于比较器代码。
 4. **资格通过与工况结论分开读。** 例如测量丢帧的正确输出可能是 `rejected`。完整复现该拒绝才符合案例。`unknown`、`review`、`waiting` 也要看它们属于结果内哪个字段。
 
 ## 数值怎么判
 
 表中 `a/r` 依次为绝对、相对容差，前者沿用被比字段的单位，后者无量纲。除另注外，按 Python `math.isclose` 比较，差的绝对值须小于等于 `max(a, r × max(abs(实值), abs(参考)))`。交通路线下表的四个应用用加法界 `a + r × abs(独立计算基准)`，各量取值见对应比较器。精确指列出的离散值、字段、摘要或结构按代码相等，不推定整个输出逐字节相同。
 
-**下列容差均为项目判据。** 公开材料有的给出数值、测量、器件范围或公式，有的只给输入和工具。没有把项目选取的误差带算作出版方、行业或监管方规定的验收带。67 例显式给出两项，3 例仅给 `atol`，43 例均省略。表中“默认”指比较器补入，“内定”指代码固定。运行检查另有残差、时序或物理边界，不能拿参考比较容差替代。尤其要区分以下三种证据。
+**下列容差均为项目判据。** 公开材料有的给出数值、测量、器件范围或公式，有的只给输入和工具。没有把项目选取的误差带算作出版方、行业或监管方规定的验收带。67 例显式给出两项，3 例仅给 `atol`，59 例均省略。表中“默认”指比较器补入，“内定”指代码固定。运行检查另有残差、时序或物理边界，不能拿参考比较容差替代。尤其要区分以下三种证据。
 
 - 公开参考可直接核对选定量，例如 T3 的点温、PGLib 的取整目标、EPANET 仓库的二进制结果。公开数值的末位精度限制了能作出的判断。
 - 解析推导、手算或另一套实现可以检查算法。共同的假设、源数据或底层库仍可能引入共同误差。
@@ -29,6 +38,17 @@
 | [engineering-study](../../authoring/core/engineering-study/) · 4<br>`dominance`<br>`trade-off`<br>`temperature-role`<br>`unfinished-brief` | 恒温箱需求调用上项形成矩阵，检查分配、接口方向、单位、角色、时钟和对象。按闭区间筛选后比较各指标，逐维不差且至少一维更优才支配。依次应得 A、A/B 待选、温度角色冲突拒绝、缺 P 待审。精确核对状态、前沿、冲突、发现、影响对象和复查项。 | NASA 手册 6.2、6.3、6.8。项目手算功耗与时延，传感器变更波及控制器和记录器。 |
 
 有限候选集之外的方案质量、完整系统架构及作者最终取舍仍待外部判断。`clarify` 可触发外部答复，`handoff.json` 属于单独交接，四例里的缺项报告不能计作一次交接恢复。
+
+### 有界线性优化与证明
+
+| 组件与案例 | 输入、交付与判据 | 来源与界限 |
+|---|---|---|
+| [finite-linear-solve](../../authoring/earth/finite-linear-solve/) · 2<br>`signed-shadow`<br>`integer-and-relaxation` | 连续例 `z = 10/3`，成本 `4/3`，行乘子 `-2/3`；整数例 `k = 4`，成本 `4`，连续松弛行乘子 `1/4`。按解析参考精确匹配。 | SciPy HiGHS 浮点解经分母不超过一百万的有理数重建。系数须按模型行单位和变量单位给定。没有交付候选不表示不可行。 |
+| [finite-linear-proof](../../authoring/earth/finite-linear-proof/) · 3<br>`integer-ceiling-closes-gap`<br>`feasible-without-bound`<br>`strict-counterexample` | 分别核查可行性、成本、松弛下界、目标整性与最优性。下界 `13/4` 在目标保证取整数时给出 `4`；只有成本 `4` 的可行点时最优性为 `unknown`；可行反例成本 `2` 时，原点最优性为 `fail`。 | 由线性约束的加权和与变量界推出下界。用有理数独立核对，不调用求解器，按手算结果精确匹配。更便宜的见证本身不一定最优。 |
+
+两项共享建模语法。模型必须有有限上下界、线性约束和同一成本单位的仿射最小化目标。整数变量不自动保证成本取整数；连续松弛下界也不自动成为可交付解。`assertions` 列出可回答的问题和对应的报告字段，具体结论还需绑定本次模型、候选和获采用的核查修订。
+
+[factory-batch-model](../../authoring/earth/factory-batch-model/) · 2 例 `three-hours`、`four-hours`。合成订单须交付两整批，自制一批用两工时、成本 1；外包一批不占用本厂工时、成本 2。逐列核对整数域、边界、工时、订单等式和费用。三小时最多自制一整批；四小时可自制两批。两例核验建模，另外的工厂组合才实际调用求解与证明。三小时的松弛下界 `5/2` 经整数成本证明得到 3，四小时下界 2 可直接达到。未覆盖外包延期、多期排产或实际生产。
 
 ## 02 机电与信息物理系统
 
@@ -51,6 +71,20 @@
 
 [dual-pump-interlock](../../authoring/electronics/dual-pump-interlock/) · 1 例 `all-256-combinational-input-states`。iCEstick 手册、Yosys、nextpnr、IceStorm 提供平台与工具依据。Icarus 穷举 8 位输入的 256 种组合，逐项精确核对手动或自动请求经许可和逐泵故障屏蔽后的命令。另查 iCE40 综合、布局布线、位流和摘要。状态锁存及复位在工业组合中检查。缺 PLC 扫描周期实测、板上联调和现场安全等级证据。ASIC 是另一个带时钟的设计。
 
+### 三台装置的运动控制
+
+这些案例核对给定线性模型、采样、扰动与限幅下的离散设计和闭环计算。设计只使用给定的名义模型。部署的控制器读取参考和驱动端测量，按状态递推。评分按负载侧位置计算。以下固定案例与闭环组合、真实 AI 研究分别计数，均不证明实际设备的性能。
+
+| 组件与案例 | 参考依据 |
+|---|---|
+| [motion-linear](../../authoring/motion/motion-linear/) · `linear-position` | 牛顿平衡下三种质量对 1 N 的加速度分别为 1/2、4/9、4/7 m/s²。 |
+| [motion-rotary](../../authoring/motion/motion-rotary/) · `rotary-position` | 转动惯量下三种负载对 1 N·m 的初始角加速度分别为 20、1000/57、1000/43 rad/s²。 |
+| [motion-transmission](../../authoring/motion/motion-transmission/) · `two-inertia-position` | 单位扭转下轴传递 8 N·m，两端力矩方向相反。负载扰动除以各自转动惯量得到角加速度。 |
+| [motion-design](../../authoring/motion/motion-design/) · `scalar-integrator`、`damped-position` | 标量 Riccati 方程的正根给出反馈和估计增益 `(sqrt(5)-1)/2`。阻尼模型对照 `exp(-0.01)` 及恒力积分。 |
+| [motion-verify](../../authoring/motion/motion-verify/) · `one-tick-step`、`negative-pulse-recovery` | 以单步恰到阈值及负阶跃末窗内 0.1 m 偏移核对边界。后例在 0.3 s 恢复，未达要求。 |
+
+`motion-verify` 的两例固定资格仍使用矩阵控制律。新增的[程序入口](../../authoring/motion/motion-verify/USAGE.md)通过组合专项验证。对 A、B、C 三份控制程序及 C 上的两份刚性反例，在相同模型、采样和扰动下逐拍核对驱动命令与负载位置。每组 3 个工况，合计 15 个工况。程序重放与原 5 组组合题共用样本，单独记录结果，固定案例数不变。原版配对实验中 C 仅 1 对减少重复开发，未达到至少 2 对的要求。后续程序验证不改变这次实验结论。
+
 ## 06 结构、流体、热和多物理场
 
 | 分支、组件与案例 | 参考来源和检查量 | 项目判据 |
@@ -72,6 +106,7 @@
 | [ac-grid-storage-power-flow](../../authoring/earth/ac-grid-storage-power-flow/) · 1<br>`dispatch-profile-on-two-bus-feeder` | 将 −2、+1.62 kW 固定调度送入两母线网络。查快照收敛、含线损平衡、电压和平衡节点功率。 | pandapower AC、storage、sgen 接口，独立复功率方程，`2e-8/2e-5`。 |
 | [storage-disabled-baseline](../../authoring/earth/storage-disabled-baseline/) · 2<br>`disabled-half-hour`<br>`disabled-reverse-flow` | 保留同一馈线、负荷和时钟，储能有功及无功置零；记录计及线损的电网交换量，覆盖反向送电。 | 以两母线复功率方程的高电压根复算电表功率，MW 用 `2e-10/1e-10`，时钟精确匹配。 |
 | [storage-economic-comparison](../../authoring/earth/storage-economic-comparison/) · 2<br>`delayed-half-hour-meter`<br>`hourly-export-credit` | 同一结算价分别计算实际运行和停用基线。按区间将电表 MW 换算为 kWh，买卖分别计价；节省额为基线减运行费用。 | 用独立两母线解及手算电费逐段对照，含延迟限幅后的负节省额约 −64.0014 和分开计价的正节省额约 153.6092。内定 `1e-10/1e-10`，不含投资与寿命成本。 |
+| [storage-cost-ceiling](../../authoring/earth/storage-cost-ceiling/) · 2<br>`exact-ceiling-with-export`<br>`over-ceiling-despite-saving` | 复核账单后按未舍入费用与含等号的上限比较。净费用 3.5 等于预算，通过；费用 6 比基线少 3，但超支 1，拒绝。 | 手算分时电量与购售费用，精确核对费用、预算、余额及判定。只回答是否超出电费预算。 |
 | [pglib-ac-operating-point](../../authoring/earth/pglib-ac-operating-point/) · 2<br>`pglib-case5-ac-opf`<br>`pglib-case5-ac-power-flow` | PYPOWER 求解，检查母线注入、损耗和适用限值。最优潮流比较成本，固定潮流比较电压、相角、平衡机出力。 | PGLib v23.07 `case5_pjm` 的 `BASELINE.md` 取整目标 17552 美元/h，`0.2/0`。后者对照 pandapower，`2e-5/0`。 |
 
 固定网络与已知小例只支持相应快照和目标值。缺不平衡网络、瞬态、保护配合及一般优化问题的全局最优证明。储能组合另查控制与热边界。
@@ -131,6 +166,16 @@ FHIR 示例和 ECG 采样分别验证，医疗组合没有调用 FHIR。固定�
 | GIS 测地 [wgs84-geodesic-polygon-area](../../authoring/earth/wgs84-geodesic-polygon-area/) · 2<br>`one-degree-equatorial-square`<br>`published-antarctic-polygon` | WGS84 赤道方形用 pyproj/PROJ 独立计算，南极多边形取 GeographicLib 公开例。比较面积、周长、顶点数及椭球。 | 依次默认 `1e-5/1e-10`、`0.1/1e-9`。绝对项分别沿用 m² 或 m。 |
 
 FAO 的[检查代码](../../authoring/earth/fao56-reference-eto/check.py)要求实际蒸气压非负，并复算带符号的 ETo。第三例明确要求负值。水量、分配、农业和空间转换各有独立输入，缺流域联算、作物实测和跨站点外推证据。投影数值吻合也不能提高原始地理数据的位置精度。
+
+### 两日配水
+
+合成工况为两天各需水 10 m³，初始库容中有 10 m³ 可用水，取水成本为每立方米 1，外购充足。第一天外购单价为 3，第二天为 `p`。无额外入流、损耗或跨库调水。已购水回执是固定事实，脚本不触发实际采购。
+
+| 组件与案例 | 输入、交付与判据 | 来源与界限 |
+|---|---|---|
+| [water-horizon-model](../../authoring/earth/water-horizon-model/) · 2<br>`shared-reservoir-two-days`<br>`first-day-already-purchased` | 复用分级配水与水库连续方程，核对两日共享库存。首日外购 10、次日取库水 10，成本 40。已有首日回执时外购量上下界都为 10。 | 对照手算方案及约束；资格对库存 `[10,10,0]` 使用 `1e-9/1e-9`，方案和首日购买界精确匹配。 |
+| [water-exchange-certificate](../../authoring/earth/water-exchange-certificate/) · 2<br>`exchange-threshold`<br>`receipt-removes-substitution` | 首日用库水成本 `10 + 10p`，次日用库水成本 40。次日用库水最优的条件原为 `p ≥ 3`，首日外购已执行后变为 `p ≥ 1`。 | 对照可行顶点的有理数仿射成本，独立按每立方米节省额核对。条件仅涉及给定的固定方案。 |
+| [water-price-proof](../../authoring/earth/water-price-proof/) · 3<br>`entirely-above-threshold`<br>`quantifier-split`<br>`equal-marginal-price` | 对 `[4,7]` 全段成立；对 `[2,5]`，`p = 2` 时有成本 30 的反例，全称判定为 `fail`，实际价格下是否最优仍为 `unknown`。`p = 3` 的等价方案否定唯一性，不否定最优性。 | 复核上游证书和区间端点、折点，精确对照手算结论。无价格分布假设，不作价格预测。 |
 
 ## 12 软件、AI、数据与数字服务
 

@@ -1,0 +1,155 @@
+{
+  "key": "aqueous-mix-fill",
+  "component": "urn:noema:component:aqueous-mix-fill",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "health",
+  "title": "水基配方混配与灌装衡算",
+  "promise": "按输入的水和原料质量、指定有效成分质量分数及混合液密度，核算整批有效成分质量、有效成分浓度、理论整瓶数和余料。",
+  "scope": "仅进行输入质量的加和、有效成分质量分数换算，以及使用用户提供的混合液密度将目标灌装体积换算为质量。结果是假定均匀混合且无过程损失的理论物料衡算，不估算化学相容性、稳定性、黏度、工艺损耗、包装适配或安全性。",
+  "verification": "check.py 不调用 run.py，独立从请求重算总质量、有效成分质量、灌装质量、可灌整瓶数和剩余质量，并检查质量守恒。oracle.py 与 cases.json 中独立手算的 JSON 参考逐字段比较。",
+  "sources": [
+    "https://www.nist.gov/pml/owm/si-units-volume",
+    "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:AqueousFormulationFillRequest",
+      "schema": {
+        "description": "分别列出水和非水组分质量 g、活性物质质量分数、实测密度 g/mL 与单次灌装体积 mL。",
+        "type": "object",
+        "properties": {
+          "active_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "water_mass_g": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "material_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mass_g": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "active_mass_fraction": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "material_id",
+                "mass_g",
+                "active_mass_fraction"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "density_g_per_ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "fill_volume_ml": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "active_name",
+          "water_mass_g",
+          "ingredients",
+          "density_g_per_ml",
+          "fill_volume_ml"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:AqueousFormulationMassBalance",
+      "schema": {
+        "description": "按输入的水和原料质量、指定有效成分质量分数及混合液密度，核算整批有效成分质量、有效成分浓度、理论整瓶数和余料。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "mass balance and theoretical fill count"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:aqueous-mix-fill",
+      "graph": "urn:noema:component:aqueous-mix-fill:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确水基配方混配与灌装衡算的参数和交付边界。整瓶边界受质量守恒与取整共同影响，固定批次和恰好整装两组对照。",
+    "boundary": "水溶液理论混合与灌装数",
+    "evidence_limits": "不验证真实生产损耗。"
+  }
+}

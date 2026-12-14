@@ -1,7 +1,8 @@
 {
   "key": "energyplus-5zone-annual",
   "component": "urn:noema:component:energyplus-5zone-annual",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "building",
   "title": "EnergyPlus 五区建筑年度能耗仿真",
   "promise": "调用官方 EnergyPlus 26.2.0，使用官方 5ZoneAirCooled 样例建筑与芝加哥 TMY3 气象文件运行全年逐时仿真，返回五个空间的温度、逐时供热/制冷负荷及全楼用电量。",
@@ -17,20 +18,57 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:EnergyPlusAnnualBuildingSimulationRequest"
+      "concept": "urn:noema:concept:EnergyPlusAnnualBuildingSimulationRequest",
+      "schema": {
+        "description": "使用固定五区建筑和 Chicago TMY3 完整年。",
+        "type": "object",
+        "properties": {
+          "run_period": {
+            "const": "annual"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:EnergyPlusFiveZoneAnnualSimulationResult"
+      "concept": "urn:noema:concept:EnergyPlusFiveZoneAnnualSimulationResult",
+      "schema": {
+        "description": "调用官方 EnergyPlus 26.2.0，使用官方 5ZoneAirCooled 样例建筑与芝加哥 TMY3 气象文件运行全年逐时仿真，返回五个空间的温度、逐时供热/制冷负荷及全楼用电量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -73,6 +111,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "EnergyPlus 26.2.0 5ZoneAirCooled with pinned Chicago TMY3 input"
   },
@@ -85,13 +124,13 @@
   "compared": [
     {
       "component": "urn:noema:component:energyplus-5zone-annual",
-      "graph": "urn:noema:component:energyplus-5zone-annual:2.0.0"
+      "graph": "urn:noema:component:energyplus-5zone-annual:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。五区样例与 BESTEST 的版本和气象输入均不同，单独固定 26.2.0 命令和芝加哥气象材料。",
+    "reason": "固定首用结构与原有资格输入，明确EnergyPlus 五区建筑年度能耗仿真的参数和交付边界。五区样例与 BESTEST 的版本和气象输入均不同，单独固定 26.2.0 命令和芝加哥气象材料。",
     "boundary": "5ZoneAirCooled 年度逐时负荷及用电",
     "evidence_limits": "该建筑样例不代表其他建筑或实测用电。"
   }

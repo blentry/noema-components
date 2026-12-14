@@ -1,7 +1,8 @@
 {
   "key": "requirements-trace",
   "component": "urn:noema:component:requirements-to-verification-matrix",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "software",
   "title": "需求到验证方法的追踪矩阵",
   "promise": "把需求及其验收条件连接到可观察的验证方法，保留缺项供下一轮澄清。",
@@ -14,19 +15,125 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:engineering-requirement-set"
+      "concept": "urn:noema:concept:engineering-requirement-set",
+      "schema": {
+        "description": "按 id 唯一标识需求。填写陈述、验收准则、验证方法和证据种类，未提供的说明会作为待澄清项。",
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "acceptance": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verification_method": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence_kind": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "requirements"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "verification_matrix",
-      "concept": "urn:noema:concept:requirement-verification-matrix"
+      "concept": "urn:noema:concept:requirement-verification-matrix",
+      "schema": {
+        "description": "把需求及其验收条件连接到可观察的验证方法，保留缺项供下一轮澄清。",
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "noema.requirement-verification-matrix/1"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "complete_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "needs_clarification_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "schema",
+          "count",
+          "complete_count",
+          "needs_clarification_count",
+          "rows"
+        ]
+      }
     }
   ],
   "dependencies": {},
   "execution": {
     "mode": "bound",
     "checker": {
+      "effect": "pure",
       "source": "oracle.py",
       "function": "check"
     }
@@ -35,6 +142,7 @@
   "qualification": {
     "axis": "verification",
     "checker": {
+      "effect": "pure",
       "source": "qualification_oracle.py",
       "function": "compare"
     }
@@ -46,13 +154,13 @@
   "compared": [
     {
       "component": "urn:noema:component:requirements-to-verification-matrix",
-      "graph": "urn:noema:component:requirements-to-verification-matrix:2.0.0"
+      "graph": "urn:noema:component:requirements-to-verification-matrix:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留可单独调用的矩阵；完整与缺项两例要求验证行原样交付，不能把缺口裁成通过。",
+    "reason": "固定首用结构与原有资格输入，明确需求到验证方法的追踪矩阵的参数和交付边界。保留可单独调用的矩阵；完整与缺项两例要求验证行原样交付，不能把缺口裁成通过。",
     "boundary": "需求逐行映射与缺项标记",
     "evidence_limits": "两组结构检查不证明需求本身充分。"
   }

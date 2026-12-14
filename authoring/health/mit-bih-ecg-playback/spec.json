@@ -1,7 +1,8 @@
 {
   "key": "mit-bih-ecg-playback",
   "component": "urn:noema:component:mit-bih-ecg-playback",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "MIT-BIH 心电信号离线回放",
   "promise": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
@@ -16,7 +17,31 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:OfflineEcgPlaybackRequest"
+      "concept": "urn:noema:concept:OfflineEcgPlaybackRequest",
+      "schema": {
+        "description": "MIT-BIH 固定记录 100 的绝对起点和样本数，360 Hz。窗口须完全落在记录内。",
+        "type": "object",
+        "properties": {
+          "record": {
+            "const": "100"
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14400
+          }
+        },
+        "required": [
+          "record",
+          "start_sample",
+          "sample_count"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -29,14 +54,48 @@
           "unitCode": "Hz",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "sampling_hz": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sampling_hz"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -67,6 +126,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "record 100 fixed sample window"
   },
@@ -77,13 +137,13 @@
   "compared": [
     {
       "component": "urn:noema:component:mit-bih-ecg-playback",
-      "graph": "urn:noema:component:mit-bih-ecg-playback:2.0.0"
+      "graph": "urn:noema:component:mit-bih-ecg-playback:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。采样窗口可供多个处理链复用，保留记录读取入口并明确采样频率单位。",
+    "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电信号离线回放的参数和交付边界。采样窗口可供多个处理链复用，保留记录读取入口并明确采样频率单位。",
     "boundary": "记录 100 双导联离线采样",
     "evidence_limits": "三个窗口不包含采集硬件验证。"
   }

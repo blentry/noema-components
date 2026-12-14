@@ -1,7 +1,8 @@
 {
   "key": "epanet-net1-hydraulics",
   "component": "urn:noema:component:epanet-net1-hydraulics",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "building",
   "title": "EPANET Net1 供水管网水力仿真",
   "promise": "运行 EPANET 示例网络 Net1 的 24 小时延时水力仿真，输出各报告时刻的节点水头、压力、需水量和管线流量。",
@@ -16,20 +17,60 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationRequest"
+      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationRequest",
+      "schema": {
+        "description": "固定 Net1 算例。给出整小时数对应的秒数，最多一天。",
+        "type": "object",
+        "properties": {
+          "duration_s": {
+            "type": "integer",
+            "minimum": 3600,
+            "maximum": 86400,
+            "multipleOf": 3600
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationResult"
+      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationResult",
+      "schema": {
+        "description": "运行 EPANET 示例网络 Net1 的 24 小时延时水力仿真，输出各报告时刻的节点水头、压力、需水量和管线流量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -71,6 +112,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "EPANET official Net1 binary result checkpoints"
   },
@@ -81,13 +123,13 @@
   "compared": [
     {
       "component": "urn:noema:component:epanet-net1-hydraulics",
-      "graph": "urn:noema:component:epanet-net1-hydraulics:2.0.0"
+      "graph": "urn:noema:component:epanet-net1-hydraulics:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留延时水力仿真；Net1 参考检查点依赖网络文件和求解环境，随同一修订固定。",
+    "reason": "固定首用结构与原有资格输入，明确EPANET Net1 供水管网水力仿真的参数和交付边界。保留延时水力仿真；Net1 参考检查点依赖网络文件和求解环境，随同一修订固定。",
     "boundary": "Net1 的 24 小时节点与管线量",
     "evidence_limits": "示例网检查点不代表现场管网标定。"
   }

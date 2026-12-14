@@ -23,6 +23,22 @@ SPEC.loader.exec_module(INTEGRATION)
 
 
 class StorageInverterGridIntegrationTests(unittest.TestCase):
+    def test_dispatch_uses_the_actual_feeder_profile_and_not_settlement(self):
+        case = json.loads((ROOT / "cases.json").read_text())[1]
+        supply = {"request": case["request"], **case["inputs"]}
+        feeder = supply["feeder"]
+        self.assertEqual(set(feeder), {"network", "clock_s", "storage_bus"})
+        self.assertEqual(supply["dispatch_prices"]["buy_price_per_kwh"], [1, 100, 20])
+        feeder["network"]["loads"][0]["p_mw"] = [0.002, 0.001, -0.001]
+        prepare = INTEGRATION._load_component(ROOT.name, "prepare")
+        schedule = prepare.battery(supply, {})["request"]
+        self.assertEqual(schedule["load_kw"], [2, 1, 0])
+        self.assertEqual(schedule["generation_kw"], [0, 0, 1])
+        self.assertEqual(schedule["buy_price_per_kwh"], [1, 100, 20])
+        supply["dispatch_prices"]["clock_s"][1] = 900
+        with self.assertRaises(ValueError):
+            prepare.battery(supply, {})
+
     def test_dispatch_inverter_powerflow_and_sign_failures(self) -> None:
         with tempfile.TemporaryDirectory(dir=ROOT / "tests") as directory:
             with (
@@ -60,7 +76,8 @@ class CompositionTests(unittest.TestCase):
         ]
         cls.runs = {}
         for case in cls.cases:
-            inputs = {"request": deepcopy(case["request"])}
+            supplied = {"request": case["request"], **case["inputs"]}
+            inputs = deepcopy(supplied)
             for (runner, validator), prepare, key in zip(
                 cls.upstream,
                 (cls.prepare.battery, cls.prepare.inverter, cls.prepare.network),
@@ -72,10 +89,10 @@ class CompositionTests(unittest.TestCase):
                 if not validator.check({**request, **outputs}, {}):
                     raise AssertionError(f"{case['id']} failed upstream {key} check")
                 inputs[key] = outputs["result"]
-            evidence = {"request": inputs["request"], **cls.integrate.run(inputs, {})}
+            evidence = {**deepcopy(supplied), **cls.integrate.run(inputs, {})}
             parameters = {
                 "reference": case["expected"],
-                "inputs": {"request": case["request"]},
+                "inputs": supplied,
                 "scope": ROOT.name,
                 "atol": case["atol"],
                 "rtol": case["rtol"],
@@ -119,10 +136,7 @@ class CompositionTests(unittest.TestCase):
                 outputs = runner.run(ac, {})
                 self.assertTrue(validator.check({**ac, **outputs}, {}))
                 inputs["network"] = outputs["result"]
-                evidence = {
-                    "request": inputs["request"],
-                    **self.integrate.run(inputs, {}),
-                }
+                evidence = {**parameters["inputs"], **self.integrate.run(inputs, {})}
                 self.assertFalse(self.checker.check(evidence, {}))
                 self.assertFalse(self.oracle.check(evidence, parameters))
 
@@ -198,12 +212,12 @@ class CompositionTests(unittest.TestCase):
 
     def test_feeder_limits_reject_an_otherwise_converged_solution(self):
         inputs = deepcopy(self.runs["two-interval-dispatch-inverter-network"][0])
-        net = inputs["request"]["network"]
+        net = inputs["feeder"]["network"]
         net["buses"][1]["max_vm_pu"] = 1.0
         net["lines"][0]["max_i_ka"] = 0.001
         ac = self.prepare.network(inputs, {})
         inputs["network"] = self.upstream[-1][0].run(ac, {})["result"]
-        evidence = {"request": inputs["request"], **self.integrate.run(inputs, {})}
+        evidence = {**inputs, **self.integrate.run(inputs, {})}
         result = evidence["result"]
         self.assertTrue(self.checker.check(evidence, {}))
         self.assertFalse(result["limits"]["voltage"])

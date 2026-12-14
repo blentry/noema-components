@@ -1,0 +1,163 @@
+{
+  "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+  "type": "object",
+  "properties": {
+    "variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "enum": [
+              "integer",
+              "continuous"
+            ]
+          },
+          "lower": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+              }
+            ]
+          },
+          "upper": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "domain",
+          "lower",
+          "upper",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "propertyNames": {
+        "pattern": "\\S"
+      },
+      "minProperties": 1
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "terms": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                }
+              ]
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "sense": {
+            "enum": [
+              "<=",
+              "=",
+              ">="
+            ]
+          },
+          "rhs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+              }
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "terms",
+          "sense",
+          "rhs",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "propertyNames": {
+        "pattern": "\\S"
+      }
+    },
+    "objective": {
+      "type": "object",
+      "properties": {
+        "terms": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+              }
+            ]
+          },
+          "propertyNames": {
+            "pattern": "\\S"
+          }
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string",
+              "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+            }
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "terms",
+        "offset",
+        "unit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "variables",
+    "constraints",
+    "objective"
+  ],
+  "additionalProperties": false
+}

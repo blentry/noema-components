@@ -1,7 +1,8 @@
 {
   "key": "dissolution-f2",
   "component": "urn:noema:component:dissolution-f2",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "溶出曲线相似因子计算",
   "promise": "从两批次的重复溶出测量值计算各时间点均值及相似因子 f2，保留输入曲线和计算范围。",
@@ -16,20 +17,92 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:DissolutionProfileComparisonRequest"
+      "concept": "urn:noema:concept:DissolutionProfileComparisonRequest",
+      "schema": {
+        "description": "以分钟给出严格递增的共同采样时刻。两组各按重复测量逐行填写等长的溶出百分数。",
+        "type": "object",
+        "properties": {
+          "time_min": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "reference_replicates_percent": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "test_replicates_percent": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "time_min",
+          "reference_replicates_percent",
+          "test_replicates_percent"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:DissolutionF2Calculation"
+      "concept": "urn:noema:concept:DissolutionF2Calculation",
+      "schema": {
+        "description": "从两批次的重复溶出测量值计算各时间点均值及相似因子 f2，保留输入曲线和计算范围。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -60,6 +133,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "descriptive f2 calculation"
   },
@@ -70,13 +144,13 @@
   "compared": [
     {
       "component": "urn:noema:component:dissolution-f2",
-      "graph": "urn:noema:component:dissolution-f2:2.0.0"
+      "graph": "urn:noema:component:dissolution-f2:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。保留描述性计算，固定公开曲线与完全相同曲线以核对差异和上界。",
+    "reason": "固定首用结构与原有资格输入，明确溶出曲线相似因子计算的参数和交付边界。保留描述性计算，固定公开曲线与完全相同曲线以核对差异和上界。",
     "boundary": "给定曲线的描述性 f2",
     "evidence_limits": "不推导监管判定或生物等效性。"
   }

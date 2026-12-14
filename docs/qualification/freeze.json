@@ -11,8 +11,8 @@
         "rtol": 2e-05
       }
     ],
-    "draft": "sha256:e621ad8416736199716b18b594e415ee840ce5f9e642d35a5f45ef74e775a9e5",
-    "revision": "urn:noema:component:ac-grid-storage-power-flow:3.0.0",
+    "draft": "sha256:651d2fd70a6bd4b3825d2482df96a5b94a5d8734e4f88bd5f55b6f8d05dc2688",
+    "revision": "urn:noema:component:ac-grid-storage-power-flow:6.0.0",
     "scope": "基于 pandapower AC Newton-Raphson 潮流的平衡稳态快照序列。每个快照重置为给定负荷和储能功率。线路采用恒定正序阻抗，未建模保护、短路、动态、电压控制、无功限值调度、热暂态或不平衡相。输入负荷功率单位 MW/Mvar，线路电气参数沿用 pandapower 单位。storage_schedule.battery_p_kw 沿用 battery-dispatch 的符号，正值表示储能向母线注入。",
     "sources": [
       "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
@@ -40,8 +40,8 @@
         "rtol": 1e-12
       }
     ],
-    "draft": "sha256:4034683de4d36e3736dbd5212ff644773896ac2112b0ceebd94a27da2517c030",
-    "revision": "urn:noema:component:aqueous-mix-fill:3.0.0",
+    "draft": "sha256:583991b418acf46c08ba7c227702a5c050d4671f5088ed0bf52169b253a89095",
+    "revision": "urn:noema:component:aqueous-mix-fill:6.0.0",
     "scope": "仅进行输入质量的加和、有效成分质量分数换算，以及使用用户提供的混合液密度将目标灌装体积换算为质量。结果是假定均匀混合且无过程损失的理论物料衡算，不估算化学相容性、稳定性、黏度、工艺损耗、包装适配或安全性。",
     "sources": [
       "https://www.nist.gov/pml/owm/si-units-volume",
@@ -76,8 +76,8 @@
         "reference": "sha256:a008a7e0407dd8b67afc0a29b8444624b32a3b1382171a2e149617c7fe288927"
       }
     ],
-    "draft": "sha256:c743fde60dcc56a48b97326c9015d4b24374d070ba882fa77639a9b40724b5c0",
-    "revision": "urn:noema:component:battery-dispatch:3.0.0",
+    "draft": "sha256:d4436d054eecca3905505759f68ac30fd1d7545d19f740357ec4fa4b4eea5675",
+    "revision": "urn:noema:component:battery-dispatch:6.0.0",
     "scope": "确定性、单节点、离散等时段、无启停成本的电池调度。功率单位 kW，能量单位 kWh，时长单位 h，电价单位 currency/kWh。各时段要求购电价不低于上网价，允许负电价。正 battery_p_kw 表示电池向交流母线放电。未建模退化、备用、网络约束、预测不确定性和热状态。",
     "sources": [
       "https://docs.pypsa.org/latest/user-guide/optimization/storage/",
@@ -94,8 +94,8 @@
         "reference": "sha256:caba83ad6453d218aa392b06b80e946e8edd0f7487928befd3554f3edae685b0"
       }
     ],
-    "draft": "sha256:6057fbd8e8419682c5c84b6bbeb11e30edf350fa67db77296364734c98db257b",
-    "revision": "urn:noema:component:bestest-600-910-energyplus:3.0.0",
+    "draft": "sha256:032c66238a5514e0f8162f5f15195369c7515c2a56ab8be34d31bf0c4a997392",
+    "revision": "urn:noema:component:bestest-600-910-energyplus:6.0.0",
     "scope": "EnergyPlus 8.8.0，BESTEST-GSR 2020 建模范围的 600 低热容量基准例与 910 高热容量南向遮阳例，二者共用 725650TYCST.epw。另读取 BESTEST-GSR v25.2 发布包的 600/900/910 结果摘要及 EnergyPlus 25.2 / OpenStudio 3.11 历史汇总。该组件的固定案例只覆盖 600 与 910，不输出规范符合性判定。组件不包含标准正文或数值 acceptance tables。",
     "sources": [
       "https://github.com/NatLabRockies/BESTEST-GSR/tree/80c3f2e56a501da996676086573f4c7f29fe9c5c",
@@ -106,7 +106,7 @@
     ]
   },
   "boptest-building-energy-closed-loop": {
-    "case_source": "sha256:d0bda9bd7c2447f2d708fc8a37c4086b7b230c8e98d230aed7c236735c41bd7d",
+    "case_source": "sha256:992a439b5e4ff32f0907be785cfb8ec9add52e9ffa2e520e8c92414bb86202a4",
     "cases": [
       {
         "atol": 1e-06,
@@ -114,9 +114,9 @@
         "id": "same-day-ifc-baseline-feedback-clock-fault",
         "input": "sha256:aec9425b328d3b3a66cef598f3e50eb1fa58c941f5deb09914d4e47b706f2897",
         "inputs": {
-          "policy": "sha256:519b8565149f428a56bd639deb239817b87d4825c5c6973e01b1842bd112e3e4"
+          "policy": "sha256:2edf169d9de26de2437a9a089c4f1baa0d2fbf45069560464b8fc9b34396a776"
         },
-        "reference": "sha256:13833b2745dc781165fcdbc77466ec2615f58d4012498a39d2ce2743b16e05dd",
+        "reference": "sha256:45d8bf5a9b091d5309e1e6315f44bc0a7ed807b7b0d9fbaa743b9d0a572929dd",
         "rtol": 1e-07
       },
       {
@@ -125,14 +125,14 @@
         "id": "same-day-threshold-feedback-clock-fault",
         "input": "sha256:aec9425b328d3b3a66cef598f3e50eb1fa58c941f5deb09914d4e47b706f2897",
         "inputs": {
-          "policy": "sha256:737fba2dcbb4fca89cedc1da2fe883d362b84ec5c75297257c3efde7a0d6f0b0"
+          "policy": "sha256:9860e1f79524aeeed48d33bb5f5e7b7734ed4f072f1763ab28b72964954dbd5a"
         },
-        "reference": "sha256:8401783237b4c48192ea43d1a7b7e9d8cd3fc9b5e4af144627250a456469117e",
+        "reference": "sha256:4b2dd54974843067073381d8806e44f9dd0f3fcdad0077bcda02db029f8ef14b",
         "rtol": 1e-07
       }
     ],
-    "draft": "sha256:b5c5c14cb453c72a412e3e4179512cfc0e3c41e5a60eb4635c52b1210367dc6b",
-    "revision": "urn:noema:component:boptest-building-energy-closed-loop:3.0.0",
+    "draft": "sha256:0fb0db7660eeed48799e1b3e7add745fa7394cd5691af2cc3ecaa590d50f5ba7",
+    "revision": "urn:noema:component:boptest-building-energy-closed-loop:6.0.0",
     "scope": "固定 BOPTEST v0.8.0 FMU 和 Brussels 天气序列，步长 900 秒，仿真 86400 秒。占用时段为仿真第 8 至第 18 小时。舒适度为占用时段 20–26 °C 操作温度范围之外的 K·h 积分。时钟故障从指定时刻持续注入传感器时间戳偏差，超过 300 秒的样本被控制器拒收并保持最后有效测量。用电包括热泵压缩机、风机和热水循环泵。",
     "sources": [
       "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump",
@@ -152,8 +152,8 @@
         "rtol": 1e-06
       }
     ],
-    "draft": "sha256:87d294ca580523d5c100ea057d6072fac0f96320145d24eb8ac9152337c27399",
-    "revision": "urn:noema:component:boptest-heat-pump-simulation:3.0.0",
+    "draft": "sha256:cadb28db26b58851739eddcf10bf14a383b0766fefb6636d3b2a1277d931d409",
+    "revision": "urn:noema:component:boptest-heat-pump-simulation:6.0.0",
     "scope": "固定 BOPTEST v0.8.0 发布提交所含 Linux x86_64 FMU。输入控制时序相对本次仿真起点，仿真绝对时间从 FMU 天气文件起点计。结果是该测试建筑模型的仿真输出，不代表现场测量或对任意建筑的校准结果。",
     "sources": [
       "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump",
@@ -182,8 +182,8 @@
         "rtol": 1e-08
       }
     ],
-    "draft": "sha256:b0e3a06367eff2dc05b1c416b0b5d5579027b70795f3bf43490a9d912ad8a5a2",
-    "revision": "urn:noema:component:longitudinal-drive-cycle-energy:3.0.0",
+    "draft": "sha256:0f2edc3410b547dd23b5b464a9a3ea57674dbc9d8786cd33cb0a9e42f51c7d11",
+    "revision": "urn:noema:component:longitudinal-drive-cycle-energy:6.0.0",
     "scope": "纯电车辆的直线纵向准稳态能量核算。使用固定车速循环与调用者提供的车辆参数。旋转等效质量只计入惯性，未给定时按零处理。输出是模型计算值，不是 EPA 燃耗标签或实车能耗测量。无法跟踪目标循环的参数组合会被标记 cycle_feasible=false。",
     "sources": [
       "https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules",
@@ -211,8 +211,8 @@
         "rtol": 2e-06
       }
     ],
-    "draft": "sha256:7dbd0916e38e8c142c0ce7f252369319a08e77b16bf19c79f7977430b2813916",
-    "revision": "urn:noema:component:ctms-dc-motor-speed-loop:3.0.0",
+    "draft": "sha256:0836869b69f7cda298ce7e72020e44d7fe06199d0ad3d8ad96701194191dbec8",
+    "revision": "urn:noema:component:ctms-dc-motor-speed-loop:6.0.0",
     "scope": "CTMS MATLAB/Simulink DC Motor Speed Control 示例的线性、无饱和、连续时间直流电机速度环。PID 微分作用于误差，阶跃微分冲激按电枢电流初始跃变处理。输出覆盖请求的有限时间区间，不代表驱动器电压、电流限制或真实电机资格。",
     "sources": [
       "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling",
@@ -229,8 +229,8 @@
         "reference": "sha256:e5429ef62258ca24e98973d545e6704f719adfb6b9727d7524222de0a134298f"
       }
     ],
-    "draft": "sha256:9165ba633940d8ff8b45bab0c3b57ea4dabd8da4e0f465c5cc46ee6d23d53dba",
-    "revision": "urn:noema:component:digit-centroid-model:3.0.0",
+    "draft": "sha256:1763de978853756850d8e3baaabcb2f93dc9a884a2460d765e0576bef424d6e9",
+    "revision": "urn:noema:component:digit-centroid-model:6.0.0",
     "scope": "64 个 0..16 整数强度特征，标签 0..9。以公开划分训练和测试。结果仅适用于固定数据与此算法。",
     "sources": [
       "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
@@ -257,8 +257,8 @@
         "rtol": 0.0
       }
     ],
-    "draft": "sha256:aa3a38c53e6aaac5ef54a277c2a1b1be669d049510a1a2b01494a3879e6e9072",
-    "revision": "urn:noema:component:dissolution-f2:3.0.0",
+    "draft": "sha256:4483539e3838fa46274d76bbe1524052822e2ec3aec686798c633b5d7786740a",
+    "revision": "urn:noema:component:dissolution-f2:6.0.0",
     "scope": "对输入的参考批与测试批溶出百分比，在共同且递增的时间点上按均值曲线计算描述性 f2 数值。随附实测案例每批只有 6 个单位，低于 EMA 示例计算条件要求的每时间点至少 12 个个体值，因此案例仅核验数据解码和公式，不适合作为监管相似性论证。检查器只检查输入范围、均值和公式。f2 数值本身不构成药品等效性、生物等效性或监管接受结论。",
     "sources": [
       "https://cran.r-project.org/src/contrib/disprofas_0.2.1.tar.gz",
@@ -277,8 +277,8 @@
         "reference": "sha256:e4789069bb5646cd64cdc8042c51b6df96c1256cef49be13d464afde3257c293"
       }
     ],
-    "draft": "sha256:42f7fc56e378cedf1477dc5fdff5cb14d5a0affb80c655cd45884c1b8e4ba9b5",
-    "revision": "urn:noema:component:dual-pump-asic:3.0.0",
+    "draft": "sha256:4a4746de898d5427ba6a36866deffae093b055584adc45d3351b846b7604ca02",
+    "revision": "urn:noema:component:dual-pump-asic:6.0.0",
     "scope": "固定 sky130hd-dual-pump-20ns 配置，单个使能寄存器，64 × 64 µm，TT 25 °C、1.80 V、20 ns 时钟，输入与输出延时各 1 ns。任一泵故障、复位、掉电或失去安全许可都会异步关闭两路命令。两组请求清零后可在时钟上升沿重新使能。时序约束将复位、电源、安全及故障输入设为假路径。范围限于数字核心和指定工艺角，排除异步释放时序、焊盘、封装、泵驱动、功能安全认证和晶圆厂签核。",
     "sources": [
       "https://github.com/The-OpenROAD-Project/OpenROAD/tree/7304ba78ade7cb9f78466c6d0231432d72dadd3b",
@@ -299,8 +299,8 @@
         "reference": "sha256:21e79f5cf884a949186e3ea493d5cd088bd93e85b76521a14f200161d0c4f690"
       }
     ],
-    "draft": "sha256:af659793f559e5d172a624857d00291644d8869fe1b5f132e3869de11c320a15",
-    "revision": "urn:noema:component:dual-pump-interlock:3.0.0",
+    "draft": "sha256:841f517f22285d73e7e108a0c71d927c1137cf1bdef4e1c1d4e7e09bd459304c",
+    "revision": "urn:noema:component:dual-pump-interlock:6.0.0",
     "scope": "两个 3.3 V 逻辑命令通道的组合逻辑。auto_mode 为真时选择 auto_request，否则选择 manual_request。safety_ok 必须为真且相应 pump_fault 必须为假，泵命令才可为真。允许两台泵同时请求。接口不包含传感器诊断、失电默认状态分析、时序状态机、继电器/电机驱动、隔离、EMC、安规或现场验证。",
     "sources": [
       "https://github.com/YosysHQ/yosys",
@@ -319,8 +319,8 @@
         "reference": "sha256:5ead90e2a128ebdf5417b14c1de5d2e1880743a5d62537a46fddacda42d35728"
       }
     ],
-    "draft": "sha256:8cb2b59fa74dd55536feced2f7cc37c2e8b91e1cf83e794fe24028909dce2a6b",
-    "revision": "urn:noema:component:dual-pump-pmod-stimulus:3.0.0",
+    "draft": "sha256:d3ea8f890f3302e6ab4d6d785e4964cede2ab9309adf5ac4c88015360d9eadcc",
+    "revision": "urn:noema:component:dual-pump-pmod-stimulus:6.0.0",
     "scope": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。",
     "sources": [
       "https://www.kicad.org/",
@@ -341,8 +341,8 @@
         "rtol": 1e-08
       }
     ],
-    "draft": "sha256:0438863d90087325c9aecdf57343524dc623ad373937fe2e2b470483d400bfb9",
-    "revision": "urn:noema:component:elastic-bar-fe-study:3.0.0",
+    "draft": "sha256:2719b35e9dab5bd609ff238473b170a2fa22e8496a53cff3a3034565cad725d4",
+    "revision": "urn:noema:component:elastic-bar-fe-study:6.0.0",
     "scope": "小变形、均匀截面、均匀线弹性的一维直杆，x=0 固定、x=L 自由、均匀轴向分布载荷。作为独立结构场校核，不声称覆盖 NAFEMS LE10 三维厚弯板。",
     "sources": [
       "https://www.solidmechanics.org/text/Chapter4_1/Chapter4_1.htm"
@@ -360,8 +360,8 @@
         "rtol": 1e-06
       }
     ],
-    "draft": "sha256:d2743cd16448484c61d4d5a4d97dde871ba72798e3646b4ad4b17e13298c2d72",
-    "revision": "urn:noema:component:energyplus-5zone-annual:3.0.0",
+    "draft": "sha256:e4378bf9e957dd39940bf64ef6f0575f77d449d116d75b8e55ed5ee46a51487f",
+    "revision": "urn:noema:component:energyplus-5zone-annual:6.0.0",
     "scope": "固定上游 5ZoneAirCooled.idf 和芝加哥 O'Hare TMY3 EPW。年度仿真按模型自带的运行日历进行。此组件输出原模型的仿真量，不是实际建筑计量值、基准认证结果或热泵控制模型。请求需通过 parameters.energyplus_executable 指向已安装的 Linux EnergyPlus 26.2.0 可执行文件。",
     "sources": [
       "https://github.com/NatLabRockies/EnergyPlus/tree/v26.2.0",
@@ -399,8 +399,8 @@
         "reference": "sha256:aecbdbf042a18fd804032a8af54fc0b8b762768f0663ec16f571067a49695492"
       }
     ],
-    "draft": "sha256:42cd0e876eacf02020a8ad0dbee4f6e6f48135c859fb43c634334b3775e27d1d",
-    "revision": "urn:noema:component:engineering-study:3.0.0",
+    "draft": "sha256:9b55d27cc5d1ab8a2f946836f88ba6fa4e85b8d504c6d9cc981605141db4ef9e",
+    "revision": "urn:noema:component:engineering-study:6.0.0",
     "scope": "适用于用同一组指标评估的有限方案。数值和上下界必须同单位、同坐标，接口按方向、量纲、时钟与对象匹配。结构缺失或并列时交由作者决策，结论限于已提交的观测。",
     "sources": [
       "https://www.nasa.gov/reference/6-8-decision-analysis/",
@@ -420,14 +420,38 @@
         "rtol": 1e-06
       }
     ],
-    "draft": "sha256:23bef13b3531b6b817f47b4fd4d99a1df3e3c57b1ee7ef63204b904afe43b2b1",
-    "revision": "urn:noema:component:epanet-net1-hydraulics:3.0.0",
+    "draft": "sha256:4b5dc53d3423f6b679a8fe7c825caa7ec34ddc5dec7efb27e78076db3a5e7016",
+    "revision": "urn:noema:component:epanet-net1-hydraulics:6.0.0",
     "scope": "官方 EPANET Example Network 1，Hazen–Williams 管道模型，EPANET 输入文件中的固定需求模式，0 至 86400 秒范围内按整小时报告。WNTR 1.3.2 调用随包提供的 EPANET 引擎。该组件验证固定公开示例，不代表现场管网校准或设计审查。",
     "sources": [
       "https://github.com/OpenWaterAnalytics/EPANET/tree/57d8bd8ad60e89b57f2a1ac591f05c8e13589866",
       "https://github.com/OpenWaterAnalytics/EPANET/blob/57d8bd8ad60e89b57f2a1ac591f05c8e13589866/example-networks/Net1.inp",
       "https://github.com/OpenWaterAnalytics/EPANET/blob/57d8bd8ad60e89b57f2a1ac591f05c8e13589866/tests/data/net1.out",
       "https://github.com/USEPA/WNTR"
+    ]
+  },
+  "factory-batch-model": {
+    "case_source": "sha256:e5675fa89984dfa9d0f0b480136d6434b83817996b7997a81d746ff70af49caa",
+    "cases": [
+      {
+        "basis": "Two batches must ship. With three hours the plant can make zero or one whole batch. The half-batch relaxation has cost 5/2 but cannot ship; the feasible split costs 3.",
+        "id": "three-hours",
+        "input": "sha256:6ff6319675591b5cb926861fef99d1d9081cbf7df7d3dcd6209b9aee5b488843",
+        "reference": "sha256:a52a0b0e155618f36f535615e3a3a6ba919d72bcaf483cf1c9e622bd0cad8b22"
+      },
+      {
+        "basis": "Only the in-house labour budget changes. Both batches now fit. Each batch costs at least one credit and two made in house attain that bound.",
+        "id": "four-hours",
+        "input": "sha256:bab3888d8848d14bcbf86037d9ce83489520eb053cdd294f333a7cdcb7e10adf",
+        "reference": "sha256:ec07bff571e5aa7b3a777d5ee4dfaeaf7175d066c948e57bb90e5bb5a4d7b8c2"
+      }
+    ],
+    "draft": "sha256:239214209a7b846ea459c24c43dede57a35129c6949fecfe491731013eaabf01",
+    "revision": "urn:noema:component:factory-batch-model:6.0.0",
+    "scope": "合成单期订单，批数为正整数，可用工时为非负整数。自制每批占用两小时、成本一记账单位，外包每批成本二、不占厂内工时且能按期交货。不允许拆批、超交或欠交。",
+    "sources": [
+      "urn:noema:example:factory:make-or-buy-whole-batches",
+      "urn:noema:component:finite-linear-solve:6.0.0"
     ]
   },
   "fao56-reference-eto": {
@@ -455,8 +479,8 @@
         "reference": "sha256:5702cf5998195eca93c51437c894ec8f1e5c9cb6671188eaa58b63d11a1f72d4"
       }
     ],
-    "draft": "sha256:5d2f96f60bb1dead0f03101167745b123e4b369f2186ba61b46b46a18d0eca4b",
-    "revision": "urn:noema:component:fao56-reference-eto:3.0.0",
+    "draft": "sha256:f3240e3410b8977fd22a5fedf16318667314213d96bd81f01739e70c2d2beb9e",
+    "revision": "urn:noema:component:fao56-reference-eto:6.0.0",
     "scope": "FAO-56 日尺度参考草地条件，亦支持用户显式提供土壤热通量以复现 FAO 月尺度计算表。参考面高度 0.12 m、表面阻力 70 s/m、反照率 0.23。温度 °C、相对湿度 %、风速 m/s、海拔 m、辐射 MJ/m²/day、土壤热通量 MJ/m²/day、ETo mm/day。湿度可用 RHmin/RHmax 或实际水汽压。辐射可直接输入或从日照时数用 FAO Angström 关系估算。未建模降雨、土壤水分胁迫、作物系数、局地校准和逐小时变化。",
     "sources": [
       "https://www.fao.org/4/x0490e/x0490e00.htm",
@@ -491,14 +515,78 @@
         "rtol": 0.0
       }
     ],
-    "draft": "sha256:f873c8163d08a6c72128e867dafee0610db42ab6bb875efcc27ca81f65371376",
-    "revision": "urn:noema:component:fhir-r4-sampleddata-reader:3.0.0",
+    "draft": "sha256:0731aca7264b105c0139f06e881f9abbae7a44edd917fafd9cda14f7718eade3",
+    "revision": "urn:noema:component:fhir-r4-sampleddata-reader:6.0.0",
     "scope": "解析 Observation.component[*].valueSampledData。支持正维数的交错通道、毫秒采样间隔、origin 与 factor 换算、E/L/U 特殊样本标记和样本窗口读取。只透传单位标识，不进行单位转换、ECG 滤波、诊断、节律分类或设备合规判定。",
     "sources": [
       "https://hl7.org/fhir/R4/datatypes-definitions.html#SampledData",
       "https://hl7.org/fhir/R4/observation.html",
       "https://hl7.org/fhir/R4/observation-example-sample-data.json.html",
       "https://hl7.org/fhir/license.html"
+    ]
+  },
+  "finite-linear-proof": {
+    "case_source": "sha256:91d2c08055c5456d76421db5274f5c06c01ec0167b7cfb4a101d8111e070c1fe",
+    "cases": [
+      {
+        "basis": "Multiply the row by 1/4. Every integer objective is at least ceil(13/4)=4. k=4 attains that bound.",
+        "id": "integer-ceiling-closes-gap",
+        "input": "sha256:46a7becd34ca709404b786e7760e9f075abd8c037d7e3544b02b1e0a80332dc1",
+        "inputs": {
+          "candidate": "sha256:e515fdc71d7cd6801b4756334c236d7f0f447561bf5d72bf1bd7fc536cc54711"
+        },
+        "reference": "sha256:51acf30cb51b4e34a08ea7f0582376dfdedb88f7bc106354cde04e29c1c674e8"
+      },
+      {
+        "basis": "3*2 <= 10 and 8 - 2*2 = 4; neither a lower bound nor a competing witness has been supplied.",
+        "id": "feasible-without-bound",
+        "input": "sha256:5752793cf5e996c1527c2d2db6dca72793b3d6b3392d1c005287b3dc8e21e5ac",
+        "inputs": {
+          "candidate": "sha256:461c92aadc2554608de9db8fb61f45e69688ff1aa4f7f8c062c06891c260fab7"
+        },
+        "reference": "sha256:d80c0448a7da346eeb5b281a06d5202be74e55061591d825f615f18c1d5f0e3e"
+      },
+      {
+        "basis": "z=3 costs 2 instead of 4 and satisfies all rows. It need not itself be optimal.",
+        "id": "strict-counterexample",
+        "input": "sha256:5752793cf5e996c1527c2d2db6dca72793b3d6b3392d1c005287b3dc8e21e5ac",
+        "inputs": {
+          "candidate": "sha256:d3c6edca9d5a40a7c936779a983ca33913b249e7ec5af49db4561ccae20c63e0"
+        },
+        "reference": "sha256:79be20c1b31950c38246aef7ebf487a2f0bfe242b410b79f4b7885afd7a74789"
+      }
+    ],
+    "draft": "sha256:02db9a5b112f6c97eef3a9bd1c75104d41ff54712b9d3ff2c7f37a55161afb68",
+    "revision": "urn:noema:component:finite-linear-proof:6.0.0",
+    "scope": "有界仿射最小化，十进制或显式分数按精确有理数解释；只共用模型语法，不调用求解器。连续松弛乘子和盒界给出下界，仅对已证明整数值成本向上取整。缺证保留未知。",
+    "sources": [
+      "https://docs.python.org/3/library/fractions.html",
+      "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "urn:noema:component:finite-linear-solve:6.0.0"
+    ]
+  },
+  "finite-linear-solve": {
+    "case_source": "sha256:407f1b69223ee7dea3eab3b9551f8954839c0ba936661fdc2d09cd7372446b76",
+    "cases": [
+      {
+        "basis": "8 - 2z decreases to z=10/3. The upper row has price -2/3 per extra metre of RHS.",
+        "id": "signed-shadow",
+        "input": "sha256:5752793cf5e996c1527c2d2db6dca72793b3d6b3392d1c005287b3dc8e21e5ac",
+        "reference": "sha256:47ead484b7f7effb4689ed7296db6ded3820fba909b261d170363c31bbb5e4e3"
+      },
+      {
+        "basis": "Relaxation starts at 13/4 with marginal 1/4. The least admissible integer is 4.",
+        "id": "integer-and-relaxation",
+        "input": "sha256:46a7becd34ca709404b786e7760e9f075abd8c037d7e3544b02b1e0a80332dc1",
+        "reference": "sha256:e515fdc71d7cd6801b4756334c236d7f0f447561bf5d72bf1bd7fc536cc54711"
+      }
+    ],
+    "draft": "sha256:373e13a8446d767799e791cc4ba5b35550a0f8a3d64fdc3145b738bf610fd304",
+    "revision": "urn:noema:component:finite-linear-solve:6.0.0",
+    "scope": "有限上下界、连续或整数变量、同一成本单位。系数按行单位除以对应变量单位给定，不自动换算。HiGHS 以浮点求解，按分母至多 1000000 重建候选；空候选不表示不可行，所有产物均非证明。",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
+      "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"
     ]
   },
   "food-nutrition-balance": {
@@ -521,8 +609,8 @@
         "rtol": 1e-12
       }
     ],
-    "draft": "sha256:763158a18b46bcc34acfadc2ecf5d7e9be0ba14b7f5822233b75b64eb1fd6b74",
-    "revision": "urn:noema:component:food-nutrition-balance:3.0.0",
+    "draft": "sha256:30460c9e13d760ce94b3778ab31fd2e53230cd09fa0c5c7a0fa4df1b1e937c86",
+    "revision": "urn:noema:component:food-nutrition-balance:6.0.0",
     "scope": "只接受随组件提供的五种 SR Legacy 食品记录，并计算输入原料质量对应的能量、蛋白质、脂肪、碳水化合物、膳食纤维和钠。输出是数据库值按质量线性加和的配方估算，不处理烹饪得率、水分变化、可利用度、过敏原或膳食适宜性。",
     "sources": [
       "https://fdc.nal.usda.gov/download-datasets.html",
@@ -541,8 +629,8 @@
         "reference": "sha256:518c3a5121f3fbb7a3eddfb18a6ef8d895ed61871f4e252458fb55f462477425"
       }
     ],
-    "draft": "sha256:95988538f4d8497320bc237f2a2a3dce79583a0cecc4436afb6ee278b540943b",
-    "revision": "urn:noema:component:france-lambert93-reprojection:3.0.0",
+    "draft": "sha256:1b7074c29f89e027489be552ffae9b47b093718c64a292aa70314833f1022c85",
+    "revision": "urn:noema:component:france-lambert93-reprojection:6.0.0",
     "scope": "离线 Natural Earth 1:10m 行政国界真实面数据及人口城市点。目标 EPSG:2154，输入经纬度坐标顺序 longitude, latitude。使用 PROJ 变换、Shapely 几何处理和 GDAL/Fiona GeoPackage 驱动。范围涵盖两个图层的真实矢量坐标重投影与写盘，不包含拓扑修复、精度网格、动态 CRS 或在线底图服务。",
     "sources": [
       "https://github.com/nvkelso/natural-earth-vector/tree/f1890d9f152c896d250a77557a5751a93d494776",
@@ -573,8 +661,8 @@
         "reference": "sha256:e648ba312e087a5f6b36292cbbc821d29099213f8f1cb05a02eb960a70837091"
       }
     ],
-    "draft": "sha256:5adeff5b1c610f3d0e6c8336c6cdffd697186c5a30db0fd9403e1d254a28b08c",
-    "revision": "urn:noema:component:heat-pump-control-policy:3.0.0",
+    "draft": "sha256:974306c3f3d9610e7f009963ec0f458eaaba685b822d96f4a068d7e1507151f7",
+    "revision": "urn:noema:component:heat-pump-control-policy:6.0.0",
     "scope": "确定性比例调制策略。预测室温和占用状态由调用方提供，时间相对仿真起点且从 0 秒开始。策略不估计建筑状态，不优化电价或舒适度，也不声称适用于未经校准的真实建筑。",
     "sources": [
       "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump"
@@ -590,8 +678,8 @@
         "reference": "sha256:f383755a2b24798aff8ad118faf9e8b81e20705828022d5e61cd03ff5381aa01"
       }
     ],
-    "draft": "sha256:d278eed5bc81bf13b0db254273d786e38b8fbe1c1418ace262380eb8ec3f14ff",
-    "revision": "urn:noema:component:heat-pump-threshold-policy:3.0.0",
+    "draft": "sha256:8915b00b25b29ad86db1f58d03baae8231e61c31931be38d0ca68ab2885651cf",
+    "revision": "urn:noema:component:heat-pump-threshold-policy:6.0.0",
     "scope": "从零开始的递增时标。严格低于设定值时满功率，否则关闭。无死区、滞回或最小启停间隔；只适用于给定仿真接口。",
     "sources": [
       "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump"
@@ -607,8 +695,8 @@
         "reference": "sha256:1bd9eae5edeb3d80f1fd46a872ef1b43a8c029986ed8cac908aac2ba2036e3cb"
       }
     ],
-    "draft": "sha256:b2b3d5f1b40271c087f851b2cb37b9558764616245d02a9cc7d00b8794ebbbec",
-    "revision": "urn:noema:component:ifc-space-inventory:3.0.0",
+    "draft": "sha256:8a53a74884731334c0042459772f670d5b064909da706b326d66bce2e07ad7de",
+    "revision": "urn:noema:component:ifc-space-inventory:6.0.0",
     "scope": "读取本机可访问的 IFC SPF 文件。接受 Qto_SpaceBaseQuantities 中 NetFloorArea 或 GrossFloorArea，保留采用的面积类型和项目单位换算。该组件不计算几何边界，不从空间形体推断缺失面积，也不检查建筑法规合规性。",
     "sources": [
       "https://github.com/IfcOpenShell/IfcOpenShell",
@@ -651,8 +739,8 @@
         "rtol": 1e-09
       }
     ],
-    "draft": "sha256:3588011be9c27843e568a573337b93269e861e12ce250f4a048dadfd721dfa25",
-    "revision": "urn:noema:component:industrial-device:3.0.0",
+    "draft": "sha256:e651e59b44ab694c2956e89d1a48360c5505be0085cdd5bcc6b274f067c55b85",
+    "revision": "urn:noema:component:industrial-device:6.0.0",
     "scope": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。",
     "sources": [
       "https://www.mathworks.com/help/simscape-electrical/ref/dcmotor.html",
@@ -688,8 +776,8 @@
         "reference": "sha256:0caf249365ba3ef7c7612833b6aa5bad705649a48aed8d75b833a42c9ded0deb"
       }
     ],
-    "draft": "sha256:155e23fd8110f4a071d73ef075e3976465926aa0e47f6c5c9ed635fab7ef407d",
-    "revision": "urn:noema:component:inverter-capability-limit:3.0.0",
+    "draft": "sha256:04a9b6793168dae2b3e18610840117b4f456abf13e7f12c9530a4db16b98afc8",
+    "revision": "urn:noema:component:inverter-capability-limit:6.0.0",
     "scope": "静态四象限 P-Q 能力边界限幅。功率单位 kW、kvar、kVA。正 P/Q 表示向交流母线注入。实现不声明符合任何并网规程，也不包含电压/频率控制、爬坡、直流电压、温度降额或保护功能。request.priority 支持 active 或 reactive。",
     "sources": [
       "https://opendss.epri.com/PVSystem.html"
@@ -715,8 +803,8 @@
         "rtol": 1e-12
       }
     ],
-    "draft": "sha256:96014e6fa50f7a9a4def816372fcfed462bed15435ab7b6013a9f6b2737a89c7",
-    "revision": "urn:noema:component:longitudinal-balance:3.0.0",
+    "draft": "sha256:347aa52d43483cb7102b5b6d4e8ec293f81de83cb5864aecccbaca9799587916",
+    "revision": "urn:noema:component:longitudinal-balance:6.0.0",
     "scope": "一维前进、质量恒定、段内代表力。调用者分别给出非坡度阻力与有符号坡度投影。正功按段截取，边界为轮周机械功，不计电池、再生和附件。",
     "sources": [
       "https://rosap.ntl.bts.gov/view/dot/10808",
@@ -757,8 +845,8 @@
         "reference": "sha256:eb77ea69d4d23ebc90ee3544826774d9ba6b619005b1fb89898ed97407213cfd"
       }
     ],
-    "draft": "sha256:ba92f5fb12a00bc3ff38942b20e587635b32c1ad100c049c27db3ea5a7416111",
-    "revision": "urn:noema:component:medical-device:3.0.0",
+    "draft": "sha256:14ef6fbf12e27811a6d0123bd699186e43a395f98d1dc1552d35849b051681ca",
+    "revision": "urn:noema:component:medical-device:6.0.0",
     "scope": "medical-device",
     "sources": [
       "https://physionet.org/content/mitdb/1.0.0/",
@@ -796,8 +884,8 @@
         "rtol": 0.0
       }
     ],
-    "draft": "sha256:aed76d405e735dcbc26b3a3af83adc4a17fe47ca13dc5d457519f54fd314c630",
-    "revision": "urn:noema:component:mit-bih-ecg-playback:3.0.0",
+    "draft": "sha256:5991aeee8d4387712e88526e42fe399f01d9b7940ac3f8be28186eebdea762a7",
+    "revision": "urn:noema:component:mit-bih-ecg-playback:6.0.0",
     "scope": "仅回放 PhysioNet MIT-BIH Arrhythmia Database 1.0.0 的记录 100。范围是已采集离散信号的解码与单位换算，不包含滤波、心搏检测、节律分类或临床判断。本组件作为信号源供 mit-bih-ecg-signal-chain 集成测试使用。请求的样本数为 1 至 3600，片段不得超出记录边界。",
     "sources": [
       "https://physionet.org/content/mitdb/1.0.0/",
@@ -834,8 +922,8 @@
         "rtol": 1e-12
       }
     ],
-    "draft": "sha256:acf0bba1a7f20f258ddaf8ee82e0b10755f81a6eab92ee5f3d08297ea37499a9",
-    "revision": "urn:noema:component:mit-bih-ecg-signal-chain:3.0.0",
+    "draft": "sha256:391008244fe8931da4e8f080f32dff1c73f5e80592d74336709cf0d22df1350d",
+    "revision": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0",
     "scope": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。",
     "sources": [
       "https://physionet.org/content/mitdb/1.0.0/",
@@ -858,13 +946,123 @@
         "rtol": 0
       }
     ],
-    "draft": "sha256:68de4f05e548e3c1af72f2edec84f9304a49d656c0a7795587ca73f8fb8ed44c",
-    "revision": "urn:noema:component:modflow-heat-column:3.0.0",
+    "draft": "sha256:02e180399b9d2dabacafdbb84c0691879dfdd6529a56582e9d22636ae6a568f8",
+    "revision": "urn:noema:component:modflow-heat-column:6.0.0",
     "scope": "请求固定为 fixture=ex-gwt-stallman。均质饱和一维热柱，年周期地表温度，向下渗流。每个应力期 525600 秒，期初设定地表温度，期末取样。层号从 0 起算，深度取层顶向下的米数，时间单位为秒，温度单位为 °C。数值复现限于固定输入和 Linux x86-64 求解器。解析偏差仅用于描述该算例，未设现场测温合格线。",
     "sources": [
       "https://github.com/MODFLOW-ORG/modflow6/releases/download/6.6.1/mf6.6.1_linux.zip",
       "https://github.com/MODFLOW-ORG/modflow6-examples/blob/294fef945ed0f4863e6170827e6ddf00246e7e22/scripts/ex-gwt-stallman.py",
       "https://doi.org/10.1029/JZ070i012p02821"
+    ]
+  },
+  "motion-design": {
+    "case_source": "sha256:dbfa78c5d30883b3973a5ed921b4ee0ed334ec55ae5515fab09643de0eacf940",
+    "cases": [
+      {
+        "atol": 1e-10,
+        "basis": "Unit integrator, exact unit hold. Both scalar Riccati equations reduce to P^2-P-1=0. K=L=P/(1+P)=(sqrt(5)-1)/2. Unit steady position needs no command.",
+        "id": "scalar-integrator",
+        "input": "sha256:45447bbf2513a8914f5479e1c68f7ef0023cde7234e2584bc8e37c35cef03dd1",
+        "reference": "sha256:e489c701bb73205d62458d0e922407f8e19d8508ed52590f17644e7b62586678"
+      },
+      {
+        "atol": 1e-11,
+        "basis": "With d=exp(-0.01), the free velocity is multiplied by d, the integrated velocity by (1-d)/2. One newton adds velocity (1-d)/4 and position (0.005-(1-d)/2)/4.",
+        "id": "damped-position",
+        "input": "sha256:341ff8b59520069ac5b65051680c4d1fcda22699f8c09885443bbbffa90e8814",
+        "reference": "sha256:063e9ddd7c0f96839cf18b7ac4053626dc55c4c37f5f1a5859eef42b23d9492a"
+      }
+    ],
+    "draft": "sha256:cb65450d29304b325679a55410e80ea112d14fb0f2cb5d55116eb269be1a57dc",
+    "revision": "urn:noema:component:motion-design:6.0.0",
+    "scope": "Real SISO linear plant without feedthrough. Design needs stabilizing Riccati solutions and a unique unit load equilibrium. ZOH. Diagonal state penalties q, estimator process weights w, normalized effort and measurement weights 1. Prediction uses pre-limit effort. Test actual saturated operation with motion-verify.",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.cont2discrete.html",
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_discrete_are.html"
+    ]
+  },
+  "motion-linear": {
+    "case_source": "sha256:390adfe265b2851493fc00b2ec81c48b4b16dd92c4fcdb554dbe6aa1edf60602",
+    "cases": [
+      {
+        "basis": "Horizontal Newton balance. 1 N accelerates the listed masses by 1/2, 4/9 and 4/7 m/s^2, respectively. Nominal free velocity decays at 4/2 per second.",
+        "id": "linear-position",
+        "input": "sha256:99f882e260072d7ad7a3e304267a7ceef425afc2a0c6a2a1ca6871da4fe28d27",
+        "reference": "sha256:292f8a81398c7113059a8b118275c7a39e53febf9c645400a04494a9d92554e8"
+      }
+    ],
+    "draft": "sha256:509d6a4c0450910d42ac8dffd90d617399aa66d7fe115303d4e5ca13afd48417",
+    "revision": "urn:noema:component:motion-linear:6.0.0",
+    "scope": "One rigid horizontal carriage. m*x'' = force + pulse - damping*x'. SI. Zero reset. No friction other than linear viscous drag.",
+    "sources": [
+      "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=SystemModeling"
+    ]
+  },
+  "motion-rotary": {
+    "case_source": "sha256:1abb93ec92d28a30c785fc132e6dc9cab1e94253c7876183e42b0bc7332a7e1e",
+    "cases": [
+      {
+        "basis": "With zero initial speed, 1 N m angular acceleration is 20, 1000/57 and 1000/43 rad/s^2. The nominal speed exponent under zero torque is -95/50 per second.",
+        "id": "rotary-position",
+        "input": "sha256:1f97268d05e5fcdd8d3db4f56792287cb1fc4286dca0f9e91b83e3cfa48461e1",
+        "reference": "sha256:31020a91c7b84e936bea03142f2be8317b5e5c503b718b8b86b507dc26d514ef"
+      }
+    ],
+    "draft": "sha256:0fa08276d68f81ece49327ee32bdca9caee2fac7543801cf33a3336d092b84bd",
+    "revision": "urn:noema:component:motion-rotary:6.0.0",
+    "scope": "One rigid rotor. J*theta'' = command torque + pulse torque - damping*theta'. The unwrapped angle is both the drive and load position. SI, no angle wrap, backlash or separate load motion.",
+    "sources": [
+      "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorPosition&section=SystemModeling"
+    ]
+  },
+  "motion-transmission": {
+    "case_source": "sha256:f7b432e087bbfc6a487c052a4631ccea7d14c6d676af0048c59f57e51364d320",
+    "cases": [
+      {
+        "basis": "For unit drive twist and zero speed the shaft transfers 8 N m. Divide opposite torques by 0.018 and 0.032 kg m^2. A separate 1 N m load pulse gives accelerations 1000/32, 1000/36 and 1000/28 rad/s^2 respectively.",
+        "id": "two-inertia-position",
+        "input": "sha256:7de1c9ec12d351f17a61a8e50a14e3744cac79bc1f91482a05ebf5a4510a17ec",
+        "reference": "sha256:9d69383c038471f5e5feb3b95ff06cd70f71e85d98a9d1629191bb301023fb2b"
+      }
+    ],
+    "draft": "sha256:f2037794e42bd55a2e06310ef08c6b84a600cb082920ffc007e4f23282ec1155",
+    "revision": "urn:noema:component:motion-transmission:6.0.0",
+    "scope": "Linear shaft spring and parallel viscous damper. Equal positive directions. Each shaft has its own viscous drag. Apply command at drive and pulse at load. No gearing, backlash or wrap.",
+    "sources": [
+      "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=SystemModeling",
+      "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorPosition&section=SystemModeling"
+    ]
+  },
+  "motion-verify": {
+    "case_source": "sha256:2948a4439ba0683b7e330f90ffd713526988bc0df32baa56a8a97e2f09a3b1fe",
+    "cases": [
+      {
+        "atol": 1e-11,
+        "basis": "A velocity of ten for 0.1 seconds moves exactly one metre. Equality to both inclusive limits is sufficient.",
+        "id": "one-tick-step",
+        "input": "sha256:9d32481ee5d356eba16e16cc5ce5203d7101bc0ee83f6fd977d31bcfededaa75",
+        "inputs": {
+          "controller": "sha256:aab561b3a36cb08afbaabcddcf3478e34c4b61410e3662bbc239aa33769c1c58"
+        },
+        "reference": "sha256:0c67fdb64784b1038c740c2533029ad8b9e700508af269a052ed7f9ab1230cc4"
+      },
+      {
+        "atol": 1e-11,
+        "basis": "The disturbance causes a one-tick excursion of 0.1 m in the direction of a negative step at the inclusive start of the final window. Recovery at 0.3 s is late.",
+        "id": "negative-pulse-recovery",
+        "input": "sha256:02933c78ddc1741ada4377148aaba26898f427b3df5f4ecf1795dacc0a5b1603",
+        "inputs": {
+          "controller": "sha256:aab561b3a36cb08afbaabcddcf3478e34c4b61410e3662bbc239aa33769c1c58"
+        },
+        "reference": "sha256:9d1a28ce318e97d3733131a14a881842ce6b41b245c72d94950c2aa9658a51b7"
+      }
+    ],
+    "draft": "sha256:24089d851fcc802ff2d6c79ded9dce1c76973f8f142ffb32d620c83afbd1a654",
+    "revision": "urn:noema:component:motion-verify:6.0.1",
+    "scope": "Zero reset per case. A program supplies init() and step(state, time_s, reference, measured_position) returning (next_state, applied_command). Only the drive is measured. Commands are held, violations preserved. The matrix realization clips internally. A rectangular load pulse is independent of the command. Finite SI simulations. Null settling time means no permanent entry. Only deterministic simulation callbacks are appropriate for the delivered bench.",
+    "sources": [
+      "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.cont2discrete.html",
+      "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlDigital"
     ]
   },
   "paqmon-holdout-calibration": {
@@ -887,8 +1085,8 @@
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:ce6fa4ee6cf4daab4d69b628b828f14426653138fba46649da429b3fa702487c",
-    "revision": "urn:noema:component:paqmon-holdout-calibration:3.0.0",
+    "draft": "sha256:6c5896a4cdef5d6581434bf60cc554d71e114983dcdc01a60e237619880f3940",
+    "revision": "urn:noema:component:paqmon-holdout-calibration:6.0.0",
     "scope": "仅对随组件固定的 2025 PAQMON Bor 两段测量记录工作。按显式时间窗选出训练和留出观测，使用单一传感器浓度拟合参考仪器读数。拟合只接收训练段传感器与参考值。验证阶段再使用不重叠未来时段的传感器及参考值计算误差。采用 24 小时 Bartlett 核 Newey-West 协方差估计系数标准误。95% 预测区间用正态 1.96 近似，不代表精确小样本覆盖区间。结果是公开数据上的方法验证，不建立现场设备的计量溯源或合格结论。 模型只接受同一粒径的 M1、M3 或 N48 原始列与 GRIMM 参考列配对；留出评分包括所有留出点，训练量程随模型交付。",
     "sources": [
       "https://zenodo.org/records/23077840",
@@ -916,8 +1114,8 @@
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:eca99b5620c8c3184d48f63a15a86ab0d1204b9cea54c08471dec71eb06ecc74",
-    "revision": "urn:noema:component:paqmon-sensor-calibration:3.0.0",
+    "draft": "sha256:92f0369fb44721c0af188bfa57f9bab09c2ff1b997fe3efcef250abe3636eb8e",
+    "revision": "urn:noema:component:paqmon-sensor-calibration:6.0.0",
     "scope": "对配对观测拟合普通最小二乘模型 reference = intercept + slope × sensor。使用 PAQMON Bor 2025 共址测量数据核对数值。组件不复现论文的多变量模型，只拟合单传感器读数基线。系数标准误假设误差独立且同方差，不考虑时间自相关、参考仪器不确定度、覆盖因子、环境漂移或溯源链，因此结果是数据分析估计，不是认可的仪器校准证书。",
     "sources": [
       "https://zenodo.org/records/23077840",
@@ -944,8 +1142,8 @@
         "rtol": 0
       }
     ],
-    "draft": "sha256:63adfb7c7aca420f38a6caa5b0caed8eda7243a7ca77b81a62bcf4cdb996ed5f",
-    "revision": "urn:noema:component:pglib-ac-operating-point:3.0.0",
+    "draft": "sha256:5de599df084d332d1c06861a87631bcb2e79ffc3135236bce43d7e985f8e6a46",
+    "revision": "urn:noema:component:pglib-ac-operating-point:6.0.0",
     "scope": "MATPOWER v2 case5_pjm，小型平衡正序稳态系统，使用 PYPOWER 非线性 AC OPF / Newton 潮流。OPF 结果按官方数据的发电机成本曲线求解。单时刻、无储能和不确定性。通用储能接网在 ac-grid-storage-power-flow 中处理。",
     "sources": [
       "https://github.com/power-grid-lib/pglib-opf/tree/v23.07",
@@ -966,8 +1164,8 @@
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:47d67b086131d13096682d153746ecacf60d1985bc7ec6c8dc2258f1cf570ce6",
-    "revision": "urn:noema:component:poiseuille-channel-fe:3.0.0",
+    "draft": "sha256:0bc4e1c5fcb8f8bf73515a04020d60c31df1472f0eaa2c2e555039627f107bf3",
+    "revision": "urn:noema:component:poiseuille-channel-fe:6.0.0",
     "scope": "充分发展、稳态、不可压缩牛顿流体的平行板流。求解 μu''=-G，壁面无滑移。每单位跨度的截面速度场参考案例，不代表入口发展段或复杂几何 CFD。",
     "sources": [
       "https://www.grc.nasa.gov/www/k-12/airplane/pois.html"
@@ -985,8 +1183,8 @@
         "rtol": 0.0
       }
     ],
-    "draft": "sha256:72c4449286746fa7f551ff5edbf3309b9bb62b6d97526e7006d9ffd56f0d471e",
-    "revision": "urn:noema:component:poisson-mesh-study:3.0.0",
+    "draft": "sha256:3e74a0ee5c696e0719a27f964088143a1c9873685dcf0a38ed464c21371854ff",
+    "revision": "urn:noema:component:poisson-mesh-study:6.0.0",
     "scope": "单位正方形上的 -Δu=2π²sin(πx)sin(πy)，全边界 u=0。使用 P1 三角有限元、稀疏直接解和解析制造解 u=sin(πx)sin(πy)。这是可独立复验的场求解与网格研究示例，不表示设备或上游工业求解器资格。",
     "sources": [
       "https://gmsh.info/doc/texinfo/gmsh.html",
@@ -1015,8 +1213,8 @@
         "reference": "sha256:7a038ab2ce3e052198c367ac0200d5fa2bc35fb391ee71a48b552c6db5cb6101"
       }
     ],
-    "draft": "sha256:d98a793425ca6a8ef2984dc6cef4d7d66525a557bfacef30856f348d395b40c8",
-    "revision": "urn:noema:component:python-offline-product:3.0.0",
+    "draft": "sha256:3bd5f05b9d0fae7228537d22781c0dd9eacbf45b1c22c85a3a1246a3d627f282",
+    "revision": "urn:noema:component:python-offline-product:6.0.0",
     "scope": "本机 CPython 3.12.3、标准库、UTF-8 文本文件。程序从标准输入读 JSON 并输出确定的 JSON。不提供第三方包、原生库或解释器。",
     "sources": [
       "https://docs.python.org/3.12/library/zipapp.html",
@@ -1033,8 +1231,8 @@
         "reference": "sha256:dc60e632a90329ccfd34fbe904d94704dbbb6669575185e26389854ff64139c3"
       }
     ],
-    "draft": "sha256:f8b81f4b1d4c223ff8313d48957d1cc5cd69181252aed1ba3d973b6dfee578ad",
-    "revision": "urn:noema:component:offline-python-process-runner:3.0.0",
+    "draft": "sha256:083f857bab44fc5b96f55cd941793f95d008c77d75c821089def5ad3b6fe2764",
+    "revision": "urn:noema:component:offline-python-process-runner:6.0.0",
     "scope": "本地单机、离线、一次性 Python 工具运行。调用方提供解释器绝对路径或 profile:环境名、摘要固定的入口源码和资源树、函数名、包版本锁及 JSON 输入。工具在临时运行目录中重建文件树。",
     "sources": [
       "https://docs.python.org/3/library/subprocess.html",
@@ -1069,8 +1267,8 @@
         "rtol": 1e-07
       }
     ],
-    "draft": "sha256:718a15aa8a45927bd8146126983870fad72c1ee9a710fbe59c3425bc61f661ba",
-    "revision": "urn:noema:component:railway-running-time:3.0.0",
+    "draft": "sha256:82bb2b6052ad6035c1fd88e5ad8ab3697240da4a224ed673fc07cd0ebc2d7e13",
+    "revision": "urn:noema:component:railway-running-time:6.0.0",
     "scope": "单列车、一维线路、恒定分段坡度与限速、Davis 型阻力、给定牵引力/功率上限和有效制动力。旋转等效质量只计入惯性，未给定时按零处理。模型用于方案计算和可重复性检查，不代替实车标定、信号间隔校核或安全制动证明。输入单位为 SI。",
     "sources": [
       "https://rosap.ntl.bts.gov/view/dot/10808",
@@ -1093,8 +1291,8 @@
         "reference": "sha256:48af03952e3a5dd069ac8826ae77d16ac91956c9a624f428af950e4f17b1d848"
       }
     ],
-    "draft": "sha256:07f92aca81553ab9616c296ee30f2fb768867710397c9ff037da6deb08797bd2",
-    "revision": "urn:noema:component:requirements-to-verification-matrix:3.0.0",
+    "draft": "sha256:9b0d4a14b27e76f60f7a0d8bc691b1800624b502bb46d94665fb0a13dd48fba5",
+    "revision": "urn:noema:component:requirements-to-verification-matrix:6.0.0",
     "scope": "对已整理的系统或产品需求执行字段完整性、唯一性和追踪完整性检查，生成可交接的验证矩阵。",
     "sources": [
       "https://www.nasa.gov/reference/systems-engineering-handbook/",
@@ -1117,8 +1315,8 @@
         "reference": "sha256:b4509972a85e18cc6d7b2037db2b640f082bb816a8c477bb2eb69c39a342bc81"
       }
     ],
-    "draft": "sha256:a87520d3d10ff346cddf21380d6a0e8ae5861d4c8a831fe293d440eaf792d769",
-    "revision": "urn:noema:component:reservoir-water-balance:3.0.0",
+    "draft": "sha256:2d1c48ac1c4e8bd2d4d2344b4d08896b24831e9700fb95c10f0567941ee4d0da",
+    "revision": "urn:noema:component:reservoir-water-balance:6.0.0",
     "scope": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。",
     "sources": [
       "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-routing-concepts-and-equations"
@@ -1134,8 +1332,8 @@
         "reference": "sha256:7083ca257adf9646ce3db5a0d589baca060859e25501ab0f8eba723929dae5a5"
       }
     ],
-    "draft": "sha256:a0b7919777978bc95370bd5c38ab09fad7150d95348f9de171b178773251d1f2",
-    "revision": "urn:noema:component:roman-local-service:3.0.0",
+    "draft": "sha256:cf8cfae82d784c9f2cc936d958ec12972899c622ceabf49f4e67217c35e7fb65",
+    "revision": "urn:noema:component:roman-local-service:6.0.0",
     "scope": "单机、单进程、临时安装目录和临时数据。仅验证正常 HTTP 功能、指针切换和回退。没有身份认证、并发升级、崩溃注入、服务守护或生产部署行为。",
     "sources": [
       "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
@@ -1158,8 +1356,8 @@
         "reference": "sha256:2c11d293814f7040a5092c1bb2dd50dd57866fa618f5b158e8023718ed9c6b72"
       }
     ],
-    "draft": "sha256:355ea089c3207b840f93309c74058c370eb3cee0cdfe8813f1ea99ca1124e69e",
-    "revision": "urn:noema:component:roman-wheel:3.0.0",
+    "draft": "sha256:e868350ad50d538ae746a9f9ac6d3b3554cda6248481cd8b66434a34869d2b39",
+    "revision": "urn:noema:component:roman-wheel:6.0.0",
     "scope": "Exercism Roman Numerals 的 1..3999 规范大写写法，1.0.0 编码，2.0.0 增加解码。本地 CPython 3.12 和 pip。",
     "sources": [
       "https://github.com/exercism/problem-specifications/blob/81954f93026566a011560c8ae3a9a58f18c6b0fd/exercises/roman-numerals/canonical-data.json",
@@ -1194,8 +1392,8 @@
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:5982a1d366248913e35877ac49a88235f383d1e14f1dbf8f32e503ab78b20cc0",
-    "revision": "urn:noema:component:sampled-motor-delay-fault:3.0.0",
+    "draft": "sha256:987aac5103bfad25c93c582c82100fd89a2391609e7d769f83fa905a67ed061b",
+    "revision": "urn:noema:component:sampled-motor-delay-fault:6.0.0",
     "scope": "离散采样下的一阶电机速度近似，零阶保持及精确离散化的一阶惯性植物。模型明确包含命令队列延迟和指定采样时刻后的执行器归零失效。用于重放控制行为和故障注入，不代替真实电机辨识或安全认证。",
     "sources": [
       "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling"
@@ -1253,8 +1451,8 @@
         "rtol": 1e-11
       }
     ],
-    "draft": "sha256:c3c0b6c6b9f46cdfe55374586776f2edcd2b5d58a8928184525813073b5b362c",
-    "revision": "urn:noema:component:scientific-instrument:3.0.0",
+    "draft": "sha256:fbe1dbe9856d38f6b66a2a1c16471597380abc7a2bdee7c5e90829e4b5408d2d",
+    "revision": "urn:noema:component:scientific-instrument:6.0.0",
     "scope": "离线模型 paqmon-pump-adc/2。B1 为 2025-08-19 12 时至 09-01 08 时的 309 条小时记录。B2 选 09-09 18 时或 09-11 16 时起连续三条，沿用原时间标签。PM25_M1 配 PM25_SEPA，PM10_N48 配 PM10_SEPA，单位 µg/m³。每小时以恒定的原始读数作为等效输入。泵从静止开始，每分钟以 0 至 12 V 驱动 1 至 60 个整秒，余下时间短接制动。忽略电枢电感，R=4 Ω，转矩及反电动势常数在 SI 制下均为 0.02，转动惯量 0.0004 kg·m²，黏性阻尼 0.0001 N·m·s/rad，每弧度理想排量 10⁻⁷ m³。每小时读出并复位零偏为零的质量积分器。3.3 V、2 至 24 位单极 ADC 向下取整，按量化区间中点解码。泵、积分器及 ADC 是虚拟试验台。结论限于选定小时、均匀输入、声明的最低平均流量和仪器参数。现场代表性、真实硬件及计量溯源需要另行验证。",
     "sources": [
       "https://doi.org/10.5281/zenodo.23077840",
@@ -1285,8 +1483,8 @@
         "rtol": 2e-08
       }
     ],
-    "draft": "sha256:0ad99a744cd9d50a2d921dad0aa431627538d807580592cf3574b39b378ba4cd",
-    "revision": "urn:noema:component:ship-loading-hydrostatics:3.0.0",
+    "draft": "sha256:338228f5a9c988e132ff972fddbde149b2004079f7f15b4a62d4aba639c8b113",
+    "revision": "urn:noema:component:ship-loading-hydrostatics:6.0.0",
     "scope": "直立、无纵倾、无横倾、静水中的对称单体船。使用 Series 60 母型 CB=0.60 的 21 个站位与离散水线偏移，沿型宽和站线分段线性重建湿表面并积分。装载质量只能落在基线至 1.5 倍设计吃水的资料范围内。结果用于静水力初步核算，不代替船级社稳性校核、自由液面修正、波浪稳性、强度或实际船型线数据。",
     "sources": [
       "https://opennaoe.org/books/hydrostatics-stability/ch01/",
@@ -1306,8 +1504,8 @@
         "rtol": 0.01
       }
     ],
-    "draft": "sha256:2265fb9b08056378849b3cdc08020513c430e80e41753796982dc9a8380cecde",
-    "revision": "urn:noema:component:slab-heat-conduction-fe:3.0.0",
+    "draft": "sha256:d0ed83d3a83f37eaa9fc25b612df41afd67aa09a20e64a3db3e7ea29392e1de3",
+    "revision": "urn:noema:component:slab-heat-conduction-fe:6.0.0",
     "scope": "NAFEMS T3 一维均匀杆瞬态导热，常物性、两端规定正弦温度、初始温度为零。有限元离散和 theta 时间积分结果与公布点温 36.6 °C 比较，并返回网格离散值和差值。",
     "sources": [
       "https://mooseframework.inl.gov/docs/PRs/33902/site/modules/heat_transfer/nafems_t3_verif.html"
@@ -1324,8 +1522,8 @@
         "reference": "sha256:4027e3589726c2590ba8e90eadb920a822d2d20b40ca6378dcb7b3999435b59b"
       }
     ],
-    "draft": "sha256:3ea96fbeec44d5434338c9f566ccb86b708aaa380272036a10c1379283eb6dd4",
-    "revision": "urn:noema:component:stallman-heat-column:3.0.0",
+    "draft": "sha256:0b6abc49da9eff537fa527ea3845e207eb19afef0d09fd355ec3e2e1adb8a3c0",
+    "revision": "urn:noema:component:stallman-heat-column:6.0.0",
     "scope": "一维均质饱和介质，半无限深度，单频正弦边界条件，常量 Darcy 通量。解析解遵循 Stallman (1965) 的周期热传输形式。深度以地表向下为正，Darcy 通量正方向为向下。热容 J/(m³ K)，导热率 W/(m K)，水热容 J/(kg K)，密度 kg/m³，时间和周期 s，温度 °C。未建模多层异质性、热弥散、非周期热边界、非饱和区或现场标定。",
     "sources": [
       "https://doi.org/10.1029/JZ070i012p02821",
@@ -1333,14 +1531,43 @@
       "https://github.com/MODFLOW-ORG/modflow6/releases/tag/6.6.1"
     ]
   },
+  "storage-cost-ceiling": {
+    "case_source": "sha256:795825de4fb90ee207417264c76de46a9782fe4aa96817158f2a6b8bdfa54abc",
+    "cases": [
+      {
+        "basis": "Over two 30-minute periods, import 1 kWh at 4 and export 0.5 kWh at 1. The net cost 3.5 equals the inclusive limit; the baseline imports 1 kWh at 4.",
+        "id": "exact-ceiling-with-export",
+        "input": "sha256:1b7f93254818e3c0eb4f3529a99edcf51b52d5424a5950780aad2c1457bf9885",
+        "inputs": {
+          "bill": "sha256:4020d64fd26f8062477e1490ab593f7aad19ceeabde88144ab5ed9d073b81764"
+        },
+        "reference": "sha256:ec678affe71c1feb91c61d99c6f6536ab7f89a06918bbad1478a68521b9669a3"
+      },
+      {
+        "basis": "The meter records 2 kWh at 3 instead of 3 kWh at 3. A saving of 3 does not imply compliance: actual cost 6 exceeds the budget by 1.",
+        "id": "over-ceiling-despite-saving",
+        "input": "sha256:28fe34e5202ee857336bafee13f14cff382297385f53a7e3b9687ff1235fcfb5",
+        "inputs": {
+          "bill": "sha256:91315ce690fb4b83e690bc3aca7f458db9656cdf066bfdc5274dd71c16cbba1c"
+        },
+        "reference": "sha256:1336d861456165ae617f232639332a160026f002f5aa4ba12ef8d329244edcb2"
+      }
+    ],
+    "draft": "sha256:d9c6d0eb1be3a8780e25eb9fc1965a6f2427d011c84bf845a23233948c49ef82",
+    "revision": "urn:noema:component:storage-cost-ceiling:6.0.0",
+    "scope": "以同一计价单位的未舍入费用为准，等于预算算通过。按区间秒数、送端 MW 和每 kWh 购售单价核对两轨及差额。仅判电费，不判断运行许可、项目盈利或调度最优性。",
+    "sources": [
+      "urn:noema:component:storage-economic-comparison:6.0.0"
+    ]
+  },
   "storage-disabled-baseline": {
-    "case_source": "sha256:35f5506f32ef639a9a793eb6c1cfc1980eda82ae02e3cacdea40eccc6aaeadfb",
+    "case_source": "sha256:50c9fc26d1c0e08ee9e11093bc2bbfd7759d5ff87214e550b51cc57b5a89fdf4",
     "cases": [
       {
         "atol": 2e-10,
         "basis": "Zero P and Q at storage. For the 11 kV, 0.4+j0.3 ohm feeder and 1+j0.2 kVA load, the high-voltage root gives a sending-end loss of 3.43804266948 mW in each interval.",
         "id": "disabled-half-hour",
-        "input": "sha256:f526294c9e4ca61877362f018ff0628201adbbc5838fe8206396c1338f323542",
+        "input": "sha256:934c1aa9e426b6ad32548eab50886646c6fffb1841959a02d1abfaef01f20292",
         "reference": "sha256:afea2e8c903818c457cfa015a0989ac79054cc1b7f207f23195c967458b63f69",
         "rtol": 1e-10
       },
@@ -1348,13 +1575,13 @@
         "atol": 2e-10,
         "basis": "With P=2 and -1 kW and Q=0.2 kvar, solve u^2+(2(rP+xQ)-V^2)u+(r^2+x^2)(P^2+Q^2)=0 in MW/Mvar/kV. Meter P+r(P^2+Q^2)/u on the high-voltage branch; losses reduce export.",
         "id": "disabled-reverse-flow",
-        "input": "sha256:a390b114521406dcb3d8c4c29bef2d500deac9df3091c9454eedad56812d0335",
+        "input": "sha256:ecb25ce62a2087f0b4cc8d013e70a428029dc4779c7ad3ea98821079ac1f2440",
         "reference": "sha256:12bd38e97f2df53dd40d65109c5d1e6a41dd8c47c8ed0dc5cb5df49c593c8afd",
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:8b964a2ce79ffab3a0a7faa0688d62e00a07a04d7052f6a6c2eb6415eca15449",
-    "revision": "urn:noema:component:storage-disabled-baseline:3.0.0",
+    "draft": "sha256:ba6c253a8bd4b7f0eb6265ae537de458020c3fad2f5d3e16a79f8e97a22c24da",
+    "revision": "urn:noema:component:storage-disabled-baseline:6.0.0",
     "scope": "等时段平衡两母线，同电压等级，纯串联线路，负荷全部位于储能所在的 PQ 母线。使用原工况的网络负荷，不用调度计划的净购电量。仅作无储能反事实，不判断控制、保护或运行许可。",
     "sources": [
       "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
@@ -1389,23 +1616,27 @@
         "rtol": 1e-10
       }
     ],
-    "draft": "sha256:36f0725f9756332407e9a4683d6c62fb16606a5ffa48be542bc370ad70f937f1",
-    "revision": "urn:noema:component:storage-economic-comparison:3.0.0",
+    "draft": "sha256:bbe37f14fd8db8a74ae5e4cb4d71029225d680cf30f7dfb9cc3a675245111e65",
+    "revision": "urn:noema:component:storage-economic-comparison:6.0.0",
     "scope": "两条轨迹须具有相同馈线、负荷、储能接入点和相对时间轴。clock_s 为区间边界秒，grid_p_mw 正购负售，乘时长换为 kWh。价格同一货币每 kWh，允许负价，购价不低于售电价。只对给定轨迹算能量电费，不重新优化，不推定运行可行，不含需量费、退化或资本支出。",
     "sources": [
       "https://pandapower.readthedocs.io/en/stable/elements/ext_grid.html",
-      "urn:noema:component:storage-inverter-grid:3.0.0",
-      "urn:noema:component:storage-disabled-baseline:3.0.0"
+      "urn:noema:component:storage-inverter-grid:6.0.0",
+      "urn:noema:component:storage-disabled-baseline:6.0.0"
     ]
   },
   "storage-inverter-grid": {
-    "case_source": "sha256:b1cf3b2c566ba6434747b68740b659e028a0cc6ab591c0e78bbdae0bda5093a3",
+    "case_source": "sha256:5993258ea8cf9cc1dcf2004eaf389b6fdcd7a386bd106ab58b7b627750c83c70",
     "cases": [
       {
         "atol": 1e-08,
         "basis": "Two one-hour intervals. Buying 2 extra kWh at 1 stores 1.8 kWh, then 1.62 kWh serves 1 kWh and exports 0.62 at 90. Net cost 3 - 55.8. Heat 0.20 and 0.18 kW gives asymptotes 22 and 21.8 C with one-hour time constant. Independent high-voltage two-bus quadratic at net loads (3,-24.8) and (-0.62,25.2) kW/kvar.",
         "id": "two-interval-dispatch-inverter-network",
-        "input": "sha256:072cd1f10e3f06a3a0d6257179c2521daa8e22d027a05ef9b365096f72c62da5",
+        "input": "sha256:be083adf250ab2ec907d10bcd0511adfd646d285e22238a735448501404a931c",
+        "inputs": {
+          "dispatch_prices": "sha256:74004b82fa00450b7a4efefa3c00dfe619e0a975e1814312e785de60f7f02df1",
+          "feeder": "sha256:de82367b2ffb33b134020f2383194da7cc316578b2c1f0aae5f5879919b1ca4e"
+        },
         "reference": "sha256:e9a2116d299fae6636417feb301b7f6e7dd6ca5debbac032229fc857cdda367d",
         "rtol": 5e-06
       },
@@ -1413,7 +1644,11 @@
         "atol": 1e-08,
         "basis": "High second price empties 0.8 kWh in the second half hour. The 1.5 kW charge cap leaves sqrt(2.5^2 - 1.5^2) = 2 kvar, absorption cap 1 kvar. One tick of delay delivers only 0.6 kWh to storage, enough for 1.2 kW over the last half hour. Heating approaches 21 + 10*0.3 = 24 C, followed by cooling toward 20 C. Feeder references use the receiving-voltage quadratic.",
         "id": "half-hour-delay-capability-energy-guard",
-        "input": "sha256:f526294c9e4ca61877362f018ff0628201adbbc5838fe8206396c1338f323542",
+        "input": "sha256:58509e11d6049205fa8188e72356b272b1072251b38a0fa7ad08b79ffd46bf92",
+        "inputs": {
+          "dispatch_prices": "sha256:6dd4069b98899e7db2aef1122ca3b1bd832fa17cf10fa93e9ef1c34ee0535ede",
+          "feeder": "sha256:934c1aa9e426b6ad32548eab50886646c6fffb1841959a02d1abfaef01f20292"
+        },
         "reference": "sha256:f5195c6e739a2af4b62b5e836e608da715dd2901a15328834202f81a8a013ecd",
         "rtol": 5e-06
       },
@@ -1421,7 +1656,11 @@
         "atol": 1e-08,
         "basis": "Three hours at the 1 kW discharge limit are required to empty 3 kWh. Sensor loss at hour one immediately isolates P and Q through the horizon. The remaining 2 kWh violates the terminal requirement. Unity discharge efficiency implies zero heating. Quadratic feeder reference uses the full site load during both isolated hours.",
         "id": "sensor-loss-latches",
-        "input": "sha256:a80c613da90631ddb4fe34ee20d1b354de4e734ff986e2a672a6d888899cc55e",
+        "input": "sha256:b0a68ae030fe97a113065c0e2e9905427441506a397419b2faae0e2c2e427e6b",
+        "inputs": {
+          "dispatch_prices": "sha256:27b7a8ec093c624a83c140183f4e0d4919992c9e960ef48900c500cd11358050",
+          "feeder": "sha256:158b5189d3deeb8c6478f1a40be9e677217d74db08ff709dc36df6e2878f812d"
+        },
         "reference": "sha256:11b378715df03f7128a9b36f5c94af86e140504860a52de754555426f76007dc",
         "rtol": 5e-06
       },
@@ -1429,13 +1668,17 @@
         "atol": 1e-08,
         "basis": "Both half hours at 1 kW are required by terminal SOC. First interval dissipates 0.25 kW and reaches 20 + 2.5(1-exp(-0.5)) C, above 20.8 C. The next tick trips and cools exponentially, leaving 0.625 kWh. Independent two-bus quadratic uses net active demand 0 then 1 kW.",
         "id": "sampled-overtemperature-trip",
-        "input": "sha256:17b8cd2ceac0eb32d225ef5e56ba9cd4c3193c4a724df7825069b7fa3673af1d",
+        "input": "sha256:c489f0106b739affc093cc523bd0514c8cd89c5aaaf04e6631e5e444c0828c03",
+        "inputs": {
+          "dispatch_prices": "sha256:97449d29ab4cbd131ba56c8db28bbb29da9057ab4bcc60f2dfe1c3a8a42f2607",
+          "feeder": "sha256:32d62aa90dc369a642d8bfe33eb97967236421ba7726ca606076fd314ce4d8b8"
+        },
         "reference": "sha256:45e2cf404fb73d86381b4f1c036082caf410bec0e166d9ef418310327983b172",
         "rtol": 5e-06
       }
     ],
-    "draft": "sha256:fc6699f2d67e37083875d1ad6363a450bdbcaaef6e4f1344be7483874cb89301",
-    "revision": "urn:noema:component:storage-inverter-grid:3.0.0",
+    "draft": "sha256:eeaf6f74d49fe3b7d1f2541bbc026cfcae65585a8a5062afcda5e8e1106b3043",
+    "revision": "urn:noema:component:storage-inverter-grid:6.0.0",
     "scope": "等时段调度，默认有功优先，整拍延迟，正 P/Q 表示向母线注入。平衡两母线、同电压等级、纯串联线路，负荷和储能位于同一 PQ 母线。电池损耗驱动单节点热模型。传感器失效、逆变器跳闸或采样过温触发持续闭锁。结论限于给定离线工况，现场保护配合和设备安全需要独立证据。",
     "sources": [
       "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
@@ -1459,8 +1702,8 @@
         "reference": "sha256:77007f11ba6d95ba1d35d38501a15b9e4d9a16d741cbd8e8c1d89cf49c7f9691"
       }
     ],
-    "draft": "sha256:c953d0de413b38402f8a3f9cad609d75e11fd1b609587ded6f87f16d756b40f7",
-    "revision": "urn:noema:component:survey-data-product:3.0.0",
+    "draft": "sha256:4d4ea7abe670c9d822f05600c454c43c7c5b4ec41026d4d6ff6b2cb2789e2392",
+    "revision": "urn:noema:component:survey-data-product:6.0.0",
     "scope": "固定公开教学数据快照。将 person、site、visited、survey 四张无表头 CSV 规范化为 UTF-8/SQLite 表，空 person/date 保留为 SQL NULL。报告只反映快照内容，不解释测量单位或代表真实环境监测结论。",
     "sources": [
       "https://github.com/swcarpentry/sql-novice-survey/tree/54132d71b4c0b42572999b8f7c839ff8c8a92feb/episodes/data",
@@ -1488,8 +1731,8 @@
         "rtol": 1e-09
       }
     ],
-    "draft": "sha256:354e161ae4287eb4ec5aa8a17e508a2305e84e63b6b9ec3ac14eac6b5a93f42f",
-    "revision": "urn:noema:component:thermal-cabin-equipment-bay:3.0.0",
+    "draft": "sha256:4f9968c1079d836d02983229e7fbbeab88bffad6f594a67c01b20311ed0d9cbf",
+    "revision": "urn:noema:component:thermal-cabin-equipment-bay:6.0.0",
     "scope": "集中参数、单热节点、给定边界条件的瞬态热平衡。适合早期热负荷与边界敏感性计算，不解析空间温度梯度、流场、相变、多层结构或控制器闭环。客舱和设备舱的输入参数必须按各自实际构型给定。",
     "sources": [
       "https://www.nasa.gov/smallsat-institute/sst-soa/thermal-control/",
@@ -1509,8 +1752,8 @@
         "rtol": 0.03
       }
     ],
-    "draft": "sha256:6ef03054735135133900bcc61df63474b295662b5afe619c6510ef645bcdfa6b",
-    "revision": "urn:noema:component:turek-horn-fsi1:3.0.0",
+    "draft": "sha256:230e2dbc348082b9a180bf9265156fda2712575466960b1820de962459180b5b",
+    "revision": "urn:noema:component:turek-horn-fsi1:6.0.0",
     "scope": "Turek–Hron 2006 FSI1 的二维、层流、等温、稳态、不可压缩牛顿流体与几何非线性弹性固体。通过 Nutils 9.1 的公开 Turek 示例及 Gmsh 生成二次网格。标准几何、流体和固体参数见案例。数值结果是该离散和网格的基准复现，不代表真实设备资格。",
     "sources": [
       "https://doi.org/10.1007/3-540-34596-5_15",
@@ -1534,12 +1777,117 @@
         "reference": "sha256:90d6a4075c35ec9405649c1014367ae69b1432e760f492602d7985bd8cc73042"
       }
     ],
-    "draft": "sha256:05d8d2ea6db3d9b970e0ed07b5a7c0301892d19e28946647be4f5a5051c96bb9",
-    "revision": "urn:noema:component:water-allocation-plan:3.0.0",
+    "draft": "sha256:27083a158c52096943ea73038fbaaa027755c4c2e290c79c81e6570f37961cb7",
+    "revision": "urn:noema:component:water-allocation-plan:6.0.0",
     "scope": "确定性单时段线性网络流。资源量单位 m³，成本为输入定义的 currency/m³。优先级数值越小越优先，同级以总供水量最大为目标。以词典序多次优化实现严格级别优先，不使用任意巨大权重。未建模时间动态、损耗、非线性成本、水质混配和用户间公平约束。",
     "sources": [
       "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
       "https://developers.google.com/optimization/flow/mincostflow"
+    ]
+  },
+  "water-exchange-certificate": {
+    "case_source": "sha256:aa4256b64e3249a52f92b2127864534c1c674342f68ed17461fa9e8a8e1f277d",
+    "cases": [
+      {
+        "basis": "Buying everything costs 30+10p. Using the reservoir on day one costs 10+10p. Saving it for day two costs 40. The last is minimal exactly when p>=3.",
+        "id": "exchange-threshold",
+        "input": "sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc",
+        "inputs": {
+          "schedule": "sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+        },
+        "reference": "sha256:0d7afc707a14e0ffc79f8dddfc1d6952c134d5281a56f4437d3eefc455d63ec8"
+      },
+      {
+        "basis": "The only marginal choice after the first purchase is whether day two buys at p or withdraws at 1. The threshold is now 1.",
+        "id": "receipt-removes-substitution",
+        "input": "sha256:bf7b21387d1ed6be2107b7a2a722adfe39b8ad1d3eaa2cf6b5673c853676e819",
+        "inputs": {
+          "schedule": "sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+        },
+        "reference": "sha256:0703c2508785f90eac2e59e354b217d1ef11f8cba3165027aae689d43dbcd19d"
+      }
+    ],
+    "draft": "sha256:d6a440c64ff68950c49cc978c11235a7503cea7dfd0d46133d27b2d45b4ec845",
+    "revision": "urn:noema:component:water-exchange-certificate:6.0.0",
+    "scope": "两天需求分别不少于初始正库存，外购足额，单库无损无入流，连续非负水量 m³，单价 currency/m³ 非负。首日可固定真实回执，不从回执推断未发生行动。价格上界 null 表示无穷，整个条件 null 表示无成立价格。",
+    "sources": [
+      "urn:noema:component:water-horizon-model:6.0.0",
+      "urn:noema:component:reservoir-water-balance:6.0.0"
+    ]
+  },
+  "water-horizon-model": {
+    "case_source": "sha256:5a5ad0834f770073fcdd9acd2f6e06eff5ecc8fb36e8be68821592521567a492",
+    "cases": [
+      {
+        "basis": "Each reservoir cubic metre saves 7 on day two versus 2 on day one. Buy 10 on day one and draw 10 on day two; cost 30 + 10.",
+        "id": "shared-reservoir-two-days",
+        "input": "sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc",
+        "inputs": {
+          "price": "sha256:df906ddfe0c2819e78f8619b2422bec0821a5ea8d8e0104f01478b7e7a8dec3e"
+        },
+        "reference": "sha256:2f60591eeff0b979cb535d2af733626912d482aafeffa402bb48ce9bc31df802"
+      },
+      {
+        "basis": "Day one's paid 30 is fixed. Day two still prefers 10 at 1 over 10 at 2. The cheaper retrospective substitution violates the receipt.",
+        "id": "first-day-already-purchased",
+        "input": "sha256:bf7b21387d1ed6be2107b7a2a722adfe39b8ad1d3eaa2cf6b5673c853676e819",
+        "inputs": {
+          "price": "sha256:2797b67dcbf2da8743b1eaeb42250b12e450222b4b6f31398e017df813ff5ca0"
+        },
+        "reference": "sha256:7d386c2723f5830b7038bc70a54241d528b81a0edbc5073b7a0a7ee2db5ef12b"
+      }
+    ],
+    "draft": "sha256:58a81899aadde93be540204981e8a4b95c8dd95588cf31aef8b6447face325b0",
+    "revision": "urn:noema:component:water-horizon-model:6.0.0",
+    "scope": "两个 24 h 时段，单库无补水、蒸发、漏损或额外取用，初始正库存不超过任一日需求；外购足额，价格有限非负，水量 m³，单价 currency/m³。不预测未来价格；回执是给定事实，不触发购水。",
+    "sources": [
+      "urn:noema:component:water-allocation-plan:6.0.0",
+      "urn:noema:component:reservoir-water-balance:6.0.0",
+      "urn:noema:component:finite-linear-solve:6.0.0"
+    ]
+  },
+  "water-price-proof": {
+    "case_source": "sha256:06126d382614d221c1fb24e8c4cf150cd6dd61eda4cc6fceb66ed8f94f913776",
+    "cases": [
+      {
+        "basis": "Even at p=4, using reservoir water on day one costs 50, a premium of 10. Saving for day two is optimal throughout [4,7].",
+        "id": "entirely-above-threshold",
+        "input": "sha256:ad7ed87a9c3e816b6b4deec1682289904986c2c60c56d2c345ad3676247d40dd",
+        "inputs": {
+          "certificate": "sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d",
+          "facts": "sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc",
+          "schedule": "sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+        },
+        "reference": "sha256:f002296cca662455a50f96d88735fe2b4140cfdc63122584e30c0e762c88c119"
+      },
+      {
+        "basis": "At p=2 the competing cost is 30; at p=5 it is 60. Universality fails, but neither endpoint reveals the actual price.",
+        "id": "quantifier-split",
+        "input": "sha256:832d1e9cddab82b8d5857d6efbe0b8a7a84af33af308bc5a6cdb561876adda2f",
+        "inputs": {
+          "certificate": "sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d",
+          "facts": "sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc",
+          "schedule": "sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+        },
+        "reference": "sha256:ef89747fcd8d60eb065f3f11fd54cebcf6220a01ba355afa15d2cc53d6709a37"
+      },
+      {
+        "basis": "At p=3 any split exhausting ten cubic metres of water costs 40. A distinct equal cost plan disproves uniqueness, not optimality.",
+        "id": "equal-marginal-price",
+        "input": "sha256:256857da5f52559ef940f037d4d45d4f6ac7e5c71ee106fa4c38dc81e1c52a99",
+        "inputs": {
+          "certificate": "sha256:385073f22c1d53ea2eac25bf1fbe752d695d4df1947b76c371c268602fc3c45d",
+          "facts": "sha256:55f8beeb71a4af179f79c2782fc08d7e60048847590155f73085afe62d62b6bc",
+          "schedule": "sha256:4461f284601e082e8bfea1b86f10873008c565ec7214063cd742d8a3a307abc9"
+        },
+        "reference": "sha256:d814b188ffd8e37f4617353b395399487bc9045618b8829e2ecdb8cb00f51ecd"
+      }
+    ],
+    "draft": "sha256:790cbfd0c822fd1df18a430905e472b09d72f43bbd46e5bcf0500418c8c28d52",
+    "revision": "urn:noema:component:water-price-proof:6.0.0",
+    "scope": "沿用两日换水证书边界。价格为闭合非负有限区间，点价用左右相等表示。判定针对同一固定供水方案，不以区间平均值代替真价，不假定价格分布。",
+    "sources": [
+      "urn:noema:component:water-exchange-certificate:6.0.0"
     ]
   },
   "wgs84-geodesic-polygon-area": {
@@ -1560,8 +1908,8 @@
         "rtol": 1e-09
       }
     ],
-    "draft": "sha256:e1519a9b3dd64a4d8c7dfdf99462d68ff076211e23474c774445424e45130c5a",
-    "revision": "urn:noema:component:wgs84-geodesic-polygon-area:3.0.0",
+    "draft": "sha256:2a8c4692c44ce4a5edd10cc6d52c6b3a35aa970ef17854926349c0b9a4cc83f7",
+    "revision": "urn:noema:component:wgs84-geodesic-polygon-area:6.0.0",
     "scope": "输入顶点以角度给出，坐标顺序明确为纬度、经度。输入环须为简单、有效、多边形边界，允许首点重复闭合。面积输出为非负的较小椭球面区域面积 m²，周长为 m。未建模投影平面面积、洞、多部件、多边形自交修复或 CRS 转换。",
     "sources": [
       "https://geographiclib.sourceforge.io/html/python/code.html#geographiclib.polygonarea.PolygonArea",

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "integer-ceiling-closes-gap",
+    "request": {
+      "variables": {"k": {"lower": 0, "upper": 9, "domain": "integer", "unit": "1"}},
+      "constraints": {"floor": {"terms": {"k": 4}, "sense": ">=", "rhs": 13, "unit": "1"}},
+      "objective": {"terms": {"k": 1}, "offset": 0, "unit": "credit"}
+    },
+    "inputs": {"candidate": {"point": {"k": 4}, "cost": 4, "dual": {"floor": "1/4"}}},
+    "expected": {
+      "unit": "credit", "feasible": {"verdict": "pass", "violations": []}, "cost": {"verdict": "pass", "value": 4},
+      "lower_bound": {"verdict": "pass", "value": "13/4"}, "integer_cost": {"verdict": "pass"},
+      "optimal": {"verdict": "pass", "basis": "integer_ceiling", "bound": 4}
+    },
+    "basis": "Multiply the row by 1/4. Every integer objective is at least ceil(13/4)=4. k=4 attains that bound."
+  },
+  {
+    "id": "feasible-without-bound",
+    "request": {
+      "variables": {"z": {"lower": 1, "upper": 8, "domain": "continuous", "unit": "m"}},
+      "constraints": {"cap": {"terms": {"z": 3}, "sense": "<=", "rhs": 10, "unit": "m"}},
+      "objective": {"terms": {"z": -2}, "offset": 8, "unit": "credit"}
+    },
+    "inputs": {"candidate": {"point": {"z": 2}, "cost": 4}},
+    "expected": {
+      "unit": "credit", "feasible": {"verdict": "pass", "violations": []}, "cost": {"verdict": "pass", "value": 4},
+      "lower_bound": {"verdict": "unknown"}, "integer_cost": {"verdict": "unknown"}, "optimal": {"verdict": "unknown"}
+    },
+    "basis": "3*2 <= 10 and 8 - 2*2 = 4; neither a lower bound nor a competing witness has been supplied."
+  },
+  {
+    "id": "strict-counterexample",
+    "request": {
+      "variables": {"z": {"lower": 1, "upper": 8, "domain": "continuous", "unit": "m"}},
+      "constraints": {"cap": {"terms": {"z": 3}, "sense": "<=", "rhs": 10, "unit": "m"}},
+      "objective": {"terms": {"z": -2}, "offset": 8, "unit": "credit"}
+    },
+    "inputs": {"candidate": {"point": {"z": 2}, "cost": 4, "alternative": {"z": 3}}},
+    "expected": {
+      "unit": "credit", "feasible": {"verdict": "pass", "violations": []}, "cost": {"verdict": "pass", "value": 4},
+      "lower_bound": {"verdict": "unknown"}, "integer_cost": {"verdict": "unknown"},
+      "optimal": {"verdict": "fail", "basis": "cheaper_witness", "cost": 2}
+    },
+    "basis": "z=3 costs 2 instead of 4 and satisfies all rows. It need not itself be optimal."
+  }
+]

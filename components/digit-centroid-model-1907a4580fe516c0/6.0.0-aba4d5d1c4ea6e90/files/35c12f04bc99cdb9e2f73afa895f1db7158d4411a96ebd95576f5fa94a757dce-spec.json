@@ -1,0 +1,138 @@
+{
+  "key": "digit-centroid-model",
+  "component": "urn:noema:component:digit-centroid-model",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "software",
+  "title": "公开手写数字分类模型",
+  "promise": "从固定 UCI Optical Digits 训练集拟合十类欧氏最近类中心模型，生成可重放模型文件并在固定测试集上评估。",
+  "scope": "64 个 0..16 整数强度特征，标签 0..9。以公开划分训练和测试。结果仅适用于固定数据与此算法。",
+  "verification": "check.py 与 oracle.py 独立重算类别中心、全部测试预测、混淆矩阵及请求预测，并校验训练/测试材料和模型摘要。",
+  "sources": [
+    "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:HandwrittenDigitModelRequest",
+      "schema": {
+        "description": "每个查询是一幅按行展开的 8×8 灰度图，像素为 0 至 16 的整数。",
+        "type": "object",
+        "properties": {
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "minItems": 64,
+              "maxItems": 64
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:HandwrittenDigitModelArtifact",
+      "schema": {
+        "description": "从固定 UCI Optical Digits 训练集拟合十类欧氏最近类中心模型，生成可重放模型文件并在固定测试集上评估。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check",
+      "oracle"
+    ],
+    "resources/optdigits-centroid-v1.json": [
+      "run",
+      "check",
+      "oracle"
+    ],
+    "resources/optdigits.names": [
+      "run",
+      "check",
+      "oracle"
+    ],
+    "resources/optdigits.tes": [
+      "run",
+      "check",
+      "oracle"
+    ],
+    "resources/optdigits.tra": [
+      "run",
+      "check",
+      "oracle"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "digit-centroid-model"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:digit-centroid-model",
+      "graph": "urn:noema:component:digit-centroid-model:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确公开手写数字分类模型的参数和交付边界。分类中心由训练样本决定，固定训练和独立测试材料供执行及对照读取。",
+    "boundary": "Optical Digits 十类中心与留出评分",
+    "evidence_limits": "仅核对固定划分，不外推到其他书写分布。"
+  }
+}

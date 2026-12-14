@@ -9,7 +9,7 @@ def check(outputs, parameters):
     try:
         result = outputs["result"]
         if result["controller"] != "threshold-zone-temperature" or result["policy"] != {
-            "implementation": "urn:noema:component:heat-pump-threshold-policy:3.0.0/delivery/policy",
+            "implementation": "urn:noema:component:heat-pump-threshold-policy:6.0.0/delivery/policy",
             "digest": "sha256:" + sha256(Path(__file__).with_name("run.py").read_bytes()).hexdigest(),
         }:
             return False

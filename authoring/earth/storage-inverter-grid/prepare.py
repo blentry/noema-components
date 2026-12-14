@@ -16,16 +16,20 @@ def _profile(value, steps):
     return [_number(item) for item in values]
 
 
-def _validate(request):
-    schedule = request["battery_request"]
-    steps = len(schedule["load_kw"])
-    hours = _number(schedule["interval_hours"])
+def battery(inputs, p):
+    request, feeder, prices = inputs["request"], inputs["feeder"], inputs["dispatch_prices"]
+    clock = feeder["clock_s"]
+    steps = len(clock) - 1
     controller = request["controller"]
     period = _number(controller["sample_period_s"])
     if (
-        not steps
-        or hours <= 0
-        or not math.isclose(period, hours * 3600, abs_tol=1e-9, rel_tol=0)
+        set(feeder) != {"network", "storage_bus", "clock_s"}
+        or set(prices) != {"buy_price_per_kwh", "sell_price_per_kwh", "clock_s"}
+        or steps < 1
+        or period <= 0
+        or clock != [i * period for i in range(steps + 1)]
+        or prices["clock_s"] != clock
+        or any(type(v) not in (float, int) for v in clock + prices["clock_s"])
     ):
         raise ValueError("controller and dispatch must share one positive clock")
     delay = controller["delay_steps"]
@@ -59,12 +63,12 @@ def _validate(request):
     _profile(request["q_command_kvar"], steps)
 
     # The independent line equations cover a series feeder with one PQ bus.
-    net = request["network"]
+    net = feeder["network"]
     (slack,) = (bus for bus in net["buses"] if bus.get("slack") is True)
     (site,) = (bus for bus in net["buses"] if bus.get("slack") is not True)
     (line,) = net["lines"]
     if (
-        request["storage_bus"] != site["id"]
+        feeder["storage_bus"] != site["id"]
         or site["id"] == slack["id"]
         or site["vn_kv"] != slack["vn_kv"]
         or _number(site["vn_kv"]) <= 0
@@ -78,26 +82,30 @@ def _validate(request):
         or not math.hypot(line["r_ohm_per_km"], _number(line["x_ohm_per_km"]))
     ):
         raise ValueError("expected a two-bus series feeder with storage at the PQ bus")
+    loads = []
     for load in net.get("loads", []):
         if load["bus"] != site["id"]:
             raise ValueError("all loads must be at the storage bus")
-        _profile(load["p_mw"], steps)
+        loads.append(_profile(load["p_mw"], steps))
         _profile(load.get("q_mvar", 0), steps)
-
-
-def battery(inputs, p):
-    request = inputs["request"]
-    _validate(request)
-    return {"request": request["battery_request"]}
+    net_kw = [1000 * math.fsum(row[i] for row in loads) for i in range(steps)]
+    return {"request": {
+        "interval_hours": period / 3600,
+        "battery": request["battery"],
+        "load_kw": [max(v, 0) for v in net_kw],
+        "generation_kw": [max(-v, 0) for v in net_kw],
+        "buy_price_per_kwh": prices["buy_price_per_kwh"],
+        "sell_price_per_kwh": prices["sell_price_per_kwh"],
+    }}
 
 
 def inverter(inputs, p):
     request = inputs["request"]
     dispatch = inputs["dispatch"]
-    schedule = request["battery_request"]
-    if dispatch["interval_hours"] != schedule["interval_hours"] or len(
-        dispatch["battery_p_kw"]
-    ) != len(schedule["load_kw"]):
+    if (
+        dispatch["interval_hours"] != request["controller"]["sample_period_s"] / 3600
+        or len(dispatch["battery_p_kw"]) + 1 != len(inputs["feeder"]["clock_s"])
+    ):
         raise ValueError("dispatch clock changed")
     return {
         "request": {
@@ -111,10 +119,10 @@ def inverter(inputs, p):
 def network(inputs, p):
     """Delay limited setpoints, then apply local interlocks at the current tick."""
     request = inputs["request"]
-    schedule = request["battery_request"]
-    cell = schedule["battery"]
-    hours = schedule["interval_hours"]
-    steps = len(schedule["load_kw"])
+    feeder = inputs["feeder"]
+    cell = request["battery"]
+    hours = request["controller"]["sample_period_s"] / 3600
+    steps = len(feeder["clock_s"]) - 1
     limited = inputs["inverter"]
     if any(len(limited[name]) != steps for name in ("battery_p_kw", "battery_q_kvar")):
         raise ValueError("inverter clock changed")
@@ -157,7 +165,7 @@ def network(inputs, p):
     return {
         "request": {
             "storage_schedule": {"battery_p_kw": active, "battery_q_kvar": reactive},
-            "network": request["network"],
-            "storage_bus": request["storage_bus"],
+            "network": feeder["network"],
+            "storage_bus": feeder["storage_bus"],
         }
     }

@@ -1,0 +1,41 @@
+{
+  "key":"motion-rotary", "component":"urn:noema:component:motion-rotary", "version":"6.0.0", "effect":"pure", "group":"fields",
+  "title":"Rigid rotary indexing stage with one drive angle sensor",
+  "promise":"Build a state space MotionDesignRequest and MotionBench from inertia and viscous drag. Use the same nominal law for signed step experiments on rotors with distinct physical parameters.",
+  "scope":"One rigid rotor. J*theta'' = command torque + pulse torque - damping*theta'. The unwrapped angle is both the drive and load position. SI, no angle wrap, backlash or separate load motion.",
+  "verification":"Check angular momentum balance for unit states, command and disturbance. Independently verify acceleration and natural speed decay. Closed-loop performance is checked separately.",
+  "sources":["https://ctms.engin.umich.edu/CTMS/index.php?example=MotorPosition&section=SystemModeling"],
+  "inputs":[{"name":"request","concept":"urn:noema:concept:RigidRotaryStage","schema":{
+    "type":"object","description":"Rigid inertia, one nominal tuning, angular references and torque disturbances. SI, unwrapped angles.",
+    "$defs":{
+      "inertia":{"type":"number","exclusiveMinimum":0,"description":"Total polar inertia in kg m^2"},
+      "drag":{"type":"number","minimum":0,"description":"Viscous torque per angular velocity in N m s/rad"},
+      "weights":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number","minimum":0}}
+    },
+    "required":["nominal","q","w","dt_s","steps","limit","limits","cases"],"additionalProperties":false,
+    "properties":{
+      "nominal":{"type":"object","additionalProperties":false,"required":["inertia","damping"],"properties":{"inertia":{"$ref":"#/$defs/inertia"},"damping":{"$ref":"#/$defs/drag"}}},
+      "dt_s":{"type":"number","exclusiveMinimum":0,"description":"Sample period in seconds"},"steps":{"type":"integer","minimum":1,"description":"Number of command intervals covering at least 0.2 s"},
+      "limit":{"type":"number","exclusiveMinimum":0,"description":"Absolute applied torque limit in N m"},
+      "q":{"$ref":"#/$defs/weights","description":"Angle and angular rate penalties per unit torque penalty"},
+      "w":{"$ref":"#/$defs/weights","description":"Process covariance diagonal relative to unit sensor variance"},
+      "limits":{"type":"object","required":["overshoot_fraction","settling_s","steady_fraction"],"additionalProperties":false,"properties":{
+        "overshoot_fraction":{"type":"number","minimum":0},"settling_s":{"type":"number","minimum":0,"description":"Permanent entry into 2 percent band in seconds"},"steady_fraction":{"type":"number","minimum":0,"description":"Maximum relative error over last 0.2 s"}
+      }},
+      "cases":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","inertia","damping","reference","pulse"],"properties":{
+        "id":{"type":"string","minLength":1},"inertia":{"$ref":"#/$defs/inertia"},"damping":{"$ref":"#/$defs/drag"},"reference":{"type":"number","not":{"const":0},"description":"Signed angle step in rad"},
+        "pulse":{"type":"array","minItems":3,"maxItems":3,"description":"[first tick, end exclusive, torque in N m]","prefixItems":[{"type":"integer","minimum":0},{"type":"integer","minimum":0},{"type":"number"}]}
+      }}}
+    }
+  }}],
+  "outputs":[
+    {"name":"report","concept":"urn:noema:concept:RigidRotaryStageModel","schema":{"type":"object","description":"value separates nominal design from finite angular experiments.","required":["request","value"],"properties":{"value":{"type":"object","required":["design","bench"]}}}},
+    {"name":"design","concept":"urn:noema:concept:MotionDesignRequest","projectFrom":"report","pointer":"/value/design","schema":{"$ref":"urn:noema:blob:sha256:004b1dd0efb332f5f9d141f99a50d383174a6b447b4e79754982dd8b1ffb903b"}},
+    {"name":"bench","concept":"urn:noema:concept:MotionBench","projectFrom":"report","pointer":"/value/bench","schema":{"$ref":"urn:noema:blob:sha256:c241d98b26f7696004bbeaefa9bd627aedea6d6b633414e9719b8fd233b93664"}}
+  ],
+  "dependencies":{"python-process-runner":"urn:noema:component:offline-python-process-runner:6.0.0"},
+  "execution":{"mode":"process","checkerEffect":"pure","runner":"python-process-runner","python":"/usr/bin/python3","python_version":"3.12.3","packages":{},"commands":{},"options":{}},"resources":{},
+  "qualification":{"effect":"pure","axis":"verification","comparison":"motion-rotary"},"regression":{"profile":"mechanics","env":{}},
+  "compared":[{"component":"urn:noema:component:motion-linear","graph":"urn:noema:component:motion-linear:6.0.0"}],
+  "decision":{"author":"urn:noema:author:local-engineering","choice":"complement","reason":"Reuse the continuous state space and fixed controller test interfaces. Rotational inertia, torque and unwrapped angle require a separate SI mapping.","boundary":"Rigid angular indexing with a collocated sensor.","evidence_limits":"Analytic mechanics and finite synthetic experiments. No real drive performance claim."}
+}

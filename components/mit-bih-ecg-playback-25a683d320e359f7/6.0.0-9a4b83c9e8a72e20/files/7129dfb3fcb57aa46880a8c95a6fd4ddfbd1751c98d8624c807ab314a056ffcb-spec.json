@@ -1,0 +1,150 @@
+{
+  "key": "mit-bih-ecg-playback",
+  "component": "urn:noema:component:mit-bih-ecg-playback",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "health",
+  "title": "MIT-BIH 心电信号离线回放",
+  "promise": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
+  "scope": "仅回放 PhysioNet MIT-BIH Arrhythmia Database 1.0.0 的记录 100。范围是已采集离散信号的解码与单位换算，不包含滤波、心搏检测、节律分类或临床判断。本组件作为信号源供 mit-bih-ecg-signal-chain 集成测试使用。请求的样本数为 1 至 3600，片段不得超出记录边界。",
+  "verification": "check.py 检查输出长度、样本序号、时间轴、导联和 ADC 量化不变量。oracle.py 独立比较 cases.json 中由原始 ADC 值和官方头文件换算得到的参考片段。使用 WFDB Python 4.3.0 独立解码器对 fixtures 做交叉核对。",
+  "sources": [
+    "https://physionet.org/content/mitdb/1.0.0/",
+    "https://physionet.org/content/mitdb/1.0.0/100.hea",
+    "https://physionet.org/content/mitdb/1.0.0/100.dat",
+    "https://physionet.org/physiotools/wag/signal-5.htm"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:OfflineEcgPlaybackRequest",
+      "schema": {
+        "description": "MIT-BIH 固定记录 100 的绝对起点和样本数，360 Hz。窗口须完全落在记录内。",
+        "type": "object",
+        "properties": {
+          "record": {
+            "const": "100"
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14400
+          }
+        },
+        "required": [
+          "record",
+          "start_sample",
+          "sample_count"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:OfflineEcgPlaybackSegment",
+      "fields": [
+        {
+          "pointer": "/value/sampling_hz",
+          "unitCode": "Hz",
+          "valueType": "number"
+        }
+      ],
+      "schema": {
+        "description": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "sampling_hz": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sampling_hz"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/100.dat": [
+      "run",
+      "check"
+    ],
+    "resources/100.hea": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ],
+    "resources/manifest.json": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "record 100 fixed sample window"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:mit-bih-ecg-playback",
+      "graph": "urn:noema:component:mit-bih-ecg-playback:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电信号离线回放的参数和交付边界。采样窗口可供多个处理链复用，保留记录读取入口并明确采样频率单位。",
+    "boundary": "记录 100 双导联离线采样",
+    "evidence_limits": "三个窗口不包含采集硬件验证。"
+  }
+}

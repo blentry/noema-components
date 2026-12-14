@@ -1,7 +1,8 @@
 {
   "key": "turek-horn-fsi1",
   "component": "urn:noema:component:turek-horn-fsi1",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "Turek–Hron FSI1 流固耦合基准",
   "promise": "用有限元 ALE 单体法求解二维圆柱后弹性悬臂梁的稳态流固耦合，并报告梁尖位移及圆柱和梁合计所受阻力和升力。",
@@ -17,20 +18,62 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:TurekHronFSI1Request"
+      "concept": "urn:noema:concept:TurekHronFSI1Request",
+      "schema": {
+        "description": "固定 FSI1 稳态算例，给出网格尺寸 mm 和粗化比例。",
+        "type": "object",
+        "properties": {
+          "mesh_size_mm": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "coarsening": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:TurekHronFSI1Solution"
+      "concept": "urn:noema:concept:TurekHronFSI1Solution",
+      "schema": {
+        "description": "用有限元 ALE 单体法求解二维圆柱后弹性悬臂梁的稳态流固耦合，并报告梁尖位移及圆柱和梁合计所受阻力和升力。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -69,6 +112,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "turek-horn-fsi1"
   },
@@ -79,13 +123,13 @@
   "compared": [
     {
       "component": "urn:noema:component:turek-horn-fsi1",
-      "graph": "urn:noema:component:turek-horn-fsi1:2.0.0"
+      "graph": "urn:noema:component:turek-horn-fsi1:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。流固平衡力与位移依赖几何、网格和 ALE 求解器，按同一基准修订固定材料与运行环境。",
+    "reason": "固定首用结构与原有资格输入，明确Turek–Hron FSI1 流固耦合基准的参数和交付边界。流固平衡力与位移依赖几何、网格和 ALE 求解器，按同一基准修订固定材料与运行环境。",
     "boundary": "Turek–Hron FSI1 稳态基准",
     "evidence_limits": "固定稳态参考不验证瞬态响应。"
   }

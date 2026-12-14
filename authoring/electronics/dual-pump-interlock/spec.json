@@ -1,7 +1,8 @@
 {
   "key": "dual-pump-interlock",
   "component": "urn:noema:component:dual-pump-interlock",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "devices",
   "title": "双泵低压命令故障联锁逻辑",
   "promise": "实现并验证双泵自动/手动请求选择、总安全许可和逐泵故障闭锁，生成 iCE40HX1K-TQ144 布局布线结果及配置位流。",
@@ -16,20 +17,94 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:DualPumpInterlockRequest"
+      "concept": "urn:noema:concept:DualPumpInterlockRequest",
+      "schema": {
+        "description": "每项为一拍布尔使能与两位整数掩码，低位对应第一泵。",
+        "type": "object",
+        "properties": {
+          "vectors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "auto_mode": {
+                  "type": "boolean"
+                },
+                "auto_request": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "manual_request": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "safety_ok": {
+                  "type": "boolean"
+                },
+                "pump_fault": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                }
+              },
+              "required": [
+                "auto_mode",
+                "auto_request",
+                "manual_request",
+                "safety_ok",
+                "pump_fault"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "vectors"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:DualPumpInterlockImplementation"
+      "concept": "urn:noema:concept:DualPumpInterlockImplementation",
+      "schema": {
+        "description": "实现并验证双泵自动/手动请求选择、总安全许可和逐泵故障闭锁，生成 iCE40HX1K-TQ144 布局布线结果及配置位流。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -58,6 +133,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "dual-pump-interlock"
   },
@@ -76,13 +152,13 @@
   "compared": [
     {
       "component": "urn:noema:component:dual-pump-interlock",
-      "graph": "urn:noema:component:dual-pump-interlock:2.0.0"
+      "graph": "urn:noema:component:dual-pump-interlock:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。组合命令可供设备回放独立调用，固定逻辑、引脚与验证工具以保留完整真值表。",
+    "reason": "固定首用结构与原有资格输入，明确双泵低压命令故障联锁逻辑的参数和交付边界。组合命令可供设备回放独立调用，固定逻辑、引脚与验证工具以保留完整真值表。",
     "boundary": "双泵组合逻辑命令",
     "evidence_limits": "256 种输入不验证物理驱动或时序安全。"
   }

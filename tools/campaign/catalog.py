@@ -10,6 +10,18 @@ from urllib.parse import quote, urlsplit
 ROOT = Path(__file__).resolve().parents[2]
 AUTHORING = ROOT / "authoring"
 BINDINGS = ROOT / "tools/bindings"
+EFFECTS = ("pure", "read", "external")
+
+# Device stages were revealed successively. Earlier authors did not see later drafts.
+COHORTS = (
+    ("motion-linear", "motion-design", "motion-verify"),
+    ("motion-rotary",),
+    ("motion-transmission",),
+)
+
+
+def cohort(key):
+    return next((i for i, keys in enumerate(COHORTS, 1) if key in keys), 0)
 
 
 def raw(value):
@@ -85,6 +97,7 @@ class Study:
                 "key",
                 "component",
                 "version",
+                "effect",
                 "group",
                 "title",
                 "promise",
@@ -102,6 +115,7 @@ class Study:
                 "compared",
             ),
             (
+                "assertions",
                 "calls",
                 "imports",
                 "exports",
@@ -116,6 +130,7 @@ class Study:
         self.key = s["key"]
         self.component = s["component"]
         self.version = s["version"]
+        self.effect = s["effect"]
         self.graph = self.component + ":" + self.version
         if (
             not all(
@@ -186,17 +201,24 @@ class Study:
         fields(self.spec["regression"], ("profile", "env"))
         if e["mode"] == "process":
             fields(
-                e, ("mode", "runner", "python", "python_version", "packages", "commands", "options")
+                e,
+                ("mode", "runner", "python", "python_version", "packages", "commands", "options", "checkerEffect"),
+                ("effect",),
             )
             used.add(e["runner"])
             if (self.inp, self.out) != ("request", "report"):
                 raise ValueError("Process bindings require request and report ports")
             if not set(e["options"].values()) <= e["commands"].keys():
                 raise ValueError("Option references an undeclared command")
-            fields(self.qualification, ("axis", "comparison"), ("acquisition", "blobs"))
+            fields(self.qualification, ("axis", "effect", "comparison"), ("acquisition", "blobs"))
+            self.job_effect = e.get("effect", self.effect)
+            self.check_effect = e["checkerEffect"]
+            self.oracle_effect = self.qualification["effect"]
         elif e["mode"] == "bound":
             fields(e, ("mode", "checker"))
             fields(self.qualification, ("axis", "checker"), ("blobs",))
+            self.check_effect = e["checker"]["effect"]
+            self.oracle_effect = self.qualification["checker"]["effect"]
             if self.imports or self.exports or self.spec["resources"]:
                 raise ValueError("File-tree resources require process execution")
         else:
@@ -247,6 +269,25 @@ class Study:
             for name in paths:
                 local_file(self.directory, name)
 
+    def validate_effects(self, studies):
+        effects = [self.check_effect, self.oracle_effect]
+        if self.execution["mode"] == "process":
+            runner = studies[self.execution["runner"]]
+            if runner.effect != "delegated":
+                raise ValueError("A process runner must declare delegated effect")
+            effects.append(self.job_effect)
+            effects.extend(studies[c["component"]].effect for c in self.calls)
+            if "clarification" in self.spec:
+                effects.append("external")
+        elif self.effect == "delegated":
+            if any(value not in EFFECTS[:2] for value in effects):
+                raise ValueError("Delegated checks must have pure or read effect")
+            return
+        if self.effect not in EFFECTS or any(value not in EFFECTS for value in effects):
+            raise ValueError("Expected a concrete execution and checker effect")
+        if any(EFFECTS.index(value) > EFFECTS.index(self.effect) for value in effects):
+            raise ValueError(f"Declared effect {self.effect} understates workflow effects {effects}")
+
     def resources(self, role):
         return {
             path: self.directory / path
@@ -290,6 +331,11 @@ class Study:
 
 
 def load(keys=(), *, authoring=AUTHORING):
+    schema_files = {
+        "urn:noema:blob:" + digest(path.read_bytes()): path
+        for path in [*Path(__file__).with_name("schemas").glob("*.json"),
+                     *authoring.glob("*/*/schemas/*.json")]
+    }
     declarations = {}
     graphs = set()
     for path in sorted(authoring.glob("*/*/spec.json")):
@@ -315,13 +361,28 @@ def load(keys=(), *, authoring=AUTHORING):
         folder, spec = declarations[key]
         pending.append(key)
         for dependency, expected in spec["dependencies"].items():
+            if cohort(dependency) > cohort(key):
+                raise ValueError(f"{key} depends on a later release: {dependency}")
             child = include(dependency)
             if child.graph != expected:
                 raise ValueError(f"{key} needs {expected}, found {child.graph}")
         pending.pop()
         try:
             cases = json.loads((folder / "cases.json").read_bytes(), object_pairs_hook=unique)
+            shared = {}
+            for port in [*spec["inputs"], *spec["outputs"]]:
+                schema = port["schema"]
+                if schema.keys() == {"$ref"}:
+                    ref = schema["$ref"]
+                    if ref not in schema_files:
+                        raise ValueError(f"Missing pinned schema for {port['name']}: {ref}")
+                    shared[ref] = schema_files[ref]
+                    port["schema"] = json.loads(shared[ref].read_bytes(), object_pairs_hook=unique)
+                if not port["schema"].get("description", "").strip():
+                    raise ValueError(f"Missing usage description for {port['name']}")
             study = Study(folder, spec, cases)
+            study.schema_files = shared
+            study.validate_effects(studies)
             study.process_files(studies)
             for delivery in study.delivery.values():
                 for dep, group in delivery["dependencies"].items():
@@ -332,6 +393,6 @@ def load(keys=(), *, authoring=AUTHORING):
         studies[key] = study
         return study
 
-    for key in keys or declarations:
+    for key in sorted(keys or declarations, key=lambda k: (cohort(k), k)):
         include(key)
     return studies

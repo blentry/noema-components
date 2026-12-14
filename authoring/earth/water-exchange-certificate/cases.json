@@ -1,0 +1,16 @@
+[
+  {
+    "id":"exchange-threshold",
+    "request":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+    "inputs":{"schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40}},
+    "expected":{"cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":3,"upper":null},"corners":[{"reservoir_m3":[0,0],"intercept":30,"slope":10},{"reservoir_m3":[10,0],"intercept":10,"slope":10},{"reservoir_m3":[0,10],"intercept":40,"slope":0}]},
+    "basis":"Buying everything costs 30+10p. Using the reservoir on day one costs 10+10p. Saving it for day two costs 40. The last is minimal exactly when p>=3."
+  },
+  {
+    "id":"receipt-removes-substitution",
+    "request":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":{"receipt":"urn:water:receipt:first","reservoir_m3":0,"purchase_m3":10}},
+    "inputs":{"schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40}},
+    "expected":{"cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":1,"upper":null},"corners":[{"reservoir_m3":[0,0],"intercept":30,"slope":10},{"reservoir_m3":[0,10],"intercept":40,"slope":0}]},
+    "basis":"The only marginal choice after the first purchase is whether day two buys at p or withdraws at 1. The threshold is now 1."
+  }
+]

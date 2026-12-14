@@ -1,0 +1,22 @@
+[
+  {
+    "id":"scalar-integrator",
+    "request":{
+      "dt_s":1,"limit":1,"q":[1],"w":[1],
+      "nominal":{"A":[[0]],"b":[1],"e":[1],"sense":[1],"load":[1],"state_units":["m"],"position_unit":"m","command_unit":"m/s"}
+    },
+    "expected":{"F":[[1]],"G":[1],"K":[0.6180339887498948],"L":[0.6180339887498948],"equilibrium":[1,0]},
+    "basis":"Unit integrator, exact unit hold. Both scalar Riccati equations reduce to P^2-P-1=0. K=L=P/(1+P)=(sqrt(5)-1)/2. Unit steady position needs no command.",
+    "atol":1e-10
+  },
+  {
+    "id":"damped-position",
+    "request":{
+      "dt_s":0.005,"limit":18.0,"q":[160000,784],"w":[0.0001,10000],
+      "nominal":{"A":[[0,1],[0,-2]],"b":[0,0.5],"e":[0,0.5],"sense":[1,0],"load":[1,0],"state_units":["m","m/s"],"position_unit":"m","command_unit":"N"}
+    },
+    "expected":{"F":[[1,0.004975083125415947],[0,0.9900498337491681]],"G":[0.000006229218646013,0.0024875415627079733],"equilibrium":[1,0,0]},
+    "basis":"With d=exp(-0.01), the free velocity is multiplied by d, the integrated velocity by (1-d)/2. One newton adds velocity (1-d)/4 and position (0.005-(1-d)/2)/4.",
+    "atol":1e-11
+  }
+]

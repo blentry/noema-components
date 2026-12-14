@@ -1,0 +1,172 @@
+{
+  "key": "reservoir-water-balance",
+  "component": "urn:noema:component:reservoir-water-balance",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "earth",
+  "title": "水库逐时水量平衡",
+  "promise": "按离散时段对水库储量进行质量守恒核算，计入入流、计划下泄、取水、面雨量、蒸发、库容上限溢流，并在供水低于最低运行库容时明确拒绝不可行计划。",
+  "scope": "单库、固定水面面积、已知流量序列的确定性连续方程核算。储量单位 m³，流量 m³/s，时间 h，降水和蒸发 mm/day。蒸发/降水换算采用本时段固定面积。未建模水位-库容曲线、河道演算、渗漏、冰雪、洪水预报或水质。",
+  "verification": "check 独立核对每一步水量守恒、溢流容量、最低储量、初始状态和输入时间序列。oracle 比较解析体积平衡参考算例。",
+  "sources": [
+    "https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/reservoir-modeling/reservoir-routing-concepts-and-equations"
+  ],
+  "license": "Implementation: MIT. No external hydrology assets. HEC-HMS documentation is cited as a continuity-equation reference and is not redistributed.",
+  "environment": "Python 3.12; standard library only.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:ReservoirWaterBalanceRequest",
+      "schema": {
+        "description": "等间隔守恒。蓄量 m³，面积 m²，入流、放流和取水 m³/s，降水及蒸发 mm/日。各序列与入流等长。",
+        "type": "object",
+        "properties": {
+          "interval_hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reservoir": {
+            "type": "object",
+            "properties": {
+              "capacity_m3": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "minimum_storage_m3": {
+                "type": "number",
+                "minimum": 0
+              },
+              "initial_storage_m3": {
+                "type": "number",
+                "minimum": 0
+              },
+              "surface_area_m2": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "capacity_m3",
+              "initial_storage_m3",
+              "surface_area_m2"
+            ],
+            "additionalProperties": false
+          },
+          "inflow_m3_s": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "release_m3_s": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "withdrawal_m3_s": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "precipitation_mm_day": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "evaporation_mm_day": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "interval_hours",
+          "reservoir",
+          "inflow_m3_s"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:ReservoirWaterBalanceResult",
+      "schema": {
+        "description": "按离散时段对水库储量进行质量守恒核算，计入入流、计划下泄、取水、面雨量、蒸发、库容上限溢流，并在供水低于最低运行库容时明确拒绝不可行计划。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "reservoir-water-balance"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:reservoir-water-balance",
+      "graph": "urn:noema:component:reservoir-water-balance:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确水库逐时水量平衡的参数和交付边界。保留连续方程核算，明确以小时步长和含降雨蒸发的溢流两例分别检查守恒与容量边界。",
+    "boundary": "固定面积单库收支及溢流",
+    "evidence_limits": "不验证洪水预报或水位库容曲线。"
+  }
+}

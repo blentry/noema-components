@@ -1,0 +1,179 @@
+{
+  "key": "water-exchange-certificate",
+  "component": "urn:noema:component:water-exchange-certificate",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "earth",
+  "title": "两日供水可行性与换水价格证书",
+  "promise": "逐日核对供水、库存与已发生行动，推导给定方案相对全部可行替代的最优价格闭区间；交付绑定原事实与方案的证书，不要求先知道次日价格。",
+  "scope": "两天需求分别不少于初始正库存，外购足额，单库无损无入流，连续非负水量 m³，单价 currency/m³ 非负。首日可固定真实回执，不从回执推断未发生行动。价格上界 null 表示无穷，整个条件 null 表示无成立价格。",
+  "verification": "用有理数将候选仿射成本与可行三角形顶点逐项比较。检查器独立核对每立方米被用于最大节省项，若已执行只比较剩余选择，并向下游导出此检查器。",
+  "sources": [
+    "urn:noema:component:water-horizon-model:6.0.0",
+    "urn:noema:component:reservoir-water-balance:6.0.0"
+  ],
+  "license": "MIT. Synthetic exchange examples.",
+  "environment": "Python 3.12.3 standard library.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:TwoDayWaterFacts",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:170cbc2fc86d4a50c45a222e7068bd44d298cb41d3f3f80e4264cc0f26194efb"
+      }
+    },
+    {
+      "name": "schedule",
+      "concept": "urn:noema:concept:TwoDayWaterSchedule",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:c6a0c040dc6c82d14f06f93cd004ac0e3681345b8637ac2899306b1926e2bf00"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:WaterExchangeReport",
+      "schema": {
+        "description": "逐日核对供水、库存与已发生行动，推导给定方案相对全部可行替代的最优价格闭区间；交付绑定原事实与方案的证书，不要求先知道次日价格。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "supply": {
+                "type": "object"
+              },
+              "feasible": {
+                "type": "object"
+              },
+              "cost_form": {
+                "type": "object"
+              },
+              "optimal_prices": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "supply",
+              "feasible",
+              "cost_form",
+              "optimal_prices"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    },
+    {
+      "name": "certificate",
+      "concept": "urn:noema:concept:WaterExchangeCertificate",
+      "projectFrom": "report",
+      "pointer": "/value",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:4a6489333088e7fb397babd62a0db45629911e5d4d9d048faf02d8c4d50d560d"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "relation": "urn:noema:relation:water-supply",
+      "arguments": {
+        "facts": "request",
+        "schedule": "schedule"
+      },
+      "scope": "urn:noema:scope:two-day-water",
+      "output": "report",
+      "pointer": "/value/supply"
+    },
+    {
+      "relation": "urn:noema:relation:feasible",
+      "arguments": {
+        "facts": "request",
+        "schedule": "schedule"
+      },
+      "scope": "urn:noema:scope:two-day-water",
+      "output": "report",
+      "pointer": "/value/feasible"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "exports": {
+    "audit": [
+      "check.py"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "water-exchange-certificate"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:water-exchange-certificate",
+      "graph": "urn:noema:component:water-exchange-certificate:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-horizon-model",
+      "graph": "urn:noema:component:water-horizon-model:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-horizon-model",
+      "graph": "urn:noema:component:water-horizon-model:6.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-price-proof",
+      "graph": "urn:noema:component:water-price-proof:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-price-proof",
+      "graph": "urn:noema:component:water-price-proof:6.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确两日供水可行性与换水价格证书的参数和交付边界。分配组件给出一个价格的候选；用不同的交换论证求完整价格条件，交给区间判断重复使用。",
+    "boundary": "两日连续可替代水量的单价格敏感性",
+    "evidence_limits": "不允许损耗、交易容量限制或超过单日需求的库存；未计实际预报可信度。"
+  }
+}

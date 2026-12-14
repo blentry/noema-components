@@ -1,7 +1,8 @@
 {
   "key": "medical-device",
   "component": "urn:noema:component:medical-device",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "离线心电回放设备的电源监测、数据质量报警与恢复",
   "promise": "调用 MIT-BIH 回放与模拟信号链，将检测事件经模拟的供电监测和带校验的串行接口送至台架显示端。逐秒保留电压码、报文、报警原因、操作确认和实际转发的采样点，分别报告事件吻合度、交付完整性与恢复结果。",
@@ -17,21 +18,103 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:MedicalDeviceRequest"
+      "concept": "urn:noema:concept:MedicalDeviceRequest",
+      "schema": {
+        "description": "离线回放固定的 30 帧测试窗口。按帧号递增给电源 mV、链路扰动和应答角色。",
+        "type": "object",
+        "properties": {
+          "start_sample": {
+            "enum": [
+              3600,
+              65000,
+              544792
+            ]
+          },
+          "overrides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "frame": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 29
+                },
+                "rail_mv": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5000
+                },
+                "link": {
+                  "enum": [
+                    "drop",
+                    "duplicate",
+                    "bit_flip",
+                    "v2"
+                  ]
+                },
+                "ack": {
+                  "enum": [
+                    "operator",
+                    "observer"
+                  ]
+                }
+              },
+              "required": [
+                "frame"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "start_sample",
+          "overrides"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:MedicalDeviceEvidence"
+      "concept": "urn:noema:concept:MedicalDeviceEvidence",
+      "schema": {
+        "description": "调用 MIT-BIH 回放与模拟信号链，将检测事件经模拟的供电监测和带校验的串行接口送至台架显示端。逐秒保留电压码、报文、报警原因、操作确认和实际转发的采样点，分别报告事件吻合度、交付完整性与恢复结果。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "mit-bih-ecg-signal-chain": "urn:noema:component:mit-bih-ecg-signal-chain:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "mit-bih-ecg-signal-chain": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -52,6 +135,7 @@
   ],
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "integration",
     "comparison": "medical-device"
   },
@@ -62,13 +146,13 @@
   "compared": [
     {
       "component": "urn:noema:component:medical-device",
-      "graph": "urn:noema:component:medical-device:2.0.0"
+      "graph": "urn:noema:component:medical-device:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。信号链提供事件而非交付保证，组合其实际结果与供电、传输、恢复状态检查。",
+    "reason": "固定首用结构与原有资格输入，明确离线心电回放设备的电源监测、数据质量报警与恢复的参数和交付边界。信号链提供事件而非交付保证，组合其实际结果与供电、传输、恢复状态检查。",
     "boundary": "离线回放设备的信号与交付完整性",
     "evidence_limits": "故障案例不验证医疗器械临床性能。"
   }

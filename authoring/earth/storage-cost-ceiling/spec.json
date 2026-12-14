@@ -1,0 +1,151 @@
+{
+  "key": "storage-cost-ceiling",
+  "component": "urn:noema:component:storage-cost-ceiling",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "earth",
+  "title": "储能实际净购电费预算复核",
+  "promise": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。",
+  "scope": "以同一计价单位的未舍入费用为准，等于预算算通过。按区间秒数、送端 MW 和每 kWh 购售单价核对两轨及差额。仅判电费，不判断运行许可、项目盈利或调度最优性。",
+  "verification": "独立检查送端电表的工况、时钟及每段进出电量，复算分段费用、合计和差额；再核对预算、余额和判定。固定算例覆盖等号、超支及反送抵扣。",
+  "sources": [
+    "urn:noema:component:storage-economic-comparison:6.0.0"
+  ],
+  "license": "MIT. Hand-calculated interval meter examples.",
+  "environment": "Python 3.12 standard library.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:StorageCostCeiling",
+      "schema": {
+        "description": "按账单币种给启用储能的总费用上限。等于上限视为通过。",
+        "type": "object",
+        "properties": {
+          "max_active_cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "max_active_cost"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "bill",
+      "concept": "urn:noema:concept:StorageGridCostComparison",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:b6fc70cbf606f3bf06aaaad67c2740b2801ae2f04c55d50db58cd15816e2df7e"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:StorageBudgetVerdict",
+      "schema": {
+        "description": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "relation": "urn:noema:relation:within-cost-ceiling",
+      "arguments": {
+        "budget": "request",
+        "bill": "bill"
+      },
+      "scope": "urn:noema:component:storage-cost-ceiling/scope",
+      "output": "report",
+      "pointer": "/value/decision"
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "storage-cost-ceiling"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:storage-cost-ceiling",
+      "graph": "urn:noema:component:storage-cost-ceiling:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:storage-economic-comparison",
+      "graph": "urn:noema:component:storage-economic-comparison:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:storage-economic-comparison",
+      "graph": "urn:noema:component:storage-economic-comparison:6.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确储能实际净购电费预算复核的参数和交付边界。结算回答费用是多少，预算复核回答是否超出限额；独立复算账单后再作判断，不绑定账单提供者。",
+    "boundary": "同一计价单位的区间净电费与预算上限",
+    "evidence_limits": "手算账单不能证明原始电表或控制系统在现场的可靠性。"
+  }
+}

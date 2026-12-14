@@ -1,7 +1,8 @@
 {
   "key": "inverter-capability-limit",
   "component": "urn:noema:component:inverter-capability-limit",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "逆变器有功无功能力限幅",
   "promise": "将逐时电池有功计划和无功命令限制在给定的有功方向边界、无功边界及逆变器额定视在功率圆内，输出可接入交流潮流的实际 P/Q 轨迹。",
@@ -15,20 +16,116 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:InverterCapabilityRequest"
+      "concept": "urn:noema:concept:InverterCapabilityRequest",
+      "schema": {
+        "description": "有功逐拍给出，正值向母线注入。无功可给常值或等长序列。priority 指明限幅时先保留的功率。",
+        "type": "object",
+        "properties": {
+          "battery_p_kw": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          },
+          "q_command_kvar": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              }
+            ]
+          },
+          "priority": {
+            "enum": [
+              "active",
+              "reactive"
+            ]
+          },
+          "inverter": {
+            "description": "逆变器额定视在功率 kVA，有功限值 kW，无功限值 kvar。",
+            "type": "object",
+            "properties": {
+              "s_rated_kva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "charge_limit_kw": {
+                "type": "number",
+                "minimum": 0
+              },
+              "discharge_limit_kw": {
+                "type": "number",
+                "minimum": 0
+              },
+              "q_inject_limit_kvar": {
+                "type": "number",
+                "minimum": 0
+              },
+              "q_absorb_limit_kvar": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "s_rated_kva",
+              "charge_limit_kw",
+              "discharge_limit_kw"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "battery_p_kw",
+          "inverter"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:InverterCapabilityResult"
+      "concept": "urn:noema:concept:InverterCapabilityResult",
+      "schema": {
+        "description": "将逐时电池有功计划和无功命令限制在给定的有功方向边界、无功边界及逆变器额定视在功率圆内，输出可接入交流潮流的实际 P/Q 轨迹。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -38,6 +135,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "inverter-capability-limit"
   },
@@ -48,13 +146,13 @@
   "compared": [
     {
       "component": "urn:noema:component:inverter-capability-limit",
-      "graph": "urn:noema:component:inverter-capability-limit:2.0.0"
+      "graph": "urn:noema:component:inverter-capability-limit:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。优先级改变圆限幅结果，保留独立 P/Q 限制并将案例参数与请求一起固定。",
+    "reason": "固定首用结构与原有资格输入，明确逆变器有功无功能力限幅的参数和交付边界。优先级改变圆限幅结果，保留独立 P/Q 限制并将案例参数与请求一起固定。",
     "boundary": "逐时有功、无功和视在功率限制",
     "evidence_limits": "边界样例不覆盖逆变器动态响应。"
   }

@@ -1,0 +1,72 @@
+{
+  "description": "输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。",
+  "type": "object",
+  "properties": {
+    "request": {
+      "type": "object"
+    },
+    "inputs": {
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "object"
+        },
+        "baseline": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "active",
+        "baseline"
+      ],
+      "additionalProperties": false
+    },
+    "value": {
+      "type": "object",
+      "properties": {
+        "operating_status": {
+          "enum": [
+            "pass",
+            "rejected"
+          ]
+        },
+        "active_interval_cost": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "baseline_interval_cost": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1
+        },
+        "active_cost": {
+          "type": "number"
+        },
+        "baseline_cost": {
+          "type": "number"
+        },
+        "savings": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "operating_status",
+        "active_interval_cost",
+        "baseline_interval_cost",
+        "active_cost",
+        "baseline_cost",
+        "savings"
+      ]
+    }
+  },
+  "required": [
+    "request",
+    "inputs",
+    "value"
+  ]
+}

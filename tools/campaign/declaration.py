@@ -64,6 +64,7 @@ class Revision:
         paths = {f"{s.key}/{name}": s.directory / name for name in item["files"]}
         result = {
             "@id": root, "@type": "ImplementationMaterial",
+            "effect": s.effect,
             "entryFile": f"{s.key}/{item['entry']}", "function": item["function"],
             "licenseFile": f"{s.key}/{item['license']}",
             "environment": literal(item["environment"]), "resource": self.assets(root, paths),
@@ -82,10 +83,11 @@ class Revision:
             path = local_file(BINDINGS, name.removeprefix("bindings/"))
         else:
             path = local_file(self.s.directory, name)
-        return authoring.binding({**spec, "source": self.blob(path)["@id"]})
+        return authoring.binding({"effect": "pure", **spec, "source": self.blob(path)["@id"]})
 
-    def invoke(self, name, key, request, target):
+    def invoke(self, name, key, request, target, *, entry=None):
         child = self.catalog[key]
+        delegation = {} if entry is None else {"delegatedSource": entry}
         self.flow.step(
             name,
             "Invoke",
@@ -93,6 +95,8 @@ class Revision:
             {child.out: target},
             invokes=ref(child.component),
             usesGraph=ref(child.graph),
+            effect=child.effect if entry is None else self.s.job_effect,
+            **delegation,
         )
 
     def clarification(self, args, config):
@@ -103,6 +107,7 @@ class Revision:
             "question",
             "External",
             args,
+            effect="external",
             resultKey=answer["name"],
             answerPort=ports([answer], self.s.graph, "answer")[0],
             **{k: config[k] for k in ("question", "respondentRole", "acceptanceBasis", "onUnable")},
@@ -139,6 +144,7 @@ class Revision:
                     {"value": alias},
                     source=self.blob(self.helper),
                     function="unwrap",
+                    effect="pure",
                 )
                 args[alias] = alias
         if "transform" in s.spec:
@@ -163,7 +169,7 @@ class Revision:
         start = len(self.flow.steps)
         args = self.dependencies(args)
         e = s.execution
-        job = {k: v for k, v in e.items() if k not in {"mode", "runner"}}
+        job = {k: e[k] for k in ("python", "python_version", "packages", "commands", "options")}
         job["path"] = s.key + "/run.py"
         job["entry"] = self.blob(s.directory / "run.py")
         job["resources"] = {
@@ -171,18 +177,20 @@ class Revision:
         }
         self.flow.step(
             "configure", "Bound", args, {"job": "job"},
-            source=self.blob(self.helper), parameters=literal(job),
+            source=self.blob(self.helper), parameters=literal(job), effect="pure",
         )
-        self.invoke("solve", e["runner"], "job", "receipt")
+        self.invoke("solve", e["runner"], "job", "receipt", entry=job["entry"])
         supplied = {name: args[name] for name in s.inputs}
         self.flow.step(
             "deliver", "Bound", {**supplied, "receipt": "receipt"}, {"report": "report"},
-            source=self.blob(self.helper), function="deliver", parameters=literal({"scope": self.scope}),
+            source=self.blob(self.helper), function="deliver", effect="pure",
+            parameters=literal({"scope": self.scope}),
         )
         check_files = s.resources("check")
         check_files["criterion.py"] = s.directory / "check.py"
         profile = e["python"].removeprefix("profile:") if e["python"].startswith("profile:") else None
         checker = {
+            "effect": s.check_effect,
             "source": self.blob(BINDINGS / "check.py"),
             "function": "check",
             "parameters": literal({"scope": self.scope, "profile": profile}),
@@ -206,6 +214,7 @@ class Revision:
             if "acquisition" in q:
                 params["acquisition"] = q["acquisition"]
             checker = {
+                "effect": s.oracle_effect,
                 "source": self.blob(BINDINGS / "reference.py"),
                 "function": "check",
                 "parameters": literal(params),
@@ -261,8 +270,10 @@ class Revision:
         self.files.clear()
         spec = {key: s.spec[key] for key in (
             "component", "version", "title", "scope", "promise", "verification", "sources",
-            "inputs", "outputs", "dependencies",
+            "inputs", "outputs", "dependencies", "effect",
         )}
+        if "assertions" in s.spec:
+            spec["assertions"] = s.spec["assertions"]
         if s.execution["mode"] == "bound":
             checker = s.execution["checker"]
             spec["execution"] = {
@@ -273,6 +284,13 @@ class Revision:
         component = document["@graph"][0]
         component["rdfs:label"] = [s.spec["title"], s.key.replace("-", " ")]
         component["dct:source"] = self.blob(s.directory / "spec.json")
+        if s.schema_files:
+            component["usesSource"] = []
+            for pin, path in sorted(s.schema_files.items()):
+                source = self.blob(path)
+                if source["@id"] != pin:
+                    raise ValueError(f"Changed schema: {path}")
+                component["usesSource"].append(source)
         component["realization"] = "python"
         if s.delivery:
             component["delivery"] = [self.delivery(k, v) for k, v in sorted(s.delivery.items())]

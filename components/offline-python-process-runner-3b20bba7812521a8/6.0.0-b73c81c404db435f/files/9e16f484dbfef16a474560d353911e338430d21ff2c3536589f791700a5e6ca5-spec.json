@@ -1,0 +1,98 @@
+{
+  "key": "python-process-runner",
+  "component": "urn:noema:component:offline-python-process-runner",
+  "version": "6.0.0",
+  "effect": "delegated",
+  "group": "software",
+  "title": "固定环境 Python 工具运行器",
+  "promise": "在调用方指定的固定 Python 环境中执行内容寻址的入口源码和相对资源文件，返回结构化结果及实际解释器和依赖版本。",
+  "scope": "本地单机、离线、一次性 Python 工具运行。调用方提供解释器绝对路径或 profile:环境名、摘要固定的入口源码和资源树、函数名、包版本锁及 JSON 输入。工具在临时运行目录中重建文件树。",
+  "verification": "独立 checker 核对结果类型、输入输出结构、解释器版本与请求一致及依赖版本。源码和资源以摘要固定字节先写入新建临时目录后执行。",
+  "sources": [
+    "https://docs.python.org/3/library/subprocess.html",
+    "https://docs.python.org/3/library/importlib.metadata.html"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:pinned-python-invocation",
+      "schema": {
+        "type": "object",
+        "description": "指定解释器、锁定包版本并登记源码与资源。先用 blob 取得完整 IRI，再将其填入 @id。资源键为相对路径。",
+        "$defs": {
+          "blob": {"type": "object", "required": ["@id"], "properties": {"@id": {"type": "string", "pattern": "^urn:noema:blob:sha256:[0-9a-f]{64}$"}}, "additionalProperties": false},
+          "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "versions": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}
+        },
+        "required": ["python_executable", "entry_file", "entry_source", "entry_source_digest", "function", "packages", "expected_python_version", "expected_packages"],
+        "properties": {
+          "python_executable": {"type": "string", "pattern": "^(/|profile:)", "description": "可执行文件绝对路径或 profile:环境名"},
+          "entry_file": {"type": "string", "minLength": 1, "description": "临时资源树内的入口相对路径"},
+          "entry_source": {"$ref": "#/$defs/blob"},
+          "entry_source_digest": {"$ref": "#/$defs/digest"},
+          "function": {"type": "string", "minLength": 1, "description": "接收 inputs 和 parameters，返回对象的 Python 函数名"},
+          "packages": {"$ref": "#/$defs/versions", "description": "按发行名锁定依赖版本"},
+          "expected_packages": {"$ref": "#/$defs/versions", "description": "独立核对运行环境所需的版本表"},
+          "expected_python_version": {"type": "string", "minLength": 1},
+          "resources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/blob"}},
+          "resource_digests": {"type": "object", "additionalProperties": {"$ref": "#/$defs/digest"}},
+          "tools": {"type": "object", "additionalProperties": {"type": "string", "pattern": "^/"}},
+          "child_inputs": {"type": "object", "description": "子程序的具名 JSON 输入"},
+          "component_parameters": {"type": "object", "description": "子程序参数"},
+          "timeout_seconds": {"type": "number", "exclusiveMinimum": 0},
+          "expected_result": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "concept": "urn:noema:concept:python-invocation-result",
+      "schema": {
+        "type": "object", "description": "子程序返回值与实际解释器、入口、版本和工具摘要。",
+        "required": ["result", "environment"],
+        "properties": {
+          "result": {"type": "object"},
+          "environment": {"type": "object", "required": ["python", "packages", "entry_sha256", "executable_sha256", "tools"]}
+        }
+      }
+    }
+  ],
+  "dependencies": {},
+  "execution": {
+    "mode": "bound",
+    "checker": {
+      "effect": "pure",
+      "source": "check.py",
+      "function": "check"
+    }
+  },
+  "resources": {},
+  "qualification": {
+    "axis": "verification",
+    "checker": {
+      "effect": "pure",
+      "source": "oracle.py",
+      "function": "check"
+    },
+    "blobs": {
+      "entry_source": "resources/entry.py"
+    }
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {"component": "urn:noema:component:offline-python-process-runner", "graph": "urn:noema:component:offline-python-process-runner:5.0.0"}
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "沿用固定环境进程协议，明确入口、资源引用、摘要、解释器和版本的填写约束，按实际回执核对执行环境。",
+    "boundary": "离线 Python 进程、资源重建与版本回执",
+    "evidence_limits": "整数乘法案例只核对调用协议，不能证明任意入口的计算正确。"
+  }
+}

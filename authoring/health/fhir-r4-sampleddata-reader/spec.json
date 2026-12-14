@@ -1,7 +1,8 @@
 {
   "key": "fhir-r4-sampleddata-reader",
   "component": "urn:noema:component:fhir-r4-sampleddata-reader",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "FHIR R4 设备采样数据离线解析",
   "promise": "读取 FHIR R4 Observation.component 中的 SampledData，将交错编码样本还原为带样本偏移、单位和通道代码的数值或质量标记。",
@@ -16,20 +17,137 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:FhirR4SampledDataObservationRequest"
+      "concept": "urn:noema:concept:FhirR4SampledDataObservationRequest",
+      "schema": {
+        "description": "给出 Observation 的 SampledData 分量。period 单位 ms，按 dimensions 交错、空格分隔。窗口从索引 0 开始计数。",
+        "type": "object",
+        "properties": {
+          "observation": {
+            "type": "object",
+            "properties": {
+              "resourceType": {
+                "const": "Observation"
+              },
+              "component": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "object"
+                    },
+                    "valueSampledData": {
+                      "type": "object",
+                      "properties": {
+                        "origin": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        },
+                        "period": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "dimensions": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "data": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "factor": {
+                          "type": "number"
+                        },
+                        "lowerLimit": {
+                          "type": "number"
+                        },
+                        "upperLimit": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "origin",
+                        "period",
+                        "dimensions",
+                        "data"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "valueSampledData"
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "resourceType",
+              "component"
+            ]
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "observation",
+          "start_sample",
+          "sample_count"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:FhirR4SampledDataDecodedWindow"
+      "concept": "urn:noema:concept:FhirR4SampledDataDecodedWindow",
+      "schema": {
+        "description": "读取 FHIR R4 Observation.component 中的 SampledData，将交错编码样本还原为带样本偏移、单位和通道代码的数值或质量标记。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -56,6 +174,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "FHIR R4 SampledData window decode"
   },
@@ -66,13 +185,13 @@
   "compared": [
     {
       "component": "urn:noema:component:fhir-r4-sampleddata-reader",
-      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:2.0.0"
+      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。交错通道和特殊标记都会影响窗口解码，使用明确的样本材料及首尾对照。",
+    "reason": "固定首用结构与原有资格输入，明确FHIR R4 设备采样数据离线解析的参数和交付边界。交错通道和特殊标记都会影响窗口解码，使用明确的样本材料及首尾对照。",
     "boundary": "R4 SampledData 离线解码",
     "evidence_limits": "所列窗口不代表完整 FHIR 实现。"
   }

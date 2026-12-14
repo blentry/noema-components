@@ -1,7 +1,8 @@
 {
   "key": "boptest-building-energy-closed-loop",
   "component": "urn:noema:component:boptest-building-energy-closed-loop",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "read",
   "group": "building",
   "title": "IFC 面积到 BOPTEST 热泵闭环与时钟故障联合工程",
   "promise": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。",
@@ -15,10 +16,48 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest"
+      "concept": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest",
+      "schema": {
+        "description": "同一天气下按 900 秒采样运行全天 96 拍。时钟故障起点须在日内采样边界，偏差以秒计，可为负。",
+        "type": "object",
+        "properties": {
+          "ifc_path": {
+            "description": "带楼面面积的 IFC 文件路径。内置样例按组件资源目录解析，外部文件使用绝对路径。",
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_s": {
+            "const": 86400
+          },
+          "step_s": {
+            "const": 900
+          },
+          "clock_fault_at_s": {
+            "description": "首次错误读数相对日初的秒数。",
+            "type": "integer",
+            "minimum": 900,
+            "maximum": 85500,
+            "multipleOf": 900
+          },
+          "sensor_clock_error_s": {
+            "type": "integer",
+            "not": {
+              "const": 0
+            }
+          }
+        },
+        "required": [
+          "ifc_path"
+        ],
+        "additionalProperties": false
+      }
     },
     {
-      "name": "policy", "concept": "urn:noema:concept:HeatPumpFeedbackPolicy"
+      "name": "policy",
+      "concept": "urn:noema:concept:HeatPumpFeedbackPolicy",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:cf3987532c6f1df5abdb76caa0aaef41e7aa1ab8f44f214e3318046851d90f82"
+      }
     }
   ],
   "outputs": [
@@ -31,18 +70,52 @@
           "unitCode": "m2",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "ifc_floor_area_m2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "ifc_floor_area_m2"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "ifc-space-inventory": "urn:noema:component:ifc-space-inventory:3.0.0",
-    "heat-pump-control-policy": "urn:noema:component:heat-pump-control-policy:3.0.0",
-    "heat-pump-threshold-policy": "urn:noema:component:heat-pump-threshold-policy:3.0.0",
-    "boptest-heat-pump-simulation": "urn:noema:component:boptest-heat-pump-simulation:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "ifc-space-inventory": "urn:noema:component:ifc-space-inventory:6.0.0",
+    "heat-pump-control-policy": "urn:noema:component:heat-pump-control-policy:6.0.0",
+    "heat-pump-threshold-policy": "urn:noema:component:heat-pump-threshold-policy:6.0.0",
+    "boptest-heat-pump-simulation": "urn:noema:component:boptest-heat-pump-simulation:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "read",
     "runner": "python-process-runner",
     "python": "profile:building",
     "python_version": "3.12.3",
@@ -71,7 +144,9 @@
     }
   ],
   "imports": {
-    "heat-pump-threshold-policy": ["policy"],
+    "heat-pump-threshold-policy": [
+      "policy"
+    ],
     "heat-pump-control-policy": [
       "policy"
     ],
@@ -80,7 +155,9 @@
     ]
   },
   "resources": {
-    "LICENSE": ["run"],
+    "LICENSE": [
+      "run"
+    ],
     "resources/SHA256SUMS": [
       "run",
       "check"
@@ -96,13 +173,33 @@
   },
   "delivery": {
     "loop": {
-      "entry": "run.py", "function": "run", "license": "LICENSE",
-      "environment": {"platform": "linux-x86_64", "python": "3.12.3", "packages": {"FMPy": "0.3.22", "numpy": "1.26.4", "ifcopenshell": "0.8.3.post2"}},
-      "files": ["run.py", "LICENSE", "resources/SOURCES.json", "resources/Two-Zone-IFC4.ifc"],
-      "dependencies": {"heat-pump-control-policy": "policy", "heat-pump-threshold-policy": "policy", "boptest-heat-pump-simulation": "plant"}
+      "entry": "run.py",
+      "function": "run",
+      "license": "LICENSE",
+      "environment": {
+        "platform": "linux-x86_64",
+        "python": "3.12.3",
+        "packages": {
+          "FMPy": "0.3.22",
+          "numpy": "1.26.4",
+          "ifcopenshell": "0.8.3.post2"
+        }
+      },
+      "files": [
+        "run.py",
+        "LICENSE",
+        "resources/SOURCES.json",
+        "resources/Two-Zone-IFC4.ifc"
+      ],
+      "dependencies": {
+        "heat-pump-control-policy": "policy",
+        "heat-pump-threshold-policy": "policy",
+        "boptest-heat-pump-simulation": "plant"
+      }
     }
   },
   "qualification": {
+    "effect": "pure",
     "axis": "integration",
     "comparison": "BOPTEST bundled Brussels full-day baseline-feedback-clock-error replay"
   },
@@ -113,13 +210,13 @@
   "compared": [
     {
       "component": "urn:noema:component:boptest-building-energy-closed-loop",
-      "graph": "urn:noema:component:boptest-building-energy-closed-loop:2.0.0"
+      "graph": "urn:noema:component:boptest-building-energy-closed-loop:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "保留独立面积核算和同一仿真时钟。将控制器作为输入，按实现和源码摘要逐步调用，允许替换为阈值策略，重做对应的闭环资格。",
+    "reason": "固定首用结构与原有资格输入，明确IFC 面积到 BOPTEST 热泵闭环与时钟故障联合工程的参数和交付边界。保留独立面积核算和同一仿真时钟。将控制器作为输入，按实现和源码摘要逐步调用，允许替换为阈值策略，重做对应的闭环资格。",
     "boundary": "IFC 面积归一化、单日反馈和时钟偏差",
     "evidence_limits": "两个策略各自的单日结果只支持对应实现和固定工况，不能相互替代，也不证明其他天气或实物稳定性。"
   }

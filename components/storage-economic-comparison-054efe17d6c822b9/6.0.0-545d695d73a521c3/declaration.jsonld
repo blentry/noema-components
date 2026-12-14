@@ -1,0 +1,1379 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:storage-economic-comparison/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "两条轨迹须具有相同馈线、负荷、储能接入点和相对时间轴。clock_s 为区间边界秒，grid_p_mw 正购负售，乘时长换为 kWh。价格同一货币每 kWh，允许负价，购价不低于售电价。只对给定轨迹算能量电费，不重新优化，不推定运行可行，不含需量费、退化或资本支出。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input/active",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "544"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/active"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ed8e047b92f5b5860b1601853c1a2c0b2f3bb92d64018d3e23273151f22f282f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input/baseline",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "526"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/baseline"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:41fd24ee0bc06670c6445fdec2421a61397b212ac0681f8fabe075cfd379080d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "92"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:6dd4069b98899e7db2aef1122ca3b1bd832fa17cf10fa93e9ef1c34ee0535ede"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:aa636142e4085820666fc5cc06d1397208aa19bc9ecd6b283ed597d2df9d84c2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-10,\"case_scope\":\"urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope\",\"comparison\":\"storage-economic-comparison\",\"rtol\":1e-10}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Analytical two-bus high-voltage branch with one step delay and clipped active power [0,-1.5,1.2] kW. Signed meter MW times 500, then [1,100,10] for import/import/export. The disabled meter is 1.00000343804267 kW bought at [1,100,20]. The planned -12.5 excludes control and AC losses."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "289"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0d7de007db8b4db8abffe538607da81592c489b48b34f319c1d4c036be08c0e1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input/active",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "518"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/active"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0a2d703e0cb6900d9e1dd05b985ceb9931273c6a98a0cba2440d4d915a00fc93"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input/baseline",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "499"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/baseline"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9b56594a0856765504bca181fb8d767f03dbfa58b388cea4dab9e5c8442eee4f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "81"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:74004b82fa00450b7a4efefa3c00dfe619e0a975e1814312e785de60f7f02df1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:aa636142e4085820666fc5cc06d1397208aa19bc9ecd6b283ed597d2df9d84c2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-10,\"case_scope\":\"urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope\",\"comparison\":\"storage-economic-comparison\",\"rtol\":1e-10}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Analytical two-bus references with hourly charging then export. Import 3.00206272942 kWh at 1; export 0.617899169543 kWh at 90, not the purchase price 100. Baseline imports both hours."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "253"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:67ab0db7689554301a16736ba14b9c9f32c91b709e866fdeb40d82580cdb99fd"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3409612450b6c4a7ea86d5185eda13fcd3bb69f05edfac59f449e92c0ea282bb"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:storage-economic-comparison/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim/criterion/asset/0"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "对给定的受控运行和停用储能两条送端功率轨迹，按同一购售电价逐段结算，比较购电净成本，报告基线减实际的节省额并保留运行判定。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "检查器独立拆分进出电量，按相同区间和价格复核两条轨迹的逐段账单、合计、节省额及运行判定。用两母线解析送端功率固定半小时延迟限幅与整小时反送两例，另测试固定轨迹改价、负价、错时、错负荷和调换角色。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/active",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageControlledGridExchange"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "active"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"启用储能时计及线损的逐段送端轨迹。保留运行状态，拒绝工况也按实际功率计费。\",\"properties\":{\"clock_s\":{\"description\":\"时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。\",\"items\":{\"type\":\"number\"},\"minItems\":2,\"type\":\"array\"},\"grid_p_mw\":{\"description\":\"平衡母线送端有功 MW，正购电、负售电。\",\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"mode\":{\"const\":\"controlled\"},\"network\":{\"minProperties\":1,\"type\":\"object\"},\"status\":{\"enum\":[\"pass\",\"rejected\"]},\"storage_bus\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"mode\",\"status\",\"network\",\"storage_bus\",\"clock_s\",\"grid_p_mw\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/baseline",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageDisabledGridExchange"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "baseline"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"停用储能的送端轨迹。在原馈线和原负荷上将储能的有功和无功置零。\",\"properties\":{\"clock_s\":{\"description\":\"时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。\",\"items\":{\"type\":\"number\"},\"minItems\":2,\"type\":\"array\"},\"grid_p_mw\":{\"description\":\"平衡母线送端有功 MW，正购电、负售电。\",\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"mode\":{\"const\":\"disabled\"},\"network\":{\"minProperties\":1,\"type\":\"object\"},\"storage_bus\":{\"minLength\":1,\"type\":\"string\"}},\"required\":[\"mode\",\"network\",\"storage_bus\",\"clock_s\",\"grid_p_mw\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:GridIntervalEnergyTariff"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/preferGiven": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+            "@value": "true"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"结算价。显式提供时覆盖调度计价，两条轨迹按同一时钟与单价结算，未提供时采用联合调度输出的价格。\",\"properties\":{\"buy_price_per_kwh\":{\"description\":\"逐段购电单价，每 kWh 货币数。不得低于同段售电单价。\",\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"clock_s\":{\"description\":\"时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。\",\"items\":{\"type\":\"number\"},\"minItems\":2,\"type\":\"array\"},\"sell_price_per_kwh\":{\"description\":\"逐段售电单价，与购电使用同一币种。\",\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"clock_s\",\"buy_price_per_kwh\",\"sell_price_per_kwh\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:StorageGridCostComparison"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。\",\"properties\":{\"inputs\":{\"additionalProperties\":false,\"properties\":{\"active\":{\"type\":\"object\"},\"baseline\":{\"type\":\"object\"}},\"required\":[\"active\",\"baseline\"],\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"value\":{\"properties\":{\"active_cost\":{\"type\":\"number\"},\"active_interval_cost\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"baseline_cost\":{\"type\":\"number\"},\"baseline_interval_cost\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"operating_status\":{\"enum\":[\"pass\",\"rejected\"]},\"savings\":{\"type\":\"number\"}},\"required\":[\"operating_status\",\"active_interval_cost\",\"baseline_interval_cost\",\"active_cost\",\"baseline_cost\",\"savings\"],\"type\":\"object\"}},\"required\":[\"request\",\"inputs\",\"value\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/active",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "active"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "active"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/baseline",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "baseline"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "baseline"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:00e6aea45c54d0186eec6dbbfdff96e20f2e51c4a5ecc0a7a822e86974b0b0a9\"},\"options\":{},\"packages\":{},\"path\":\"storage-economic-comparison/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/active",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "active"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "active"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/baseline",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "baseline"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "baseline"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:storage-economic-comparison/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:00e6aea45c54d0186eec6dbbfdff96e20f2e51c4a5ecc0a7a822e86974b0b0a9"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/active",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "active"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "active"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/baseline",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "baseline"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "baseline"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:storage-economic-comparison",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://pandapower.readthedocs.io/en/stable/elements/ext_grid.html"
+          },
+          {
+            "@value": "urn:noema:component:storage-disabled-baseline:6.0.0"
+          },
+          {
+            "@value": "urn:noema:component:storage-inverter-grid:6.0.0"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:ace59739f02440fbe84055af0d050b8e378719caf4f71b3e3adb501e02604145"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "storage economic comparison"
+          },
+          {
+            "@value": "按同一电价比较储能实际运行与停用基线"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "两条轨迹须具有相同馈线、负荷、储能接入点和相对时间轴。clock_s 为区间边界秒，grid_p_mw 正购负售，乘时长换为 kWh。价格同一货币每 kWh，允许负价，购价不低于售电价。只对给定轨迹算能量电费，不重新优化，不推定运行可行，不含需量费、退化或资本支出。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/active"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/baseline"
+          },
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:StorageGridCostComparison"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:GridIntervalEnergyTariff"
+          },
+          {
+            "@id": "urn:noema:concept:StorageControlledGridExchange"
+          },
+          {
+            "@id": "urn:noema:concept:StorageDisabledGridExchange"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:storage-economic-comparison/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/usesSource": [
+          {
+            "@id": "urn:noema:blob:sha256:1712edc8965d833732fa38e6051c4febfc1622c86a42a5dd03e8f8eb0c1e5dd4"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:8b4178ee332c3d7832e938fd58b6dbb3aaa1ce45f814ae7988d67e90e7898eb1"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:ad577fcadebc7802634b639cd446ba13abc70835f216ef4e9533cdd5b111e590"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:b6fc70cbf606f3bf06aaaad67c2740b2801ae2f04c55d50db58cd15816e2df7e"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:GridIntervalEnergyTariff",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageControlledGridExchange",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageDisabledGridExchange",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:StorageGridCostComparison",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:storage-economic-comparison:6.0.0"
+  }
+]

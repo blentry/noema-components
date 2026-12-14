@@ -1,7 +1,8 @@
 {
   "key": "dual-pump-pmod-stimulus",
   "component": "urn:noema:component:dual-pump-pmod-stimulus",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "devices",
   "title": "双泵联锁 iCEstick Pmod 输入测试板",
   "promise": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
@@ -16,20 +17,59 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:PmodInputStimulusBoardRequest"
+      "concept": "urn:noema:concept:PmodInputStimulusBoardRequest",
+      "schema": {
+        "description": "选择固定八路输入的 PMOD 激励板。",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "const": "dual-pump-pmod-8-input"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage"
+      "concept": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage",
+      "schema": {
+        "description": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -75,6 +115,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "KiCad PCB fabrication and DRC qualification"
   },
@@ -92,13 +133,13 @@
   "compared": [
     {
       "component": "urn:noema:component:dual-pump-pmod-stimulus",
-      "graph": "urn:noema:component:dual-pump-pmod-stimulus:2.0.0"
+      "graph": "urn:noema:component:dual-pump-pmod-stimulus:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。板件需检查实际布线与制造文件，分别声明封装材料、建板入口和布线工具。",
+    "reason": "固定首用结构与原有资格输入，明确双泵联锁 iCEstick Pmod 输入测试板的参数和交付边界。板件需检查实际布线与制造文件，分别声明封装材料、建板入口和布线工具。",
     "boundary": "八路 Pmod 桌面刺激板",
     "evidence_limits": "DRC 和制造文件对照不证明装配后的电气性能。"
   }

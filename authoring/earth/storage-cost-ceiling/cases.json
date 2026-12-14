@@ -1,0 +1,30 @@
+[
+  {
+    "id": "exact-ceiling-with-export",
+    "request": {"max_active_cost": 3.5},
+    "inputs": {"bill": {
+      "request": {"clock_s": [0, 1800, 3600], "buy_price_per_kwh": [4, 4], "sell_price_per_kwh": [1, 1]},
+      "inputs": {
+        "active": {"mode": "controlled", "status": "pass", "storage_bus": "bus", "network": {"site": "A"}, "clock_s": [0, 1800, 3600], "grid_p_mw": [0.002, -0.001]},
+        "baseline": {"mode": "disabled", "storage_bus": "bus", "network": {"site": "A"}, "clock_s": [0, 1800, 3600], "grid_p_mw": [0.001, 0.001]}
+      },
+      "value": {"active_interval_cost": [4, -0.5], "baseline_interval_cost": [2, 2], "active_cost": 3.5, "baseline_cost": 4, "savings": 0.5, "operating_status": "pass"}
+    }},
+    "expected": {"verdict": "pass", "active_cost": 3.5, "max_active_cost": 3.5, "headroom": 0},
+    "basis": "Over two 30-minute periods, import 1 kWh at 4 and export 0.5 kWh at 1. The net cost 3.5 equals the inclusive limit; the baseline imports 1 kWh at 4."
+  },
+  {
+    "id": "over-ceiling-despite-saving",
+    "request": {"max_active_cost": 5},
+    "inputs": {"bill": {
+      "request": {"clock_s": [0, 3600], "buy_price_per_kwh": [3], "sell_price_per_kwh": [0]},
+      "inputs": {
+        "active": {"mode": "controlled", "status": "pass", "storage_bus": "bus", "network": {"site": "B"}, "clock_s": [0, 3600], "grid_p_mw": [0.002]},
+        "baseline": {"mode": "disabled", "storage_bus": "bus", "network": {"site": "B"}, "clock_s": [0, 3600], "grid_p_mw": [0.003]}
+      },
+      "value": {"active_interval_cost": [6], "baseline_interval_cost": [9], "active_cost": 6, "baseline_cost": 9, "savings": 3, "operating_status": "pass"}
+    }},
+    "expected": {"verdict": "fail", "active_cost": 6, "max_active_cost": 5, "headroom": -1},
+    "basis": "The meter records 2 kWh at 3 instead of 3 kWh at 3. A saving of 3 does not imply compliance: actual cost 6 exceeds the budget by 1."
+  }
+]

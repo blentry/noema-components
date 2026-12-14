@@ -28,7 +28,7 @@ def run(inputs, parameters):
     return {"result": {
         "controller": "threshold-zone-temperature",
         "policy": {
-            "implementation": "urn:noema:component:heat-pump-threshold-policy:3.0.0/delivery/policy",
+            "implementation": "urn:noema:component:heat-pump-threshold-policy:6.0.0/delivery/policy",
             "digest": "sha256:" + sha256(Path(__file__).read_bytes()).hexdigest(),
         },
         "schedule": schedule,

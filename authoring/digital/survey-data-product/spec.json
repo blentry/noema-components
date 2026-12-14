@@ -1,7 +1,8 @@
 {
   "key": "survey-data-product",
   "component": "urn:noema:component:survey-data-product",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "software",
   "title": "调查数据关系型产品构建",
   "promise": "将 Software Carpentry 公开调查 CSV 离线整理为有主外键约束的 SQLite 产品，运行数据清点和站点辐射统计报告。",
@@ -15,20 +16,62 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:SurveyDataProductRequest"
+      "concept": "urn:noema:concept:SurveyDataProductRequest",
+      "schema": {
+        "description": "选择调查清单或按站点汇总辐射读数。",
+        "type": "object",
+        "properties": {
+          "report": {
+            "enum": [
+              "inventory",
+              "radiation_by_site"
+            ]
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:SurveySQLiteDataProduct"
+      "concept": "urn:noema:concept:SurveySQLiteDataProduct",
+      "schema": {
+        "description": "将 Software Carpentry 公开调查 CSV 离线整理为有主外键约束的 SQLite 产品，运行数据清点和站点辐射统计报告。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -74,6 +117,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "survey-data-product"
   },
@@ -84,13 +128,13 @@
   "compared": [
     {
       "component": "urn:noema:component:survey-data-product",
-      "graph": "urn:noema:component:survey-data-product:2.0.0"
+      "graph": "urn:noema:component:survey-data-product:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。外键、缺测和站点统计都依赖同一批源行，明确建库和独立对照各自读取的材料。",
+    "reason": "固定首用结构与原有资格输入，明确调查数据关系型产品构建的参数和交付边界。外键、缺测和站点统计都依赖同一批源行，明确建库和独立对照各自读取的材料。",
     "boundary": "调查 CSV 到 SQLite 产品及统计",
     "evidence_limits": "两例核对固定数据，不保证新增记录质量。"
   }

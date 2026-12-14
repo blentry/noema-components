@@ -1,0 +1,16 @@
+[
+  {
+    "id":"shared-reservoir-two-days",
+    "request":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":null},
+    "inputs":{"price":{"unit_cost":8}},
+    "expected":{"schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},"storage_m3":[10,10,0],"first_purchase_bounds":[0,10]},
+    "basis":"Each reservoir cubic metre saves 7 on day two versus 2 on day one. Buy 10 on day one and draw 10 on day two; cost 30 + 10."
+  },
+  {
+    "id":"first-day-already-purchased",
+    "request":{"demand_m3":[10,10],"initial_storage_m3":10,"first_unit_cost":3,"reservoir_unit_cost":1,"executed_first_day":{"receipt":"urn:water:receipt:first","reservoir_m3":0,"purchase_m3":10}},
+    "inputs":{"price":{"unit_cost":2}},
+    "expected":{"schedule":{"reservoir_m3":[0,10],"purchase_m3":[10,0],"cost":40},"storage_m3":[10,10,0],"first_purchase_bounds":[10,10]},
+    "basis":"Day one's paid 30 is fixed. Day two still prefers 10 at 1 over 10 at 2. The cheaper retrospective substitution violates the receipt."
+  }
+]

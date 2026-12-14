@@ -1,0 +1,17 @@
+[
+  {
+    "id":"linear-position",
+    "request":{
+      "nominal":{"mass":2,"damping":4},"dt_s":0.005,"steps":300,"limit":18.0,
+      "q":[160000,784],"w":[0.0001,10000],
+      "limits":{"overshoot_fraction":0.10,"settling_s":0.65,"steady_fraction":0.008},
+      "cases":[
+        {"id":"nominal","mass":2.0,"damping":4.0,"reference":0.04,"pulse":[0,0,0]},
+        {"id":"loaded","mass":2.25,"damping":3.0,"reference":-0.045,"pulse":[30,46,0.35]},
+        {"id":"light","mass":1.75,"damping":5.0,"reference":0.03,"pulse":[34,48,0.30]}
+      ]
+    },
+    "expected":{"velocity_decay_per_s":2,"acceleration_per_newton":[0.5,0.4444444444444444,0.5714285714285714]},
+    "basis":"Horizontal Newton balance. 1 N accelerates the listed masses by 1/2, 4/9 and 4/7 m/s^2, respectively. Nominal free velocity decays at 4/2 per second."
+  }
+]

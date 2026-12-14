@@ -1,7 +1,8 @@
 {
   "key": "water-allocation-plan",
   "component": "urn:noema:component:water-allocation-plan",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "多水源分级优先资源分配",
   "promise": "在多水源、多用户和有限输水通道下，先逐级最大化高优先级用户总供水量，再在所有等级服务量最优的前提下最小化取水与输送成本，输出可执行的水源—用户分配方案。",
@@ -16,20 +17,149 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:PrioritizedWaterAllocationRequest"
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationRequest",
+      "schema": {
+        "description": "指明水源和用户的唯一标识，按路径连接。水量以 m³ 计，单位成本同币种，较小的优先级数字先满足。",
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "available_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit_cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "available_m3",
+                "unit_cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "demands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "requested_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "requested_m3",
+                "priority"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "demand": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capacity_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit_cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "demand",
+                "capacity_m3",
+                "unit_cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "sources",
+          "demands",
+          "routes"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:PrioritizedWaterAllocationPlan"
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationPlan",
+      "schema": {
+        "description": "在多水源、多用户和有限输水通道下，先逐级最大化高优先级用户总供水量，再在所有等级服务量最优的前提下最小化取水与输送成本，输出可执行的水源—用户分配方案。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:grid",
     "python_version": "3.12.3",
@@ -41,6 +171,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "lexicographic water-allocation reference network"
   },
@@ -51,13 +182,13 @@
   "compared": [
     {
       "component": "urn:noema:component:water-allocation-plan",
-      "graph": "urn:noema:component:water-allocation-plan:2.0.0"
+      "graph": "urn:noema:component:water-allocation-plan:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。优先级不能用单一成本权重替代；固定顺序优化环境和不可达需求反例。",
+    "reason": "固定首用结构与原有资格输入，明确多水源分级优先资源分配的参数和交付边界。优先级不能用单一成本权重替代；固定顺序优化环境和不可达需求反例。",
     "boundary": "确定性单时段分级配水",
     "evidence_limits": "固定网络不验证跨时段调度或公平性。"
   }

@@ -1,0 +1,249 @@
+{
+  "key": "industrial-device",
+  "component": "urn:noema:component:industrial-device",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "devices",
+  "title": "工业智能设备双泵供液闭环与故障回放",
+  "promise": "用双泵联锁的 RTL 仿真命令驱动两台直流容积泵，逐拍记录液位反馈、故障闭锁、轴速、绕组温度、供液与耗电，检查水箱边界及遥测交付。",
+  "scope": "离线零阶保持仿真。两台相同的永磁直流电机从静止和环境温度启动，忽略电枢电感，断电开路滑行。线性总阻力、固定排量、集中热容，水箱按采样区间净流量结算。每拍给出 draw_l_s，默认自动模式按上下液位滞回，给出 manual_request 时手动选择。低位对应泵 1。许可丢失、液位丢失或过期、控制器看门狗触发全局锁存，过热逐泵锁存，故障解除后需要显式复位。温度和液位只在拍首采样，遥测从零时刻按采样周期的整数倍发送，plant 记录拍末状态和本拍累计量。参数及故障场景为合成输入。集成结论限于本次供液边界与遥测交付。扬程变化、真实驱动、传感器故障识别、现场实时性及安全等级另需外部证据。",
+  "verification": "prepare 生成全部 256 个输入，Noema Invoke 执行 electronics/dual-pump-interlock 并保留其独立检查。run 按每拍反馈索引仿真输出，以分段解析解积分。check 用逐位逻辑与增广状态矩阵指数独立复核所有控制、轨迹、故障、遥测及结论。oracle 对照固定输入、手算命令序列和独立四阶 Runge–Kutta 数值参考。每拍供液不足或溢出判 rejected，遥测缺包时交付为 unknown，均满足时集成为 pass。资格检查验证仿真是否正确复现这些结果。",
+  "sources": [
+    "https://www.mathworks.com/help/simscape-electrical/ref/dcmotor.html",
+    "https://www.mathworks.com/help/hydro/ref/fixeddisplacementpumpil.html",
+    "https://doc.modelica.org/Modelica%204.0.0/Resources/helpDymola/Modelica_Thermal_HeatTransfer_Components.html"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:IndustrialDeviceRequest",
+      "schema": {
+        "description": "采样和遥测周期用 ms，遥测为采样的整数倍。液位体积 L，流量 L/s。逐拍给出用量和可选的状态故障。",
+        "type": "object",
+        "properties": {
+          "sample_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "telemetry_ms": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "motor": {
+            "type": "object",
+            "properties": {
+              "supply_v": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "resistance_ohm": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "torque_nm_per_a": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "inertia_kg_m2": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "drag_nm_s_per_rad": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "displacement_l_per_rad": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "heat_capacity_j_per_k": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "cooling_w_per_k": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "supply_v",
+              "resistance_ohm",
+              "torque_nm_per_a",
+              "inertia_kg_m2",
+              "drag_nm_s_per_rad",
+              "displacement_l_per_rad",
+              "heat_capacity_j_per_k",
+              "cooling_w_per_k"
+            ],
+            "additionalProperties": false
+          },
+          "ambient_c": {
+            "type": "number",
+            "minimum": -273.15
+          },
+          "trip_c": {
+            "type": "number",
+            "minimum": -273.15
+          },
+          "initial_l": {
+            "type": "number",
+            "minimum": 0
+          },
+          "capacity_l": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "start_l": {
+            "type": "number",
+            "minimum": 0
+          },
+          "stop_l": {
+            "type": "number",
+            "minimum": 0
+          },
+          "scans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "draw_l_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "manual_request": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "pump_fault": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "permit": {
+                  "type": "boolean"
+                },
+                "reset": {
+                  "type": "boolean"
+                },
+                "drop_packet": {
+                  "type": "boolean"
+                },
+                "sensor": {
+                  "enum": [
+                    "ok",
+                    "lost",
+                    "stale"
+                  ]
+                },
+                "controller": {
+                  "enum": [
+                    "ok",
+                    "watchdog"
+                  ]
+                }
+              },
+              "required": [
+                "draw_l_s"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "sample_ms",
+          "telemetry_ms",
+          "motor",
+          "ambient_c",
+          "trip_c",
+          "initial_l",
+          "capacity_l",
+          "start_l",
+          "stop_l",
+          "scans"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:IndustrialDeviceEvidence",
+      "schema": {
+        "description": "用双泵联锁的 RTL 仿真命令驱动两台直流容积泵，逐拍记录液位反馈、故障闭锁、轴速、绕组温度、供液与耗电，检查水箱边界及遥测交付。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "dual-pump-interlock": "urn:noema:component:dual-pump-interlock:6.0.0"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "calls": [
+    {
+      "as": "upstream",
+      "component": "dual-pump-interlock",
+      "prepare": {
+        "source": "prepare.py",
+        "function": "run"
+      },
+      "receive": "value"
+    }
+  ],
+  "resources": {},
+  "qualification": {
+    "effect": "pure",
+    "axis": "integration",
+    "comparison": "industrial-device"
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:industrial-device",
+      "graph": "urn:noema:component:industrial-device:5.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确工业智能设备双泵供液闭环与故障回放的参数和交付边界。上游真值表给出控制命令，设备积分仍需按液位反馈逐拍选择命令，组合两者并保留各自检查。",
+    "boundary": "双泵模型、故障与遥测回放",
+    "evidence_limits": "四组离线场景不证明实机安全等级。"
+  }
+}

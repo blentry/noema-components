@@ -1,0 +1,1026 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "EnergyPlus 8.8.0，BESTEST-GSR 2020 建模范围的 600 低热容量基准例与 910 高热容量南向遮阳例，二者共用 725650TYCST.epw。另读取 BESTEST-GSR v25.2 发布包的 600/900/910 结果摘要及 EnergyPlus 25.2 / OpenStudio 3.11 历史汇总。该组件的固定案例只覆盖 600 与 910，不输出规范符合性判定。组件不包含标准正文或数值 acceptance tables。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "30"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:46d4a9de3e7149f838291c2a5758468c8f289f4b0d71ea14bde612df186debae"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:68b7fee3bd6bc0a8aaf3000940e8ca183d79554f406dec47da4c2b66812c5443"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"case_scope\":\"urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope\",\"comparison\":\"BESTEST 600 and 910 Tucson annual simulation reproducibility\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Local expected values were independently extracted from EnergyPlus 8.8.0-7c3bbe4830 runs of the pinned upstream BESTEST-GSR 600 and 910 test_output IDFs with identical 725650TYCST.epw. Annual Joule output is converted using 3.6e9 J/MWh. The adjacent EnergyPlus 25.2 / OpenStudio 3.11 historical totals are from the repository OpenStudio_3_11_0.csv and provide a separate published-version comparison. This is case reproducibility data, not a standards conformity determination. The upstream BESTEST-GSR v25.2 release archives also include result JSON for cases 600, 900, and 910. The bundled run metadata reports EnergyPlus 25.1.0-1c11a3d85f. The 900 and 910 release records identify 900 as the high-mass base case and 910 as the high-mass south-shading variant. The component stores the three compact release JSON files, their exact digests, and compares rather than conflates these outputs with the separately reported 8.8.0 replay."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "3457"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:caba83ad6453d218aa392b06b80e946e8edd0f7487928befd3554f3edae685b0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3b1b06c379ab008971e03d5e889fba91d37655a7029a475d67e65db30e0ebc22"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/10",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/SHA256SUMS"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:084b42db3f809d0001af51004bd8e0fbf3553eb7ed6f7edb1c0e142d144d72c0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/11",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/SOURCES.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:379b888013249dfdc4036780214788a4f8bf9c9a72d2ea14f986e4422bd58cdf"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/12",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/case-600-local-reference.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:4eedcd1255af84fc4fff7b98ab39b7563d74b6a510c110940172bfce74fe4977"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/13",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/case-910-local-reference.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:259458b2159fcb3389df25697dc7aa3b538c99dceb18a7e59256cc0ee28b1fc6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/725650TYCST.epw"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:1d0402144460a26265555a18a9cdfe4f0f7d9b4f57d6194847af7959b518571f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/BESTEST-600.idf"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:60f55f879d8c06a97f7df7f3fbf74c42ca5375f37733b233ecd4e08e2d40cbee"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/BESTEST-910.idf"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:fede9523ff8ebb17bd436f696216bdf973df893449fe2b30468d1138b456adf3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/BESTEST-GSR-LICENSE.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:fc712d0a0ac1c348f3cb297a9746763e4f6e07f8073e447ceb748f280922902e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/ENERGYPLUS-8.8-LICENSE.txt"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:18901f32c0ba28b3c61e8c8d01cd61a31fd3e0a994e64313409abccd1cc4473e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/GSR-release-v25.2-case600-results.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9acdf98120279d5379be28ee11658ac3313a994c03193940c662deb3a23cbbc3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/GSR-release-v25.2-case900-results.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e3e149331b83638b47f39bb5a19b6fc594ea3bfb6c7001f2e39a769769c30912"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/8",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/GSR-release-v25.2-case910-results.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9e1e14d58bd0380c04b51ad7d94f5cf231afa7d2cedaa4546cf477b5c631a4f7"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/9",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5f6ece651cb0f450bd86466ef0087e755a2843a379808dc2bba6a1989a6e68c2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"building\",\"scope\":\"urn:noema:component:bestest-600-910-energyplus/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/10"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/11"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/12"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/13"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/5"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/6"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/7"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/8"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion/asset/9"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "独立 checker 重积分本地 8760 小时热量与温度范围，并重新解析固定历史 CSV 和 GSR release JSON。oracle 对照 EnergyPlus 8.8 本地复跑点、GSR release 运行摘要及历史汇总。通过表示固定输入复现与跨版本对照通过，不表示规范符合。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:BESTEST600910AnnualSimulationRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"固定气象下同时运行 BESTEST 600 与 910，顺序按轻型、重型。\",\"properties\":{\"case_numbers\":{\"const\":[\"600\",\"910\"]}},\"required\":[],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{\"ENERGYPLUS_88_EXECUTABLE\":\"/opt/energyplus88/energyplus\"},\"entry\":{\"@id\":\"urn:noema:blob:sha256:0912d5892da543176434a4c80f0411db879ccd7e8e28ff228494bcda74b012cc\"},\"options\":{\"energyplus_executable\":\"ENERGYPLUS_88_EXECUTABLE\"},\"packages\":{},\"path\":\"bestest-600-910-energyplus/run.py\",\"python\":\"profile:building\",\"python_version\":\"3.12.3\",\"resources\":{\"bestest-600-910-energyplus/resources/725650TYCST.epw\":{\"@id\":\"urn:noema:blob:sha256:1d0402144460a26265555a18a9cdfe4f0f7d9b4f57d6194847af7959b518571f\"},\"bestest-600-910-energyplus/resources/BESTEST-600.idf\":{\"@id\":\"urn:noema:blob:sha256:60f55f879d8c06a97f7df7f3fbf74c42ca5375f37733b233ecd4e08e2d40cbee\"},\"bestest-600-910-energyplus/resources/BESTEST-910.idf\":{\"@id\":\"urn:noema:blob:sha256:fede9523ff8ebb17bd436f696216bdf973df893449fe2b30468d1138b456adf3\"},\"bestest-600-910-energyplus/resources/BESTEST-GSR-LICENSE.md\":{\"@id\":\"urn:noema:blob:sha256:fc712d0a0ac1c348f3cb297a9746763e4f6e07f8073e447ceb748f280922902e\"},\"bestest-600-910-energyplus/resources/ENERGYPLUS-8.8-LICENSE.txt\":{\"@id\":\"urn:noema:blob:sha256:18901f32c0ba28b3c61e8c8d01cd61a31fd3e0a994e64313409abccd1cc4473e\"},\"bestest-600-910-energyplus/resources/GSR-release-v25.2-case600-results.json\":{\"@id\":\"urn:noema:blob:sha256:9acdf98120279d5379be28ee11658ac3313a994c03193940c662deb3a23cbbc3\"},\"bestest-600-910-energyplus/resources/GSR-release-v25.2-case900-results.json\":{\"@id\":\"urn:noema:blob:sha256:e3e149331b83638b47f39bb5a19b6fc594ea3bfb6c7001f2e39a769769c30912\"},\"bestest-600-910-energyplus/resources/GSR-release-v25.2-case910-results.json\":{\"@id\":\"urn:noema:blob:sha256:9e1e14d58bd0380c04b51ad7d94f5cf231afa7d2cedaa4546cf477b5c631a4f7\"},\"bestest-600-910-energyplus/resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv\":{\"@id\":\"urn:noema:blob:sha256:5f6ece651cb0f450bd86466ef0087e755a2843a379808dc2bba6a1989a6e68c2\"},\"bestest-600-910-energyplus/resources/SHA256SUMS\":{\"@id\":\"urn:noema:blob:sha256:084b42db3f809d0001af51004bd8e0fbf3553eb7ed6f7edb1c0e142d144d72c0\"},\"bestest-600-910-energyplus/resources/SOURCES.json\":{\"@id\":\"urn:noema:blob:sha256:379b888013249dfdc4036780214788a4f8bf9c9a72d2ea14f986e4422bd58cdf\"},\"bestest-600-910-energyplus/resources/case-600-local-reference.json\":{\"@id\":\"urn:noema:blob:sha256:4eedcd1255af84fc4fff7b98ab39b7563d74b6a510c110940172bfce74fe4977\"},\"bestest-600-910-energyplus/resources/case-910-local-reference.json\":{\"@id\":\"urn:noema:blob:sha256:259458b2159fcb3389df25697dc7aa3b538c99dceb18a7e59256cc0ee28b1fc6\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:bestest-600-910-energyplus/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:0912d5892da543176434a4c80f0411db879ccd7e8e28ff228494bcda74b012cc"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:bestest-600-910-energyplus",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://github.com/NatLabRockies/BESTEST-GSR/blob/80c3f2e56a501da996676086573f4c7f29fe9c5c/results/historical/OpenStudio_3_11_0.csv"
+          },
+          {
+            "@value": "https://github.com/NatLabRockies/BESTEST-GSR/releases/tag/v25.2"
+          },
+          {
+            "@value": "https://github.com/NatLabRockies/BESTEST-GSR/tree/80c3f2e56a501da996676086573f4c7f29fe9c5c"
+          },
+          {
+            "@value": "https://github.com/NatLabRockies/EnergyPlus/tree/v8.8.0"
+          },
+          {
+            "@value": "https://www.ashrae.org/technical-resources/bookstore/ashrae-building-energy-simulation-and-performance-modeling-resources"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b7ae75e232b3962981adca1cb91d848a72d597144f2155a80aa138c168279c2e"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "BESTEST 600 与 910 年度热负荷仿真"
+          },
+          {
+            "@value": "bestest 600 910 energyplus"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "EnergyPlus 8.8.0，BESTEST-GSR 2020 建模范围的 600 低热容量基准例与 910 高热容量南向遮阳例，二者共用 725650TYCST.epw。另读取 BESTEST-GSR v25.2 发布包的 600/900/910 结果摘要及 EnergyPlus 25.2 / OpenStudio 3.11 历史汇总。该组件的固定案例只覆盖 600 与 910，不输出规范符合性判定。组件不包含标准正文或数值 acceptance tables。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:BESTEST600910AnnualSimulationRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:bestest-600-910-energyplus/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:BESTEST600910AnnualSimulationRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:bestest-600-910-energyplus:6.0.0"
+  }
+]

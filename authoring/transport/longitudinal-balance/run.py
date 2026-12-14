@@ -32,7 +32,7 @@ def run(inputs, parameters):
         "model.json": json.dumps(model, sort_keys=True, allow_nan=False),
     }
     model["source"] = {
-        "origin": "urn:noema:component:longitudinal-balance:3.0.0/delivery/balance",
+        "origin": "urn:noema:component:longitudinal-balance:6.0.0/delivery/balance",
         "entry": "__main__.py",
         "license": "LICENSE",
         "environment": {"python": "3.12.3", "packages": {}},

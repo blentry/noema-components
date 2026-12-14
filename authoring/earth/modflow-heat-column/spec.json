@@ -1,7 +1,8 @@
 {
   "key": "modflow-heat-column",
   "component": "urn:noema:component:modflow-heat-column",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "MODFLOW 6 地下水热柱温度轨迹复现",
   "promise": "用固定的 USGS MODFLOW 6.6.1 实跑 ex-gwt-stallman，返回十年内 600 个时刻、8 个深度的温度轨迹和示例时刻的完整 120 层剖面。给出两组数据相对 Stallman 周期解析解的最大绝对偏差和均方根偏差。",
@@ -15,20 +16,59 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:ModflowHeatColumnRequest"
+      "concept": "urn:noema:concept:ModflowHeatColumnRequest",
+      "schema": {
+        "description": "选择固定的一维热柱算例，按封存网格和边界运行 MODFLOW。",
+        "type": "object",
+        "properties": {
+          "fixture": {
+            "const": "ex-gwt-stallman"
+          }
+        },
+        "required": [
+          "fixture"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:ModflowHeatColumnTrajectory"
+      "concept": "urn:noema:concept:ModflowHeatColumnTrajectory",
+      "schema": {
+        "description": "用固定的 USGS MODFLOW 6.6.1 实跑 ex-gwt-stallman，返回十年内 600 个时刻、8 个深度的温度轨迹和示例时刻的完整 120 层剖面。给出两组数据相对 Stallman 周期解析解的最大绝对偏差和均方根偏差。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -49,6 +89,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "modflow-heat-column"
   },
@@ -59,13 +100,13 @@
   "compared": [
     {
       "component": "urn:noema:component:modflow-heat-column",
-      "graph": "urn:noema:component:modflow-heat-column:2.0.0"
+      "graph": "urn:noema:component:modflow-heat-column:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。离散热柱轨迹不能由解析参照代替；明确绑定 MF6 命令和 USGS 算例材料。",
+    "reason": "固定首用结构与原有资格输入，明确MODFLOW 6 地下水热柱温度轨迹复现的参数和交付边界。离散热柱轨迹不能由解析参照代替；明确绑定 MF6 命令和 USGS 算例材料。",
     "boundary": "固定热柱的数值轨迹与解析偏差",
     "evidence_limits": "所列时刻和深度不验证现场介质参数。"
   }

@@ -1,0 +1,1219 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:motion-design/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Real SISO linear plant without feedthrough. Design needs stabilizing Riccati solutions and a unique unit load equilibrium. ZOH. Diagonal state penalties q, estimator process weights w, normalized effort and measurement weights 1. Prediction uses pre-limit effort. Test actual saturated operation with motion-verify."
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/controller"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "210"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:341ff8b59520069ac5b65051680c4d1fcda22699f8c09885443bbbffa90e8814"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:399cee68d42df9f5267c15331a89794e44e70006af157e000a27d06a8ebb92a6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-11,\"case_scope\":\"urn:noema:component:motion-design:6.0.0/case/damped-position/scope\",\"comparison\":\"motion-design\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "With d=exp(-0.01), the free velocity is multiplied by d, the integrated velocity by (1-d)/2. One newton adds velocity (1-d)/4 and position (0.005-(1-d)/2)/4."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "124"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:063e9ddd7c0f96839cf18b7ac4053626dc55c4c37f5f1a5859eef42b23d9492a"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:motion-design/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:motion-design"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/damped-position/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/controller"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "158"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:45447bbf2513a8914f5479e1c68f7ef0023cde7234e2584bc8e37c35cef03dd1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:399cee68d42df9f5267c15331a89794e44e70006af157e000a27d06a8ebb92a6"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"atol\":1e-10,\"case_scope\":\"urn:noema:component:motion-design:6.0.0/case/scalar-integrator/scope\",\"comparison\":\"motion-design\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Unit integrator, exact unit hold. Both scalar Riccati equations reduce to P^2-P-1=0. K=L=P/(1+P)=(sqrt(5)-1)/2. Unit steady position needs no command."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "89"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e489c701bb73205d62458d0e922407f8e19d8508ed52590f17644e7b62586678"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:motion-design/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "verification"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:motion-design"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/case/scalar-integrator/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "controller.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5d7ac81a2556fcdc02aa7c9abca453ad16e4dca46a4a142077d213a10d273299"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2e0f5b37633f19346da100ff07217b11c53fbd053cd87bf5633def8557bed58d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":\"mechanics\",\"scope\":\"urn:noema:component:motion-design/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion/asset/1"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "Turn a nominal continuous plant into fixed discrete output feedback. Return a controller using only reference and drive position, a standalone Python 3.12 controller.py source string (init and step), its SHA256 and design certificates. Deliver the design module separately for direct reuse."
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "Check ZOH, equilibrium, both stabilizing Riccati identities, the regulator and observer action on a complete basis and the exact emitted program. Scalar golden ratio and analytic damped motion references."
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "motion-design/LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d4af56cdbea7a6295841ae684f388657b26f3b226c7f7f67d66f00e7ff36f9df"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "motion-design/check.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2e0f5b37633f19346da100ff07217b11c53fbd053cd87bf5633def8557bed58d"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "motion-design/controller.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:5d7ac81a2556fcdc02aa7c9abca453ad16e4dca46a4a142077d213a10d273299"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "motion-design/run.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:db9de67b728a71c03a93a759aa8e009f62596200eb8c58c1973ac9e5ac7e5d3f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/delivery/design",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/ImplementationMaterial"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entryFile": [
+          {
+            "@value": "motion-design/run.py"
+          }
+        ],
+        "https://w3id.org/noema/environment": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"packages\":{\"numpy\":\"2.5.5\",\"scipy\":\"1.18.1\"},\"python\":\"3.12.3\"}"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "design"
+          }
+        ],
+        "https://w3id.org/noema/licenseFile": [
+          {
+            "@value": "motion-design/LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/delivery/design/asset/3"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:MotionDesignRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"$defs\":{\"positive\":{\"exclusiveMinimum\":0,\"type\":\"number\"},\"vector\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"weights\":{\"items\":{\"minimum\":0,\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"additionalProperties\":false,\"description\":\"Nominal continuous SISO design for sampled position feedback. Use SI coordinates. No scenario data enters the controller.\",\"properties\":{\"dt_s\":{\"$ref\":\"#/$defs/positive\",\"description\":\"Sample and hold time in seconds\"},\"limit\":{\"$ref\":\"#/$defs/positive\",\"description\":\"Absolute applied effort limit in command_unit\"},\"nominal\":{\"additionalProperties\":false,\"description\":\"xdot = A x + b u + e d. Only sense*x is measured. load*x tracks the reference.\",\"properties\":{\"A\":{\"description\":\"Square continuous generator\",\"items\":{\"$ref\":\"#/$defs/vector\"},\"minItems\":1,\"type\":\"array\"},\"b\":{\"$ref\":\"#/$defs/vector\",\"description\":\"Actuator input column\"},\"command_unit\":{\"minLength\":1,\"type\":\"string\"},\"e\":{\"$ref\":\"#/$defs/vector\",\"description\":\"Load disturbance column, inactive in nominal design\"},\"load\":{\"$ref\":\"#/$defs/vector\",\"description\":\"Controlled position row for equilibrium\"},\"position_unit\":{\"minLength\":1,\"type\":\"string\"},\"sense\":{\"$ref\":\"#/$defs/vector\",\"description\":\"Drive position sensor row\"},\"state_units\":{\"items\":{\"minLength\":1,\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"A\",\"b\",\"e\",\"sense\",\"load\",\"state_units\",\"position_unit\",\"command_unit\"],\"type\":\"object\"},\"q\":{\"$ref\":\"#/$defs/weights\",\"description\":\"Diagonal state penalties in state order relative to unit input penalty. At least one positive.\"},\"w\":{\"$ref\":\"#/$defs/weights\",\"description\":\"Discrete process covariance diagonal in state order relative to unit sensor variance. Tuning only.\"}},\"required\":[\"nominal\",\"dt_s\",\"limit\",\"q\",\"w\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/out/controller",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:MotionController"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/controller"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "controller"
+          }
+        ],
+        "https://w3id.org/noema/projectFrom": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"$defs\":{\"pair\":{\"items\":{\"type\":\"number\"},\"maxItems\":2,\"minItems\":2,\"type\":\"array\"},\"vector\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"additionalProperties\":false,\"description\":\"Zero initial state. For v=[reference,drive position], u=clip(C z+D v,+/-limit), z_next=A z+B v. SI units as on the connected bench.\",\"properties\":{\"A\":{\"description\":\"n by n memory transition\",\"items\":{\"$ref\":\"#/$defs/vector\"},\"minItems\":1,\"type\":\"array\"},\"B\":{\"description\":\"n by 2 update inputs\",\"items\":{\"$ref\":\"#/$defs/pair\"},\"minItems\":1,\"type\":\"array\"},\"C\":{\"$ref\":\"#/$defs/vector\",\"description\":\"n output coefficients\"},\"D\":{\"$ref\":\"#/$defs/pair\",\"description\":\"Direct reference and measurement coefficients\"},\"dt_s\":{\"description\":\"Sample period in seconds\",\"exclusiveMinimum\":0,\"type\":\"number\"},\"limit\":{\"description\":\"Absolute actuator limit (command units)\",\"exclusiveMinimum\":0,\"type\":\"number\"}},\"required\":[\"dt_s\",\"limit\",\"A\",\"B\",\"C\",\"D\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:MotionDesignReport"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"value holds the controller, controller.py text, lowercase SHA256 of the text and two Riccati witnesses.\",\"properties\":{\"value\":{\"properties\":{\"certificate\":{\"required\":[\"F\",\"G\",\"P\",\"S\",\"K\",\"L\",\"equilibrium\"],\"type\":\"object\"},\"program\":{\"minLength\":1,\"type\":\"string\"},\"sha256\":{\"pattern\":\"^[0-9a-f]{64}$\",\"type\":\"string\"}},\"required\":[\"controller\",\"program\",\"sha256\",\"certificate\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:db9de67b728a71c03a93a759aa8e009f62596200eb8c58c1973ac9e5ac7e5d3f\"},\"options\":{},\"packages\":{\"numpy\":\"2.5.5\",\"scipy\":\"1.18.1\"},\"path\":\"motion-design/run.py\",\"python\":\"profile:mechanics\",\"python_version\":\"3.12.3\",\"resources\":{\"motion-design/controller.py\":{\"@id\":\"urn:noema:blob:sha256:5d7ac81a2556fcdc02aa7c9abca453ad16e4dca46a4a142077d213a10d273299\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:motion-design/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:db9de67b728a71c03a93a759aa8e009f62596200eb8c58c1973ac9e5ac7e5d3f"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design:6.0.0",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:motion-design",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.solve_discrete_are.html"
+          },
+          {
+            "@value": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.cont2discrete.html"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d850c625fa36e16d07a678a2a6003ed7e255ef9dea6716ad0df18bd4afe50188"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "Sampled position control from state space with discrete LQR and a state observer"
+          },
+          {
+            "@value": "motion design"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/claim"
+          }
+        ],
+        "https://w3id.org/noema/delivery": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/delivery/design"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "Real SISO linear plant without feedthrough. Design needs stabilizing Riccati solutions and a unique unit load equilibrium. ZOH. Diagonal state penalties q, estimator process weights w, normalized effort and measurement weights 1. Prediction uses pre-limit effort. Test actual saturated operation with motion-verify."
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/controller"
+          },
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:MotionController"
+          },
+          {
+            "@id": "urn:noema:concept:MotionDesignReport"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:MotionDesignRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:motion-design:6.0.0/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:motion-design/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/usesSource": [
+          {
+            "@id": "urn:noema:blob:sha256:004b1dd0efb332f5f9d141f99a50d383174a6b447b4e79754982dd8b1ffb903b"
+          },
+          {
+            "@id": "urn:noema:blob:sha256:339fbf0709d7e4ccbe6325cac2c2301cbc7a6e93d5de0f8c7e6311020c345e56"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:MotionController",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:MotionDesignReport",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:MotionDesignRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:motion-design:6.0.0"
+  }
+]

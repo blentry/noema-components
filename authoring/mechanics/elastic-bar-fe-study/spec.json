@@ -1,7 +1,8 @@
 {
   "key": "elastic-bar-fe-study",
   "component": "urn:noema:component:elastic-bar-fe-study",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "fields",
   "title": "一维轴向弹性杆有限元校核",
   "promise": "求解均匀轴向载荷下固定端弹性杆的线性有限元位移，并与闭式解逐点比较。",
@@ -15,7 +16,42 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:ElasticBarFiniteElementRequest"
+      "concept": "urn:noema:concept:ElasticBarFiniteElementRequest",
+      "schema": {
+        "description": "一维杆受分布轴向荷载，给定截面 m²、模量 Pa、荷载 N/m 和沿杆探针坐标 m。",
+        "type": "object",
+        "properties": {
+          "length_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "area_m2": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "young_modulus_pa": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "distributed_load_n_per_m": {
+            "type": "number"
+          },
+          "elements": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "probe_positions_m": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 0
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
@@ -28,14 +64,48 @@
           "unitCode": "m",
           "valueType": "number"
         }
-      ]
+      ],
+      "schema": {
+        "description": "求解均匀轴向载荷下固定端弹性杆的线性有限元位移，并与闭式解逐点比较。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "tip_displacement_m": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "tip_displacement_m"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "profile:mechanics",
     "python_version": "3.12.3",
@@ -48,6 +118,7 @@
   },
   "resources": {},
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "elastic-bar-fe-study"
   },
@@ -58,13 +129,13 @@
   "compared": [
     {
       "component": "urn:noema:component:elastic-bar-fe-study",
-      "graph": "urn:noema:component:elastic-bar-fe-study:2.0.0"
+      "graph": "urn:noema:component:elastic-bar-fe-study:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "沿用已核对的交付边界，将具名端口和执行约定固定在本修订。端点位移既是交付量也是解析核对点，明确米制量值和有限元计算环境。",
+    "reason": "固定首用结构与原有资格输入，明确一维轴向弹性杆有限元校核的参数和交付边界。端点位移既是交付量也是解析核对点，明确米制量值和有限元计算环境。",
     "boundary": "均布轴向载荷下的一维杆",
     "evidence_limits": "固定杆案例不验证其他载荷或材料。"
   }

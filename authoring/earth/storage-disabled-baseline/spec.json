@@ -1,7 +1,8 @@
 {
   "key": "storage-disabled-baseline",
   "component": "urn:noema:component:storage-disabled-baseline",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "earth",
   "title": "同负荷停用储能的交流馈线基线",
   "promise": "沿用工况中的馈线、实际负荷和控制时钟，逐拍令储能有功和无功同时为零，求出含线路损耗的送端交换功率（MW，正购负售）。",
@@ -14,36 +15,123 @@
   "license": "MIT. Synthetic two-bus feeder.",
   "environment": "Python 3.12 standard library; AC snapshots by the pinned pandapower component.",
   "inputs": [
-    {"name": "request", "concept": "urn:noema:concept:StorageInverterACGridIntegrationRequest"}
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:StorageFeederWindow",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:c966e4ce5bfb4d8a74a529fe3c53267334cef84a292e3edb2144886e4182ea4a"
+      }
+    }
   ],
   "outputs": [
-    {"name": "report", "concept": "urn:noema:concept:DisabledStorageFeederReport"},
-    {"name": "exchange", "concept": "urn:noema:concept:StorageDisabledGridExchange", "projectFrom": "report", "pointer": "/value/exchange"}
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:DisabledStorageFeederReport",
+      "schema": {
+        "description": "沿用工况中的馈线、实际负荷和控制时钟，逐拍令储能有功和无功同时为零，求出含线路损耗的送端交换功率（MW，正购负售）。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "exchange"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    },
+    {
+      "name": "exchange",
+      "concept": "urn:noema:concept:StorageDisabledGridExchange",
+      "projectFrom": "report",
+      "pointer": "/value/exchange",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:ad577fcadebc7802634b639cd446ba13abc70835f216ef4e9533cdd5b111e590"
+      }
+    }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0",
-    "ac-grid-storage-power-flow": "urn:noema:component:ac-grid-storage-power-flow:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "ac-grid-storage-power-flow": "urn:noema:component:ac-grid-storage-power-flow:6.0.0"
   },
   "execution": {
-    "mode": "process", "runner": "python-process-runner",
-    "python": "/usr/bin/python3", "python_version": "3.12.3",
-    "packages": {}, "commands": {}, "options": {}
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
   },
   "calls": [
-    {"as": "network", "component": "ac-grid-storage-power-flow", "prepare": {"source": "prepare.py", "function": "run"}, "receive": "value"}
+    {
+      "as": "network",
+      "component": "ac-grid-storage-power-flow",
+      "prepare": {
+        "source": "prepare.py",
+        "function": "run"
+      },
+      "receive": "value"
+    }
   ],
   "resources": {},
-  "qualification": {"axis": "verification", "comparison": "storage-disabled-baseline"},
-  "regression": {"profile": "grid", "env": {}},
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "storage-disabled-baseline"
+  },
+  "regression": {
+    "profile": "grid",
+    "env": {}
+  },
   "compared": [
-    {"component": "urn:noema:component:storage-inverter-grid", "graph": "urn:noema:component:storage-inverter-grid:2.0.0"},
-    {"component": "urn:noema:component:storage-inverter-grid", "graph": "urn:noema:component:storage-inverter-grid:3.0.0"},
-    {"component": "urn:noema:component:ac-grid-storage-power-flow", "graph": "urn:noema:component:ac-grid-storage-power-flow:3.0.0"}
+    {
+      "component": "urn:noema:component:storage-disabled-baseline",
+      "graph": "urn:noema:component:storage-disabled-baseline:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:storage-inverter-grid",
+      "graph": "urn:noema:component:storage-inverter-grid:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:storage-inverter-grid",
+      "graph": "urn:noema:component:storage-inverter-grid:6.0.0"
+    },
+    {
+      "component": "urn:noema:component:ac-grid-storage-power-flow",
+      "graph": "urn:noema:component:ac-grid-storage-power-flow:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:ac-grid-storage-power-flow",
+      "graph": "urn:noema:component:ac-grid-storage-power-flow:6.0.0"
+    }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
-    "choice": "complement",
-    "reason": "联合运行轨迹包含控制和储能注入，不能当停用基线。复用潮流求解，单独固定零有功和零无功干预，以便改价时复用。",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确同负荷停用储能的交流馈线基线的参数和交付边界。只读取网络、接入点和时钟，固定储能有功无功均为零，沿用独立潮流求解。控制参数和调度电价不再进入基线的输入。",
     "boundary": "同一馈线、负荷和时间窗下的无储能反事实",
     "evidence_limits": "仅验证两母线算例，不估计储能停用后负荷响应。"
   }

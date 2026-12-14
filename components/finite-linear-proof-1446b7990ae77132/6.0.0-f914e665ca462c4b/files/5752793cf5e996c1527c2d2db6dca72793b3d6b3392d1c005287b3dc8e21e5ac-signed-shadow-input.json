@@ -1,0 +1,1 @@
+{"constraints":{"cap":{"rhs":10,"sense":"<=","terms":{"z":3},"unit":"m"}},"objective":{"offset":8,"terms":{"z":-2},"unit":"credit"},"variables":{"z":{"domain":"continuous","lower":1,"unit":"m","upper":8}}}

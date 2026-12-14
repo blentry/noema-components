@@ -1,0 +1,164 @@
+{
+  "key": "factory-batch-model",
+  "component": "urn:noema:component:factory-batch-model",
+  "version": "6.0.0",
+  "effect": "pure",
+  "group": "earth",
+  "title": "整批订单的自制与外包模型",
+  "promise": "把订单批数和可用工时转成两个整数变量、交付平衡、厂内工时上限和总成本。交付独立可用的有界线性模型。",
+  "scope": "合成单期订单，批数为正整数，可用工时为非负整数。自制每批占用两小时、成本一记账单位，外包每批成本二、不占厂内工时且能按期交货。不允许拆批、超交或欠交。",
+  "verification": "独立按生产途径逐列核对交付、工时及费用，检查上下界、整数域、单位和订单约束。两份手列参考仅相差一小时。最优性须另取求解候选与证明。",
+  "sources": [
+    "urn:noema:example:factory:make-or-buy-whole-batches",
+    "urn:noema:component:finite-linear-solve:6.0.0"
+  ],
+  "license": "MIT. Synthetic production orders.",
+  "environment": "Python 3.12.3 standard library and the pinned finite-linear-solve model export.",
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:FactoryBatchRequest",
+      "schema": {
+        "description": "用非负整小时工时预算安排生产和外购，订单以完整批次计。",
+        "type": "object",
+        "properties": {
+          "order_batches": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "available_hours": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "order_batches",
+          "available_hours"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:FactoryBatchModelReport",
+      "schema": {
+        "description": "把订单批数和可用工时转成两个整数变量、交付平衡、厂内工时上限和总成本。交付独立可用的有界线性模型。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "variables": {
+                "type": "object"
+              },
+              "constraints": {
+                "type": "object"
+              },
+              "objective": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "variables",
+              "constraints",
+              "objective"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    },
+    {
+      "name": "model",
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "projectFrom": "report",
+      "pointer": "/value",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:a8b3897141e004d0726f7da50f49dff52297eb0e57f6d1514b5e2437146915fb"
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "finite-linear-solve": "urn:noema:component:finite-linear-solve:6.0.0"
+  },
+  "imports": {
+    "finite-linear-solve": [
+      "model"
+    ]
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "resources": {},
+  "qualification": {
+    "effect": "pure",
+    "axis": "verification",
+    "comparison": "factory-batch-model"
+  },
+  "regression": {
+    "profile": "grid",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:factory-batch-model",
+      "graph": "urn:noema:component:factory-batch-model:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-horizon-model",
+      "graph": "urn:noema:component:water-horizon-model:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:water-horizon-model",
+      "graph": "urn:noema:component:water-horizon-model:6.0.0"
+    },
+    {
+      "component": "urn:noema:component:finite-linear-solve",
+      "graph": "urn:noema:component:finite-linear-solve:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:finite-linear-solve",
+      "graph": "urn:noema:component:finite-linear-solve:6.0.0"
+    },
+    {
+      "component": "urn:noema:component:finite-linear-proof",
+      "graph": "urn:noema:component:finite-linear-proof:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:finite-linear-proof",
+      "graph": "urn:noema:component:finite-linear-proof:6.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "固定首用结构与原有资格输入，明确整批订单的自制与外包模型的参数和交付边界。配水模型同样交付具名线性模型，但连续供水不能表达整批交付。仅增加订单建模与独立领域校核，复用既有模型语法、候选搜索与有理数证明。",
+    "boundary": "单期可外包的同质整批订单，不含启停成本、工序排程或分批交货。",
+    "evidence_limits": "依据是假设的订单与单耗；领域校核不证明实际产能、外包履约或候选最优。"
+  }
+}

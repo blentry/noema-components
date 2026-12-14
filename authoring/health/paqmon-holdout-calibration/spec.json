@@ -1,7 +1,8 @@
 {
   "key": "paqmon-holdout-calibration",
   "component": "urn:noema:component:paqmon-holdout-calibration",
-  "version": "3.0.0",
+  "version": "6.0.0",
+  "effect": "pure",
   "group": "health",
   "title": "PAQMON 共址校准与时间独立留出验证",
   "promise": "从小时级共址观测的训练段交付可独立使用的线性校准模型（对象、变量和单位、关系、系数、完整 HAC 协方差、残差、量程及数据来源），另报不重叠的未来留出逐点预测、偏差、RMSE、MAE 与预测区间覆盖率。",
@@ -15,32 +16,118 @@
   "inputs": [
     {
       "name": "request",
-      "concept": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest"
+      "concept": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest",
+      "schema": {
+        "description": "训练和留出时间窗依次排列且不得重叠，每段至少三条整点观测。传感器与参考须对应同一粒径。",
+        "type": "object",
+        "properties": {
+          "training_start": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "training_end": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "holdout_start": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "holdout_end": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "sensor_column": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^PM(10|25)_(M1|M3|N48)$"
+          },
+          "reference_column": {
+            "enum": [
+              "PM10_SEPA",
+              "PM25_SEPA"
+            ]
+          },
+          "sensor_unit": {
+            "const": "µg/m³"
+          },
+          "reference_unit": {
+            "const": "µg/m³"
+          }
+        },
+        "required": [
+          "training_start",
+          "training_end",
+          "holdout_start",
+          "holdout_end",
+          "sensor_column",
+          "reference_column",
+          "sensor_unit",
+          "reference_unit"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "outputs": [
     {
       "name": "report",
-      "concept": "urn:noema:concept:SensorCalibrationModelWithTemporalHoldout"
+      "concept": "urn:noema:concept:SensorCalibrationModelWithTemporalHoldout",
+      "schema": {
+        "description": "从小时级共址观测的训练段交付可独立使用的线性校准模型（对象、变量和单位、关系、系数、完整 HAC 协方差、残差、量程及数据来源），另报不重叠的未来留出逐点预测、偏差、RMSE、MAE 与预测区间覆盖率。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
     },
     {
       "name": "model",
       "concept": "urn:noema:concept:ParticulateLinearCalibrationWithHAC",
       "projectFrom": "report",
-      "pointer": "/value/model"
+      "pointer": "/value/model",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:a39c1f587c53ac2e4b89aacb9721c160d6ab8a1841090946289cf0ab26e2a507"
+      }
     },
     {
       "name": "observations",
       "concept": "urn:noema:concept:ParticulateHourlyCollocationObservations",
       "projectFrom": "report",
-      "pointer": "/value/observations"
+      "pointer": "/value/observations",
+      "schema": {
+        "$ref": "urn:noema:blob:sha256:0183d67c732ff070672ba4262181aa37d14b4fab7664fd96f721524f68f85709"
+      }
     }
   ],
   "dependencies": {
-    "python-process-runner": "urn:noema:component:offline-python-process-runner:3.0.0"
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0"
   },
   "execution": {
     "mode": "process",
+    "checkerEffect": "pure",
     "runner": "python-process-runner",
     "python": "/usr/bin/python3",
     "python_version": "3.12.3",
@@ -75,6 +162,7 @@
     ]
   },
   "qualification": {
+    "effect": "pure",
     "axis": "verification",
     "comparison": "B1 calibration with independent later B2 holdout"
   },
@@ -85,13 +173,13 @@
   "compared": [
     {
       "component": "urn:noema:component:paqmon-holdout-calibration",
-      "graph": "urn:noema:component:paqmon-holdout-calibration:2.0.0"
+      "graph": "urn:noema:component:paqmon-holdout-calibration:5.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "保留逐点留出验证，并分别公开训练模型与含列名、单位、来源的原始留出观测。二者可独立使用，观测不掺入预测值。",
+    "reason": "固定首用结构与原有资格输入，明确PAQMON 共址校准与时间独立留出验证的参数和交付边界。保留逐点留出验证，并分别公开训练模型与含列名、单位、来源的原始留出观测。二者可独立使用，观测不掺入预测值。",
     "boundary": "Bor 训练窗拟合与独立未来留出验证",
     "evidence_limits": "两组共址记录不能建立仪器计量溯源或跨站泛化。"
   }
