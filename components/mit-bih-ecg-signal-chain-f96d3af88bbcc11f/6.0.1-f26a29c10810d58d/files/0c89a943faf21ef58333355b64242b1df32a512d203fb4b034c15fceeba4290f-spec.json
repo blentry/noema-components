@@ -1,0 +1,217 @@
+{
+  "key": "mit-bih-ecg-signal-chain",
+  "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+  "version": "6.0.1",
+  "effect": "pure",
+  "group": "health",
+  "title": "MIT-BIH 心电模拟前端与逐搏检测集成回放",
+  "promise": "接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。",
+  "scope": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。",
+  "verification": "跨组件案例先调用 mit-bih-ecg-playback.run 获取含预热的采样片段，再把上游结果作为 acquired_segment 传入信号链。check.py 从原始 ADC 文件独立解码并核对所传波形，重算前端、量化、检测事件，再用 MIT-BIH 注释执行逐搏一对一对照和误报/漏报统计。",
+  "sources": [
+    "https://physionet.org/content/mitdb/1.0.0/",
+    "https://physionet.org/content/mitdb/1.0.0/100.hea",
+    "https://physionet.org/content/mitdb/1.0.0/100.dat",
+    "https://physionet.org/content/mitdb/1.0.0/100.atr",
+    "https://physionet.org/physiotools/wag/annot-5.htm",
+    "https://physionet.org/physiotools/wag/signal-5.htm"
+  ],
+  "inputs": [
+    {
+      "name": "request",
+      "concept": "urn:noema:concept:EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest",
+      "schema": {
+        "description": "acquisition 为含预热的回放窗口。signal_chain 给出实际评分窗口，末端与采集一致，预热最多 3600 个样本。",
+        "type": "object",
+        "properties": {
+          "acquisition": {
+            "description": "MIT-BIH 固定记录 100 的绝对起点和样本数，360 Hz。窗口须完全落在记录内。",
+            "type": "object",
+            "properties": {
+              "record": {
+                "const": "100"
+              },
+              "start_sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 14400
+              }
+            },
+            "required": [
+              "record",
+              "start_sample",
+              "sample_count"
+            ],
+            "additionalProperties": false
+          },
+          "signal_chain": {
+            "type": "object",
+            "properties": {
+              "start_sample": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "sample_count": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 10800
+              },
+              "match_tolerance_ms": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 500
+              }
+            },
+            "required": [
+              "start_sample",
+              "sample_count",
+              "match_tolerance_ms"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "acquisition",
+          "signal_chain"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "concept": "urn:noema:concept:EcgSignalChainBeatEventQualification",
+      "fields": [
+        {
+          "pointer": "/value/sample_rate_hz",
+          "unitCode": "Hz",
+          "valueType": "number"
+        }
+      ],
+      "schema": {
+        "description": "接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "sample_rate_hz": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sample_rate_hz"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      }
+    }
+  ],
+  "dependencies": {
+    "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
+    "mit-bih-ecg-playback": "urn:noema:component:mit-bih-ecg-playback:6.0.1"
+  },
+  "execution": {
+    "mode": "process",
+    "checkerEffect": "pure",
+    "runner": "python-process-runner",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "packages": {},
+    "commands": {},
+    "options": {}
+  },
+  "transform": {
+    "source": "bindings/prepare.py",
+    "function": "condition"
+  },
+  "calls": [
+    {
+      "as": "segment",
+      "component": "mit-bih-ecg-playback",
+      "prepare": {
+        "source": "bindings/prepare.py",
+        "function": "acquisition"
+      },
+      "receive": "value"
+    }
+  ],
+  "resources": {
+    "LICENSE": [
+      "run",
+      "check"
+    ],
+    "resources/100.atr": [
+      "run",
+      "check"
+    ],
+    "resources/100.dat": [
+      "run",
+      "check"
+    ],
+    "resources/100.hea": [
+      "run",
+      "check"
+    ],
+    "resources/README.md": [
+      "run",
+      "check"
+    ],
+    "resources/manifest.json": [
+      "run",
+      "check"
+    ],
+    "resources/record-100-beat-annotations.json": [
+      "run",
+      "check"
+    ]
+  },
+  "qualification": {
+    "effect": "pure",
+    "axis": "integration",
+    "comparison": "independently calculated terminal ECG events and annotation comparison",
+    "acquisition": true
+  },
+  "regression": {
+    "profile": "core",
+    "env": {}
+  },
+  "compared": [
+    {
+      "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0"
+    }
+  ],
+  "decision": {
+    "author": "urn:noema:author:local-engineering",
+    "choice": "revise",
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Simulated front end, quantization and beat events",
+    "evidence_limits": "Fixed windows cannot establish clinical detection performance."
+  }
+}

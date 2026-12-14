@@ -41,7 +41,8 @@ async def main(root, library):
         candidates = (await call("discover", output=study.output))["candidates"]
         require(any(c["graph"] == study.graph for c in candidates), candidates)
         (Path(project["tasks_dir"]) / "handoff.md").write_text(
-            "# 恒温箱方案比较\n\n补充功耗上限后恢复执行。固定答复、来源和选型见 handoff.json。\n"
+            "# Thermal enclosure comparison\n\nResume after supplying the power limit. "
+            "See handoff.json for the recorded answer, source and selected option.\n"
         )
         base = project["project_id"] + "/handoff/" + study.key + "/" + study.version
         goal = base + "/goal"

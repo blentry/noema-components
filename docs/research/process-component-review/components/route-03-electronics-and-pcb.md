@@ -1,97 +1,97 @@
-# 电子产品与 PCB
+# Electronic products and PCB design
 
-## 一句话承诺
+## What this route promises
 
-把“电子产品与 PCB”中的目标、模型、实现、验证和反馈连接成一条有边界、有证据的可执行路线。
+For electronics and PCB design, connect the goal, models, implementation, verification, and feedback in one executable route with explicit boundaries and supporting evidence.
 
-## 真实使用问题
+## The practical problem
 
-从传感器小板到工业控制板，关键问题是接口、电源完整性、可制造性和可测试性同时闭合。
+From small sensor boards to industrial control boards, the design must satisfy interface, power integrity, manufacturability, and testability requirements at the same time.
 
-## 输入
+## Inputs
 
-- 目标、边界和当前已知的验收意图。
-- 已有模型、数据、材料、约束和工具环境。
-- 需要保留的版本、假设和外部决定。
+- The goal, its boundaries, and what is already known about the conditions for acceptance.
+- Available models, data, materials, constraints, and tooling environment.
+- Versions, assumptions, and external decisions that the project must preserve.
 
-## 交付物
+## Deliverables
 
-- 一个目标特定但可追踪的路线图。
-- 每个阶段的输入、输出、前提、检查和状态。
-- 可供下一阶段使用的模型、数据、设计、报告或证据包。
+- A traceable route map tailored to the goal.
+- A record of the inputs, outputs, preconditions, checks, and status of each stage.
+- Models, data, designs, reports, or evidence packages for the next stage.
 
-## 适用范围
+## Scope
 
-具有电源、信号、器件、板级接口和制造文件的电子产品
+This route applies to electronic products with power supplies, signals, components, board-level interfaces, and fabrication files.
 
-## 研发流程图
+## Development workflow
 
 ```mermaid
 flowchart LR
-    A[需求和危险] --> B[电源/信号架构] --> C[原理图] --> D[仿真与规则检查] --> E[PCB 布局] --> F[制造文件] --> G[板级测试] --> H[发布]
+    A["Requirements and hazards"] --> B["Power and signal architecture"] --> C["Schematics"] --> D["Simulation and rule checks"] --> E["PCB layout"] --> F["Fabrication files"] --> G["Board-level tests"] --> H["Release"]
 ```
 
-更具体的路线顺序是：需求和危险 → 电源/信号架构 → 原理图 → 仿真与规则检查 → PCB 布局 → 制造文件 → 板级测试 → 发布
+Requirements and hazards → Power and signal architecture → Schematics → Simulation and rule checks → PCB layout → Fabrication files → Board-level tests → Release
 
-## 直接引用的组件
+## Direct component references
 
-`fragment-02-system-boundary`、`fragment-05-interface-closure`、`fragment-04-design-trade-study`、`fragment-09-protocol-conformance`、`fragment-10-experiment-design`、build-release、`fragment-24-evidence-package`
+`fragment-02-system-boundary`, `fragment-05-interface-closure`, `fragment-04-design-trade-study`, `fragment-09-protocol-conformance`, `fragment-10-experiment-design`, build-release, and `fragment-24-evidence-package`
 
-这些依赖表示交付物关系。它们不表示固定的类别层级。路线也可以被另一条路线作为一个可验证交付物使用。
+These dependencies show how deliverables relate to each other. They impose no fixed hierarchy of component types. Another route can use this entire route as a verifiable deliverable.
 
-## 可替换实现和开源后端
+## Alternative implementations and open-source backends
 
-KiCad、ngspice、FreeCAD、Python 测试工具
+KiCad, ngspice, FreeCAD, and Python testing tools.
 
-后端只提供实现或材料处理能力。路线必须保留统一的输入输出、证据和失败语义，使后端可以替换。
+Backends implement steps or process materials. To keep them interchangeable, the route must preserve the meaning of its inputs, outputs, evidence, and failures across implementations.
 
-## 公开方法、框架与案例依据
+## Public methods, frameworks, and case studies
 
-KiCad、ngspice、SysML v2、NASA 设计与验证过程
+KiCad, ngspice, SysML v2, and NASA design and verification processes.
 
-公开依据用于说明流程为何合理以及边界如何形成。它不能替代当前目标的具体证据。
+Public sources explain the rationale for the process and its boundaries. The project still needs evidence specific to the current goal.
 
-## Noema 中的组合方式
+## Composition in Noema
 
-路线以一个目标为根。每个阶段声明所需输入、交付物、证据要求和可选实现。执行时，Noema 根据当前目标和已选知识图形成具体路径。一个阶段可以递归调用另一条路线或工作片段。运行产生实例记录，证据只附着于本次运行声明的范围。
+The route starts from a single goal. Each stage declares its required inputs, deliverables, evidence requirements, and implementation options. At run time, Noema uses the goal and the selected knowledge graphs to determine a concrete path. A stage can recursively call another route or a work fragment. Each run produces its own record, and its evidence applies only within the scope declared for that run.
 
-## 可机器检查内容
+## Automated checks
 
-- 输入输出概念、端口、单位、版本和依赖是否闭合。
-- 路径是否存在环、缺失阶段或未满足的前提。
-- 模型、数据、代码和工具材料是否有摘要和固定来源。
-- 可重放的计算、规则检查、仿真和独立比较是否通过。
-- 运行日志、生成物和证据范围是否完整。
+- Do input and output concepts, ports, units, and versions match, and do all dependencies resolve?
+- Does the path contain cycles, missing stages, or unmet preconditions?
+- Do the models, data, code, and tool artifacts have digests and pinned sources?
+- Do calculations, rule checks, simulations, and independent comparisons pass on replay?
+- Are the run logs, generated artifacts, and records of evidence scope complete?
 
-## 需要外部证据或专业判断的内容
+## Questions requiring external evidence or expert judgment
 
-- 目标是否真的代表使用者需要解决的问题。
-- 模型假设是否适合现实对象和风险等级。
-- 结果是否足以支撑设计、放行或安全决定。
-- 范围外的现实效果和组织责任。
+- Does the goal reflect the problem the user needs to solve?
+- Are the model assumptions appropriate for the real system and the level of risk?
+- Do the results justify a design, release, or safety decision?
+- What real-world effects and organizational responsibilities fall outside the stated scope?
 
-## 正例
+## Example
 
-一个具有明确目标和材料的电子产品与 PCB项目，能够沿着路线逐步得到中间交付物，并在关键节点停下来检查前提和证据。
+An electronics and PCB design project has a clear goal and the materials needed to proceed. The team produces intermediate deliverables in sequence and pauses at key stages to check preconditions and evidence.
 
-## 反例
+## Counterexample
 
-只有一个模糊名称、没有目标范围、没有可观察输入或要求一次输出所有现实结论的项目。
+A project has only a vague name, omits the scope of its goal, lacks observable inputs, or calls for every real-world conclusion in a single step.
 
-## 失败、未知和等待状态
+## Failure, uncertainty, and waiting states
 
-- `rejected`：输入、接口或硬约束不满足。
-- `unknown`：证据范围不足、模型无法闭合或搜索没有找到可证明路径。
-- `waiting`：需要作者、领域专家、外部决定或现场观察。
-- `pass`：当前运行在声明范围内完成并有证据支持。
+- `rejected` means the inputs or interfaces fail to meet requirements, or a hard constraint is violated.
+- `unknown` means the evidence has insufficient scope, the model cannot be fully specified, or the search found no path it could justify.
+- `waiting` means the route needs input from an author or domain expert, an external decision, or an on-site observation.
+- `pass` means the current run is complete and the evidence supports its results within the stated scope.
 
-## 多领域复用
+## Reuse across domains
 
-这条路线可以与其他路线共享 `fragment-02-system-boundary`、`fragment-05-interface-closure`、`fragment-04-design-trade-study`、`fragment-09-protocol-conformance`、`fragment-10-experiment-design`、build-release、`fragment-24-evidence-package`，也可以把其中一个阶段替换为相邻领域的实现。它尤其适用于 具有电源、信号、器件、板级接口和制造文件的电子产品。
+Other routes can share `fragment-02-system-boundary`, `fragment-05-interface-closure`, `fragment-04-design-trade-study`, `fragment-09-protocol-conformance`, `fragment-10-experiment-design`, build-release, and `fragment-24-evidence-package`. An implementation from a related domain can also take the place of an individual stage. This route is particularly useful for electronic products with power supplies, signals, components, board-level interfaces, and fabrication files.
 
-## 后续实现问题
+## Open implementation questions
 
-- 如何把路线卡中的交付物映射到稳定的概念和端口。
-- 如何表达阶段之间可替换的实现和证据要求。
-- 如何在搜索空间很大时保留未知，而不是把暂时找到的路径误当成最优路径。
-- 如何让一次大型实现分别产生多个可验证主张。
+- How should the deliverables on this route card map to stable concepts and ports?
+- How should the route describe interchangeable implementations and evidence requirements at the boundaries between stages?
+- In a large search space, how can the search preserve uncertainty about optimality when it has found only a provisional path?
+- How can a single large implementation produce multiple claims that can each be verified independently?

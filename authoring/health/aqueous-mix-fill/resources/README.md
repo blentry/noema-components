@@ -1,5 +1,5 @@
-# 本组件的输入数据
+# Inputs for the mass balance
 
-本组件不携带外部配方、化学品性质或原料数据库。质量、目标有效成分质量分数、混合物密度和目标灌装体积均由请求提供。组件随附案例是为核对算术构造的示例，不代表商品配方或实测产品。
+The request supplies the mass, target mass fraction of the active ingredient, mixture density and target fill volume. The component includes no external formulations, chemical properties or raw material database. The example cases use synthetic values to check arithmetic. They make no claims about commercial formulations or measured products.
 
-集成时无需 pin 外部二进制资产。运行只使用 Python 标准库，不访问网络。体积到质量的换算使用请求给出的密度，`fill_mass_g = density_g_per_ml × fill_volume_ml`。所有有效成分和批次量都以质量为基础核算。
+The calculation runs offline using the Python standard library. No external binary assets need to be pinned. The conversion `fill_mass_g = density_g_per_ml * fill_volume_ml` uses the supplied density. All active ingredient and batch quantities are accounted for by mass.

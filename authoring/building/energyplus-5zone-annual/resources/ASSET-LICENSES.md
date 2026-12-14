@@ -1,6 +1,6 @@
-# 资产来源与许可
+# Asset provenance and licenses
 
-- EnergyPlus 软件及上游 `5ZoneAirCooled.idf` 按 `ENERGYPLUS-LICENSE.txt` 随附的软件许可声明提供。EnergyPlus 许可证含有第 4 条名称使用限制。样例 IDF 原样取自 v26.2.0 的上游测试文件。
-- Chicago O’Hare EPW 是 EnergyPlus v26.2.0 官方 WeatherData 子集。文件头记录 NREL TMY Data Set (2008)、WMO 725300 及通常为 1973–2005 的资料期。EnergyPlus 发布包没有为这个 EPW 单独附带许可声明。保留完整文件头和署名。若单独对外分发气象文件，应先核实适用的数据条款。
-- `derived-reference.json` 是本组件对固定模型和天气输入实际运行得到的核对值，不是上游公布的 EnergyPlus 基准答案。
-- 安装包 URL、版本、提交号、文件摘要及所有资产 SHA-256 见 `SOURCES.json` 和 `SHA256SUMS`。
+- EnergyPlus and the upstream `5ZoneAirCooled.idf` are supplied under the terms in `ENERGYPLUS-LICENSE.txt`. Section 4 restricts use of the name. The IDF is the unmodified upstream test file from v26.2.0.
+- The Chicago O'Hare EPW comes from the EnergyPlus v26.2.0 WeatherData subset. The header identifies the NREL TMY Data Set (2008), WMO 725300 and a typical source period of 1973 to 2005. The distribution did not include a separate license notice for this EPW. Retain the full header and attribution. Check applicable data terms before distributing the weather file separately.
+- `derived-reference.json` records values obtained by running this component on the pinned model and weather inputs. EnergyPlus did not publish these values as a benchmark.
+- See `SOURCES.json` and `SHA256SUMS` for the installer URL, version, commit and asset digests.

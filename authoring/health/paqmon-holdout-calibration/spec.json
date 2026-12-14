@@ -1,7 +1,7 @@
 {
   "key": "paqmon-holdout-calibration",
   "component": "urn:noema:component:paqmon-holdout-calibration",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "PAQMON 共址校准与时间独立留出验证",
@@ -174,13 +174,17 @@
     {
       "component": "urn:noema:component:paqmon-holdout-calibration",
       "graph": "urn:noema:component:paqmon-holdout-calibration:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:paqmon-holdout-calibration",
+      "graph": "urn:noema:component:paqmon-holdout-calibration:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确PAQMON 共址校准与时间独立留出验证的参数和交付边界。保留逐点留出验证，并分别公开训练模型与含列名、单位、来源的原始留出观测。二者可独立使用，观测不掺入预测值。",
-    "boundary": "Bor 训练窗拟合与独立未来留出验证",
-    "evidence_limits": "两组共址记录不能建立仪器计量溯源或跨站泛化。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Fit on the Bor training window and evaluate on a later, independent window",
+    "evidence_limits": "Two co-location windows cannot establish metrological traceability or transfer across sites."
   }
 }

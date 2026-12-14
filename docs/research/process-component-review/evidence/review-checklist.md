@@ -1,29 +1,29 @@
-# 组件审阅清单
+# Component review checklist
 
-## 交付物
+## Deliverable
 
-- [ ] 有一个可以单独检查的交付物。
-- [ ] 交付物不是某个具体案例的改名。
-- [ ] 输入和输出都能用稳定的概念、端口或材料表示。
-- [ ] 失败、未知和等待状态已经写清楚。
+- [ ] The component has a deliverable that can be checked independently.
+- [ ] The deliverable goes beyond renaming a single case.
+- [ ] Stable concepts, ports, or materials can represent both inputs and outputs.
+- [ ] The description makes clear when the component fails, returns an unknown result, or waits.
 
-## 范围
+## Scope
 
-- [ ] 适用范围有可检查的边界。
-- [ ] 假设、单位、时间尺度、空间尺度和模型层级已经说明。
-- [ ] 反例能说明组件为什么不适用。
-- [ ] 更宽或更窄的候选组件关系已经比较。
+- [ ] The limits of applicability can be checked.
+- [ ] The assumptions, units, time and length scales, and level of model detail are explicit.
+- [ ] The counterexample explains why the component does not apply.
+- [ ] The review compares the component with candidates that have broader or narrower scopes.
 
-## 证据
+## Evidence
 
-- [ ] 每个主要主张都有证据来源。
-- [ ] 证据的范围与主张范围一致。
-- [ ] 独立参考、重放或交叉检查已说明。
-- [ ] 证据不足时会返回未知或等待。
+- [ ] Each major claim has an identified source of evidence.
+- [ ] The scope of the evidence matches the scope of the claim.
+- [ ] The description explains the independent reference, replay, or cross-check.
+- [ ] When evidence is insufficient, the component reports an unknown result or waits.
 
-## 组合
+## Composition
 
-- [ ] 依赖使用稳定的输入输出关系。
-- [ ] 组合不依赖某个组件的内部文件名。
-- [ ] 多领域连接处的单位、语义、状态和资源关系已说明。
-- [ ] 路线可以替换一个实现而不改变上层目标。
+- [ ] Dependencies rely on stable relationships between inputs and outputs.
+- [ ] The composition works independently of any component's internal file names.
+- [ ] Each cross-domain connection specifies units, semantics, states, and resource relationships.
+- [ ] The route can use a different implementation without changing the higher-level goal.

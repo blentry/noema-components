@@ -1,7 +1,7 @@
-# 数据来源与许可
+# Data source and licensing
 
-`dip1.json` 是 CRAN `disprofas` 0.2.1 包内 `data/dip1.RData` 的忠实结构化摘录。原始包将它描述为 Tsong 等人 1996 年论文 Table 1 中一批参考片和一批测试片的溶出百分比，每组六片，测量时间为 5 至 120 分钟。来源包许可为 GPL (>= 2)，随附 GPL-2.0 许可文本。数据来源、上游归档摘要、RData 摘要、摘录摘要和提取环境记录在 `manifest.json`。
+`dip1.json` is a structured extract of `data/dip1.RData` in the CRAN package `disprofas` 0.2.1. The package attributes the data to Table 1 of Tsong et al. (1996). It contains dissolution percentages for six reference and six test tablets measured from 5 to 120 minutes. The upstream package uses GPL version 2 or later. The GPL 2.0 text accompanies the extract. `manifest.json` records the source, the checksums of the archive, RData file and extract, and the extraction environment.
 
-集成时按清单的 SHA-256 固定 `dip1.json` 字节，并保留许可文本及来源归属。运行不需要读取该材料，案例把此公开数据集作为请求数据内嵌，因此可直接离线实跑。
+Pin `dip1.json` to its SHA-256 digest in the manifest and retain the license and attribution. The cases embed the public data as request values, so they run offline without opening the extract. The component code has its own MIT license.
 
-组件代码的 MIT 许可与上游数据材料的 GPL 许可分别记录。代码实现根据共同时间点上的两条均值曲线计算 `f2 = 50 log10(100 / sqrt(1 + mean((R_t - T_t)^2)))`。EMA 指南列出的常规条件包含每个时间点、每个制剂至少 12 个个体值；dip1 每批只有 6 片。因此它用于核验计算，不提供监管适用性证据。组件也不自动检查其他指南条件，不给出等效性或放行判断。
+The calculation compares the two mean curves at common time points using `f2 = 50 log10(100 / sqrt(1 + mean((R_t - T_t)^2)))`. The ordinary conditions listed in the EMA guidance include at least 12 individual values per formulation at each time point. Each `dip1` batch has only six tablets. This fixture checks the calculation alone. It does not establish regulatory applicability, evaluate the other guidance conditions or decide equivalence or release.

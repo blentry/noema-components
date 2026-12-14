@@ -1,7 +1,7 @@
 {
   "key": "food-nutrition-balance",
   "component": "urn:noema:component:food-nutrition-balance",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "食品配方营养衡算",
@@ -126,13 +126,17 @@
     {
       "component": "urn:noema:component:food-nutrition-balance",
       "graph": "urn:noema:component:food-nutrition-balance:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:food-nutrition-balance",
+      "graph": "urn:noema:component:food-nutrition-balance:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确食品配方营养衡算的参数和交付边界。质量倍增时总量与单位质量结果应分别变化和保持，固定同一营养记录集复核。",
-    "boundary": "按 SR Legacy 记录进行质量加权",
-    "evidence_limits": "配方案例不验证食物实际成分或烹调损耗。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Mass weighting of SR Legacy records",
+    "evidence_limits": "The recipes do not verify actual food composition or cooking losses."
   }
 }

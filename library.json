@@ -62,74 +62,74 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "水溶液理论混合与灌装数",
+          "boundary": "Theoretical batch mass and whole-container count",
           "choice": "revise",
-          "evidence_limits": "不验证真实生产损耗。",
-          "reason": "固定首用结构与原有资格输入，明确水基配方混配与灌装衡算的参数和交付边界。整瓶边界受质量守恒与取整共同影响，固定批次和恰好整装两组对照。"
+          "evidence_limits": "No evidence for actual production losses.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:c0489ea6763a0b3dbfa812bd99a7507df5cba34d5332044f529743c2b2b504f7",
+        "digest": "sha256:85d4b3be0ea210d0ef56ac76e1997afa2c957348a053b7a15c68658f00fc52b3",
         "reuse_candidates": [],
-        "review": "sha256:f57c6d1ab3101adb2545048c47da05764e0ecbd5962927af985d7cbbc268c56d"
+        "review": "sha256:7ea7227d9366e73011fd0073c0bb935f84bf04195b561a43271bbc8d66fb464a"
       },
-      "digest": "sha256:56eb53153d1c12c8754e4950b8609d19152cccf504cabb02e0f67d0c8127cc38",
-      "file_digest": "sha256:8a57ad4a3b94e446f17a076937bc517d5297f5d321c19426a7636d7598bbdc96",
-      "graph": "urn:noema:component:aqueous-mix-fill:6.0.0",
+      "digest": "sha256:e617b9e3c24f955a2f492a589652f63e823d0c14282361035b3a3f059265be90",
+      "file_digest": "sha256:6fe16f53e62acc079310baf36f74e4893be08fca48739d4d7c050d4e1725b5c7",
+      "graph": "urn:noema:component:aqueous-mix-fill:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:1e5b90a0c25e8c009248c87e372c15d266927b0720e6736d908eb9ed209ce7a6",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/1e5b90a0c25e8c009248c87e372c15d266927b0720e6736d908eb9ed209ce7a6-aqueous-batch-theoretical-fill-input.json"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/1e5b90a0c25e8c009248c87e372c15d266927b0720e6736d908eb9ed209ce7a6-aqueous-batch-theoretical-fill-input.json"
         },
         {
           "digest": "sha256:1ed8b6e3806638319ecb2e8ddc1095f2144542d90da0d9cd48820e7f10e51233",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/1ed8b6e3806638319ecb2e8ddc1095f2144542d90da0d9cd48820e7f10e51233-aqueous-batch-theoretical-fill-reference.json"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/1ed8b6e3806638319ecb2e8ddc1095f2144542d90da0d9cd48820e7f10e51233-aqueous-batch-theoretical-fill-reference.json"
         },
         {
           "digest": "sha256:25bbc20dab52fb39bd73960187c9163bea0e3980ee2d72e99334b9b21cdc3537",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/25bbc20dab52fb39bd73960187c9163bea0e3980ee2d72e99334b9b21cdc3537-exact-three-fill-boundary-reference.json"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/25bbc20dab52fb39bd73960187c9163bea0e3980ee2d72e99334b9b21cdc3537-exact-three-fill-boundary-reference.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
-        },
-        {
-          "digest": "sha256:2b04b253c49203556b60db5280e16a1ebf387745bef1198ef787ec4173bf8198",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/2b04b253c49203556b60db5280e16a1ebf387745bef1198ef787ec4173bf8198-README.md"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3a23eaffacb8f3705acf408879f5b8a0c662ee304213202b2a284e0fcde9de19",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/3a23eaffacb8f3705acf408879f5b8a0c662ee304213202b2a284e0fcde9de19-run.py"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/3a23eaffacb8f3705acf408879f5b8a0c662ee304213202b2a284e0fcde9de19-run.py"
+        },
+        {
+          "digest": "sha256:737184480edf19047a816f0dad03b71c1c29b885bb6a80d5cd29ba2008239914",
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/737184480edf19047a816f0dad03b71c1c29b885bb6a80d5cd29ba2008239914-spec.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:95cd5b9b9b3760cd1b21af5c7c4f3d7aa74a760bcd9d719b5dde677c0c0f75f5",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/95cd5b9b9b3760cd1b21af5c7c4f3d7aa74a760bcd9d719b5dde677c0c0f75f5-check.py"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/95cd5b9b9b3760cd1b21af5c7c4f3d7aa74a760bcd9d719b5dde677c0c0f75f5-check.py"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
-        },
-        {
-          "digest": "sha256:adeb619f474832056662a4a49fea17af9077b1d2e7574468e845f6ad41212b76",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/adeb619f474832056662a4a49fea17af9077b1d2e7574468e845f6ad41212b76-spec.json"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:b2011ec3bd29ed13bd59cf12a570ffe187a4619dcd6af09b40f070f355db6802",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/b2011ec3bd29ed13bd59cf12a570ffe187a4619dcd6af09b40f070f355db6802-exact-three-fill-boundary-input.json"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/b2011ec3bd29ed13bd59cf12a570ffe187a4619dcd6af09b40f070f355db6802-exact-three-fill-boundary-input.json"
+        },
+        {
+          "digest": "sha256:c122ad8acf4ae7453983f4815114e7a20fad606d3e74d6a032d7784d1c3c930a",
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/c122ad8acf4ae7453983f4815114e7a20fad606d3e74d6a032d7784d1c3c930a-README.md"
         },
         {
           "digest": "sha256:d1ab968420d2fcd93ab2821f1ab9825a5872861369f6b26a15ee28b8a562dfd7",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/d1ab968420d2fcd93ab2821f1ab9825a5872861369f6b26a15ee28b8a562dfd7-oracle.py"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/d1ab968420d2fcd93ab2821f1ab9825a5872861369f6b26a15ee28b8a562dfd7-oracle.py"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         }
       ],
-      "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.0-ff89fe35db629d74/declaration.jsonld"
+      "path": "components/aqueous-mix-fill-05c3fc969b9c3096/6.0.1-cfa953198224b8cf/declaration.jsonld"
     },
     {
       "admission": {
@@ -657,86 +657,86 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "给定曲线的描述性 f2",
+          "boundary": "Descriptive f2 for the supplied curves",
           "choice": "revise",
-          "evidence_limits": "不推导监管判定或生物等效性。",
-          "reason": "固定首用结构与原有资格输入，明确溶出曲线相似因子计算的参数和交付边界。保留描述性计算，固定公开曲线与完全相同曲线以核对差异和上界。"
+          "evidence_limits": "No regulatory decision or bioequivalence conclusion.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:2fb714d0df4435b4e6ae5f74b62a064bbc366699558d07404760b27478646510",
+        "digest": "sha256:3611b01a7fea847b4ef03431f90859dc4c1882dc36c1795910c2d3308fc0d367",
         "reuse_candidates": [],
-        "review": "sha256:b2226ce970b400443362178291207c95e2d0421af2d79ccd1833107f3015ae85"
+        "review": "sha256:025b020633232725d46eb0dd5a6d5f2f1da8974eb8a79a5086df307841af4f6c"
       },
-      "digest": "sha256:ced638948310d1ccfde983dbcae120fc976fb53e2c702c6d0370eaeee11c2ac8",
-      "file_digest": "sha256:f6f3e763eaa6aa7d80e6a945c46f421b81b4a8c66f3f836fa3dd25ce26aa5177",
-      "graph": "urn:noema:component:dissolution-f2:6.0.0",
+      "digest": "sha256:1cf28089bf866d964d49c85df9880f6a53c403085674ff1f0e893700db967294",
+      "file_digest": "sha256:99f1b0bd82f4c330135db63b58d39c0c9790f8bc68dd333e5fee2317c0491fcc",
+      "graph": "urn:noema:component:dissolution-f2:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:1b6cd04f17e448991aa017ecba85ef80ea89fa6d7ad95a10769783419a2fa667",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/1b6cd04f17e448991aa017ecba85ef80ea89fa6d7ad95a10769783419a2fa667-dip1.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/1b6cd04f17e448991aa017ecba85ef80ea89fa6d7ad95a10769783419a2fa667-dip1.json"
         },
         {
           "digest": "sha256:1de4c4546f3040a0a15b2779a09323b5484937415e486fd96a69d3e804e60c3d",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/1de4c4546f3040a0a15b2779a09323b5484937415e486fd96a69d3e804e60c3d-identical-profile-reference-input.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/1de4c4546f3040a0a15b2779a09323b5484937415e486fd96a69d3e804e60c3d-identical-profile-reference-input.json"
         },
         {
           "digest": "sha256:2488684084663d6b76b82b00861c2bb877277ba1bb9db218a31cb60d83e0ab03",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/2488684084663d6b76b82b00861c2bb877277ba1bb9db218a31cb60d83e0ab03-published-dip1-input.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/2488684084663d6b76b82b00861c2bb877277ba1bb9db218a31cb60d83e0ab03-published-dip1-input.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3625fcaa20ef7530fd3ad00f6d6f6529af10f5eecf73d02035619c701387e2e9",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/3625fcaa20ef7530fd3ad00f6d6f6529af10f5eecf73d02035619c701387e2e9-oracle.py"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/3625fcaa20ef7530fd3ad00f6d6f6529af10f5eecf73d02035619c701387e2e9-oracle.py"
         },
         {
           "digest": "sha256:6d5921d4c464769a814fda02c8d9c84299a0df9a097a1190ebfa7d300d5a7a24",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/6d5921d4c464769a814fda02c8d9c84299a0df9a097a1190ebfa7d300d5a7a24-run.py"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/6d5921d4c464769a814fda02c8d9c84299a0df9a097a1190ebfa7d300d5a7a24-run.py"
+        },
+        {
+          "digest": "sha256:7262af84b97847d375c63dd7efa0a6334068c5eb49c492297dcdcfec45dcb220",
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/7262af84b97847d375c63dd7efa0a6334068c5eb49c492297dcdcfec45dcb220-README.md"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
-        },
-        {
-          "digest": "sha256:8cb5ed46379a985295afa256a2abd0eae4cc0d8c938fe5cb3530ca66153d350e",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/8cb5ed46379a985295afa256a2abd0eae4cc0d8c938fe5cb3530ca66153d350e-README.md"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:d9537cb85c6358b7b0cebf758b621805663b837168a4a0c0b0969f3f147b5222",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/d9537cb85c6358b7b0cebf758b621805663b837168a4a0c0b0969f3f147b5222-published-dip1-reference.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/d9537cb85c6358b7b0cebf758b621805663b837168a4a0c0b0969f3f147b5222-published-dip1-reference.json"
         },
         {
           "digest": "sha256:e139701c6f6e795fbdb7ebc9207904b4dd36d23b015f13a221600d55ba714dd9",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/e139701c6f6e795fbdb7ebc9207904b4dd36d23b015f13a221600d55ba714dd9-manifest.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/e139701c6f6e795fbdb7ebc9207904b4dd36d23b015f13a221600d55ba714dd9-manifest.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6-LICENSE-dip1-GPL-2.0.txt"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6-LICENSE-dip1-GPL-2.0.txt"
         },
         {
-          "digest": "sha256:f9f7dfab5f59276c4b5db150104e5ba1e971be5866b0e0daa9bf0a2cba2cce4c",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/f9f7dfab5f59276c4b5db150104e5ba1e971be5866b0e0daa9bf0a2cba2cce4c-spec.json"
+          "digest": "sha256:f17881540a9d3f4f67b9ef68da41ec8a76cafcfd0c5f82eccd821c1182ef77ba",
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/f17881540a9d3f4f67b9ef68da41ec8a76cafcfd0c5f82eccd821c1182ef77ba-spec.json"
         },
         {
           "digest": "sha256:fa712d377542efdc04515f433fe5654b9384625724327ab60ef2c1dff8c8310a",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/fa712d377542efdc04515f433fe5654b9384625724327ab60ef2c1dff8c8310a-check.py"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/fa712d377542efdc04515f433fe5654b9384625724327ab60ef2c1dff8c8310a-check.py"
         },
         {
           "digest": "sha256:fcdcc6b9098db9bc6d39f2dd3994774ad0d0e941732534e86a29ba46b0d8497b",
-          "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/files/fcdcc6b9098db9bc6d39f2dd3994774ad0d0e941732534e86a29ba46b0d8497b-identical-profile-reference-reference.json"
+          "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/files/fcdcc6b9098db9bc6d39f2dd3994774ad0d0e941732534e86a29ba46b0d8497b-identical-profile-reference-reference.json"
         }
       ],
-      "path": "components/dissolution-f2-c75772246079f738/6.0.0-061358ef0aedb3d8/declaration.jsonld"
+      "path": "components/dissolution-f2-c75772246079f738/6.0.1-e83154c5d287f117/declaration.jsonld"
     },
     {
       "admission": {
@@ -888,90 +888,90 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "八路 Pmod 桌面刺激板",
+          "boundary": "Eight-channel Pmod bench stimulus board",
           "choice": "revise",
-          "evidence_limits": "DRC 和制造文件对照不证明装配后的电气性能。",
-          "reason": "固定首用结构与原有资格输入，明确双泵联锁 iCEstick Pmod 输入测试板的参数和交付边界。板件需检查实际布线与制造文件，分别声明封装材料、建板入口和布线工具。"
+          "evidence_limits": "Layout and manufacturing file checks cannot establish electrical performance after assembly.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:81f2669d1a68be5482487f233bc6f45a61eccc13a9ee9984c29da9f789cf61b9",
+        "digest": "sha256:95d058d9a424c21f0541a48b071cafa42f2bdd9f4ee0f1ce5622facf17255f05",
         "reuse_candidates": [],
-        "review": "sha256:fbcda9f8b10723ba84252a708dcbc2a70e34b1c1f819835251a691c60662436b"
+        "review": "sha256:80d1b5b2eb1499ad71c628b30e60fc28cfc02c97caacb2306358149cdd07b92f"
       },
-      "digest": "sha256:44df2608946e5beb1d99e36686f27c88841e5eb74da1c455a89f076b6b6b616e",
-      "file_digest": "sha256:7cc31227ba77bb5b3ac59b7958544d89c3fe47f89eef649dc7a6ac9064dc2edc",
-      "graph": "urn:noema:component:dual-pump-pmod-stimulus:6.0.0",
+      "digest": "sha256:442a85046463dcde94d83713e05f4d0643039c387029c878f3bc3ee305b33b33",
+      "file_digest": "sha256:cc26ef63820ca4a13eb6777ae881c6f61367c4939569ca1c8fd8609b230c7881",
+      "graph": "urn:noema:component:dual-pump-pmod-stimulus:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
-          "digest": "sha256:07ad7f7feda5eff20f9940c00a0090fcd3425d3994f5152a7d04aa0253b98c48",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/07ad7f7feda5eff20f9940c00a0090fcd3425d3994f5152a7d04aa0253b98c48-spec.json"
-        },
-        {
           "digest": "sha256:08fa00c742596d9cbef04ea8c58f219b8e724ce177589b9b992221e3c9ed5320",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/08fa00c742596d9cbef04ea8c58f219b8e724ce177589b9b992221e3c9ed5320-run.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/08fa00c742596d9cbef04ea8c58f219b8e724ce177589b9b992221e3c9ed5320-run.py"
         },
         {
-          "digest": "sha256:120b64693c437991b80f130c36798e902952c93672844192b2b496c3cf2a6ff2",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/120b64693c437991b80f130c36798e902952c93672844192b2b496c3cf2a6ff2-CR-001.md"
+          "digest": "sha256:097da82a02bdaad408f71c2663ceec9e9044b2dc28a7ebe4d6b6c09695021df4",
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/097da82a02bdaad408f71c2663ceec9e9044b2dc28a7ebe4d6b6c09695021df4-spec.json"
+        },
+        {
+          "digest": "sha256:0b34e35acb5ee511d0022b459c8451269ef9e167cb7e1957758d93dea370bb1b",
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/0b34e35acb5ee511d0022b459c8451269ef9e167cb7e1957758d93dea370bb1b-CR-001.md"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f-LICENSE.md"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f-LICENSE.md"
         },
         {
           "digest": "sha256:49d2691710ffd3b04d04492f124aea56426a0e5ddd00c39c1159d80dec9b4632",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/49d2691710ffd3b04d04492f124aea56426a0e5ddd00c39c1159d80dec9b4632-oracle.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/49d2691710ffd3b04d04492f124aea56426a0e5ddd00c39c1159d80dec9b4632-oracle.py"
         },
         {
           "digest": "sha256:5ead90e2a128ebdf5417b14c1de5d2e1880743a5d62537a46fddacda42d35728",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/5ead90e2a128ebdf5417b14c1de5d2e1880743a5d62537a46fddacda42d35728-dual-pump-pmod-fabrication-board-reference.json"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/5ead90e2a128ebdf5417b14c1de5d2e1880743a5d62537a46fddacda42d35728-dual-pump-pmod-fabrication-board-reference.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:7ad01bc4c7949ec76038221e07bcbf35aeab183def7d2c6ecc4b8fc44f97ae7a",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/7ad01bc4c7949ec76038221e07bcbf35aeab183def7d2c6ecc4b8fc44f97ae7a-SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/7ad01bc4c7949ec76038221e07bcbf35aeab183def7d2c6ecc4b8fc44f97ae7a-SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod"
         },
         {
           "digest": "sha256:9f7b365bc8bcbaf16e8a5cfa9e70e6c63f2b5da83ff7ac74c6548ac7f38f9b48",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/9f7b365bc8bcbaf16e8a5cfa9e70e6c63f2b5da83ff7ac74c6548ac7f38f9b48-PinSocket_2x06_P2.54mm_Vertical.kicad_mod"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/9f7b365bc8bcbaf16e8a5cfa9e70e6c63f2b5da83ff7ac74c6548ac7f38f9b48-PinSocket_2x06_P2.54mm_Vertical.kicad_mod"
         },
         {
           "digest": "sha256:b699031bac8d18043ce9d790417766cc2c2d76e20d5149387382ecb7c5dcb8ee",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/b699031bac8d18043ce9d790417766cc2c2d76e20d5149387382ecb7c5dcb8ee-build_board.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/b699031bac8d18043ce9d790417766cc2c2d76e20d5149387382ecb7c5dcb8ee-build_board.py"
         },
         {
           "digest": "sha256:c29d0ce4e986b52ba8873b96f34f706375a343e37ebad29a5e31f95ce660a4d8",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/c29d0ce4e986b52ba8873b96f34f706375a343e37ebad29a5e31f95ce660a4d8-requirements-v2.json"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/c29d0ce4e986b52ba8873b96f34f706375a343e37ebad29a5e31f95ce660a4d8-requirements-v2.json"
         },
         {
           "digest": "sha256:c3d031068086beb08169b7c0aeb746023987b58f7c61ca587524265f8f54a538",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/c3d031068086beb08169b7c0aeb746023987b58f7c61ca587524265f8f54a538-check.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/c3d031068086beb08169b7c0aeb746023987b58f7c61ca587524265f8f54a538-check.py"
         },
         {
           "digest": "sha256:d78b601e5c0a07d36d36191c5417b229f1c399235448397376f293245a37e5e2",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/d78b601e5c0a07d36d36191c5417b229f1c399235448397376f293245a37e5e2-LICENSE"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/d78b601e5c0a07d36d36191c5417b229f1c399235448397376f293245a37e5e2-LICENSE"
         },
         {
           "digest": "sha256:d8a5a0d2b946ad71d6ab07370267ff25b9fb18696607b66b68b322ba89f57b9d",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/d8a5a0d2b946ad71d6ab07370267ff25b9fb18696607b66b68b322ba89f57b9d-dual-pump-pmod-fabrication-board-input.json"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/d8a5a0d2b946ad71d6ab07370267ff25b9fb18696607b66b68b322ba89f57b9d-dual-pump-pmod-fabrication-board-input.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:e8bed7336aa03e91e077319f55506376be0ffbf7e301ff2fef75ad5eb7cbd825",
-          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/files/e8bed7336aa03e91e077319f55506376be0ffbf7e301ff2fef75ad5eb7cbd825-R_Array_SIP9.kicad_mod"
+          "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/files/e8bed7336aa03e91e077319f55506376be0ffbf7e301ff2fef75ad5eb7cbd825-R_Array_SIP9.kicad_mod"
         }
       ],
-      "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.0-a3b5032fbde5aee8/declaration.jsonld"
+      "path": "components/dual-pump-pmod-stimulus-510b804cf6407e8d/6.0.1-8dd315c2b0aa3525/declaration.jsonld"
     },
     {
       "admission": {
@@ -1034,86 +1034,86 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "5ZoneAirCooled 年度逐时负荷及用电",
+          "boundary": "Annual hourly loads and electricity for 5ZoneAirCooled",
           "choice": "revise",
-          "evidence_limits": "该建筑样例不代表其他建筑或实测用电。",
-          "reason": "固定首用结构与原有资格输入，明确EnergyPlus 五区建筑年度能耗仿真的参数和交付边界。五区样例与 BESTEST 的版本和气象输入均不同，单独固定 26.2.0 命令和芝加哥气象材料。"
+          "evidence_limits": "The example does not represent other buildings or measured electricity consumption.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:d10fa71ed24e703622ddba339420d7fbbadeeab7066d1bd785bb3ff0e337ac47",
+        "digest": "sha256:918bbb9705605ad388bd77343985fe46c27169fb561641aaf48616e652e7365b",
         "reuse_candidates": [],
-        "review": "sha256:154ca9cb3022b06576d220b715e42b906e3d46f2b49a562990f868ec22836dbd"
+        "review": "sha256:fb6a486dd4d7a247c2de2a98b1ba2527413638daa557504c4670fe6af256e5ba"
       },
-      "digest": "sha256:e2b894029d495c14347b0e98f8d152a23c888c0dcad5b56efdc58a843cc65584",
-      "file_digest": "sha256:f3514731ca7006196af14ee812a9fcadf9206ad3b017338105b2dc74c23a7bc5",
-      "graph": "urn:noema:component:energyplus-5zone-annual:6.0.0",
+      "digest": "sha256:097e38060b028d62a542e385ce9a8fae679d0742e515bc2b2f52388b41f1cb69",
+      "file_digest": "sha256:4c66bf67d45ed41eb3099b871f51e587c5ff382d62da02b76bf477c035e912ce",
+      "graph": "urn:noema:component:energyplus-5zone-annual:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:13d23215282172594dfd23b7ce17a04a5ba263b414274015917f238bf79f625d",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/13d23215282172594dfd23b7ce17a04a5ba263b414274015917f238bf79f625d-run.py"
-        },
-        {
-          "digest": "sha256:21d452ef8eb091b1b21d8daa7f7cba578288889f71a86abb3439e7e505c49bfd",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/21d452ef8eb091b1b21d8daa7f7cba578288889f71a86abb3439e7e505c49bfd-spec.json"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/13d23215282172594dfd23b7ce17a04a5ba263b414274015917f238bf79f625d-run.py"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3cc3dc0c7bcc93e7203e8d9aab657d384315f5a0c86cdede23f792d437a0309f",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/3cc3dc0c7bcc93e7203e8d9aab657d384315f5a0c86cdede23f792d437a0309f-Chicago-OHare-TMY3.epw"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/3cc3dc0c7bcc93e7203e8d9aab657d384315f5a0c86cdede23f792d437a0309f-Chicago-OHare-TMY3.epw"
         },
         {
           "digest": "sha256:484f62a837b926aba89e287b954888743eb543c59a0506cfb1139ee8fd4a69c5",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/484f62a837b926aba89e287b954888743eb543c59a0506cfb1139ee8fd4a69c5-5ZoneAirCooled.idf"
-        },
-        {
-          "digest": "sha256:51c02d610894c2eb4c2e7c67b83035206574f2729c1c4fb258e2513d075e6a55",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/51c02d610894c2eb4c2e7c67b83035206574f2729c1c4fb258e2513d075e6a55-ASSET-LICENSES.md"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/484f62a837b926aba89e287b954888743eb543c59a0506cfb1139ee8fd4a69c5-5ZoneAirCooled.idf"
         },
         {
           "digest": "sha256:6056c62430939d292fe52a0a7e1cf037d30b110ddb58fe4d51397531d187d653",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/6056c62430939d292fe52a0a7e1cf037d30b110ddb58fe4d51397531d187d653-ENERGYPLUS-LICENSE.txt"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/6056c62430939d292fe52a0a7e1cf037d30b110ddb58fe4d51397531d187d653-ENERGYPLUS-LICENSE.txt"
+        },
+        {
+          "digest": "sha256:6be03b450886409b2366b5b375cf11e9108b783065c422c6d4d59ac3ac59db4c",
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/6be03b450886409b2366b5b375cf11e9108b783065c422c6d4d59ac3ac59db4c-ASSET-LICENSES.md"
         },
         {
           "digest": "sha256:6c8b2c92c4b70f3d90c803af29425100e77ef52a20a970718e4020eeb5ce753e",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/6c8b2c92c4b70f3d90c803af29425100e77ef52a20a970718e4020eeb5ce753e-SOURCES.json"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/6c8b2c92c4b70f3d90c803af29425100e77ef52a20a970718e4020eeb5ce753e-SOURCES.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:89e709d5199c79c0ff9966495419e7c0261b3c2506b96f02b17c1b7c7cd43f63",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/89e709d5199c79c0ff9966495419e7c0261b3c2506b96f02b17c1b7c7cd43f63-oracle.py"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/89e709d5199c79c0ff9966495419e7c0261b3c2506b96f02b17c1b7c7cd43f63-oracle.py"
+        },
+        {
+          "digest": "sha256:8daf1bcb960989ddccd1b3069177d2f5e1f3f0d9c4972bb48cbce8687a30c175",
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/8daf1bcb960989ddccd1b3069177d2f5e1f3f0d9c4972bb48cbce8687a30c175-SHA256SUMS"
         },
         {
           "digest": "sha256:93d418fe8071943aa08e977160288317f26909d3a0b0b01ab2aab1bda95a86bc",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/93d418fe8071943aa08e977160288317f26909d3a0b0b01ab2aab1bda95a86bc-derived-reference.json"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/93d418fe8071943aa08e977160288317f26909d3a0b0b01ab2aab1bda95a86bc-derived-reference.json"
         },
         {
-          "digest": "sha256:b0223ae00e5d1dfbb4121e0b37d4ac7aceee211dbf06e13b7809ccf48ea950c1",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/b0223ae00e5d1dfbb4121e0b37d4ac7aceee211dbf06e13b7809ccf48ea950c1-SHA256SUMS"
+          "digest": "sha256:960d2aee0980702cacb54f64d6005ef09eb40d049b5106cdc9ac54616e2e1bef",
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/960d2aee0980702cacb54f64d6005ef09eb40d049b5106cdc9ac54616e2e1bef-spec.json"
         },
         {
           "digest": "sha256:bb7992ec106689088f87b7fa86e8dead601ab53197e27af67282f706fae50a17",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/bb7992ec106689088f87b7fa86e8dead601ab53197e27af67282f706fae50a17-official-five-zone-annual-run-input.json"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/bb7992ec106689088f87b7fa86e8dead601ab53197e27af67282f706fae50a17-official-five-zone-annual-run-input.json"
         },
         {
           "digest": "sha256:c2eadf1b436ee74ed34b6df80b788bb372da40c7d778c45fcf6ebf41999f8ed6",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/c2eadf1b436ee74ed34b6df80b788bb372da40c7d778c45fcf6ebf41999f8ed6-check.py"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/c2eadf1b436ee74ed34b6df80b788bb372da40c7d778c45fcf6ebf41999f8ed6-check.py"
         },
         {
           "digest": "sha256:de1ac6eb6b299aceaf49e5a29929fc779cc8243cf9e19df5e80e3f173e17d501",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/de1ac6eb6b299aceaf49e5a29929fc779cc8243cf9e19df5e80e3f173e17d501-official-five-zone-annual-run-reference.json"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/de1ac6eb6b299aceaf49e5a29929fc779cc8243cf9e19df5e80e3f173e17d501-official-five-zone-annual-run-reference.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         }
       ],
-      "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.0-87b6af58f615a0b5/declaration.jsonld"
+      "path": "components/energyplus-5zone-annual-919ffeb18e44f074/6.0.1-bc32bcecd7ec46e0/declaration.jsonld"
     },
     {
       "admission": {
@@ -1431,90 +1431,90 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "R4 SampledData 离线解码",
+          "boundary": "Offline R4 SampledData decoding",
           "choice": "revise",
-          "evidence_limits": "所列窗口不代表完整 FHIR 实现。",
-          "reason": "固定首用结构与原有资格输入，明确FHIR R4 设备采样数据离线解析的参数和交付边界。交错通道和特殊标记都会影响窗口解码，使用明确的样本材料及首尾对照。"
+          "evidence_limits": "These windows cover only a subset of FHIR.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:860c1b5b1d34029954d94930660923ed235aec43065bf4d3bb1e1d1b6bdf8a7f",
+        "digest": "sha256:7887317efee4425665c4a37a0f2c0100df7e01372452822659ff3863ea62fc71",
         "reuse_candidates": [],
-        "review": "sha256:2e61aaa61a6b988a2c326e4819fcddc3ff6cffecf4b124e545c0bbe4148a7fd7"
+        "review": "sha256:871f99e0201850142fc09f38c7a6db905ca6985a757225cd6585f3c05649eb6a"
       },
-      "digest": "sha256:1e522bca1d49a8368eb8a912f718f55e7a1487f56388a53cc3eb071bc8cf29c3",
-      "file_digest": "sha256:e98ff697a13b2fdfb839f18cd17a35317348179aac5f481a0cbf74bbae7b6d99",
-      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:6.0.0",
+      "digest": "sha256:33adedb31c0e07849c4e0b3a9167dea07056b6b9a8a88aa56cb12ee463f38156",
+      "file_digest": "sha256:b7b2ad9b8d23cd3a2a36e87e0aacaddbcc90496575a726020242b4f0c6cc066f",
+      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:0bb9cc2c76fe763daa8b9cee59defad1fbd49745aeb07a0d69d189fcd37804e6",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/0bb9cc2c76fe763daa8b9cee59defad1fbd49745aeb07a0d69d189fcd37804e6-official-fhir-r4-example-initial-window-reference.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/0bb9cc2c76fe763daa8b9cee59defad1fbd49745aeb07a0d69d189fcd37804e6-official-fhir-r4-example-initial-window-reference.json"
+        },
+        {
+          "digest": "sha256:0e984721e60bab90f47c38bfcb901a9182709671dcd20ef70a2e5066514c78da",
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/0e984721e60bab90f47c38bfcb901a9182709671dcd20ef70a2e5066514c78da-spec.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:2bc1acab7725dcb7958abfb376c3b3cd692bbcb2d3c86dc4c65621d06fcab062",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/2bc1acab7725dcb7958abfb376c3b3cd692bbcb2d3c86dc4c65621d06fcab062-run.py"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/2bc1acab7725dcb7958abfb376c3b3cd692bbcb2d3c86dc4c65621d06fcab062-run.py"
         },
         {
           "digest": "sha256:37aea28571db3da01bc1e0b7a814b14e39c6937951910c2bd08695ad58c6e02f",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/37aea28571db3da01bc1e0b7a814b14e39c6937951910c2bd08695ad58c6e02f-oracle.py"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/37aea28571db3da01bc1e0b7a814b14e39c6937951910c2bd08695ad58c6e02f-oracle.py"
         },
         {
           "digest": "sha256:442e40a863cc8aa36d4898092c5abecf066eae6a09c4df9ee59c753e949e9df9",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/442e40a863cc8aa36d4898092c5abecf066eae6a09c4df9ee59c753e949e9df9-ekg-sample-data.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/442e40a863cc8aa36d4898092c5abecf066eae6a09c4df9ee59c753e949e9df9-ekg-sample-data.json"
         },
         {
           "digest": "sha256:5043254b8d6767fa4a9530fb969e7978ef3dc99322bc8c766cc119978f721ca3",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/5043254b8d6767fa4a9530fb969e7978ef3dc99322bc8c766cc119978f721ca3-official-fhir-r4-example-tail-window-reference.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/5043254b8d6767fa4a9530fb969e7978ef3dc99322bc8c766cc119978f721ca3-official-fhir-r4-example-tail-window-reference.json"
         },
         {
           "digest": "sha256:54aafada77c2cd414a256ca292f9cb75796c2126dd2eae1550a25ae07e9a09a6",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/54aafada77c2cd414a256ca292f9cb75796c2126dd2eae1550a25ae07e9a09a6-constructed-interlaced-and-special-markers-input.json"
-        },
-        {
-          "digest": "sha256:613e09c9302c1b27829a2057622d823665f4f3d82815ba51fceca1ea316d150a",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/613e09c9302c1b27829a2057622d823665f4f3d82815ba51fceca1ea316d150a-README.md"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/54aafada77c2cd414a256ca292f9cb75796c2126dd2eae1550a25ae07e9a09a6-constructed-interlaced-and-special-markers-input.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
-        },
-        {
-          "digest": "sha256:87446e63a1163f280c521e551247aab1bb657c5dd242f7d1efa244f4c0513090",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/87446e63a1163f280c521e551247aab1bb657c5dd242f7d1efa244f4c0513090-spec.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:8ae87d0164308011d4103bcfa81a6af0f6ce8a39f281de56c834058cb30435c5",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/8ae87d0164308011d4103bcfa81a6af0f6ce8a39f281de56c834058cb30435c5-constructed-interlaced-and-special-markers-reference.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/8ae87d0164308011d4103bcfa81a6af0f6ce8a39f281de56c834058cb30435c5-constructed-interlaced-and-special-markers-reference.json"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:b6b73a42183588384a181056e6da73ae61206afb848c6e543a21e13e716a5732",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/b6b73a42183588384a181056e6da73ae61206afb848c6e543a21e13e716a5732-manifest.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/b6b73a42183588384a181056e6da73ae61206afb848c6e543a21e13e716a5732-manifest.json"
         },
         {
           "digest": "sha256:c11acb0e16a3576673ba0054837e623502cb6ffe1feebbe726e3347271e2b501",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/c11acb0e16a3576673ba0054837e623502cb6ffe1feebbe726e3347271e2b501-official-fhir-r4-example-initial-window-input.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/c11acb0e16a3576673ba0054837e623502cb6ffe1feebbe726e3347271e2b501-official-fhir-r4-example-initial-window-input.json"
         },
         {
           "digest": "sha256:cc7f82e6c0a8387cedab9c830f4db22578a3c33bb11dc2058562c14986b208ad",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/cc7f82e6c0a8387cedab9c830f4db22578a3c33bb11dc2058562c14986b208ad-check.py"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/cc7f82e6c0a8387cedab9c830f4db22578a3c33bb11dc2058562c14986b208ad-check.py"
         },
         {
           "digest": "sha256:d7df14773b120882b4faefb0bc442ef134cd8844a735b214ae72a030985bf71a",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/d7df14773b120882b4faefb0bc442ef134cd8844a735b214ae72a030985bf71a-official-fhir-r4-example-tail-window-input.json"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/d7df14773b120882b4faefb0bc442ef134cd8844a735b214ae72a030985bf71a-official-fhir-r4-example-tail-window-input.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+        },
+        {
+          "digest": "sha256:f7d6637a73a23e88f81c36d3693bec389a1d35d64c543592f0ff09622045a165",
+          "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/files/f7d6637a73a23e88f81c36d3693bec389a1d35d64c543592f0ff09622045a165-README.md"
         }
       ],
-      "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.0-a165369e7ff423af/declaration.jsonld"
+      "path": "components/fhir-r4-sampleddata-reader-dea86a414b11b33b/6.0.1-d76b57205093076b/declaration.jsonld"
     },
     {
       "admission": {
@@ -1847,82 +1847,82 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "按 SR Legacy 记录进行质量加权",
+          "boundary": "Mass weighting of SR Legacy records",
           "choice": "revise",
-          "evidence_limits": "配方案例不验证食物实际成分或烹调损耗。",
-          "reason": "固定首用结构与原有资格输入，明确食品配方营养衡算的参数和交付边界。质量倍增时总量与单位质量结果应分别变化和保持，固定同一营养记录集复核。"
+          "evidence_limits": "The recipes do not verify actual food composition or cooking losses.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:90839d17d12fb964115ddadd5dcf1c28fd632aec7072efb0a2135588d41ef958",
+        "digest": "sha256:c070412204a27a10beb3eab1906c70e9a632e65874bc3eb866e5c29102c1179e",
         "reuse_candidates": [],
-        "review": "sha256:8c794671dbc04d708385b559f8eb2ecc5098eefb3292b4b35faf2f5a82d7d1a2"
+        "review": "sha256:4ac5e26fdc4104c41e6fec4895678e860c984ac5f9730a636d90893d88cbb355"
       },
-      "digest": "sha256:ada4f225ab4515e0472839a5cf3e0e5559383762847748ff500f00b2126aa42b",
-      "file_digest": "sha256:3763f59abf15d7205b4e051f579ecbe1888bb6e81524cc2cb3e0f9cb59c278a5",
-      "graph": "urn:noema:component:food-nutrition-balance:6.0.0",
+      "digest": "sha256:a0c0ec573ce5b32c9dceee0c9c14c2e4619f37e1b78f3d39181a70114e684e8d",
+      "file_digest": "sha256:c1dee7c6186ad7bb8d76cc2e81ebed7837edc1633ee161f6da5663fb0bd232b6",
+      "graph": "urn:noema:component:food-nutrition-balance:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
-          "digest": "sha256:0056aa0115bbc8d339b2ab03a5575c0a8109fc37c54822da3289335538c7ca20",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/0056aa0115bbc8d339b2ab03a5575c0a8109fc37c54822da3289335538c7ca20-README.md"
-        },
-        {
           "digest": "sha256:138cfa5fb6e1c6df7a4e7b617888b01d00ce28aaa14da1b68534d027f0e49773",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/138cfa5fb6e1c6df7a4e7b617888b01d00ce28aaa14da1b68534d027f0e49773-doubled-batch-scaling-input.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/138cfa5fb6e1c6df7a4e7b617888b01d00ce28aaa14da1b68534d027f0e49773-doubled-batch-scaling-input.json"
         },
         {
           "digest": "sha256:166d0bb8045cbe82ecd4860788b5c5661dddc503c3f35a9ee4882df515d774ea",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/166d0bb8045cbe82ecd4860788b5c5661dddc503c3f35a9ee4882df515d774ea-check.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/166d0bb8045cbe82ecd4860788b5c5661dddc503c3f35a9ee4882df515d774ea-check.py"
         },
         {
           "digest": "sha256:17ccaf3aa97edf553a439c7e62846df2c2a20a7f6688e683d8e6166160e4b73d",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/17ccaf3aa97edf553a439c7e62846df2c2a20a7f6688e683d8e6166160e4b73d-sr-legacy-five-ingredient-batch-input.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/17ccaf3aa97edf553a439c7e62846df2c2a20a7f6688e683d8e6166160e4b73d-sr-legacy-five-ingredient-batch-input.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3207d3bae647da1a10704ec6843d4c2e9ac35dfd8b398220eae8c887281d1eaf",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/3207d3bae647da1a10704ec6843d4c2e9ac35dfd8b398220eae8c887281d1eaf-doubled-batch-scaling-reference.json"
-        },
-        {
-          "digest": "sha256:366967172cafb62688dcf38290fb4c1067b5017333d8aaa1cb01361176a0e61c",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/366967172cafb62688dcf38290fb4c1067b5017333d8aaa1cb01361176a0e61c-spec.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/3207d3bae647da1a10704ec6843d4c2e9ac35dfd8b398220eae8c887281d1eaf-doubled-batch-scaling-reference.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:80672da19af7fed4adc371072cdaf537ae658ce1a7e3c7beb52dc91f94ffd2c1",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/80672da19af7fed4adc371072cdaf537ae658ce1a7e3c7beb52dc91f94ffd2c1-sr-legacy-five-ingredient-batch-reference.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/80672da19af7fed4adc371072cdaf537ae658ce1a7e3c7beb52dc91f94ffd2c1-sr-legacy-five-ingredient-batch-reference.json"
+        },
+        {
+          "digest": "sha256:8f89d710de331d1b6def7470d5e7a267fe75e239fd3404b365b3d7298cece109",
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/8f89d710de331d1b6def7470d5e7a267fe75e239fd3404b365b3d7298cece109-spec.json"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:b05e0e1a5a97206a4b24c23e9b3e22e62f4088cdd498cdb59f8148ad0c428fe5",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/b05e0e1a5a97206a4b24c23e9b3e22e62f4088cdd498cdb59f8148ad0c428fe5-foods.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/b05e0e1a5a97206a4b24c23e9b3e22e62f4088cdd498cdb59f8148ad0c428fe5-foods.json"
         },
         {
           "digest": "sha256:b564eb9857ffb520f38b9ce2196bd5c08449c175e2937085d4664912a3475ae9",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/b564eb9857ffb520f38b9ce2196bd5c08449c175e2937085d4664912a3475ae9-manifest.json"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/b564eb9857ffb520f38b9ce2196bd5c08449c175e2937085d4664912a3475ae9-manifest.json"
+        },
+        {
+          "digest": "sha256:df13f35c389ab61ec8556369ca97749c2a0e7bcd19e805b8db2186d99c0a3100",
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/df13f35c389ab61ec8556369ca97749c2a0e7bcd19e805b8db2186d99c0a3100-README.md"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:f0dbacb7bb8c7e6313a3a93cdfaea1655e346ba0044513c96d1ec4b5f8429dee",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/f0dbacb7bb8c7e6313a3a93cdfaea1655e346ba0044513c96d1ec4b5f8429dee-run.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/f0dbacb7bb8c7e6313a3a93cdfaea1655e346ba0044513c96d1ec4b5f8429dee-run.py"
         },
         {
           "digest": "sha256:ffaa6e56fb5ae09fbf85b3a2d015a030f905e74f56d8dc12bb8c731dc73e37a4",
-          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/files/ffaa6e56fb5ae09fbf85b3a2d015a030f905e74f56d8dc12bb8c731dc73e37a4-oracle.py"
+          "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/files/ffaa6e56fb5ae09fbf85b3a2d015a030f905e74f56d8dc12bb8c731dc73e37a4-oracle.py"
         }
       ],
-      "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.0-c7482344dd0a3d47/declaration.jsonld"
+      "path": "components/food-nutrition-balance-8ea452d3bde794d2/6.0.1-3a3e6bd6b7e9cc74/declaration.jsonld"
     },
     {
       "admission": {
@@ -2732,288 +2732,288 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "离线回放设备的信号与交付完整性",
+          "boundary": "Signal and delivery integrity for an offline playback device",
           "choice": "revise",
-          "evidence_limits": "故障案例不验证医疗器械临床性能。",
-          "reason": "固定首用结构与原有资格输入，明确离线心电回放设备的电源监测、数据质量报警与恢复的参数和交付边界。信号链提供事件而非交付保证，组合其实际结果与供电、传输、恢复状态检查。"
+          "evidence_limits": "The fault cases cannot establish clinical performance.",
+          "reason": "Pin the signal chain revision that delivers the English source notes. Preserve the original processing, transport checks and qualification cases."
         },
-        "digest": "sha256:0da6f5550fe0425bfeb9c610edd6ba8184a187c7ce30cb1e826ca7b7463c6bd0",
+        "digest": "sha256:ab2f5760782f65ff1c17f0ebeadcb5636561b62444f18176b1c0c7e45c711474",
         "reuse_candidates": [],
-        "review": "sha256:6b5c2b35c7bb0e61f02a23b6d17dbfe9bc4fe91ef2356fc13bbb8cec97c4c146"
+        "review": "sha256:8bc5aa7abd0bf3a1c437812a0d818072286a1bc057b2705a621593f9c246e57b"
       },
-      "digest": "sha256:aa682d5b2c5d3da23b2ca975b9266b9d775cdb65bd9c1a5143c9d7ba44960282",
-      "file_digest": "sha256:f7d25d7eebd867e02726b1570fbfe90c14f24f076433b822423648cce96ea78e",
-      "graph": "urn:noema:component:medical-device:6.0.0",
+      "digest": "sha256:c399942cdff866e67a3e908bc59188d504b50a7fcca07523962a2c28318d7c33",
+      "file_digest": "sha256:b32322b3ad2c9900ed8db643fd1a7a1e37ef057058f806680312a4f0003ec72b",
+      "graph": "urn:noema:component:medical-device:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:035773303ea1105587549860a2b39cb84b2f73f8f2659eba02048cde5f65e4e7",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/035773303ea1105587549860a2b39cb84b2f73f8f2659eba02048cde5f65e4e7-power-and-link-restore-reference.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/035773303ea1105587549860a2b39cb84b2f73f8f2659eba02048cde5f65e4e7-power-and-link-restore-reference.json"
         },
         {
           "digest": "sha256:08c8fb2789944631f4b77251db5541ebdb58a0e29329458cc6a4b073157374a6",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/08c8fb2789944631f4b77251db5541ebdb58a0e29329458cc6a4b073157374a6-run.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/08c8fb2789944631f4b77251db5541ebdb58a0e29329458cc6a4b073157374a6-run.py"
         },
         {
           "digest": "sha256:0cd3c5c80271b7834fe857048499423313d758c7187c11d31eee355e3254124d",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/0cd3c5c80271b7834fe857048499423313d758c7187c11d31eee355e3254124d-clean-link-reference.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/0cd3c5c80271b7834fe857048499423313d758c7187c11d31eee355e3254124d-clean-link-reference.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3bf5c55e76e9e18bd26d116123ac4c0673988231959f2e8456e8e21f95f83824",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/3bf5c55e76e9e18bd26d116123ac4c0673988231959f2e8456e8e21f95f83824-measurement-mismatch-input.json"
-        },
-        {
-          "digest": "sha256:4cb1e88008ef770b64cb344f912dc6d5d6f03626388f4ab462d6b49b0f33cf50",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/4cb1e88008ef770b64cb344f912dc6d5d6f03626388f4ab462d6b49b0f33cf50-spec.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/3bf5c55e76e9e18bd26d116123ac4c0673988231959f2e8456e8e21f95f83824-measurement-mismatch-input.json"
         },
         {
           "digest": "sha256:6c32943b7afb54d1638743918aef16b90ad2780b906ad719cd503099321c1f95",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/6c32943b7afb54d1638743918aef16b90ad2780b906ad719cd503099321c1f95-check.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/6c32943b7afb54d1638743918aef16b90ad2780b906ad719cd503099321c1f95-check.py"
         },
         {
           "digest": "sha256:6ffa6228c535e7d9f7cf9f3ceade6e5e44495874c4517d26892813a13d1baaf9",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/6ffa6228c535e7d9f7cf9f3ceade6e5e44495874c4517d26892813a13d1baaf9-terminal-corruption-input.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/6ffa6228c535e7d9f7cf9f3ceade6e5e44495874c4517d26892813a13d1baaf9-terminal-corruption-input.json"
         },
         {
           "digest": "sha256:760c04f752964fe0de46c089ca3237f04c187b5eebd50f0e5c6ee05b14db7690",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/760c04f752964fe0de46c089ca3237f04c187b5eebd50f0e5c6ee05b14db7690-prepare.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/760c04f752964fe0de46c089ca3237f04c187b5eebd50f0e5c6ee05b14db7690-prepare.py"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+        },
+        {
+          "digest": "sha256:a1440ad1d864ca80f715c720599ec001890384f896880b6d6a498107c2326eea",
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/a1440ad1d864ca80f715c720599ec001890384f896880b6d6a498107c2326eea-spec.json"
         },
         {
           "digest": "sha256:a1f935e788e434eba23c2bd8d44b5153c5fa96c7698140e2afae67fe4720e053",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/a1f935e788e434eba23c2bd8d44b5153c5fa96c7698140e2afae67fe4720e053-oracle.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/a1f935e788e434eba23c2bd8d44b5153c5fa96c7698140e2afae67fe4720e053-oracle.py"
         },
         {
           "digest": "sha256:bbe73aee9f088942ee9f858cce07cf2b0c0de08b3f5aa15a7502f31d953b2b37",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/bbe73aee9f088942ee9f858cce07cf2b0c0de08b3f5aa15a7502f31d953b2b37-power-and-link-restore-input.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/bbe73aee9f088942ee9f858cce07cf2b0c0de08b3f5aa15a7502f31d953b2b37-power-and-link-restore-input.json"
         },
         {
           "digest": "sha256:beda82cfb5dd05171245f35b61c6ce586542aa3a196540e0c4a3b5b95305e291",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/beda82cfb5dd05171245f35b61c6ce586542aa3a196540e0c4a3b5b95305e291-operator-confirmation-pending-reference.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/beda82cfb5dd05171245f35b61c6ce586542aa3a196540e0c4a3b5b95305e291-operator-confirmation-pending-reference.json"
         },
         {
           "digest": "sha256:c656c2d64bfbe99e7890f817bcd8255d6922089b06f4dbeb9420d7f57df2b4fe",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/c656c2d64bfbe99e7890f817bcd8255d6922089b06f4dbeb9420d7f57df2b4fe-operator-confirmation-pending-input.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/c656c2d64bfbe99e7890f817bcd8255d6922089b06f4dbeb9420d7f57df2b4fe-operator-confirmation-pending-input.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:e25d5dec1716823c8c60d79af63740c3029d4172c2818a74bd80bff25a43d065",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/e25d5dec1716823c8c60d79af63740c3029d4172c2818a74bd80bff25a43d065-measurement-mismatch-reference.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/e25d5dec1716823c8c60d79af63740c3029d4172c2818a74bd80bff25a43d065-measurement-mismatch-reference.json"
         },
         {
           "digest": "sha256:eb77ea69d4d23ebc90ee3544826774d9ba6b619005b1fb89898ed97407213cfd",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/eb77ea69d4d23ebc90ee3544826774d9ba6b619005b1fb89898ed97407213cfd-terminal-corruption-reference.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/eb77ea69d4d23ebc90ee3544826774d9ba6b619005b1fb89898ed97407213cfd-terminal-corruption-reference.json"
         },
         {
           "digest": "sha256:f44c150c347667e4e1352089540bc7ac0661fb5a42475d0ade019d5918a6a330",
-          "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/files/f44c150c347667e4e1352089540bc7ac0661fb5a42475d0ade019d5918a6a330-clean-link-input.json"
+          "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/files/f44c150c347667e4e1352089540bc7ac0661fb5a42475d0ade019d5918a6a330-clean-link-input.json"
         }
       ],
-      "path": "components/medical-device-6d67222e8bcbc37a/6.0.0-bab51b649cfa5334/declaration.jsonld"
+      "path": "components/medical-device-6d67222e8bcbc37a/6.0.1-27cb1037c760b494/declaration.jsonld"
     },
     {
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "记录 100 双导联离线采样",
+          "boundary": "Offline playback of both leads in record 100",
           "choice": "revise",
-          "evidence_limits": "三个窗口不包含采集硬件验证。",
-          "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电信号离线回放的参数和交付边界。采样窗口可供多个处理链复用，保留记录读取入口并明确采样频率单位。"
+          "evidence_limits": "The three windows do not validate acquisition hardware.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:89b0c5446b769cb70f224aaf8401d81ffbd6e3ea1d51925c23e7fd32460e9da0",
+        "digest": "sha256:dd53c209192441a5002a6506916cab9700fb65aa3aca42389c7548acfcbe9c3d",
         "reuse_candidates": [],
-        "review": "sha256:f0f0485098bdf454dd2d2dfe8e4a260df240fd7bbd197454f6be30d8bdaf3aa3"
+        "review": "sha256:86209d48f03fb37ae2f9728bc0a1c7fb65b29369f828197162325d61e6835c25"
       },
-      "digest": "sha256:26a5048228d3d663ad933a265357fe1b7a5598521fb1329908deda5806bf4b7a",
-      "file_digest": "sha256:02aaeb2a611201014945d52454faa47b2add83004361e266a438229a19d727f5",
-      "graph": "urn:noema:component:mit-bih-ecg-playback:6.0.0",
+      "digest": "sha256:efb0f8e25db0f8d8edd2d5e75453293bbd8bb6075da05783e5679b0495ee252b",
+      "file_digest": "sha256:68f599e520cf8892bee4c5c5409370a23a9f9cb3991614a4e110d0a3d19d5aff",
+      "graph": "urn:noema:component:mit-bih-ecg-playback:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:171f85f640ee8ce4bc7ff005dd9c748539ea6975f2eab754f57a865ac4917f9a",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/171f85f640ee8ce4bc7ff005dd9c748539ea6975f2eab754f57a865ac4917f9a-record-tail-input.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/171f85f640ee8ce4bc7ff005dd9c748539ea6975f2eab754f57a865ac4917f9a-record-tail-input.json"
         },
         {
           "digest": "sha256:20caa0f088411e37778396bbb95b7a1fa3f1eff8db8a16626aaef6d083aa6cc0",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/20caa0f088411e37778396bbb95b7a1fa3f1eff8db8a16626aaef6d083aa6cc0-varying-waveform-input.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/20caa0f088411e37778396bbb95b7a1fa3f1eff8db8a16626aaef6d083aa6cc0-varying-waveform-input.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:2c42c691485230bb66b510d0c271718318402c81f6bcecbfa751a9527be876cf",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/2c42c691485230bb66b510d0c271718318402c81f6bcecbfa751a9527be876cf-record-tail-reference.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/2c42c691485230bb66b510d0c271718318402c81f6bcecbfa751a9527be876cf-record-tail-reference.json"
         },
         {
           "digest": "sha256:60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e-100.hea"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e-100.hea"
         },
         {
           "digest": "sha256:6d1f0ad97b25d3ab8b15683aa2627c47792832f45660ee261e8ee12ecdce49fb",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/6d1f0ad97b25d3ab8b15683aa2627c47792832f45660ee261e8ee12ecdce49fb-check.py"
-        },
-        {
-          "digest": "sha256:7129dfb3fcb57aa46880a8c95a6fd4ddfbd1751c98d8624c807ab314a056ffcb",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/7129dfb3fcb57aa46880a8c95a6fd4ddfbd1751c98d8624c807ab314a056ffcb-spec.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/6d1f0ad97b25d3ab8b15683aa2627c47792832f45660ee261e8ee12ecdce49fb-check.py"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+        },
+        {
+          "digest": "sha256:8339149076bc354fbcbe16b5b7c5c602493caa628743b32644e567993a0b14ed",
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/8339149076bc354fbcbe16b5b7c5c602493caa628743b32644e567993a0b14ed-README.md"
         },
         {
           "digest": "sha256:8c65354cd0d490b8be1b95c896fadfd81303baeb6427c564cc3ba5a4626289f2",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/8c65354cd0d490b8be1b95c896fadfd81303baeb6427c564cc3ba5a4626289f2-varying-waveform-reference.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/8c65354cd0d490b8be1b95c896fadfd81303baeb6427c564cc3ba5a4626289f2-varying-waveform-reference.json"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
-        },
-        {
-          "digest": "sha256:a98fea16642bdb5198531d0bc07d5e103d6bcf84953e8e7560ea0fa79e9317d0",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/a98fea16642bdb5198531d0bc07d5e103d6bcf84953e8e7560ea0fa79e9317d0-README.md"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639-100.dat"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639-100.dat"
+        },
+        {
+          "digest": "sha256:bd4409b85955ac6334db9275069bfe5226b6287b0cf6c5794b57f7c46e1ac7e0",
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/bd4409b85955ac6334db9275069bfe5226b6287b0cf6c5794b57f7c46e1ac7e0-spec.json"
         },
         {
           "digest": "sha256:bfc5f6999b3d324ade43d35bf78a2160f80afd3a27632ffdd4f4bb65d699d0ad",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/bfc5f6999b3d324ade43d35bf78a2160f80afd3a27632ffdd4f4bb65d699d0ad-manifest.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/bfc5f6999b3d324ade43d35bf78a2160f80afd3a27632ffdd4f4bb65d699d0ad-manifest.json"
         },
         {
           "digest": "sha256:d90f5f1a3979a45dc673bc73788bb5f0d1722e085ab087eedeac380816f48cf8",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/d90f5f1a3979a45dc673bc73788bb5f0d1722e085ab087eedeac380816f48cf8-run.py"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/d90f5f1a3979a45dc673bc73788bb5f0d1722e085ab087eedeac380816f48cf8-run.py"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:f3a2dec80416468f8d8af58bf688f6bc187efb1dac23ec479055e1c851cd456d",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/f3a2dec80416468f8d8af58bf688f6bc187efb1dac23ec479055e1c851cd456d-oracle.py"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/f3a2dec80416468f8d8af58bf688f6bc187efb1dac23ec479055e1c851cd456d-oracle.py"
         },
         {
           "digest": "sha256:fb2367d96399a9c6adddc4a464d47cfa4c2e6767a608a5d9ee7ffeb1d57644ef",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/fb2367d96399a9c6adddc4a464d47cfa4c2e6767a608a5d9ee7ffeb1d57644ef-initial-baseline-reference.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/fb2367d96399a9c6adddc4a464d47cfa4c2e6767a608a5d9ee7ffeb1d57644ef-initial-baseline-reference.json"
         },
         {
           "digest": "sha256:fc5fd94481f052da5094359657cc029090fa51f08a03278a8f286d2accfe47b0",
-          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/files/fc5fd94481f052da5094359657cc029090fa51f08a03278a8f286d2accfe47b0-initial-baseline-input.json"
+          "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/files/fc5fd94481f052da5094359657cc029090fa51f08a03278a8f286d2accfe47b0-initial-baseline-input.json"
         }
       ],
-      "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.0-9a4b83c9e8a72e20/declaration.jsonld"
+      "path": "components/mit-bih-ecg-playback-25a683d320e359f7/6.0.1-03234c20bd3c0551/declaration.jsonld"
     },
     {
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "模拟前端、量化和逐搏事件",
+          "boundary": "Simulated front end, quantization and beat events",
           "choice": "revise",
-          "evidence_limits": "固定时窗不证明临床检测性能。",
-          "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电模拟前端与逐搏检测集成回放的参数和交付边界。前端处理必须使用回放交出的同一窗口，组合采集、条件输入和独立标注比较。"
+          "evidence_limits": "Fixed windows cannot establish clinical detection performance.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:3552f4b2b6055f94124acd3360de89653bf210e6e426c5e41bd71e0a6dcd7f8f",
+        "digest": "sha256:230d6a51d679df935b25976e854912f95c8eec759547249b463465dce1ef2508",
         "reuse_candidates": [],
-        "review": "sha256:c0e8b1b5b0985df477819e521012a0d01ef8b9d3f7d2154a371da3074da852ea"
+        "review": "sha256:c8fcaabc3d48f4ddc12cd2d6768d4d7e66b5a2d666858515be2e294bfaabec70"
       },
-      "digest": "sha256:86e6ea23b7ef2c0d4be053dff0483eb41054bc92b95564262888478621a5b9d1",
-      "file_digest": "sha256:812b846332eb3f39e44c4af3cfb598f364bd607437adc03d5a56e6f5df10c93b",
-      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0",
+      "digest": "sha256:d3bfb2b8982c66eb39f8a534b4cefca0a066573dbddbb40788a96041773713a2",
+      "file_digest": "sha256:ac7c960c2d47b9bb9eae0950e8c65fda9f4799728818732aac6f7c8ee08b8186",
+      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:0ac719421f12c67fb0f034e1a495ed622712db27288bfd47c791b30f7d65558f",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/0ac719421f12c67fb0f034e1a495ed622712db27288bfd47c791b30f7d65558f-check.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/0ac719421f12c67fb0f034e1a495ed622712db27288bfd47c791b30f7d65558f-check.py"
+        },
+        {
+          "digest": "sha256:0c89a943faf21ef58333355b64242b1df32a512d203fb4b034c15fceeba4290f",
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/0c89a943faf21ef58333355b64242b1df32a512d203fb4b034c15fceeba4290f-spec.json"
         },
         {
           "digest": "sha256:15de83011a72aa23fbb7003e013c291079ac0941a56764e63862a415abe11a09",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/15de83011a72aa23fbb7003e013c291079ac0941a56764e63862a415abe11a09-ventricular-ectopy-30s-reference.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/15de83011a72aa23fbb7003e013c291079ac0941a56764e63862a415abe11a09-ventricular-ectopy-30s-reference.json"
         },
         {
           "digest": "sha256:2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786-oracle.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786-oracle.py"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
-          "digest": "sha256:2cbc0b9e86fa37a7b7f16e0a651c861473afae983d721d1525e495d1f4c2fb16",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/2cbc0b9e86fa37a7b7f16e0a651c861473afae983d721d1525e495d1f4c2fb16-README.md"
+          "digest": "sha256:28ba3b7fac73e5fd2113445c9624b678ff581d49bb1ac1d9bddbb84c4f845bff",
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/28ba3b7fac73e5fd2113445c9624b678ff581d49bb1ac1d9bddbb84c4f845bff-README.md"
         },
         {
           "digest": "sha256:3d44ceade0b84529ae39149577531624dca8aec8d856b7ba3cda0371bfcaac93",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/3d44ceade0b84529ae39149577531624dca8aec8d856b7ba3cda0371bfcaac93-supraventricular-ectopy-30s-reference.json"
-        },
-        {
-          "digest": "sha256:4d97d128badb7f565cad051956007be4a1c93861040e1a9e0adc9bcb65a1ad8d",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/4d97d128badb7f565cad051956007be4a1c93861040e1a9e0adc9bcb65a1ad8d-spec.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/3d44ceade0b84529ae39149577531624dca8aec8d856b7ba3cda0371bfcaac93-supraventricular-ectopy-30s-reference.json"
         },
         {
           "digest": "sha256:55c64daf36849f9f10cd4ce035ef85d5e7d9e192e6e0d9020c6f79a7717aac23",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/55c64daf36849f9f10cd4ce035ef85d5e7d9e192e6e0d9020c6f79a7717aac23-normal-rhythm-30s-reference.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/55c64daf36849f9f10cd4ce035ef85d5e7d9e192e6e0d9020c6f79a7717aac23-normal-rhythm-30s-reference.json"
         },
         {
           "digest": "sha256:60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e-100.hea"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e-100.hea"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:876520a4edb50b16cc20cace74f06db90843d935af5bcaf74c3a71b2171fba79",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/876520a4edb50b16cc20cace74f06db90843d935af5bcaf74c3a71b2171fba79-run.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/876520a4edb50b16cc20cace74f06db90843d935af5bcaf74c3a71b2171fba79-run.py"
         },
         {
           "digest": "sha256:8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471-100.atr"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471-100.atr"
         },
         {
           "digest": "sha256:980aa50cdaf8aa3c0371dc7b00172967633a8bafbacac9f1c934b3ef4a327b16",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/980aa50cdaf8aa3c0371dc7b00172967633a8bafbacac9f1c934b3ef4a327b16-manifest.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/980aa50cdaf8aa3c0371dc7b00172967633a8bafbacac9f1c934b3ef4a327b16-manifest.json"
         },
         {
           "digest": "sha256:98db14f4ce62d72da7396960327f77fc56b7add89be610a62fa1766f9e9361f0",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/98db14f4ce62d72da7396960327f77fc56b7add89be610a62fa1766f9e9361f0-normal-rhythm-30s-input.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/98db14f4ce62d72da7396960327f77fc56b7add89be610a62fa1766f9e9361f0-normal-rhythm-30s-input.json"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639-100.dat"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639-100.dat"
         },
         {
           "digest": "sha256:d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc-record-100-beat-annotations.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc-record-100-beat-annotations.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:eb29ce1f753ad859d53febe27b6564d0029816450a23634f39fbbf45084b99c2",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/eb29ce1f753ad859d53febe27b6564d0029816450a23634f39fbbf45084b99c2-ventricular-ectopy-30s-input.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/eb29ce1f753ad859d53febe27b6564d0029816450a23634f39fbbf45084b99c2-ventricular-ectopy-30s-input.json"
         },
         {
           "digest": "sha256:f8ea9b676bff545f11a8633a7b51d374e9ff121afa85033894a24ba04432ea72",
-          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/files/f8ea9b676bff545f11a8633a7b51d374e9ff121afa85033894a24ba04432ea72-supraventricular-ectopy-30s-input.json"
+          "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/files/f8ea9b676bff545f11a8633a7b51d374e9ff121afa85033894a24ba04432ea72-supraventricular-ectopy-30s-input.json"
         }
       ],
-      "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.0-2c0de2a55d1c8fcb/declaration.jsonld"
+      "path": "components/mit-bih-ecg-signal-chain-f96d3af88bbcc11f/6.0.1-f26a29c10810d58d/declaration.jsonld"
     },
     {
       "admission": {
@@ -4071,187 +4071,187 @@
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "Bor 训练窗拟合与独立未来留出验证",
+          "boundary": "Fit on the Bor training window and evaluate on a later, independent window",
           "choice": "revise",
-          "evidence_limits": "两组共址记录不能建立仪器计量溯源或跨站泛化。",
-          "reason": "固定首用结构与原有资格输入，明确PAQMON 共址校准与时间独立留出验证的参数和交付边界。保留逐点留出验证，并分别公开训练模型与含列名、单位、来源的原始留出观测。二者可独立使用，观测不掺入预测值。"
+          "evidence_limits": "Two co-location windows cannot establish metrological traceability or transfer across sites.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:42827c5fa0b80dda64b9eed1ef90fbd427679e76b1f3216ca2e6ec7b52a4f7fd",
+        "digest": "sha256:5620bbf51e59f95231fad6cfe81c829fc20b5a2cbd32dfd6d5236b77be14106a",
         "reuse_candidates": [],
-        "review": "sha256:ba86abb8ee9086b7200b7ec1d6f997f2b83f1702a6ab02a73dde438d31705975"
+        "review": "sha256:03984f87dd29343457fa8d2cdfdc26731d0ee0b9e4cc4f5b3ae0c72a99326189"
       },
-      "digest": "sha256:4d658b6cbb267281ac68149ddea751a5ec0e278d2ca16cd11a373f40d7c17167",
-      "file_digest": "sha256:3e504f84be255ffee81dd71897319158adc248ec415d6347a6b5b60959cd7ecc",
-      "graph": "urn:noema:component:paqmon-holdout-calibration:6.0.0",
+      "digest": "sha256:5d6b0bd7b11771224b23f418d6e5f722df9e2dc88be1a49f29accfa5a0fc979f",
+      "file_digest": "sha256:09153046533cb3efa231247b78e46a7469e26b636d27d837e82b1f45ab183577",
+      "graph": "urn:noema:component:paqmon-holdout-calibration:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
           "digest": "sha256:0183d67c732ff070672ba4262181aa37d14b4fab7664fd96f721524f68f85709",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/0183d67c732ff070672ba4262181aa37d14b4fab7664fd96f721524f68f85709-ParticulateHourlyCollocationObservations.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/0183d67c732ff070672ba4262181aa37d14b4fab7664fd96f721524f68f85709-ParticulateHourlyCollocationObservations.json"
         },
         {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
-        },
-        {
-          "digest": "sha256:31f1c975d26a8adab47441eda04f814b85f448aeb419b077ff03825a5e909054",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/31f1c975d26a8adab47441eda04f814b85f448aeb419b077ff03825a5e909054-spec.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:3311ea25a6556be59aca03ca75a89985e3a78bdc1f63d20c393269d6a71e74ec",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/3311ea25a6556be59aca03ca75a89985e3a78bdc1f63d20c393269d6a71e74ec-LICENSE-DATA-CC-BY-4.0.txt"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/3311ea25a6556be59aca03ca75a89985e3a78bdc1f63d20c393269d6a71e74ec-LICENSE-DATA-CC-BY-4.0.txt"
         },
         {
           "digest": "sha256:37fc614224b2dd8634d7887be7180853a86f257e925980aab562b205e45d43a5",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/37fc614224b2dd8634d7887be7180853a86f257e925980aab562b205e45d43a5-pm10-n48-independent-b2-input.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/37fc614224b2dd8634d7887be7180853a86f257e925980aab562b205e45d43a5-pm10-n48-independent-b2-input.json"
         },
         {
           "digest": "sha256:4607c48cfcc9610aeff7b0efa94327492936b4e1df5c0bc557de8f19bdfc60c0",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/4607c48cfcc9610aeff7b0efa94327492936b4e1df5c0bc557de8f19bdfc60c0-pm25-m1-independent-b2-input.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/4607c48cfcc9610aeff7b0efa94327492936b4e1df5c0bc557de8f19bdfc60c0-pm25-m1-independent-b2-input.json"
+        },
+        {
+          "digest": "sha256:5e307d342cafcd72385b68aee44e9024a0f8e52cb835d2762baf3736344271d0",
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/5e307d342cafcd72385b68aee44e9024a0f8e52cb835d2762baf3736344271d0-README.md"
         },
         {
           "digest": "sha256:6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7-PAQMON_Bor_calibration_dataset_2025.csv"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7-PAQMON_Bor_calibration_dataset_2025.csv"
         },
         {
-          "digest": "sha256:6b4a10b89be93ba39cf2acd9f2f5fe0e4fdc7e22a7c05fda679501c46d109751",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/6b4a10b89be93ba39cf2acd9f2f5fe0e4fdc7e22a7c05fda679501c46d109751-README.md"
+          "digest": "sha256:78e083143b255c35acc61c903488e7954386b5c7b6f7b9d7ef6556eca60772f0",
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/78e083143b255c35acc61c903488e7954386b5c7b6f7b9d7ef6556eca60772f0-spec.json"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:8de3e7bccb81dcce4772d51c2a6dcea7a76c00effbf453719313dcfa87becfcd",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/8de3e7bccb81dcce4772d51c2a6dcea7a76c00effbf453719313dcfa87becfcd-run.py"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/8de3e7bccb81dcce4772d51c2a6dcea7a76c00effbf453719313dcfa87becfcd-run.py"
         },
         {
           "digest": "sha256:91a759fd0d87fbdcf56c119968011142b901c6ccc344b9331db60ec711e53f4e",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/91a759fd0d87fbdcf56c119968011142b901c6ccc344b9331db60ec711e53f4e-pm25-m1-independent-b2-reference.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/91a759fd0d87fbdcf56c119968011142b901c6ccc344b9331db60ec711e53f4e-pm25-m1-independent-b2-reference.json"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:a39c1f587c53ac2e4b89aacb9721c160d6ab8a1841090946289cf0ab26e2a507",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/a39c1f587c53ac2e4b89aacb9721c160d6ab8a1841090946289cf0ab26e2a507-ParticulateLinearCalibrationWithHAC.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/a39c1f587c53ac2e4b89aacb9721c160d6ab8a1841090946289cf0ab26e2a507-ParticulateLinearCalibrationWithHAC.json"
         },
         {
           "digest": "sha256:acf677ce0217b0634b1a20b195a9a9e0d1d28b270b8f42ec47b1149bb389871f",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/acf677ce0217b0634b1a20b195a9a9e0d1d28b270b8f42ec47b1149bb389871f-oracle.py"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/acf677ce0217b0634b1a20b195a9a9e0d1d28b270b8f42ec47b1149bb389871f-oracle.py"
         },
         {
           "digest": "sha256:c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634-README_PAQMON_Bor_calibration_dataset_2025.txt"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634-README_PAQMON_Bor_calibration_dataset_2025.txt"
         },
         {
           "digest": "sha256:cf1e300f6fc94657e86deb60ee215be46b050c7c30a046aa3be125a084693999",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/cf1e300f6fc94657e86deb60ee215be46b050c7c30a046aa3be125a084693999-check.py"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/cf1e300f6fc94657e86deb60ee215be46b050c7c30a046aa3be125a084693999-check.py"
         },
         {
           "digest": "sha256:cfa3b482058bee2ffcde3de6aaf1df08671dda53a84208f750f8942c5a60a92d",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/cfa3b482058bee2ffcde3de6aaf1df08671dda53a84208f750f8942c5a60a92d-pm10-n48-independent-b2-reference.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/cfa3b482058bee2ffcde3de6aaf1df08671dda53a84208f750f8942c5a60a92d-pm10-n48-independent-b2-reference.json"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:f48a4f88032f96debdc92cfc850739725ec9cf030940ed8b96f8ac18f567be9a",
-          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/files/f48a4f88032f96debdc92cfc850739725ec9cf030940ed8b96f8ac18f567be9a-manifest.json"
+          "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/files/f48a4f88032f96debdc92cfc850739725ec9cf030940ed8b96f8ac18f567be9a-manifest.json"
         }
       ],
-      "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.0-441e03a3ddd037d1/declaration.jsonld"
+      "path": "components/paqmon-holdout-calibration-b7e17fa29fa9e0d7/6.0.1-a6ff272f5801da63/declaration.jsonld"
     },
     {
       "admission": {
         "decision": {
           "author": "urn:noema:author:local-engineering",
-          "boundary": "单传感器普通最小二乘拟合",
+          "boundary": "Single-sensor ordinary least squares fit",
           "choice": "revise",
-          "evidence_limits": "固定配对数据不验证时间相关误差或计量溯源。",
-          "reason": "固定首用结构与原有资格输入，明确PAQMON 颗粒物传感器校准拟合与不确定度的参数和交付边界。独立同方差配对拟合与时间相关留出验证的误差假设不同；保留可单独使用的配对基线。"
+          "evidence_limits": "The fixed pairs do not establish time-correlated error behavior or traceability.",
+          "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged."
         },
-        "digest": "sha256:3a53c0ed78f9142d568b5fa3f57274759a55aa06c1b632a2ad379615e211ea4a",
+        "digest": "sha256:d7b550cc21de19f91eabc7ed90f515e2548aaf2dd973f52dde1b9c73d800b4dd",
         "reuse_candidates": [],
-        "review": "sha256:53f3853b26b9d1e46b3bcd5b59e22ff4bd09d12b0932329a787227a930deb96f"
+        "review": "sha256:c5f36de880294eca1cbb2e10c0bf98dfa95f414b434ca0f1008f557baed3b26b"
       },
-      "digest": "sha256:3925d0b1149c7d179789878d163fe4fddc4e1c29360c7694bc4629150d366b08",
-      "file_digest": "sha256:5ae132d6480140dc1855826e0d24dd1e5e4b416fb0b82b156a6a9bd24cb36757",
-      "graph": "urn:noema:component:paqmon-sensor-calibration:6.0.0",
+      "digest": "sha256:bea36f51c6f7db86c6288ee7379057955e57f10a19f7409ba7105c39e83bcda4",
+      "file_digest": "sha256:cc7723a451dbc15df041bf8f6cd759b8d3f041e56a31e49756ec3e40df15f497",
+      "graph": "urn:noema:component:paqmon-sensor-calibration:6.0.1",
       "kind": "knowledge",
       "materials": [
         {
+          "digest": "sha256:1f913de162327730f06ac18f4ee32e87a529567b655c034f4c3c7e8ecfab4a46",
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/1f913de162327730f06ac18f4ee32e87a529567b655c034f4c3c7e8ecfab4a46-README.md"
+        },
+        {
           "digest": "sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119-prepare.py"
         },
         {
           "digest": "sha256:30ee9757a43f8d83345a990ff19c4bef3c1d00a58b8f043b694b88d1302e79c9",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/30ee9757a43f8d83345a990ff19c4bef3c1d00a58b8f043b694b88d1302e79c9-pa25-m1-block-b1-input.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/30ee9757a43f8d83345a990ff19c4bef3c1d00a58b8f043b694b88d1302e79c9-pa25-m1-block-b1-input.json"
         },
         {
           "digest": "sha256:3912837b05af73fb24baf775a82de96b4fe1a8d7ca8d8eb7ae3d31f76621b87c",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/3912837b05af73fb24baf775a82de96b4fe1a8d7ca8d8eb7ae3d31f76621b87c-pa10-n48-block-b2-reference.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/3912837b05af73fb24baf775a82de96b4fe1a8d7ca8d8eb7ae3d31f76621b87c-pa10-n48-block-b2-reference.json"
         },
         {
           "digest": "sha256:4056d2ddf34bea0142074c70d4991e11daf89099fd4cde2c8f17a721c4e83cc9",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/4056d2ddf34bea0142074c70d4991e11daf89099fd4cde2c8f17a721c4e83cc9-oracle.py"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/4056d2ddf34bea0142074c70d4991e11daf89099fd4cde2c8f17a721c4e83cc9-oracle.py"
         },
         {
           "digest": "sha256:40ec328ed53b0be2f5b360aaef5eaf92fa77e3652aebd6b68ce0ac7f16df5706",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/40ec328ed53b0be2f5b360aaef5eaf92fa77e3652aebd6b68ce0ac7f16df5706-pa10-n48-block-b2-input.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/40ec328ed53b0be2f5b360aaef5eaf92fa77e3652aebd6b68ce0ac7f16df5706-pa10-n48-block-b2-input.json"
         },
         {
           "digest": "sha256:4680bab9d6a9cc8d8b92346ff3dadebce603e951c77e27ef669ca6eac480b7f5",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/4680bab9d6a9cc8d8b92346ff3dadebce603e951c77e27ef669ca6eac480b7f5-manifest.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/4680bab9d6a9cc8d8b92346ff3dadebce603e951c77e27ef669ca6eac480b7f5-manifest.json"
         },
         {
           "digest": "sha256:6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7-PAQMON_Bor_calibration_dataset_2025.csv"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/6538a4da0abfc9c86e4604670a0a497ea2ad6c5f71c45f425a634981668c97b7-PAQMON_Bor_calibration_dataset_2025.csv"
         },
         {
           "digest": "sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329-reference.py"
         },
         {
           "digest": "sha256:9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411-LICENSE-DATA-CC-BY-4.0.txt"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411-LICENSE-DATA-CC-BY-4.0.txt"
         },
         {
           "digest": "sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915-LICENSE"
         },
         {
           "digest": "sha256:c407f9bc561a1e4df1f2f3710464e61afc3e577710130fb770fa8d482c65005b",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/c407f9bc561a1e4df1f2f3710464e61afc3e577710130fb770fa8d482c65005b-pa25-m1-block-b1-reference.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/c407f9bc561a1e4df1f2f3710464e61afc3e577710130fb770fa8d482c65005b-pa25-m1-block-b1-reference.json"
         },
         {
           "digest": "sha256:c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634-README_PAQMON_Bor_calibration_dataset_2025.txt"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/c7dccbc0a88eb0512cc34217d575215a763a664c696b3d60eb2f99b6943f7634-README_PAQMON_Bor_calibration_dataset_2025.txt"
+        },
+        {
+          "digest": "sha256:d01a4c6d28f21a51523a5f5bbce7852651df6dcfa3155572d9904b50352645ec",
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/d01a4c6d28f21a51523a5f5bbce7852651df6dcfa3155572d9904b50352645ec-spec.json"
         },
         {
           "digest": "sha256:d529853b5f68137b408284f63374dcc1bef8bd11c62e60695859806fb54522bf",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/d529853b5f68137b408284f63374dcc1bef8bd11c62e60695859806fb54522bf-check.py"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/d529853b5f68137b408284f63374dcc1bef8bd11c62e60695859806fb54522bf-check.py"
         },
         {
           "digest": "sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f-check.py"
         },
         {
           "digest": "sha256:f4420d3dec12b5a55972bb8c4572b68be86b3aa8e7317f0d04f363cbdb105cca",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/f4420d3dec12b5a55972bb8c4572b68be86b3aa8e7317f0d04f363cbdb105cca-run.py"
-        },
-        {
-          "digest": "sha256:f75afb202bc083e6ec39f998497a3e3d75f0efb16621ae4b833c032dae1ab741",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/f75afb202bc083e6ec39f998497a3e3d75f0efb16621ae4b833c032dae1ab741-README.md"
-        },
-        {
-          "digest": "sha256:ffc0e2fd1cec86f042b71c1b7d7ef0d331a0b864a372eb5c501b54876393ff76",
-          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/files/ffc0e2fd1cec86f042b71c1b7d7ef0d331a0b864a372eb5c501b54876393ff76-spec.json"
+          "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/files/f4420d3dec12b5a55972bb8c4572b68be86b3aa8e7317f0d04f363cbdb105cca-run.py"
         }
       ],
-      "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.0-89a82351e6f8f60b/declaration.jsonld"
+      "path": "components/paqmon-sensor-calibration-d474ffb184484d57/6.0.1-926868fcb4a10b1e/declaration.jsonld"
     },
     {
       "admission": {

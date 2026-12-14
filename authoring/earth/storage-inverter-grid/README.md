@@ -1,35 +1,37 @@
-# 储能、逆变器与交流馈线
+# Battery storage, inverter and AC feeder
 
-从调度计划出发，检查经过限幅、延迟和保护后，电网实际收到的功率能否满足设备与网络边界。四个固定案例中，正常工况和延迟限幅工况通过，传感器失效和过温工况触发闭锁并拒绝运行。
+Starting from a dispatch schedule, the study checks whether the power actually delivered to the grid stays within equipment and network limits after clipping, delays and protective actions. Of the four fixed cases, normal operation and delayed operation with clipping pass. Sensor failure and overtemperature both trigger a lockout and a rejected operating verdict.
 
-## Noema 接线
+## Connecting the components in Noema
 
-输入为 `supplied = {"request": case["request"], **case["inputs"]}`。`request` 给出电池、逆变器、故障、控制和热参数。`feeder` 仅含 `network`、`storage_bus`、`clock_s`，可独立用于停用基线。`dispatch_prices` 给出时间轴及调度购售价，和另行给出的结算价无关。每个适配器接收 `(inputs, parameters)`，返回下一组件的 `{"request": ...}`。把每个上游输出的 `result` 内容直接放入下表的键。
+Build the inputs as `supplied = {"request": case["request"], **case["inputs"]}`. The `request` contains battery, inverter, fault, control and thermal parameters. The `feeder` input contains only `network`, `storage_bus` and `clock_s`, so the baseline with storage disabled can use it independently. `dispatch_prices` provides the timeline and the buying and selling prices for dispatch. These are independent of any separately supplied settlement prices.
 
-| 适配器 | 独立调用的组件 | 结果键 |
+Each adapter accepts `(inputs, parameters)` and returns `{"request": ...}` for the next component. Place the contents of each upstream `result` directly under the key shown below.
+
+| Adapter | Component called separately | Result key |
 | --- | --- | --- |
 | `prepare.battery` | `battery-dispatch` | `dispatch` |
 | `prepare.inverter` | `inverter-capability-limit` | `inverter` |
 | `prepare.network` | `ac-grid-storage-power-flow` | `network` |
 
-`run.run(inputs, {})` 接收以上三个结果和原始请求，返回 `{"result": ...}`。逆变器默认有功优先。三个上游各自保留结果，`dispatch.soc_kwh` 是调度计划，顶层 `soc_kwh` 来自实际注入。每个 `operating_window` 布尔值对应一个时段，`limits` 汇总各项约束，`status` 还要求满足期末电量。
+`run.run(inputs, {})` takes these three results and the original request and returns `{"result": ...}`. The inverter gives active power priority by default. Each upstream result remains available separately. `dispatch.soc_kwh` describes the scheduled state of charge. The top-level `soc_kwh` follows the actual injection. Each boolean in `operating_window` covers one interval. `limits` summarizes the constraints, and `status` also requires the final stored energy to meet its target.
 
-## 模型与判定
+## Model and operating criteria
 
-- 正 P 表示放电，正 Q 表示向母线注入无功。给潮流组件传 kW 和 kvar，由它换算成 MW 和 Mvar。馈线含一个平衡母线、一个同电压等级的 PQ 母线和一条无并联支路的串联线路，负荷和储能都在 PQ 母线。调度按各拍负荷有功之和换算净需求：正值计入负荷，负值的绝对值计入发电；不另存一份调度负荷。
-- 控制采样周期等于 `interval_hours × 3600` 秒。延迟期间先输出零，随后按 `delay_steps` 取此前的限幅指令。按当前电量进一步限制有功。检测到 `sensor_loss`、`inverter_trip` 或拍初温度达到 `max_c`，当拍关闭 P 和 Q，闭锁到本次仿真结束。时段末首次达到温限时，该时段已越界，下一拍执行闭锁。
-- 单节点热模型把电池充放电损耗全部计为热，忽略无功附加损耗。设时长为 h 小时，充电时储能变化率为 `-P × η充`，放电时为 `-P / η放`。热功率为 `-P - 储能变化率`。每拍环境温度和损耗恒定，稳态温度为 `T∞ = 环境温度 + R × 热功率`，拍末温度为 `T∞ + (拍初温度 - T∞) × exp(-h / (RC))`。R 用 K/kW，C 用 kWh/K。阈值和热参数取自合成工况。
-- `check.check({**supplied, "result": result}, {})` 独立核对调度可行性、限幅、符号、控制、热状态、两端功率平衡和判定。线路负载率上限为额定电流的 100%，电压限值来自母线。校验通过表示证据和判定一致，运行许可看 `result.status`。现场保护整定与安全认证需要独立验证。
+- Positive P means discharge. Positive Q means reactive power injected into the bus. The power flow component receives kW and kvar and converts them to MW and Mvar. The feeder consists of a slack bus, a PQ bus at the same voltage level and a series line without shunt branches. The PQ bus hosts both the loads and storage. Dispatch sums the active power of the loads at each step to derive net demand. A positive sum counts as load and the magnitude of a negative sum counts as generation. There is no separate copy of the dispatch load.
+- The control sampling period is `interval_hours × 3600` seconds. The output starts at zero during the delay and then follows the clipped command from `delay_steps` earlier. Available stored energy further limits active power. A `sensor_loss`, an `inverter_trip` or a temperature at or above `max_c` at the start of a step shuts off P and Q for that step and latches the lockout for the rest of the simulation. If the temperature first reaches the limit at the end of an interval, that interval already violates the limit. Lockout starts at the next step.
+- The single-node thermal model treats all battery charge and discharge losses as heat and ignores additional losses from reactive power. For an interval of h hours, the rate of change of stored energy is `-P × η_charge` while charging and `-P / η_discharge` while discharging. Heat generation is `-P - rate_of_change_of_stored_energy`. Ambient temperature and losses stay constant within the step. The steady-state temperature is `T∞ = T_ambient + R × heat_generation`. The temperature at the end of the step is `T∞ + (T_start - T∞) × exp(-h / (RC))`. R is in K/kW and C in kWh/K. The synthetic scenarios supply the thresholds and thermal parameters.
+- `check.check({**supplied, "result": result}, {})` independently checks dispatch feasibility, clipping, signs, control, thermal state, power balance at both ends and the verdict. Line loading may reach 100% of rated current. The buses supply the voltage limits. A successful check establishes that the evidence supports the verdict. Read `result.status` for permission to operate in the model. Field protection settings and safety certification require independent validation.
 
-## 固定参考与测试
+## Fixed references and tests
 
-`oracle.check` 使用相同输出。参数为 `reference=case["expected"]`、`inputs=supplied`、`scope="storage-inverter-grid"` 和案例的 `atol`、`rtol`。两母线参考取接收端电压平方 u 的高压根，满足 `u² + (2(rP+xQ) - V送²)u + (r²+x²)(P²+Q²) = 0`。这里 P、Q 是扣除储能注入后的净负荷，单位 MW、Mvar，电压用 kV，阻抗用 Ω。线路电流为 `sqrt((P²+Q²)/(3u))` kA。固定参考保留解析值，小负荷下线路负载率比较允许 5×10⁻⁶ 相对误差。
+`oracle.check` takes the same output. Supply `reference=case["expected"]`, `inputs=supplied`, `scope="storage-inverter-grid"` and the case's `atol` and `rtol`. The two-bus reference uses the high-voltage root for squared receiving-end voltage u in `u² + (2(rP+xQ) - V_send²)u + (r²+x²)(P²+Q²) = 0`. P and Q are the net loads after subtracting the storage injection, in MW and Mvar. Voltage is in kV and impedance in Ω. The line current is `sqrt((P²+Q²)/(3u))` kA. The fixed references retain the analytical values. The line loading comparison allows a relative error of 5×10⁻⁶ at low loads.
 
-在本目录用安装了 `requirements-test.txt` 的 Python 3.12 运行。测试直接调用三个真实上游，分别翻转有功和无功后重新求解潮流，并对时钟、控制、温度、电量和结论做变异测试。
+Run the commands in this directory with Python 3.12 and the packages in `requirements-test.txt` installed. The tests call all three upstream components directly. They reverse active and reactive power separately and solve the power flow again. Mutation tests cover the clock, control, temperature, stored energy and conclusions.
 
 ```sh
 python -m unittest discover -s tests -v
 python tests/run_integration.py
 ```
 
-第二条命令重放 `tests/fixture.json` 的原始两时段案例。运行记录默认写入 `tests/storage-inverter-grid-integration.json`，可用 `EARTH_EVIDENCE_DIR` 指定目录。
+The second command replays the original two-interval case in `tests/fixture.json`. It writes the run record to `tests/storage-inverter-grid-integration.json` by default. Set `EARTH_EVIDENCE_DIR` to choose a different directory.

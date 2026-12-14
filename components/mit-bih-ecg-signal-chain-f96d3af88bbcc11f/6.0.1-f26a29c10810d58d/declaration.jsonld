@@ -1,0 +1,1648 @@
+[
+  {
+    "@graph": [
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "152"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:98db14f4ce62d72da7396960327f77fc56b7add89be610a62fa1766f9e9361f0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":true,\"atol\":1e-12,\"case_scope\":\"urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/scope\",\"comparison\":\"independently calculated terminal ECG events and annotation comparison\",\"rtol\":1e-12}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Real MIT-BIH record 100 acquisition and detector replay. The acquisition component reads 3600 samples of filter warmup and the 10800-sample scored interval. The WFDB .atr-derived reference contains 36 beat annotations in this interval. Independent case reference generated with WFDB Python 4.3.0 decoded physical MLII samples, SciPy 1.18.1 first-order digital filters and find_peaks, and NumPy 2.5.5; beat labels were read from the pinned WFDB annotation file. The detector is not trained on those labels."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "6112"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:55c64daf36849f9f10cd4ce035ef85d5e7d9e192e6e0d9020c6f79a7717aac23"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/normal-rhythm-30s/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "157"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:f8ea9b676bff545f11a8633a7b51d374e9ff121afa85033894a24ba04432ea72"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":true,\"atol\":1e-12,\"case_scope\":\"urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/scope\",\"comparison\":\"independently calculated terminal ECG events and annotation comparison\",\"rtol\":1e-12}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Real MIT-BIH record 100 acquisition and detector replay. The selected interval contains supraventricular premature beat annotations with symbol A. The acquisition component supplies the waveform only. The detector result is compared to reference annotations after processing. Independent case reference generated with WFDB Python 4.3.0 decoded physical MLII samples, SciPy 1.18.1 first-order digital filters and find_peaks, and NumPy 2.5.5; beat labels were read from the pinned WFDB annotation file. The detector is not trained on those labels."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "6299"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:3d44ceade0b84529ae39149577531624dca8aec8d856b7ba3cda0371bfcaac93"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/supraventricular-ectopy-30s/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/goal",
+        "https://w3id.org/noema/acceptance": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/scope"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/input",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "159"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/port": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/in/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:eb29ce1f753ad859d53febe27b6564d0029816450a23634f39fbbf45084b99c2"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/oracle/module",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "comparator"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:2243eae5a0446b6fa607d6a7b2c8a466988c3bdfa30089b1e915543056322786"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/oracle",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/module": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/oracle/module"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"acquisition\":true,\"atol\":1e-12,\"case_scope\":\"urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/scope\",\"comparison\":\"independently calculated terminal ECG events and annotation comparison\",\"rtol\":1e-12}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:7a1a57421c01c371984e38040ea2c98e590260a1d46e66cf38e3cab85df68329"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/reference",
+        "http://purl.org/dc/terms/description": [
+          {
+            "@value": "Real MIT-BIH record 100 acquisition and detector replay. The selected interval contains a ventricular premature beat reference annotation with symbol V. This interval yielded 36 matched events, one unmatched detector event and one unmatched reference event. Independent case reference generated with WFDB Python 4.3.0 decoded physical MLII samples, SciPy 1.18.1 first-order digital filters and find_peaks, and NumPy 2.5.5; beat labels were read from the pinned WFDB annotation file. The detector is not trained on those labels."
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Material"
+          }
+        ],
+        "https://w3id.org/noema/byteLength": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "6420"
+          }
+        ],
+        "https://w3id.org/noema/mediaType": [
+          {
+            "@value": "application/json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:15de83011a72aa23fbb7003e013c291079ac0941a56764e63862a415abe11a09"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/scope",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/FixedMaterialScope"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope"
+          }
+        ],
+        "https://w3id.org/noema/material": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/input"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/QualificationCase"
+          }
+        ],
+        "https://w3id.org/noema/axis": [
+          {
+            "@value": "integration"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/oracle"
+          }
+        ],
+        "https://w3id.org/noema/component": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain"
+          }
+        ],
+        "https://w3id.org/noema/componentGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1"
+          }
+        ],
+        "https://w3id.org/noema/expectedOutcome": [
+          {
+            "@value": "pass"
+          }
+        ],
+        "https://w3id.org/noema/goal": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/goal"
+          }
+        ],
+        "https://w3id.org/noema/oracle": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/reference"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/case/ventricular-ectopy-30s/scope"
+          }
+        ],
+        "https://w3id.org/noema/target": [
+          {
+            "@value": "realization"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/0",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "LICENSE"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/1",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "criterion.py"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0ac719421f12c67fb0f034e1a495ed622712db27288bfd47c791b30f7d65558f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/2",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/100.atr"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/3",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/100.dat"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/4",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/100.hea"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/5",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/README.md"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:28ba3b7fac73e5fd2113445c9624b678ff581d49bb1ac1d9bddbb84c4f845bff"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/6",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/manifest.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:980aa50cdaf8aa3c0371dc7b00172967633a8bafbacac9f1c934b3ef4a327b16"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/7",
+        "https://w3id.org/noema/name": [
+          {
+            "@value": "resources/record-100-beat-annotations.json"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion",
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "check"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"profile\":null,\"scope\":\"urn:noema:component:mit-bih-ecg-signal-chain/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/0"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/1"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/2"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/3"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/4"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/5"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/6"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion/asset/7"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:e225fb231720e2943285e4ca551066012a02c6a4ca870c1e2118d387bc14d83f"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Claim"
+          }
+        ],
+        "https://w3id.org/noema/checker": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim/criterion"
+          }
+        ],
+        "https://w3id.org/noema/evidenceKind": [
+          {
+            "@value": "test"
+          }
+        ],
+        "https://w3id.org/noema/minGrade": [
+          {
+            "@type": "http://www.w3.org/2001/XMLSchema#integer",
+            "@value": "2"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope"
+          }
+        ],
+        "https://w3id.org/noema/statement": [
+          {
+            "@value": "接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。"
+          }
+        ],
+        "https://w3id.org/noema/verificationMethod": [
+          {
+            "@value": "跨组件案例先调用 mit-bih-ecg-playback.run 获取含预热的采样片段，再把上游结果作为 acquired_segment 传入信号链。check.py 从原始 ADC 文件独立解码并核对所传波形，重算前端、量化、检测事件，再用 MIT-BIH 注释执行逐搏一对一对照和误报/漏报统计。"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/in/request",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"additionalProperties\":false,\"description\":\"acquisition 为含预热的回放窗口。signal_chain 给出实际评分窗口，末端与采集一致，预热最多 3600 个样本。\",\"properties\":{\"acquisition\":{\"additionalProperties\":false,\"description\":\"MIT-BIH 固定记录 100 的绝对起点和样本数，360 Hz。窗口须完全落在记录内。\",\"properties\":{\"record\":{\"const\":\"100\"},\"sample_count\":{\"maximum\":14400,\"minimum\":1,\"type\":\"integer\"},\"start_sample\":{\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"record\",\"start_sample\",\"sample_count\"],\"type\":\"object\"},\"signal_chain\":{\"additionalProperties\":false,\"properties\":{\"match_tolerance_ms\":{\"exclusiveMinimum\":0,\"maximum\":500,\"type\":\"number\"},\"sample_count\":{\"maximum\":10800,\"minimum\":2,\"type\":\"integer\"},\"start_sample\":{\"minimum\":0,\"type\":\"integer\"}},\"required\":[\"start_sample\",\"sample_count\",\"match_tolerance_ms\"],\"type\":\"object\"}},\"required\":[\"acquisition\",\"signal_chain\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report/field/0",
+        "https://w3id.org/noema/pointer": [
+          {
+            "@value": "/value/sample_rate_hz"
+          }
+        ],
+        "https://w3id.org/noema/unitCode": [
+          {
+            "@value": "Hz"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "number"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Port"
+          }
+        ],
+        "https://w3id.org/noema/concept": [
+          {
+            "@id": "urn:noema:concept:EcgSignalChainBeatEventQualification"
+          }
+        ],
+        "https://w3id.org/noema/encoding": [
+          {
+            "@value": "json"
+          }
+        ],
+        "https://w3id.org/noema/field": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report/field/0"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/resource": [
+          {
+            "@value": "information"
+          }
+        ],
+        "https://w3id.org/noema/schema": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"description\":\"接收 MIT-BIH ECG 回放组件输出的双导联采样值，送过声明参数的模拟高通/低通前端、有限位 ADC 和阈值峰值检测器，再将检测事件与人工逐搏标注按时间窗对照。\",\"properties\":{\"environment\":{\"type\":\"object\"},\"request\":{\"type\":\"object\"},\"scope\":{\"minLength\":1,\"type\":\"string\"},\"value\":{\"properties\":{\"sample_rate_hz\":{\"type\":\"number\"}},\"required\":[\"sample_rate_hz\"],\"type\":\"object\"}},\"required\":[\"request\",\"value\",\"environment\",\"scope\"],\"type\":\"object\"}"
+          }
+        ],
+        "https://w3id.org/noema/valueType": [
+          {
+            "@value": "object"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/complete",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Final"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "transformed"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure/output/job",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "job"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure/output/job"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"commands\":{},\"entry\":{\"@id\":\"urn:noema:blob:sha256:876520a4edb50b16cc20cace74f06db90843d935af5bcaf74c3a71b2171fba79\"},\"options\":{},\"packages\":{},\"path\":\"mit-bih-ecg-signal-chain/run.py\",\"python\":\"/usr/bin/python3\",\"python_version\":\"3.12.3\",\"resources\":{\"mit-bih-ecg-signal-chain/LICENSE\":{\"@id\":\"urn:noema:blob:sha256:9bc3a301f0fb9ad10be6528031aac23121318524269047786e314922b7276915\"},\"mit-bih-ecg-signal-chain/resources/100.atr\":{\"@id\":\"urn:noema:blob:sha256:8d8a5349fb16638ebbf649f1779d12e96d91b736b2aafe59db43719ae583d471\"},\"mit-bih-ecg-signal-chain/resources/100.dat\":{\"@id\":\"urn:noema:blob:sha256:b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639\"},\"mit-bih-ecg-signal-chain/resources/100.hea\":{\"@id\":\"urn:noema:blob:sha256:60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e\"},\"mit-bih-ecg-signal-chain/resources/README.md\":{\"@id\":\"urn:noema:blob:sha256:28ba3b7fac73e5fd2113445c9624b678ff581d49bb1ac1d9bddbb84c4f845bff\"},\"mit-bih-ecg-signal-chain/resources/manifest.json\":{\"@id\":\"urn:noema:blob:sha256:980aa50cdaf8aa3c0371dc7b00172967633a8bafbacac9f1c934b3ef4a327b16\"},\"mit-bih-ecg-signal-chain/resources/record-100-beat-annotations.json\":{\"@id\":\"urn:noema:blob:sha256:d77a5ad6acafd4bb8144438946f472846d29873159441970165751cdcb6c15dc\"}}}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/input/receipt",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "receipt"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "transformed"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "deliver"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/input/receipt"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver/output/report"
+          }
+        ],
+        "https://w3id.org/noema/parameters": [
+          {
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON",
+            "@value": "{\"scope\":\"urn:noema:component:mit-bih-ecg-signal-chain/scope\"}"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment/output/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-playback"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment/output/report"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-playback:6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment-input"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "acquisition"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/invoke-segment"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment-report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment/output/value",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "value"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "unwrap"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment/input/report"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/receive-segment/output/value"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "job"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve/output/result",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "receipt"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "result"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Invoke"
+          }
+        ],
+        "https://w3id.org/noema/delegatedSource": [
+          {
+            "@id": "urn:noema:blob:sha256:876520a4edb50b16cc20cace74f06db90843d935af5bcaf74c3a71b2171fba79"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve/input/request"
+          }
+        ],
+        "https://w3id.org/noema/invokes": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/deliver"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/solve/output/result"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "request"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/input/segment",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "segment"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "segment"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/output/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "transformed"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Bound"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/function": [
+          {
+            "@value": "condition"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/input/request"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/input/segment"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/configure"
+          }
+        ],
+        "https://w3id.org/noema/output": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/transform/output/request"
+          }
+        ],
+        "https://w3id.org/noema/source": [
+          {
+            "@id": "urn:noema:blob:sha256:25cd047df6d4f53ab6a302f3d4d984d848f8875ba2845260e77ab762bf2d6119"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify/input/report",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "report"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "report"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify/input/request",
+        "https://w3id.org/noema/dataKey": [
+          {
+            "@value": "transformed"
+          }
+        ],
+        "https://w3id.org/noema/portName": [
+          {
+            "@value": "request"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Check"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/input": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify/input/report"
+          },
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify/input/request"
+          }
+        ],
+        "https://w3id.org/noema/next": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/complete"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1",
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-playback:6.0.1"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:component:mit-bih-ecg-signal-chain",
+        "http://purl.org/dc/terms/references": [
+          {
+            "@value": "https://physionet.org/content/mitdb/1.0.0/"
+          },
+          {
+            "@value": "https://physionet.org/content/mitdb/1.0.0/100.atr"
+          },
+          {
+            "@value": "https://physionet.org/content/mitdb/1.0.0/100.dat"
+          },
+          {
+            "@value": "https://physionet.org/content/mitdb/1.0.0/100.hea"
+          },
+          {
+            "@value": "https://physionet.org/physiotools/wag/annot-5.htm"
+          },
+          {
+            "@value": "https://physionet.org/physiotools/wag/signal-5.htm"
+          }
+        ],
+        "http://purl.org/dc/terms/source": [
+          {
+            "@id": "urn:noema:blob:sha256:0c89a943faf21ef58333355b64242b1df32a512d203fb4b034c15fceeba4290f"
+          }
+        ],
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "https://w3id.org/noema/Component"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#label": [
+          {
+            "@value": "MIT-BIH 心电模拟前端与逐搏检测集成回放"
+          },
+          {
+            "@value": "mit bih ecg signal chain"
+          }
+        ],
+        "https://w3id.org/noema/claim": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/claim"
+          }
+        ],
+        "https://w3id.org/noema/description": [
+          {
+            "@value": "离线、非临床信号链验证。只使用 MIT-BIH Arrhythmia Database 记录 100 的 MLII 导联和注释。模拟前端是可重放的一阶 0.5 Hz 高通与 40 Hz 低通离散模型，随后执行 16 位、±5 mV ADC 量化及 0.35 mV 阈值的局部峰值检测。检测结果是算法实验输出，不是临床判读或医疗设备验证结论。"
+          }
+        ],
+        "https://w3id.org/noema/effect": [
+          {
+            "@value": "pure"
+          }
+        ],
+        "https://w3id.org/noema/entry": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/prepare-segment"
+          }
+        ],
+        "https://w3id.org/noema/inputPort": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/in/request"
+          }
+        ],
+        "https://w3id.org/noema/outputPort": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/out/report"
+          }
+        ],
+        "https://w3id.org/noema/provides": [
+          {
+            "@id": "urn:noema:concept:EcgSignalChainBeatEventQualification"
+          }
+        ],
+        "https://w3id.org/noema/realization": [
+          {
+            "@value": "python"
+          }
+        ],
+        "https://w3id.org/noema/requires": [
+          {
+            "@id": "urn:noema:concept:EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest"
+          }
+        ],
+        "https://w3id.org/noema/requiresCheck": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1/workflow/verify"
+          }
+        ],
+        "https://w3id.org/noema/scope": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-signal-chain/scope"
+          }
+        ],
+        "https://w3id.org/noema/usesGraph": [
+          {
+            "@id": "urn:noema:component:mit-bih-ecg-playback:6.0.1"
+          },
+          {
+            "@id": "urn:noema:component:offline-python-process-runner:6.0.0"
+          }
+        ],
+        "https://w3id.org/noema/version": [
+          {
+            "@value": "6.0.1"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:EcgAnalogFrontEndAcquisitionAlgorithmReplayRequest",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      },
+      {
+        "@id": "urn:noema:concept:EcgSignalChainBeatEventQualification",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type": [
+          {
+            "@id": "http://www.w3.org/2002/07/owl#Class"
+          }
+        ],
+        "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+          {
+            "@id": "http://purl.obolibrary.org/obo/IAO_0000030"
+          }
+        ]
+      }
+    ],
+    "@id": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1"
+  }
+]

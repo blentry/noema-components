@@ -1,40 +1,42 @@
-# 库水该留到哪一天？
+# Which day should use the reservoir water?
 
-两日各需水 10 m³，共有 10 m³ 库水，库水单价 1，首日外购单价 3，次日单价 `p`。原方案首日全部外购、次日全用库水，成本总是 40。问题分成两条路线，一条求新方案，一条判断原方案。
+Demand is 10 m³ on each of two days. The reservoir holds 10 m³ in total. Reservoir water costs 1 per unit, outside purchases cost 3 per unit on day one and `p` on day two. The original schedule buys all the water on day one and draws all the water from the reservoir on day two. Its total cost is always 40. The two workflows below let you find a new schedule or assess the original one.
 
-## 求一个新方案
+## Find a new schedule
 
-`TwoDayWaterFacts` 给出需求、初始库存、库水单价、首日单价及已执行的首日行动；`SecondDayWaterTariff` 给出 `unit_cost`。概念前缀是 `urn:noema:concept:`。参见[固定输入](cases.json)。
+`TwoDayWaterFacts` supplies demand, initial stock, the unit cost of reservoir water, the first-day purchase price and any first-day actions already taken. `SecondDayWaterTariff` supplies `unit_cost`. The concept prefix is `urn:noema:concept:`. See the [fixed inputs](cases.json).
 
-1. `water-horizon-model` 把两天需水视作同一优先层的两个用水端。共用一个库水源，每日有自己的外购通道；若首日已经执行，就把两个通道的上限固定成已知实绩，二者之和等于首日需求。通过 `Invoke` 调用[分级分配](../water-allocation-plan/)先满足供水再最小化成本。
-2. 取上一步每日库水量除以 86400，按 m³/s 交给[水库守恒](../reservoir-water-balance/)的两个 24 h 时段。`storage_m3` 给出期初、首日末和次日末存量。这里没有入流、降雨、蒸发、其他取用或库存残值；有这些影响时不能原封不动沿用本模型。
-3. 用[公共建模材料](../finite-linear-solve/)同时生成 `FiniteLinearProgram`：`r1+b1=d1`，`r2+b2=d2`，`r1+r2<=S`。取水和外购均非负；已执行行动的首日变量上下界相等。目标是 `c*(r1+r2)+a*b1+p*b2`，单位为同一计价货币。`finite-linear-solve` 给出另一条候选和连续松弛乘子，[独立证明](../finite-linear-proof/)按原模型分别检查可行性、账面成本和下界。约束以 m³ 建模，单价以 currency/m³ 计。精确核查的是按输入十进制解释的有限模型，不是水文预报。
+1. `water-horizon-model` represents the two days as demand nodes of equal priority. They share one reservoir source and each has a separate purchase channel. If day one is complete, the two first-day supply limits are fixed at the recorded volumes, which sum to first-day demand. An `Invoke` calls [priority-based allocation](../water-allocation-plan/) to meet demand first and then minimize cost.
+2. Divide each day's reservoir withdrawal by 86400 and pass the rates in m³/s to the two 24 h intervals of the [reservoir balance](../reservoir-water-balance/). `storage_m3` reports initial stock and the stock at the end of each day. The model assumes no inflow, rainfall, evaporation, other withdrawals or residual value of stored water. Including any of these effects requires changes to the model.
+3. In parallel, the [shared modeling code](../finite-linear-solve/) generates a `FiniteLinearProgram` with constraints `r1+b1=d1`, `r2+b2=d2` and `r1+r2<=S`. Withdrawals and purchases are nonnegative. The first-day variables have equal lower and upper bounds for actions already taken. The objective is `c*(r1+r2)+a*b1+p*b2` in a single currency. `finite-linear-solve` supplies another candidate and multipliers for the continuous relaxation. The [independent verifier](../finite-linear-proof/) checks feasibility, stated cost and the lower bound separately against the original model. Constraints use m³ and unit prices use currency/m³. The exact checks apply to the finite model with inputs interpreted as decimals. They provide no hydrological forecast.
 
-若不提供次日单价，只给区间，不能拿均值代表实际价格。此时使用下述固定方案判断路线。
+If only a price interval is available, its midpoint cannot stand in for the actual second-day price. Use the fixed-schedule assessment below.
 
-## 判断原方案
+## Assess the original schedule
 
-[换水证书](../water-exchange-certificate/)只读固定事实和 `TwoDayWaterSchedule`，不依赖次日单价。它分开交付各日供水量和可行性判断，列出所有可能成为最优解的顶点及其仿射账单，推导原方案最优的价格集合。之后[价格核查](../water-price-proof/)只需给出同一事实、方案、证书和新 `SecondDayWaterPriceRange`，检查账面成本、全称判断及实际价格判断。
+The [water exchange certificate](../water-exchange-certificate/) uses only the fixed facts and `TwoDayWaterSchedule`. It needs no second-day price. It reports daily supply volumes and feasibility separately, lists all potentially optimal vertices with their affine costs and derives the set of prices that make the original schedule optimal. The [price check](../water-price-proof/) then needs only the same facts, schedule and certificate plus a new `SecondDayWaterPriceRange`. It checks the stated cost, optimality for every price in the range and optimality at the actual price.
 
-| 次日单价 | 原方案是否最优 | 理由 |
+| Second-day unit price | Is the original schedule optimal? | Reason |
 | --- | --- | --- |
-| 8、5 | 是 | 原方案成本 40，首日全用库水分别需 90、60。 |
-| 3 | 是，但不唯一 | 两种极端分配均为 40，任意用尽库存的拆分也相同。 |
-| 2 | 否 | 首日全用库水、次日全购只需 30。原方案仍供足水、可行且账单为 40。 |
-| `[4,7]` | 是 | 全区间包含于原方案最优的价格集合。 |
-| `[2,5]` | 全称为否，实际未知 | `p=2` 足以反驳全称；实际价格可能在阈值任一侧。 |
-| 2，首日已全部购入 | 是 | 30 已发生，未来 10 m³ 取库水比另购便宜，总成本 40。 |
+| 8 or 5 | Yes | The original costs 40. Using all reservoir water on day one costs 90 or 60, respectively. |
+| 3 | Yes, with ties | Both extreme allocations cost 40. So does every split that exhausts the stock. |
+| 2 | No | Using all reservoir water on day one and buying everything on day two costs only 30. The original schedule still meets demand, is feasible and costs 40. |
+| `[4,7]` | Yes | The entire interval lies in the set of prices at which the original schedule is optimal. |
+| `[2,5]` | Optimality fails at some prices and remains unknown at the actual price | `p=2` disproves the universal claim. The actual price could fall on either side of the threshold. |
+| 2 after buying all first-day demand | Yes | Day one has already cost 30. Drawing the remaining 10 m³ from the reservoir is cheaper than buying it and brings the total to 40. |
 
-`executed_first_day` 给出首日两项实测体积和非空 `receipt`，不是程序执行购水的指令。分析脚本把它当作已知的模拟事实；不验证回执在外部世界的真实性。改变这一事实会使旧证书失效，即使数字恰好仍然一致。
+`executed_first_day` records the two measured first-day volumes and a nonempty `receipt`. It does not instruct the program to purchase water. The analysis script treats this record as a known fact in the simulation and does not authenticate the receipt externally. Changing the fact invalidates the previous certificate even if the numbers happen to match.
 
-## MCP 验收
+## MCP acceptance test
 
-在组件仓目录，`NOEMA_RUNTIME` 应有 `env/grid`，`library` 指向已收录本批修订的库，`project` 使用新的绝对路径。
+From the component repository, set `NOEMA_RUNTIME` to a directory containing `env/grid`. Point `library` to a library that has admitted these revisions and use a new absolute path for `project`.
 
 ```sh
 ../noema/.venv/bin/python -B tools/campaign/water_study.py "$project" "$library"
 ```
 
-[验收脚本](../../../tools/campaign/water_study.py)用 `advance` 从 `p8` 的原方案开始。后续价格分支以 `base` 引用 `p8` 回执，`change` 只改变价格区间，`decide` 只问经济性。核心自动选择证书，脚本从已执行计划的 `stageInput` 核对来源。`executed` 同时改变首日事实，必须重建证书。`joint8`、`joint2` 和 `remaining` 从事实与点价开始，调用建模、求解及独立证明三步。`unproved` 取走乘子，保留候选与正确账单，要求下界及最优性均为未知。`ceiling` 另以无领域语义的整数算例检查向上取整的合法性。
+The [acceptance script](../../../tools/campaign/water_study.py) starts with the original schedule in `p8` using `advance`. Subsequent price branches set `base` to the `p8` receipt. Only the price interval changes through `change`, and `decide` asks only about the economics. The core selects the certificate automatically. The script checks its provenance in `stageInput` on the executed plan.
 
-汇总在 `water.json`。`water/<目标名>/` 保存请求、回执、草稿、提案、计划、计划图、执行结果和离线证据包。原方案非最优也可构成一次完整回答。对实际价格缺证的分支，检查 `decisions`、`questions` 和 `accepted: null`，不能把运行完成读成结论通过。
+The `executed` branch also changes the first-day facts, so it must rebuild the certificate. `joint8`, `joint2` and `remaining` start from the facts and a single price and run three steps for modeling, solving and independent verification. `unproved` removes the multipliers while retaining the candidate and correct cost. Both the lower bound and optimality must remain unknown. A separate integer example, `ceiling`, checks when rounding up is valid without relying on domain assumptions.
+
+`water.json` summarizes the results. `water/<goal-name>/` retains the request, receipt, draft, proposal, plan, plan graph, execution result and offline evidence bundle. A finding that the original schedule is suboptimal can fully answer the question. For branches without enough evidence about the actual price, check `decisions`, `questions` and `accepted: null`. Completion of a run alone does not establish a positive verdict.

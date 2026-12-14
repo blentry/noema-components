@@ -1,11 +1,11 @@
-# Gmsh 三角网格泊松场与收敛研究
+# Poisson equation and convergence on Gmsh triangular meshes
 
-## 运行
+## Run the study
 
-运行需要 CPython 3.12.3、NumPy 2.5.5、SciPy 1.18.1，以及 PATH 中可执行的 Gmsh CLI。缺省网格尺寸为 0.1、0.05、0.025 m。求解器顺序生成网格并解连续 P1 三角有限元方程。每档网格的节点坐标、三角形连接关系和值随结果返回，可直接复算。
+The study requires CPython 3.12.3, NumPy 2.5.5, SciPy 1.18.1 and an executable Gmsh CLI on `PATH`. The default mesh sizes are 0.1, 0.05 and 0.025 m. The solver generates each mesh in turn and solves the continuous P1 finite element equations on the triangles. The result includes nodal coordinates, triangle connectivity and solution values at each resolution for independent recalculation.
 
-## 解析问题、来源和许可
+## Analytical problem, sources and licenses
 
-这是单位正方形上的制造解问题，解析场为 sin(πx)sin(πy)，边界值为零，源项为 2π²sin(πx)sin(πy)。探针参考直接来自解析式，与离散实现独立。Gmsh 官方文档说明网格输入格式与命令行。Gmsh 按其官方 GPL 许可分发。组件没有外部网格资产。
+The manufactured solution on the unit square is `sin(πx)sin(πy)` with zero boundary values and source term `2π²sin(πx)sin(πy)`. Probe references come directly from the analytical expression and are independent of the discretization. The official Gmsh documentation describes the mesh input format and command line. Gmsh is distributed under its GPL license. The component includes no external mesh files.
 
-NumPy 和 SciPy 采用 BSD 3-Clause 许可。实测环境版本列于上方和 spec.json。
+NumPy and SciPy use the BSD 3-Clause license. The tested versions are listed above and in `spec.json`.

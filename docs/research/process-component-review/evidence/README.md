@@ -1,29 +1,29 @@
-# 证据审阅
+# Evidence review
 
-## 证据的最小结构
+## Minimum evidence requirements
 
-每个候选组件都需要说明。
+Every proposed component must answer the following questions.
 
-- 主张是什么。
-- 主张针对哪个输出和范围。
-- 使用了哪些输入、模型、工具、版本和参数。
-- 哪个检查或观察产生了证据。
-- 证据能支持到什么程度。
-- 哪些情况只能返回 `unknown` 或 `waiting`。
+- What is the claim?
+- Which output does it concern, and under what conditions does it apply?
+- Which inputs, models, tools, versions, and parameters did the run use?
+- Which check or observation produced the evidence?
+- How far does the evidence support the claim?
+- Under what circumstances are `unknown` and `waiting` the only possible outcomes?
 
-## 准入前检查
+## Checks before admission
 
-机器可以检查身份、引用、版本、输入输出端口、单位、范围、依赖闭合、材料摘要、哈希、执行日志和结果格式。机器也可以重放确定性检查，比较独立参考，执行范围内的仿真和验证器。
+Automated checks can verify identities, references, versions, input and output ports, units, scope, and whether all dependencies resolve. They can also check material digests, hashes, execution logs, and result formats. Within the stated scope, a system can repeat deterministic checks, compare results against independent references, and run simulations and verifiers.
 
-专业判断仍然需要作者或领域专家参与。包括目标是否合理、边界是否足够、模型假设是否适用于现实、风险是否可接受、证据是否足以支持决策，以及组件是否值得长期复用。
+Authors or domain experts must still judge whether the goal is reasonable, the boundaries are adequate, and the model assumptions hold in practice. They must also weigh the risk, decide whether the evidence supports the decision at hand, and assess the value of reusing the component over time.
 
-## 状态
+## Status values
 
-- `pass` 表示当前证据在声明范围内支持主张。
-- `unknown` 表示材料、范围、证据或语义无法闭合。
-- `waiting` 表示需要外部决定、补充材料或人工观察。
-- `rejected` 表示检查发现主张不成立或输入违反前提。
+- `pass` means the available evidence supports the claim within the stated scope.
+- `unknown` means unresolved gaps in the materials, scope, evidence, or semantics prevent a conclusion.
+- `waiting` means an external decision, additional materials, or a human observation is required.
+- `rejected` means a check refuted the claim or found that an input violated a precondition.
 
-## 复用限制
+## Limits on reuse
 
-证据只能沿着明确声明的范围复用。一个组件在某个参数、模型、样本群体或工具版本上通过，不自动证明它在另一个范围上通过。
+Reuse evidence only within its explicitly stated scope. A passing result for one parameter value, model, sample population, or tool version does not by itself establish that the component will pass for another.

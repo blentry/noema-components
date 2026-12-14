@@ -1,15 +1,15 @@
-# 跨领域组合
+# Cross-domain compositions
 
-组合文件描述路线和工作片段如何在一个目标下共同形成路径。它们不是新的固定类别，也不是把多个领域简单拼成一个大组件。
+These documents show how routes and work fragments form a path toward a shared goal. A composition keeps the contributing domains distinct without creating a new fixed category or merging them into a single large component.
 
-每个组合都要回答三个问题。
+Each composition must answer three questions.
 
-- 哪些交付物跨越了领域边界。
-- 哪些接口必须显式闭合。
-- 哪些结论必须分别保留证据，不能因为整体运行通过就自动合并。
+- Which deliverables cross domain boundaries?
+- At which interfaces must the team explicitly check that both sides agree?
+- Which conclusions need separate evidence even when the overall run passes?
 
-- [工业智能设备](industrial-intelligent-device.md)
-- [储能与电网设备](grid-storage-device.md)
-- [建筑能源系统](building-energy-system.md)
-- [医疗设备软件与硬件](medical-device-software-hardware.md)
-- [科学仪器](scientific-instrument.md)
+- [Intelligent industrial equipment](industrial-intelligent-device.md)
+- [Energy storage and grid equipment](grid-storage-device.md)
+- [Building energy systems](building-energy-system.md)
+- [Medical device software and hardware](medical-device-software-hardware.md)
+- [Scientific instruments](scientific-instrument.md)

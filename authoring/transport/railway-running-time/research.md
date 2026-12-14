@@ -1,9 +1,9 @@
-# 铁路运行时分组件的来源核对
+# Source review for the train running time component
 
-查阅日期为 2026-12-11。下列官方 FRA 材料说明铁路列车性能仿真的物理背景。组件只采用明确输入的牵引力、功率、制动力、坡度与速度相关阻力，不导入上游软件，也不声称复制它的具体数值方法。
+The following official FRA materials were consulted on 2026-12-11 for the physics of train performance simulation. The component uses only explicitly supplied tractive effort, power, braking force, grade and speed-dependent resistance. It imports no upstream software and makes no claim to reproduce the simulator's particular numerical method.
 
-- FRA 国家交通图书馆所载 *The USDOT/TSC Train Performance Simulator* 说明其列车仿真使用牛顿运动定律、阻力、机车牵引与制动，并列出经验阻力表达式。此为本组件所选纵向模型边界的官方工程参照。其软件输出与本组件的实现和用例期望并未进行等价性声明。来源：[FRA/ROSA P 记录及报告](https://rosap.ntl.bts.gov/view/dot/10808)。
-- W. J. Davis 的 1926 年论文 *The Tractive Resistance of Electric Locomotives and Cars* 是该官方模拟器报告引用的列车阻力经验公式来源。FRA/ROSA P 将收录材料标记为公有领域。此组件不复用该论文的车辆系数，调用者提供 SI 系数。来源：[FRA/ROSA P 记录及扫描件](https://rosap.ntl.bts.gov/view/dot/79072)。
-- 案例中的期望时分和能量并非取自上述报告。它们按用例逐条列明的匀加速、恒定阻力、匀制动公式独立推导。这个参照适合查计算和单位错误，不代表现实列车性能验证。
+- *The USDOT/TSC Train Performance Simulator*, held in the National Transportation Library, describes the use of Newton's laws, resistance, locomotive traction and braking in train simulation and lists empirical resistance expressions. This official engineering reference supports the scope of the longitudinal model. There is no claim of equivalence between the simulator's outputs and this implementation or its expected case results. See the [FRA/ROSA P record and report](https://rosap.ntl.bts.gov/view/dot/10808).
+- The official simulator report cites W. J. Davis's 1926 paper *The Tractive Resistance of Electric Locomotives and Cars* as a source for the empirical train resistance formula. FRA/ROSA P marks the archived work as public domain. The caller supplies SI coefficients. The component uses none of the paper's vehicle coefficients. See the [FRA/ROSA P record and scan](https://rosap.ntl.bts.gov/view/dot/79072).
+- The expected running times and energies were derived independently from the constant acceleration, constant resistance and uniform braking formulas specified for each case. The reports supplied no expected values. These references help detect calculation and unit errors. They cannot establish performance on a real train.
 
-报告只作为建模背景。运行依赖的受力和轮周功关系由[纵向模型](../longitudinal-balance/README.md)交付，实现由同一修订的 `exports.balance` 供给。源代码使用 Python 标准库，组件代码按 MIT License 提供。
+The reports serve only as modeling background. The [longitudinal model](../longitudinal-balance/README.md) supplies the force and wheel work relations used at runtime. The same revision supplies the implementation through `exports.balance`. The component code uses the Python standard library and is available under the MIT License.

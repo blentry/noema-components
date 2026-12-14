@@ -1,10 +1,10 @@
-# 建筑仿真的离线依赖
+# Offline dependencies for building simulations
 
-整库重建见[离线操作说明](../../../docs/qualification/offline.md)。本目录保存准备离线包所需的版本、来源和摘要。`wheels/` 与 `native/` 是本机下载目录，由准备者按清单填充。
+See the [offline instructions](../../../docs/qualification/offline.md) to rebuild the entire library. This directory records the versions, sources and digests needed to prepare the offline kit. Populate the local download directories `wheels/` and `native/` from the manifests.
 
-## 校验依赖
+## Verify dependencies
 
-在 Ubuntu 24.04 x86_64 和 Python 3.12 环境中，按 `wheel-index.json` 和 `requirements.lock` 准备 Python 发行包，按 `native-assets.json` 准备 EnergyPlus 26.2.0 与 8.8.0。文件名和目录按 `SHA256SUMS` 放置。
+On Ubuntu 24.04 x86_64 with Python 3.12, obtain the Python distributions listed in `wheel-index.json` and `requirements.lock`. Use `native-assets.json` to obtain EnergyPlus 26.2.0 and 8.8.0. Match the filenames and directory layout in `SHA256SUMS`.
 
 ```bash
 sha256sum -c SHA256SUMS
@@ -13,13 +13,13 @@ python3 -m venv .venv
 .venv/bin/python -m pip check
 ```
 
-## 求解器与材料
+## Solvers and materials
 
-| 工作流 | 程序或数据来源 |
+| Workflow | Software or data source |
 | --- | --- |
-| 五区建筑年模拟 | `ENERGYPLUS_EXECUTABLE`，默认 `/opt/energyplus26/energyplus`。使用芝加哥 TMY3 气象数据。 |
-| BESTEST 600、910 | `ENERGYPLUS_88_EXECUTABLE`，默认 `/opt/energyplus88/energyplus`。使用 Tucson 气象数据。 |
-| 热泵与联合闭环 | FMPy 读取 BOPTEST FMU。仿真资源包含匹配的 Fortran 运行库，闭环使用固定策略源码。 |
-| 建筑空间与管网 | IfcOpenShell 读取 IFC，WNTR 提供 EPANET 动态库。 |
+| Annual five-zone building simulation | `ENERGYPLUS_EXECUTABLE` defaults to `/opt/energyplus26/energyplus`. The simulation uses Chicago TMY3 weather data. |
+| BESTEST 600 and 910 | `ENERGYPLUS_88_EXECUTABLE` defaults to `/opt/energyplus88/energyplus`. Both cases use Tucson weather data. |
+| Heat pump and integrated closed loop | FMPy reads the BOPTEST FMU. The simulation resources include the matching Fortran runtime. The closed loop uses pinned policy source code. |
+| Building spaces and pipe networks | IfcOpenShell reads IFC files. WNTR supplies the EPANET shared library. |
 
-已发布组件的源码、模型及参考值由[组件库清单](../../../library.json)按摘要登记。[工作流声明](../../../tools/campaign/declaration.py)指定入口和资源的相对位置，执行器在临时目录内还原对应材料。
+The [library manifest](../../../library.json) records digests for the source code, models and reference values of published components. The [workflow declarations](../../../tools/campaign/declaration.py) specify relative paths to entry points and resources. The runner reconstructs the corresponding files in a temporary directory.

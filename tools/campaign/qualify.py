@@ -170,9 +170,10 @@ async def main(args):
         uid = project["project_id"] + "/qualification/"
         if not task.exists():
             task.write_text(
-                "# 组件资格验收\n\n逐项按固定输入与参考核对。本轮界限由 freeze.json 预先记录。"
-                "各修订、目标、计划、执行与判断见 receipts/。交付物存放在 artifacts/。"
-                "仿真和实物的证据范围分别审阅。\n\n"
+                "# Component qualification\n\nCheck each case against its fixed inputs and references. "
+                "freeze.json records the scope before the run. See receipts/ for revisions, goals, "
+                "plans, executions and judgments. Deliveries are in artifacts/. Review the scope "
+                "of simulated and physical evidence separately.\n\n"
             )
         revisions = {}
         for key, study in catalog.items():

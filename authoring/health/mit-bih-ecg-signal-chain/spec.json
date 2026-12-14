@@ -1,7 +1,7 @@
 {
   "key": "mit-bih-ecg-signal-chain",
   "component": "urn:noema:component:mit-bih-ecg-signal-chain",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "MIT-BIH 心电模拟前端与逐搏检测集成回放",
@@ -130,7 +130,7 @@
   ],
   "dependencies": {
     "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
-    "mit-bih-ecg-playback": "urn:noema:component:mit-bih-ecg-playback:6.0.0"
+    "mit-bih-ecg-playback": "urn:noema:component:mit-bih-ecg-playback:6.0.1"
   },
   "execution": {
     "mode": "process",
@@ -201,13 +201,17 @@
     {
       "component": "urn:noema:component:mit-bih-ecg-signal-chain",
       "graph": "urn:noema:component:mit-bih-ecg-signal-chain:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:mit-bih-ecg-signal-chain",
+      "graph": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电模拟前端与逐搏检测集成回放的参数和交付边界。前端处理必须使用回放交出的同一窗口，组合采集、条件输入和独立标注比较。",
-    "boundary": "模拟前端、量化和逐搏事件",
-    "evidence_limits": "固定时窗不证明临床检测性能。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Simulated front end, quantization and beat events",
+    "evidence_limits": "Fixed windows cannot establish clinical detection performance."
   }
 }

@@ -1,21 +1,23 @@
-# 汽车循环工况轮端与电池能耗
+# Wheel and battery energy over a driving cycle
 
-## 使用方法
+## Using the component
 
-正式输入端口 `request` 采用 [cases.json](cases.json) 中的请求结构，固定循环为 `EPA_UDDS_1Hz`，无需联网。车辆输入包括实际质量、滚阻系数、气动面积、空气密度、驱动效率、再生效率、最大轮端驱动力、最大轮端功率、最大再生功率和最大制动力。旋转等效质量和附件功率默认为零。坡度使用小数，例如 1% 填 `0.01`。所有其余量使用 SI 单位。
+The `request` input port follows the request structure in [cases.json](cases.json). The cycle is fixed at `EPA_UDDS_1Hz` and runs offline. Vehicle inputs include actual mass, rolling resistance coefficient, aerodynamic drag area, air density, drive efficiency, regenerative efficiency, maximum driving force and power at the wheels, maximum regenerative power and maximum braking force. Equivalent rotating mass and accessory power default to zero. Enter grade as a fraction, for example `0.01` for 1%. All other quantities use SI units.
 
-`prepare.py` 提取车辆的两种质量，流程通过 `n:Invoke` 生成一次[纵向模型](../longitudinal-balance/README.md)，将 `report.value` 绑定给本地 `run.py` 的 `inputs.balance`，原请求保留在 `inputs.request`。配套计算实现来自同一修订的 `exports.balance`。本地直接调用示例见 [test_component.py](test_component.py) 的 `_solve`。
+`prepare.py` extracts the two vehicle masses. The workflow uses `n:Invoke` to generate the [longitudinal model](../longitudinal-balance/README.md) once. It binds `report.value` to `inputs.balance` in the local `run.py` and retains the original request in `inputs.request`. The corresponding computational implementation comes from `exports.balance` in the same revision. For a direct local call, see `_solve` in [test_component.py](test_component.py).
 
-组件按相邻 EPA 一秒速度点间线性变化计算平均速度、加速度和距离。给共享模型的阻力为滚阻加气动阻力，坡度投影取 `sin(atan(grade))`。旋转等效质量只计入惯性，不增加滚阻与坡道重力。模型根据加速度求轮端力及每段有符号功和正功。正功积分后除以驱动效率作为电池牵引电量，负功经再生效率和功率上限折减，附件功按时间积分。车辆跟不上给定目标循环时，组件仍给出理想目标轨迹所需的能量估算，同时明确标出不可行约束。
+The component assumes speed changes linearly between adjacent one-second EPA samples and computes average speed, acceleration and distance for each interval. It passes the sum of rolling resistance and aerodynamic drag to the shared model and uses `sin(atan(grade))` for the grade projection. Equivalent rotating mass contributes only to inertia. It adds neither rolling resistance nor gravitational force on a grade.
 
-此结果不是 EPA 标签能耗。模型不包括温度与电池状态、轮胎/风阻随速度和环境变化、换挡、轮胎滑移、热管理动态、充电损失、乘员负载变化或测量误差。车辆参数必须来自目标车辆或明确标注为分析假设。
+Given acceleration, the model computes wheel force, signed work and positive work over each interval. Summing positive work and dividing by drive efficiency gives the battery energy required for traction. Regenerative efficiency and power limits reduce the energy recovered from negative work. Accessory energy is the time integral of accessory power. When the vehicle cannot follow the target cycle, the component still estimates the energy required by the ideal target trajectory and identifies the violated constraints.
 
-## 公开材料和固定摘要
+The result does not represent an EPA energy consumption label. The model excludes temperature and battery state, variations in tire and aerodynamic characteristics with speed and environment, gear changes, tire slip, thermal management dynamics, charging losses, changes in passenger load and measurement error. Use parameters from the vehicle under study or explicitly identify them as analysis assumptions.
 
-- 数据文件 `resources/uddscol.txt` 是 EPA 发布的 UDDS 一秒时间—目标速度表。来源页面为 EPA 的 dynamometer drive schedules 页面及其 `uddscol.txt` 文件。
-- 文件 SHA-256 为 `cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6`。运行入口和 oracle 都强制检查该摘要。文件共 1370 个采样点，时间从 0 到 1369 s，原速度单位 mph。
-- 这是从 EPA 联邦网站直接下载的排放测试循环数据。EPA 页面未给该单个文本文件附单独许可字段。联邦雇员职务作品在美国通常按 17 U.S.C. §105 不受美国版权保护，但 EPA 网站也承载非 EPA 创作内容，因此本材料的准确状态记录为“联邦政府数据来源，页面未附文件级许可声明”。材料用途仅保留来源归属并按固定摘要复用。
-- NREL FASTSim 技术用户指南作为车辆循环能耗仿真领域背景参照。本组件不是 FASTSim 的移植，亦未声称其资格数值与 FASTSim 或 EPA 车辆测量一致。
-- 本组件自写代码按 MIT License 提供。没有第三方 Python 依赖。环境为 Python 3.10+ 标准库。
+## Public materials and pinned digests
 
-集成时把 `resources/uddscol.txt` 作为独立材料 pin 到 Noema 的 blob 存储，使用上述 SHA-256 校验。解包运行时需让该文件位于 `run.py`、`check.py` 和 `oracle.py` 同级的 `resources/` 目录。
+- `resources/uddscol.txt` is the EPA UDDS table of elapsed time and target speed at one-second intervals. It comes from the EPA dynamometer drive schedules page and its `uddscol.txt` file.
+- The file has SHA-256 `cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6`. Both the entry point and the oracle enforce this digest. The table contains 1370 samples from 0 through 1369 s. The original speeds are in mph.
+- The emissions test cycle data was downloaded directly from the EPA's federal website. The EPA page gives no separate license for this text file. Works prepared by federal employees as part of their official duties generally fall outside US copyright protection under 17 U.S.C. §105, but the EPA site also hosts material created by others. The recorded status is therefore “federal government data source, no file-level license statement on the page.” Reuse retains the source attribution and pins the file by digest.
+- The NREL FASTSim technical user guide provides background on driving-cycle energy simulation. This component implements its own model and makes no claim that its qualification results match FASTSim or EPA vehicle measurements.
+- The component authors' code uses the MIT License. It runs with the Python 3.10+ standard library and has no third-party Python dependencies.
+
+For integration, pin `resources/uddscol.txt` as a separate material in Noema's blob store using the SHA-256 above. When unpacking for execution, place it in the `resources/` directory alongside `run.py`, `check.py` and `oracle.py`.

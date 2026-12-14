@@ -1,269 +1,295 @@
-# 68 个组件、136 个固定案例的资格依据
+# Qualification basis for 68 components and 136 fixed cases
 
-这些案例限定了输入、工具版本、预期结果与容差。按[覆盖矩阵](../research/process-component-review/coverage.md)归类，12 条路线都有可核对的实例。下文把 63 个组件的 117 例归入主路线，5 个跨领域组合的 19 例单列。上游被重复调用时只计一次。每条路线还缺哪些证据，见各节末尾。
+Each case fixes the inputs, tool versions, expected results and tolerances. All 12 domains in the [coverage matrix](../research/process-component-review/coverage.md) have examples that can be checked. The domain sections cover 117 cases across 63 components. The [five cross-domain integrations](#five-cross-domain-integrations) account for the other 19 cases. Repeated calls to an upstream component count only once in this inventory. Each section describes the evidence still needed to extend its conclusions.
 
-本说明对应 `motion-verify` 的 `6.0.1` 和其余 67 项的 `6.0.0`。与此前 68 项清单相比，全部 136 例保留原始输入、参考和容差。`5.0.0` 的 63 个组件、129 例仍按原声明键、组件 IRI 和案例 ID 追踪。封包时以 [freeze.json](freeze.json) 中逐项列出的完整图 IRI 为准，文件摘要见包根 `inventory.json` 的 `freeze.json` 项。按声明分组验收时，同一上游在不同组分别出具回执。执行结果见各项目的 `receipts/`、`artifacts/` 和 `evidence/`。清单本身不表示案例已通过。
+The current batch has 12 revisions at `6.0.1` and 56 at `6.0.0`. The [offline guide](offline.md#compare-the-two-baselines) lists the 12 changes from the previous sealed kit, `kit-2`. They cover the `motion-verify` program interface, translations of pinned materials in ten components and the corresponding dependency update in `medical-device`. All 136 cases retain the inputs, references and tolerances from `kit-2`.
 
-| 与 `5.0.0` 对照 | 案例变化 |
+The earlier `5.0.0` batch remains traceable by declaration key, component IRI and case ID for all 63 components and 129 cases. When sealing the kit, use the full graph IRIs in [freeze.json](freeze.json). The `freeze.json` entry in `inventory.json` at the kit root gives the file digest.
+
+| Comparison with `5.0.0` | Changes to the cases |
 |---|---|
-| 原有 126 例 | 冻结 `cases[]` 逐项相同。实现、图摘要与资格记录仍按新修订核验。 |
-| `water-price-proof` 1 例 | `quantifier-split` 的预期结果增加 `threshold = 3`，由换水证书和两方案成本相等推出。实际点价未知时仍需补证。 |
-| `boptest-building-energy-closed-loop` 2 例 | 两项反馈策略的修订引用随版本更新，核对新版 `inputs` 和 `reference`，不移用旧版证据。 |
-| 新增 5 项、7 例 | 运动控制的设计与核查各 2 例，三台装置的物理模型各 1 例。 |
+| 126 existing cases | Each frozen `cases[]` entry is identical. Check the implementation, graph digest and qualification record against the current revision. |
+| 1 `water-price-proof` case | The expected result for `quantifier-split` adds `threshold = 3`. The exchange certificate and the equality of the two plans' costs establish this threshold. An unknown actual price still requires further evidence. |
+| 2 `boptest-building-energy-closed-loop` cases | The revision references for both feedback policies changed with the version. Check the new `inputs` and `reference` and obtain fresh evidence. |
+| 5 new components and 7 cases | Motion control design and verification have two cases each. The physical models of the three devices have one case each. |
 
-分组回执共 141 份，其中 `earth` 48、`health` 29、`software` 26、`building` 12、`fields` 18、`devices` 8。组间重复项是进程执行器。按目标组合、改题、冷算对照与核查方法迁移另见[离线复验](offline.md)，不计入固定案例数。
+Each qualification group produces its own receipts for upstream components. The Python process runner is common to all six groups, bringing the receipt count to 141. The totals are 48 for `earth`, 29 for `health`, 26 for `software`, 12 for `building`, 18 for `fields` and 8 for `devices`.
 
-## 怎样查证
+Check each project's `receipts/`, `artifacts/` and `evidence/` for execution results. A manifest alone cannot establish that a case passed. The [offline replay](offline.md) also covers composition from goals, changes to a question, comparisons with fresh computations and reuse of verification methods in other domains. Those checks are separate from the fixed case count.
 
-1. 表内组件名是冻结键，链接指向同名源目录。`spec.json` 的 `sources` 列出原始资料，`scope` 给出范围，`verification` 说明验证方法。`dependencies` 固定图修订，`calls` 和 `imports` 分别声明调用与所需材料组。对照[公开依据索引](../research/process-component-review/sources.md)和[批次操作](../../tools/campaign/README.md)查阅作者选择及发布过程。
-2. 在同目录 `cases.json` 按表内 `id` 查 `request`、`parameters`、`inputs`、`basis`、`expected`。按 [qualify.py](../../tools/campaign/qualify.py) 核对 `case_source` 原文件摘要。`input` 为合并参数和固定文件引用后的主请求摘要，`inputs` 按额外输入名逐项固定，`reference` 为预期结果摘要。三者均按键排序、紧凑 UTF-8 JSON 计算。正式案例 IRI 为冻结的 `revision` 加 `/case/` 和编码后的 `id`。`car-cycle-energy`、`requirements-trace`、`python-process-runner` 的修订名分别使用 `longitudinal-drive-cycle-energy`、`requirements-to-verification-matrix`、`offline-python-process-runner`。
-3. 先看 `run.py` 和 `check.py` 的结构、物理关系或交付检查，再看 `oracle.py` 对哪些字段与固定参考做比较。需求矩阵用 `oracle.py` 做运行检查、`qualification_oracle.py` 做资格比较。矩阵和进程直接绑定，其余组件经[参考适配器](../../tools/bindings/reference.py)核对请求及案例范围，要求原参考通过、整体扰动的参考被拒绝。整体扰动只能证明比较器对部分差异敏感。各字段覆盖仍取决于比较器代码。
-4. **资格通过与工况结论分开读。** 例如测量丢帧的正确输出可能是 `rejected`。完整复现该拒绝才符合案例。`unknown`、`review`、`waiting` 也要看它们属于结果内哪个字段。
+## Trace a case to its evidence
 
-## 数值怎么判
+1. The component names in the tables are keys in the freeze manifest. Each link opens the source directory with the same name. In `spec.json`, `sources` lists the original references, `scope` defines the limits of the claim and `verification` describes the method. `dependencies` pins the graph revisions. `calls` declares invocations and `imports` names the required material groups. See the [public source index](../research/process-component-review/sources.md) and [batch guide](../../tools/campaign/README.md) for the authors' choices and the publication process.
+2. Look up the case `id` in the component's `cases.json` to find `request`, `parameters`, `inputs`, `basis` and `expected`. Follow [qualify.py](../../tools/campaign/qualify.py) to verify `case_source` against the raw file. `input` is the digest of the primary request after merging parameters and pinned file references. `inputs` records each additional input digest by name. `reference` is the digest of the expected result. All three use compact UTF-8 JSON with sorted keys. Form the case IRI by appending `/case/` and the encoded `id` to the frozen `revision`. The revision IRIs for `car-cycle-energy`, `requirements-trace` and `python-process-runner` use `longitudinal-drive-cycle-energy`, `requirements-to-verification-matrix` and `offline-python-process-runner`, respectively.
+3. Read `run.py` and `check.py` for checks on structure, physical relationships or delivery. Then inspect `oracle.py` to see which fields it compares with the fixed reference. The requirements matrix uses `oracle.py` at runtime and `qualification_oracle.py` for qualification. The matrix and the process runner bind their functions directly. All other components use the [reference adapter](../../tools/bindings/reference.py) to check the request and case scope. It requires the comparator to accept the original reference and reject a version perturbed throughout. This test establishes sensitivity to some differences. Field coverage depends on the comparator code.
+4. **Read the qualification result separately from the scenario verdict.** A dropped measurement frame may correctly produce `rejected`. The case passes only if it reproduces that rejection in full. For `unknown`, `review` and `waiting`, check which result field carries the status.
 
-表中 `a/r` 依次为绝对、相对容差，前者沿用被比字段的单位，后者无量纲。除另注外，按 Python `math.isclose` 比较，差的绝对值须小于等于 `max(a, r × max(abs(实值), abs(参考)))`。交通路线下表的四个应用用加法界 `a + r × abs(独立计算基准)`，各量取值见对应比较器。精确指列出的离散值、字段、摘要或结构按代码相等，不推定整个输出逐字节相同。
+## Interpret numerical comparisons
 
-**下列容差均为项目判据。** 公开材料有的给出数值、测量、器件范围或公式，有的只给输入和工具。没有把项目选取的误差带算作出版方、行业或监管方规定的验收带。67 例显式给出两项，3 例仅给 `atol`，59 例均省略。表中“默认”指比较器补入，“内定”指代码固定。运行检查另有残差、时序或物理边界，不能拿参考比较容差替代。尤其要区分以下三种证据。
+The tables give absolute and relative tolerances as `a/r`. The absolute tolerance uses the field's unit. The relative tolerance is dimensionless. Unless specified otherwise, comparisons use Python's `math.isclose`. The absolute difference must be at most `max(a, r × max(abs(actual), abs(reference)))`. The four applications in the [transport table](#09-transport) use the additive bound `a + r × abs(independent reference)`. Each comparator defines the quantities to which it applies. An exact match means the listed discrete values, fields, digests or structures compare equal under the code. Byte-for-byte identity of the entire output requires a separate check.
 
-- 公开参考可直接核对选定量，例如 T3 的点温、PGLib 的取整目标、EPANET 仓库的二进制结果。公开数值的末位精度限制了能作出的判断。
-- 解析推导、手算或另一套实现可以检查算法。共同的假设、源数据或底层库仍可能引入共同误差。
-- 同一引擎的独立复跑可以检查复现性。对现场精度、规范符合性或不同工况的性能，仍需独立观测、适用的验收表和额外案例。
+**All tolerances below are project criteria.** Some public sources provide values, measurements, device ranges or formulas. Others supply only inputs and tools. The error bands chosen here carry no claim of approval by a publisher, industry body or regulator. Runtime checks have separate limits on residuals, timing and physical quantities. Reference tolerances cannot replace those limits.
 
-## 01 通用工程系统
+Of the original 129 cases, 67 specify both tolerances, 3 specify only `atol` and 59 omit both. With the seven motion control cases included, the counts are 67, 7 and 62 across all 136 cases. In the tables, *default* means the comparator supplies an omitted value. *Fixed in code* means the comparator sets the value directly.
 
-| 组件与案例 | 输入、交付与判据 | 来源与界限 |
+The evidence supports three kinds of checks.
+
+- Published references allow direct comparisons of selected quantities, such as the T3 point temperature, the rounded PGLib objective or the binary results in the EPANET repository. The precision of the published values limits the conclusions.
+- Analytical derivations, hand calculations or another implementation can check an algorithm. Shared assumptions, source data or underlying libraries can introduce common errors.
+- A separate run of the same engine can check reproducibility. Field accuracy, compliance and performance under other conditions still require independent observations, the applicable acceptance criteria and additional cases.
+
+## 01 General engineering systems
+
+| Component and cases | Inputs, deliverables and criteria | Sources and limits |
 |---|---|---|
-| [requirements-trace](../../authoring/core/requirements-trace/) · 2<br>`complete-two-requirements`<br>`incomplete-requirement-is-preserved-as-gap` | 需求逐条生成验证矩阵。行标识唯一，原文保留，验收条件、方法和证据种类缺项要列明。整表及完整、待澄清计数精确匹配。 | NASA 系统工程手册、OMG SysML 2.0 给出追踪背景。两张参考表由项目编写。 |
-| [engineering-study](../../authoring/core/engineering-study/) · 4<br>`dominance`<br>`trade-off`<br>`temperature-role`<br>`unfinished-brief` | 恒温箱需求调用上项形成矩阵，检查分配、接口方向、单位、角色、时钟和对象。按闭区间筛选后比较各指标，逐维不差且至少一维更优才支配。依次应得 A、A/B 待选、温度角色冲突拒绝、缺 P 待审。精确核对状态、前沿、冲突、发现、影响对象和复查项。 | NASA 手册 6.2、6.3、6.8。项目手算功耗与时延，传感器变更波及控制器和记录器。 |
+| [requirements-trace](../../authoring/core/requirements-trace/) (2 cases)<br>`complete-two-requirements`<br>`incomplete-requirement-is-preserved-as-gap` | Build a verification matrix with one row per requirement. Row IDs must be unique. Preserve the original text and flag missing acceptance criteria, methods or evidence types. Match the entire table and the counts of complete rows and rows awaiting clarification exactly. | The NASA Systems Engineering Handbook and OMG SysML 2.0 provide the traceability context. The project supplies both reference tables. |
+| [engineering-study](../../authoring/core/engineering-study/) (4 cases)<br>`dominance`<br>`trade-off`<br>`temperature-role`<br>`unfinished-brief` | Use the preceding component to build the matrix for a temperature-controlled chamber. Check allocation, interface direction, units, roles, clocks and objects. Filter by inclusive intervals. A design dominates another if it is at least as good on every metric and better on at least one. The expected outcomes are A, a choice between A and B, rejection for a temperature role conflict and review because P is missing. Match status, frontier, conflicts, findings, affected objects and review items exactly. | NASA handbook sections 6.2, 6.3 and 6.8. The project uses hand calculations for power and latency. A sensor change affects the controller and logger. |
 
-有限候选集之外的方案质量、完整系统架构及作者最终取舍仍待外部判断。`clarify` 可触发外部答复，`handoff.json` 属于单独交接，四例里的缺项报告不能计作一次交接恢复。
+Assessing designs outside the finite candidate set, the complete system architecture and the author's final choice still requires external judgment. `clarify` can request an external reply. `handoff.json` covers a separate handoff. A gap report in one of these four cases does not establish successful recovery from a handoff.
 
-### 有界线性优化与证明
+### Bounded linear optimization and proof
 
-| 组件与案例 | 输入、交付与判据 | 来源与界限 |
+| Component and cases | Inputs, deliverables and criteria | Sources and limits |
 |---|---|---|
-| [finite-linear-solve](../../authoring/earth/finite-linear-solve/) · 2<br>`signed-shadow`<br>`integer-and-relaxation` | 连续例 `z = 10/3`，成本 `4/3`，行乘子 `-2/3`；整数例 `k = 4`，成本 `4`，连续松弛行乘子 `1/4`。按解析参考精确匹配。 | SciPy HiGHS 浮点解经分母不超过一百万的有理数重建。系数须按模型行单位和变量单位给定。没有交付候选不表示不可行。 |
-| [finite-linear-proof](../../authoring/earth/finite-linear-proof/) · 3<br>`integer-ceiling-closes-gap`<br>`feasible-without-bound`<br>`strict-counterexample` | 分别核查可行性、成本、松弛下界、目标整性与最优性。下界 `13/4` 在目标保证取整数时给出 `4`；只有成本 `4` 的可行点时最优性为 `unknown`；可行反例成本 `2` 时，原点最优性为 `fail`。 | 由线性约束的加权和与变量界推出下界。用有理数独立核对，不调用求解器，按手算结果精确匹配。更便宜的见证本身不一定最优。 |
+| [finite-linear-solve](../../authoring/earth/finite-linear-solve/) (2 cases)<br>`signed-shadow`<br>`integer-and-relaxation` | The continuous case gives `z = 10/3`, cost `4/3` and row multiplier `-2/3`. The integer case gives `k = 4`, cost `4` and row multiplier `1/4` for the continuous relaxation. Match the analytical references exactly. | The solver reconstructs rationals with denominators at most one million from the SciPy HiGHS floating-point solution. Coefficients must respect the units of the model rows and variables. Failure to deliver a candidate leaves feasibility open. |
+| [finite-linear-proof](../../authoring/earth/finite-linear-proof/) (3 cases)<br>`integer-ceiling-closes-gap`<br>`feasible-without-bound`<br>`strict-counterexample` | Check feasibility, cost, the relaxation lower bound, integrality of the objective and optimality separately. A lower bound of `13/4` implies `4` when the objective must be integral. A feasible point of cost `4` alone leaves optimality `unknown`. A feasible counterexample of cost `2` gives `fail` for the original point's optimality. | Derive the lower bound from a weighted sum of linear constraints and variable bounds. Independent rational arithmetic checks the hand calculations exactly without calling a solver. A cheaper witness may itself be suboptimal. |
 
-两项共享建模语法。模型必须有有限上下界、线性约束和同一成本单位的仿射最小化目标。整数变量不自动保证成本取整数；连续松弛下界也不自动成为可交付解。`assertions` 列出可回答的问题和对应的报告字段，具体结论还需绑定本次模型、候选和获采用的核查修订。
+Both components use the same modeling syntax. The model requires finite lower and upper bounds, linear constraints and an affine minimization objective in a common cost unit. Integer variables alone do not guarantee an integer cost. A relaxation bound alone does not supply a feasible solution. `assertions` lists the questions and their report fields. A verdict also requires binding the actual model, candidate and adopted verifier revision.
 
-[factory-batch-model](../../authoring/earth/factory-batch-model/) · 2 例 `three-hours`、`four-hours`。合成订单须交付两整批，自制一批用两工时、成本 1；外包一批不占用本厂工时、成本 2。逐列核对整数域、边界、工时、订单等式和费用。三小时最多自制一整批；四小时可自制两批。两例核验建模，另外的工厂组合才实际调用求解与证明。三小时的松弛下界 `5/2` 经整数成本证明得到 3，四小时下界 2 可直接达到。未覆盖外包延期、多期排产或实际生产。
+[factory-batch-model](../../authoring/earth/factory-batch-model/) has two cases, `three-hours` and `four-hours`. A synthetic order requires two whole batches. Each in-house batch takes two hours and costs 1. Each outsourced batch costs 2 and consumes no factory hours. Check the integer domains, bounds, labor hours, order equality and costs column by column. Three hours allow at most one in-house batch. Four hours allow two.
 
-## 02 机电与信息物理系统
+These two cases qualify the model construction. The separate factory study runs the solver and proof component. With three hours, the relaxation bound of `5/2` and proof of integer cost give a bound of 3. With four hours, a feasible solution attains the bound of 2. Outsourcing delays, production scheduling over multiple periods and real factory operations remain outside scope.
 
-| 组件与案例 | 模型与判据 | 参考与容差 |
+## 02 Mechatronics and cyber-physical systems
+
+| Component and cases | Model and checks | References and tolerances |
 |---|---|---|
-| [ctms-dc-motor-speed-loop](../../authoring/mechanics/ctms-dc-motor-speed-loop/) · 2<br>`ctms-canonical-unit-step`<br>`ctms-double-setpoint-linearity` | 电机与 PID 状态积分，对照独立闭环传递函数的单位及双倍阶跃。比较峰值、峰时、上升、超调、2% 调节时间、终速及误差。 | 密歇根大学 CTMS Motor Speed 建模及 PID 教程，项目采样计算，`2e-6/2e-6`。 |
-| [sampled-motor-delay-fault](../../authoring/mechanics/sampled-motor-delay-fault/) · 3<br>`sampled-no-delay-nominal`<br>`one-sample-command-delay`<br>`actuator-stuck-zero-after-sample-three` | 10 ms 采样的一阶模型，按指数递推核对速度数组、指令队列与故障拍。比较无延迟、一拍延迟和第 3 号采样起卡零。 | CTMS 为建模背景，项目一阶递推参考，`1e-12/1e-10`。 |
+| [ctms-dc-motor-speed-loop](../../authoring/mechanics/ctms-dc-motor-speed-loop/) (2 cases)<br>`ctms-canonical-unit-step`<br>`ctms-double-setpoint-linearity` | Integrate the motor and PID states. Compare unit and double-amplitude steps with an independently derived closed-loop transfer function. Check the peak, peak time, rise time, overshoot, 2% settling time, final speed and error. | University of Michigan CTMS Motor Speed modeling and PID tutorials, with sampled calculations by the project. `2e-6/2e-6`. |
+| [sampled-motor-delay-fault](../../authoring/mechanics/sampled-motor-delay-fault/) (3 cases)<br>`sampled-no-delay-nominal`<br>`one-sample-command-delay`<br>`actuator-stuck-zero-after-sample-three` | Sample a first-order model every 10 ms. Use an exponential recurrence to check the speed array, command queue and fault sample. Compare no delay, a one-sample delay and an actuator stuck at zero from sample index 3. | CTMS provides the modeling context. The project supplies the first-order recurrence reference. `1e-12/1e-10`. |
 
-两套模型各自验证，缺实机参数辨识、负载变化试验和实时调度证据。工业设备组合另有电机与液位反馈。
+The two models have separate checks. Evidence is still needed for parameter identification on hardware, load variation tests and real-time scheduling. The [industrial device integration](#industrial-device) also covers motor and liquid-level feedback.
 
-## 03 电子产品与 PCB
+## 03 Electronic products and PCBs
 
-[dual-pump-pmod-stimulus](../../authoring/electronics/dual-pump-pmod-stimulus/) · 1 例 `dual-pump-pmod-fabrication-board`。按 iCEstick 手册表 3、PCF 和项目 `requirements-v2.json` 核对 J2 的 12 针映射。KiCad 与 FreeRouting 2.6.0 生成板和制造包。精确核对 60 × 38 mm 板框、3 个通孔器件、37 个通孔焊盘、1 个通孔过孔、违规和未连接项均为零。解包检查网络、Gerber、钻孔、报告、需求及变更记录与摘要。缺实板装配、电气测量、信号完整性及环境试验。
+[dual-pump-pmod-stimulus](../../authoring/electronics/dual-pump-pmod-stimulus/) has one case, `dual-pump-pmod-fabrication-board`. Check the 12-pin mapping on J2 against Table 3 of the iCEstick manual, the PCF and the project's `requirements-v2.json`. KiCad and FreeRouting 2.6.0 generate the board and fabrication package. Require an exact match for the 60 × 38 mm outline, 3 through-hole components, 37 through-hole pads, 1 through via, zero violations and zero unconnected items. Unpack the archive and check the nets, Gerber and drill files, reports, requirements, change records and digests. Assembly, electrical measurements, signal integrity and environmental tests on a physical board remain unverified.
 
-## 04 数字芯片与物理实现
+## 04 Digital chips and physical implementation
 
-[dual-pump-asic](../../authoring/electronics/dual-pump-asic/) · 1 例 `sky130hd-20ns-trip-rearm-and-physical-closure`。依据 OpenROAD、ORFS 的 SKY130hd 平台与标准单元资料，项目规定 20 ns 时钟。RTL 与布线后逻辑仿真各 27 个时刻须精确匹配手算的时间、使能和双泵命令，检查清零与重使能。核对 64 × 64 µm、引脚、GDS 字节及摘要。布线、天线、所选 KLayout 规则违规均为零，LVS 匹配，建立与保持裕量有限且非负。覆盖固定平台与规则集，多工艺角、晶圆厂完整签核及硅后验证在范围外。
+[dual-pump-asic](../../authoring/electronics/dual-pump-asic/) has one case, `sky130hd-20ns-trip-rearm-and-physical-closure`. The references are OpenROAD, the ORFS SKY130hd platform and its standard cell documentation. The project specifies a 20 ns clock. At 27 time points each, the RTL and post-route logic simulations must match the hand-calculated times, enables and commands for both pumps exactly. Check clearing and re-enabling, the 64 × 64 µm dimensions, pins, GDS bytes and digest. Require zero routing, antenna and selected KLayout rule violations, a matching LVS result, and finite, nonnegative setup and hold slack. Coverage is limited to the fixed platform and rule set. Multiple process corners, full foundry signoff and post-silicon validation remain outside scope.
 
-## 05 工业控制设备
+## 05 Industrial control equipment
 
-[dual-pump-interlock](../../authoring/electronics/dual-pump-interlock/) · 1 例 `all-256-combinational-input-states`。iCEstick 手册、Yosys、nextpnr、IceStorm 提供平台与工具依据。Icarus 穷举 8 位输入的 256 种组合，逐项精确核对手动或自动请求经许可和逐泵故障屏蔽后的命令。另查 iCE40 综合、布局布线、位流和摘要。状态锁存及复位在工业组合中检查。缺 PLC 扫描周期实测、板上联调和现场安全等级证据。ASIC 是另一个带时钟的设计。
+[dual-pump-interlock](../../authoring/electronics/dual-pump-interlock/) has one case, `all-256-combinational-input-states`. The iCEstick manual, Yosys, nextpnr and IceStorm document the platform and tools. Icarus exhaustively tests all 256 combinations of the eight input bits. For each manual or automatic request, check the exact commands after applying the permissive signal and masking faults for each pump. Also check iCE40 synthesis, placement and routing, the bitstream and its digest. The [industrial device integration](#industrial-device) tests latching and reset. Evidence is still needed for measured PLC scan times, integration on the board and field safety ratings. The ASIC has a separate clocked design.
 
-### 三台装置的运动控制
+### Motion control for three devices
 
-这些案例核对给定线性模型、采样、扰动与限幅下的离散设计和闭环计算。设计只使用给定的名义模型。部署的控制器读取参考和驱动端测量，按状态递推。评分按负载侧位置计算。以下固定案例与闭环组合、真实 AI 研究分别计数，均不证明实际设备的性能。
+These cases check discrete-time design and closed-loop calculations for the specified linear models, sampling, disturbances and limits. Design uses only the supplied nominal model. The deployed controller updates its state from the reference and drive-side measurements. Scoring uses load-side position. The fixed cases, closed-loop studies and live AI study have separate counts. None establishes performance on physical equipment.
 
-| 组件与案例 | 参考依据 |
+| Component and cases | Reference calculation |
 |---|---|
-| [motion-linear](../../authoring/motion/motion-linear/) · `linear-position` | 牛顿平衡下三种质量对 1 N 的加速度分别为 1/2、4/9、4/7 m/s²。 |
-| [motion-rotary](../../authoring/motion/motion-rotary/) · `rotary-position` | 转动惯量下三种负载对 1 N·m 的初始角加速度分别为 20、1000/57、1000/43 rad/s²。 |
-| [motion-transmission](../../authoring/motion/motion-transmission/) · `two-inertia-position` | 单位扭转下轴传递 8 N·m，两端力矩方向相反。负载扰动除以各自转动惯量得到角加速度。 |
-| [motion-design](../../authoring/motion/motion-design/) · `scalar-integrator`、`damped-position` | 标量 Riccati 方程的正根给出反馈和估计增益 `(sqrt(5)-1)/2`。阻尼模型对照 `exp(-0.01)` 及恒力积分。 |
-| [motion-verify](../../authoring/motion/motion-verify/) · `one-tick-step`、`negative-pulse-recovery` | 以单步恰到阈值及负阶跃末窗内 0.1 m 偏移核对边界。后例在 0.3 s 恢复，未达要求。 |
+| [motion-linear](../../authoring/motion/motion-linear/)<br>`linear-position` | Newton's second law gives accelerations of 1/2, 4/9 and 4/7 m/s² for the three masses under 1 N. |
+| [motion-rotary](../../authoring/motion/motion-rotary/)<br>`rotary-position` | Under 1 N⋅m, the three load inertias give initial angular accelerations of 20, 1000/57 and 1000/43 rad/s². |
+| [motion-transmission](../../authoring/motion/motion-transmission/)<br>`two-inertia-position` | At unit twist the shaft transmits 8 N⋅m, with opposite torques at its ends. Divide the load disturbance torque by each load inertia to obtain angular acceleration. |
+| [motion-design](../../authoring/motion/motion-design/)<br>`scalar-integrator`, `damped-position` | The positive root of the scalar Riccati equation gives feedback and estimator gains of `(sqrt(5)-1)/2`. Check the damped model against `exp(-0.01)` and the integral for a constant force. |
+| [motion-verify](../../authoring/motion/motion-verify/)<br>`one-tick-step`, `negative-pulse-recovery` | Test the inclusive limits with a single step exactly at the threshold and a 0.1 m excursion in the final window of a negative step. In the second case, recovery at 0.3 s is too late. |
 
-`motion-verify` 的两例固定资格仍使用矩阵控制律。新增的[程序入口](../../authoring/motion/motion-verify/USAGE.md)通过组合专项验证。对 A、B、C 三份控制程序及 C 上的两份刚性反例，在相同模型、采样和扰动下逐拍核对驱动命令与负载位置。每组 3 个工况，合计 15 个工况。程序重放与原 5 组组合题共用样本，单独记录结果，固定案例数不变。原版配对实验中 C 仅 1 对减少重复开发，未达到至少 2 对的要求。后续程序验证不改变这次实验结论。
+Both fixed qualification cases for `motion-verify` still use matrix control laws. The [program entry point](../../authoring/motion/motion-verify/USAGE.md) introduced in `6.0.1` has a separate check in the composition studies. For the A, B and C controller programs and the two rigid-controller counterexamples on C, compare the drive command and load position at every sample under identical models, sampling and disturbances. There are three scenarios per group and 15 in total. Program replay reuses the samples from the original five studies. Its results are recorded separately and the fixed case count stays the same.
 
-## 06 结构、流体、热和多物理场
+In the original paired experiment on C, only one pair showed less duplicated development work. The criterion required at least two pairs. The subsequent program checks leave that finding unchanged.
 
-| 分支、组件与案例 | 参考来源和检查量 | 项目判据 |
+## 06 Structures, fluids, heat transfer and multiphysics
+
+| Field, component and case | References and quantities checked | Project criteria |
 |---|---|---|
-| 结构 [elastic-bar-fe-study](../../authoring/mechanics/elastic-bar-fe-study/) · 1<br>`uniformly-loaded-steel-bar` | Solid Mechanics 第 4.1 节及一维均布载荷平衡。重组刚度与载荷，核对固定端和残差。 | 端伸长 1 µm、反力大小 2000 N，`1e-12/1e-8`。 |
-| 流体 [poiseuille-channel-fe](../../authoring/mechanics/poiseuille-channel-fe/) · 1<br>`laminar-plane-channel-32-element-reference` | NASA 平行板流动公式。复核无滑移、弱式和积分。中心速度 1.25 m/s，连续单位跨度流量约 0.0083333333333 m²/s。 | 32 个线性单元的流量为连续解乘 `1−1/32²`，实际比较 0.0083251953125 m²/s，`1e-12/1e-10`。 |
-| 热 [slab-heat-conduction-fe](../../authoring/mechanics/slab-heat-conduction-fe/) · 1<br>`nafems-t3-x80mm-t32s` | MOOSE 转述 NAFEMS T3。20 单元、0.25 s 时间步，核对边界、能量和插值。 | 80 mm、32 s 处公开点温 36.6 °C，`0/0.01`。 |
-| 场与网格 [poisson-mesh-study](../../authoring/mechanics/poisson-mesh-study/) · 1<br>`unit-square-manufactured-poisson-three-level-study` | Gmsh、SciPy 提供工具。单位方形制造解 `sin(πx)sin(πy)`，三级网格重组方程，查零边界、残差和场误差。 | 固定比较仅取最细网格探针，`0.001/0`。 |
-| 流固耦合 [turek-horn-fsi1](../../authoring/mechanics/turek-horn-fsi1/) · 1<br>`turek-hron-fsi1-published-steady-reference` | Turek–Hron 2006，DOI `10.1007/3-540-34596-5_15`，经 Nutils 9.1 示例转录，名义网格 4 mm。 | 梁尖位移 0.0227、0.8209 mm，阻力与升力 14.295、0.7638 N/m，`1e-6/0.03`。 |
+| Structures [elastic-bar-fe-study](../../authoring/mechanics/elastic-bar-fe-study/) (1 case)<br>`uniformly-loaded-steel-bar` | Section 4.1 of *Solid Mechanics* and one-dimensional equilibrium under a uniform load. Reassemble stiffness and load, then check the fixed end and residual. | End displacement of 1 µm and reaction magnitude of 2000 N, `1e-12/1e-8`. |
+| Fluids [poiseuille-channel-fe](../../authoring/mechanics/poiseuille-channel-fe/) (1 case)<br>`laminar-plane-channel-32-element-reference` | NASA's parallel-plate flow equations. Check no slip, the weak form and integration. The centerline velocity is 1.25 m/s. The continuum flow per unit span is about 0.0083333333333 m²/s. | For 32 linear elements, multiply the continuum solution by `1−1/32²`. Compare against 0.0083251953125 m²/s using `1e-12/1e-10`. |
+| Heat transfer [slab-heat-conduction-fe](../../authoring/mechanics/slab-heat-conduction-fe/) (1 case)<br>`nafems-t3-x80mm-t32s` | NAFEMS T3 as reported by MOOSE. Use 20 elements and a 0.25 s time step. Check boundary conditions, energy and interpolation. | Published temperature of 36.6 °C at 80 mm and 32 s, `0/0.01`. |
+| Fields and meshes [poisson-mesh-study](../../authoring/mechanics/poisson-mesh-study/) (1 case)<br>`unit-square-manufactured-poisson-three-level-study` | Gmsh and SciPy provide the tools. Use the manufactured solution `sin(πx)sin(πy)` on a unit square. Reassemble the equations at three mesh resolutions and check the zero boundary, residual and field error. | The fixed comparison uses only probes on the finest mesh, `0.001/0`. |
+| Fluid–structure interaction [turek-horn-fsi1](../../authoring/mechanics/turek-horn-fsi1/) (1 case)<br>`turek-hron-fsi1-published-steady-reference` | Turek and Hron (2006), DOI `10.1007/3-540-34596-5_15`, as transcribed in the Nutils 9.1 example. Nominal mesh size of 4 mm. | Beam tip displacements of 0.0227 and 0.8209 mm, drag and lift of 14.295 and 0.7638 N/m, `1e-6/0.03`. |
 
-平行板流的[节点检查](../../authoring/mechanics/poiseuille-channel-fe/check.py)对正向和负向偏差统一执行 `max(abs(速度−解析值)) ≤ 1e-10 m/s`。单个网格或单个点温不足以确定空间和时间收敛阶。FSI1 仅覆盖二维稳态，缺瞬态、材料散布及实体试验。
+The parallel-plate [nodal check](../../authoring/mechanics/poiseuille-channel-fe/check.py) applies `max(abs(velocity − analytical value)) ≤ 1e-10 m/s` to deviations of either sign. A single mesh or a single temperature measurement cannot establish spatial or temporal orders of convergence. FSI1 covers only two-dimensional steady flow. Transients, material variability and physical tests remain outside scope.
 
-## 07 电网、储能与能源设备
+## 07 Power grids, storage and energy equipment
 
-| 组件与案例 | 接口与比较量 | 来源与项目判据 |
+| Component and cases | Interfaces and quantities compared | Sources and project criteria |
 |---|---|---|
-| [battery-dispatch](../../authoring/earth/battery-dispatch/) · 4<br>`idle-terminal-preserved`<br>`two-period-efficiency-arbitrage`<br>`renewable-surplus-charging`<br>`negative-wholesale-price` | 闲置、效率套利、余电、负价。检查功率平衡、充放电、荷电量递推与终值、购售电和成本。 | PyPSA 储能方程、SciPy MILP，项目手算小例，默认 `1e-8/1e-8`。 |
-| [inverter-capability-limit](../../authoring/earth/inverter-capability-limit/) · 4<br>`active-priority-circle`<br>`reactive-priority-circle`<br>`charge-direction-and-active-priority`<br>`reactive-command-cannot-exceed-nameplate` | 检查有功或无功优先、充电符号和铭牌上限。输出满足能力圆，限幅状态与几何解一致。 | EPRI OpenDSS PVSystem 为背景，项目能力圆，默认 `1e-8/1e-8`。 |
-| [ac-grid-storage-power-flow](../../authoring/earth/ac-grid-storage-power-flow/) · 1<br>`dispatch-profile-on-two-bus-feeder` | 将 −2、+1.62 kW 固定调度送入两母线网络。查快照收敛、含线损平衡、电压和平衡节点功率。 | pandapower AC、storage、sgen 接口，独立复功率方程，`2e-8/2e-5`。 |
-| [storage-disabled-baseline](../../authoring/earth/storage-disabled-baseline/) · 2<br>`disabled-half-hour`<br>`disabled-reverse-flow` | 保留同一馈线、负荷和时钟，储能有功及无功置零；记录计及线损的电网交换量，覆盖反向送电。 | 以两母线复功率方程的高电压根复算电表功率，MW 用 `2e-10/1e-10`，时钟精确匹配。 |
-| [storage-economic-comparison](../../authoring/earth/storage-economic-comparison/) · 2<br>`delayed-half-hour-meter`<br>`hourly-export-credit` | 同一结算价分别计算实际运行和停用基线。按区间将电表 MW 换算为 kWh，买卖分别计价；节省额为基线减运行费用。 | 用独立两母线解及手算电费逐段对照，含延迟限幅后的负节省额约 −64.0014 和分开计价的正节省额约 153.6092。内定 `1e-10/1e-10`，不含投资与寿命成本。 |
-| [storage-cost-ceiling](../../authoring/earth/storage-cost-ceiling/) · 2<br>`exact-ceiling-with-export`<br>`over-ceiling-despite-saving` | 复核账单后按未舍入费用与含等号的上限比较。净费用 3.5 等于预算，通过；费用 6 比基线少 3，但超支 1，拒绝。 | 手算分时电量与购售费用，精确核对费用、预算、余额及判定。只回答是否超出电费预算。 |
-| [pglib-ac-operating-point](../../authoring/earth/pglib-ac-operating-point/) · 2<br>`pglib-case5-ac-opf`<br>`pglib-case5-ac-power-flow` | PYPOWER 求解，检查母线注入、损耗和适用限值。最优潮流比较成本，固定潮流比较电压、相角、平衡机出力。 | PGLib v23.07 `case5_pjm` 的 `BASELINE.md` 取整目标 17552 美元/h，`0.2/0`。后者对照 pandapower，`2e-5/0`。 |
+| [battery-dispatch](../../authoring/earth/battery-dispatch/) (4 cases)<br>`idle-terminal-preserved`<br>`two-period-efficiency-arbitrage`<br>`renewable-surplus-charging`<br>`negative-wholesale-price` | Cover idle operation, arbitrage with efficiency losses, surplus generation and negative prices. Check power balance, charging, discharging, state of charge at each step and at the end, imports, exports and cost. | PyPSA storage equations, SciPy MILP and small examples calculated by hand. Default `1e-8/1e-8`. |
+| [inverter-capability-limit](../../authoring/earth/inverter-capability-limit/) (4 cases)<br>`active-priority-circle`<br>`reactive-priority-circle`<br>`charge-direction-and-active-priority`<br>`reactive-command-cannot-exceed-nameplate` | Check active or reactive power priority, the sign of charging power and the nameplate limit. Output must lie on or inside the capability circle. The limiting status must agree with the geometric solution. | EPRI OpenDSS PVSystem provides background. The project defines the capability circle. Default `1e-8/1e-8`. |
+| [ac-grid-storage-power-flow](../../authoring/earth/ac-grid-storage-power-flow/) (1 case)<br>`dispatch-profile-on-two-bus-feeder` | Apply a fixed dispatch of −2 and +1.62 kW to a two-bus network. Check convergence of each snapshot, power balance including line losses, voltage and slack-bus power. | pandapower AC, `storage` and `sgen` interfaces and independent complex power equations. `2e-8/2e-5`. |
+| [storage-disabled-baseline](../../authoring/earth/storage-disabled-baseline/) (2 cases)<br>`disabled-half-hour`<br>`disabled-reverse-flow` | Keep the feeder, load and clock unchanged. Set active and reactive storage power to zero. Record grid exchange including line losses and cover reverse power flow. | Recompute meter power from the high-voltage root of the two-bus complex power equations. Use `2e-10/1e-10` for MW and match the clock exactly. |
+| [storage-economic-comparison](../../authoring/earth/storage-economic-comparison/) (2 cases)<br>`delayed-half-hour-meter`<br>`hourly-export-credit` | Bill active operation and the disabled baseline at the same settlement tariff. Convert metered MW to kWh for each interval and price imports and exports separately. Savings equal baseline cost minus operating cost. | Check each interval against an independent two-bus solution and hand-calculated charges. Savings are about −64.0014 after delay and limiting, and about 153.6092 with separate import and export rates. Fixed in code at `1e-10/1e-10`. Excludes capital and lifetime costs. |
+| [storage-cost-ceiling](../../authoring/earth/storage-cost-ceiling/) (2 cases)<br>`exact-ceiling-with-export`<br>`over-ceiling-despite-saving` | Recheck the bill and compare the unrounded charge with an inclusive ceiling. A net charge of 3.5 equals the budget and passes. A charge of 6 saves 3 against the baseline but exceeds the budget by 1 and fails. | Hand calculations of interval energy and import and export charges. Match cost, budget, headroom and verdict exactly. The only question is whether the electricity bill exceeds the budget. |
+| [pglib-ac-operating-point](../../authoring/earth/pglib-ac-operating-point/) (2 cases)<br>`pglib-case5-ac-opf`<br>`pglib-case5-ac-power-flow` | Solve with PYPOWER. Check bus injections, losses and applicable limits. Compare cost for optimal power flow and voltages, angles and slack generator output for fixed power flow. | The rounded objective in `BASELINE.md` for PGLib v23.07 `case5_pjm` is 17552 USD/h, `0.2/0`. Compare the fixed power flow with pandapower using `2e-5/0`. |
 
-固定网络与已知小例只支持相应快照和目标值。缺不平衡网络、瞬态、保护配合及一般优化问题的全局最优证明。储能组合另查控制与热边界。
+The fixed networks and small examples support only the corresponding snapshots and objective values. They leave unbalanced networks, transient behavior, protection coordination and global optimality for general optimization problems unverified. The [storage integration](#storage-and-grid-equipment) also checks control and thermal limits.
 
-## 08 建筑与基础设施
+## 08 Buildings and infrastructure
 
-| 组件与案例 | 来源、模型与交付 | 项目判据 |
+| Component and cases | Sources, model and deliverables | Project criteria |
 |---|---|---|
-| [ifc-space-inventory](../../authoring/building/ifc-space-inventory/) · 1<br>`two-space-area-inventory` | IfcOpenShell 重读 IFC4 夹具，检查空间标识、单位、正面积和空间数。 | 48、144 m² 分项内定 `1e-8/1e-10`，总计 192 m² 用 `1e-8/1e-9`。 |
-| [heat-pump-control-policy](../../authoring/building/heat-pump-control-policy/) · 3<br>`occupied-proportional-modulation`<br>`full-capacity-clamp`<br>`setback-deadband` | BOPTEST 输入接口。项目设占用 20 °C、回退 17 °C、死区 0.3 °C、增益 0.5/°C。 | 手算设定值、压缩机、风机和泵控制序列，内定 `1e-9/1e-9`。 |
-| [heat-pump-threshold-policy](../../authoring/building/heat-pump-threshold-policy/) · 1<br>`binary-occupied-and-setback-equality` | 占用 20 °C、回退 17 °C。严格低于目标才满功率开启，等于目标时关闭。 | 手列开关表，精确比较四个时刻的开关状态和开尔文设定值。 |
-| [boptest-heat-pump-simulation](../../authoring/building/boptest-heat-pump-simulation/) · 1<br>`official-initialize-baseline-0-to-1800-seconds` | BOPTEST v0.8.0 `results_initialize_initial.csv` 的选定点。检查热量平衡、COP 及能量积分。 | 0 至 1800 s 的温度、压缩机功率、冷凝和蒸发热流、COP，`0.001/1e-6`。 |
-| [energyplus-5zone-annual](../../authoring/building/energyplus-5zone-annual/) · 1<br>`official-five-zone-annual-run` | EnergyPlus 26.2.0 `5ZoneAirCooled.idf` 与 Chicago O’Hare TMY3。检查 8760 小时连续性与年度积分。 | 本地复跑年度电、热、冷量及小时抽点，`1e-5/1e-6`。官方提供模型。 |
-| [bestest-600-910-energyplus](../../authoring/building/bestest-600-910-energyplus/) · 1<br>`same-tucson-weather-bestest-600-910` | BESTEST-GSR 固定 IDF 和同一 Tucson 天气。EnergyPlus 8.8 本地计算 600、910，另读 GSR 发布摘要和 OpenStudio 3.11 历史表。 | 版本、天气摘要、上游与历史汇总精确核对。本地年冷热量、温度范围及小时抽点默认 `1e-8/1e-8`。900 仅见于资料。 |
-| [epanet-net1-hydraulics](../../authoring/building/epanet-net1-hydraulics/) · 1<br>`official-epanet-net1-daily-hydraulics` | EPANET `Net1.inp` 与上游 `tests/data/net1.out`。复核节点连续性、压力水头和 Hazen–Williams 损失。 | 0、43200、86400 s 的水头、压力、管流，`0.0002/1e-6`。 |
+| [ifc-space-inventory](../../authoring/building/ifc-space-inventory/) (1 case)<br>`two-space-area-inventory` | Reread the IFC4 fixture with IfcOpenShell. Check space identifiers, units, positive areas and the number of spaces. | The code fixes `1e-8/1e-10` for the individual areas of 48 and 144 m². Use `1e-8/1e-9` for the 192 m² total. |
+| [heat-pump-control-policy](../../authoring/building/heat-pump-control-policy/) (3 cases)<br>`occupied-proportional-modulation`<br>`full-capacity-clamp`<br>`setback-deadband` | BOPTEST input interface. The project specifies 20 °C during occupancy, a setback to 17 °C, a deadband of 0.3 °C and a gain of 0.5/°C. | Hand-calculated sequences for the setpoint, compressor, fan and pump controls. Fixed in code at `1e-9/1e-9`. |
+| [heat-pump-threshold-policy](../../authoring/building/heat-pump-threshold-policy/) (1 case)<br>`binary-occupied-and-setback-equality` | Use 20 °C during occupancy and 17 °C at setback. Switch to full power only below the target. Switch off at equality. | A switching table prepared by hand. Match switch states and setpoints in kelvin exactly at four time points. |
+| [boptest-heat-pump-simulation](../../authoring/building/boptest-heat-pump-simulation/) (1 case)<br>`official-initialize-baseline-0-to-1800-seconds` | Selected points in BOPTEST v0.8.0 `results_initialize_initial.csv`. Check heat balance, COP and energy integration. | Temperatures, compressor power, condenser and evaporator heat flows and COP from 0 to 1800 s, `0.001/1e-6`. |
+| [energyplus-5zone-annual](../../authoring/building/energyplus-5zone-annual/) (1 case)<br>`official-five-zone-annual-run` | EnergyPlus 26.2.0 `5ZoneAirCooled.idf` and Chicago O'Hare TMY3 weather. Check continuity across 8760 hours and the annual integrals. | The official distribution supplies the model. A separate local run provides annual electricity, heating and cooling totals and selected hourly values, `1e-5/1e-6`. |
+| [bestest-600-910-energyplus](../../authoring/building/bestest-600-910-energyplus/) (1 case)<br>`same-tucson-weather-bestest-600-910` | Fixed BESTEST-GSR IDFs with the same Tucson weather. Run cases 600 and 910 locally in EnergyPlus 8.8. Also read the published GSR summary and the OpenStudio 3.11 historical tables. | Match versions, weather digest and upstream and historical summaries exactly. Local annual heating and cooling totals, temperature ranges and selected hourly values use the default `1e-8/1e-8`. Case 900 appears only in the references. |
+| [epanet-net1-hydraulics](../../authoring/building/epanet-net1-hydraulics/) (1 case)<br>`official-epanet-net1-daily-hydraulics` | EPANET `Net1.inp` and upstream `tests/data/net1.out`. Check nodal continuity, pressure head and Hazen–Williams losses. | Head, pressure and pipe flows at 0, 43200 and 86400 s, `0.0002/1e-6`. |
 
-缺 BIM 拓扑到热区的完整转换、现场计量校准、管网运维及规范验收表。年度模型、管网和下文的一日闭环分别取证。
+Gaps include a complete conversion from BIM topology to thermal zones, calibration against field meters, pipe network operations and maintenance, and code acceptance checklists. The annual model, pipe network and [one-day closed loop](#building-energy-system) have separate evidence.
 
-## 09 汽车、铁路、民航、航天与船舶
+## 09 Transport
 
-[longitudinal-balance](../../authoring/transport/longitudinal-balance/) · 2 例。`rotational-inertia-uphill` 按解析式核对 1100 kg 惯性质量、1248.0665 N 轮周力和 12480.665 J 正功；`braking-without-rotational-inertia` 核对 −380000 N 制动力对应零正功。资格比较器独立代入生成模型的系数，按 `math.isclose` 的 `1e-8/1e-12` 核对。汽车和铁路先各自提取质量，再调用模型生成器，分别由加速度求力、由力求加速度，均按段累计轮周正功。该模型不推定电池能量或实车表现。
+[longitudinal-balance](../../authoring/transport/longitudinal-balance/) has two cases. In `rotational-inertia-uphill`, the analytical solution gives an inertial mass of 1100 kg, a force at the wheel rim of 1248.0665 N and positive work of 12480.665 J. In `braking-without-rotational-inertia`, a braking force of −380000 N contributes zero positive work. The qualification comparator independently evaluates the coefficients of the generated model using `math.isclose` with `1e-8/1e-12`.
 
-| 分支、组件与案例 | 实际计算和参考来源 | 项目判据（加法界） |
+The road and rail workflows each extract mass properties and call the model generator. The road workflow calculates force from acceleration. The rail workflow calculates acceleration from force. Both accumulate positive work at the wheel rim over the successive segments. The model alone establishes neither battery energy use nor performance on a real vehicle.
+
+| Field, component and cases | Calculation and sources | Project criteria using the additive bound |
 |---|---|---|
-| 汽车 [car-cycle-energy](../../authoring/transport/car-cycle-energy/) · 2<br>`epa-udds-compact-ev-flat-road`<br>`epa-udds-uphill-heavy-vehicle` | EPA UDDS 1 Hz 车速与 NREL 纵向模型资料。平路轻车和上坡重车共用循环，独立重读 mph 数据并换算、积分。 | 核对循环摘要、距离、驱动与回收能量、辅助耗能、峰值及可跟踪性，`1e-5/1e-8`。 |
-| 铁路 [railway-running-time](../../authoring/transport/railway-running-time/) · 3<br>`flat-triangular-speed-profile`<br>`speed-capped-flat-run-with-cruise`<br>`constant-resistance-and-cruise` | 美国交通部 ROSA P 10808、79072 为背景，单区段匀加速、巡航和制动解析解，分别覆盖三角速度、限速与恒阻。 | 距离、运行时间、峰速、轮周牵引能量，`1e-5/1e-7`。 |
-| 民航与航天 [thermal-cabin-equipment-bay](../../authoring/transport/thermal-cabin-equipment-bay/) · 各 1<br>`aircraft-cabin-heating-and-ventilation`<br>`spacecraft-equipment-bay-radiation-and-load-cycle` | 各自输入单节点热容模型。客舱取供热与通风，设备舱取辐射与负载周期。NASA 小卫星热控资料与 NIST 辐射常数，隐式中点方程独立求根。 | 温度历史、终温、时间与能量残差，`1e-6/1e-9`。客舱 1500 s，设备舱 900 s。 |
-| 船舶 [ship-loading-hydrostatics](../../authoring/transport/ship-loading-hydrostatics/) · 2<br>`series60-parent-054-design-load`<br>`series60-parent-060-design-load` | Todd DTMB 1712 表 3 与 OpenNAOE 的同一 Series 60 母型型值，两种载荷。独立复合 Simpson 积分并迭代吃水。 | 核对排水量、吃水、水线面、初稳性及质量平衡等，`2e-6/2e-8`。 |
+| Road vehicles [car-cycle-energy](../../authoring/transport/car-cycle-energy/) (2 cases)<br>`epa-udds-compact-ev-flat-road`<br>`epa-udds-uphill-heavy-vehicle` | EPA UDDS vehicle speeds at 1 Hz and NREL longitudinal modeling references. A light vehicle on level ground and a heavy vehicle on a grade follow the same cycle. Independently reread the speeds in mph, convert them and integrate. | Check the cycle digest, distance, propulsion and recovered energy, auxiliary consumption, peaks and ability to follow the cycle. `1e-5/1e-8`. |
+| Rail [railway-running-time](../../authoring/transport/railway-running-time/) (3 cases)<br>`flat-triangular-speed-profile`<br>`speed-capped-flat-run-with-cruise`<br>`constant-resistance-and-cruise` | US Department of Transportation ROSA P records 10808 and 79072 provide background. Analytical solutions for constant acceleration, cruising and braking on one section cover a triangular speed profile, a speed cap and constant resistance. | Distance, running time, peak speed and traction energy at the wheel rim. `1e-5/1e-7`. |
+| Civil aviation and spaceflight [thermal-cabin-equipment-bay](../../authoring/transport/thermal-cabin-equipment-bay/) (1 case each)<br>`aircraft-cabin-heating-and-ventilation`<br>`spacecraft-equipment-bay-radiation-and-load-cycle` | Separate inputs to a single-node thermal capacity model. The cabin uses heating and ventilation. The equipment bay uses radiation and a load cycle. References include NASA small spacecraft thermal control material and the NIST radiation constant. Independently solve the implicit midpoint equation by root finding. | Temperature history, final temperature, time and energy residuals, `1e-6/1e-9`. The cabin run lasts 1500 s and the equipment bay run 900 s. |
+| Ships [ship-loading-hydrostatics](../../authoring/transport/ship-loading-hydrostatics/) (2 cases)<br>`series60-parent-054-design-load`<br>`series60-parent-060-design-load` | Table 3 of Todd's DTMB Report 1712 and OpenNAOE supply offsets for the same Series 60 parent hull. Check two loading conditions and independently iterate on draft. | Check displacement, draft, waterplane properties, initial stability and mass balance, among other quantities. `2e-6/2e-8`. |
 
-公开循环、型线和常数约束输入。这里交付的是模型推导量，缺实车能耗、列车信号与制动验证、客舱适航、在轨热试验和实船倾斜试验。
+The ship component's [specification](../../authoring/transport/ship-loading-hydrostatics/spec.json) describes composite Simpson integration. Both [case references](../../authoring/transport/ship-loading-hydrostatics/cases.json) identify Gaussian quadrature, and the [qualification comparator](../../authoring/transport/ship-loading-hydrostatics/oracle.py) uses two-point Gaussian quadrature on each interval.
 
-## 10 医疗、制药、食品与消费化学品
+Published drive cycles, hull lines and constants constrain the inputs. The deliverables are model-derived quantities. Evidence is still needed for vehicle energy use in service, train signaling and braking, cabin airworthiness, on-orbit thermal tests and inclining tests on actual ships.
 
-| 分支、组件与案例 | 数据和参考来源 | 项目判据 |
+## 10 Health care, pharmaceuticals, food and consumer chemicals
+
+| Field, component and cases | Data and sources | Project criteria |
 |---|---|---|
-| 医疗交换 [fhir-r4-sampleddata-reader](../../authoring/health/fhir-r4-sampleddata-reader/) · 3<br>`official-fhir-r4-example-initial-window`<br>`official-fhir-r4-example-tail-window`<br>`constructed-interlaced-and-special-markers` | HL7 FHIR R4 Observation 示例首尾窗口及构造交错例。按维度、偏移和 `origin + raw × factor` 解码，保留 E/L/U 标记。 | 前两例 `1e-12/1e-12`，构造例 `1e-12/0`。 |
-| 医疗采样 [mit-bih-ecg-playback](../../authoring/health/mit-bih-ecg-playback/) · 3<br>`initial-baseline`<br>`varying-waveform`<br>`record-tail` | PhysioNet MIT-BIH 1.0.0 `100.hea`、`100.dat` 与 WFDB 格式。按 360 Hz、零点 1024、增益 200 换算。 | 比较样本序号、导联、时轴、ADC 和波形，`1e-9/0`。 |
-| 医疗信号 [mit-bih-ecg-signal-chain](../../authoring/health/mit-bih-ecg-signal-chain/) · 3<br>`normal-rhythm-30s`<br>`supraventricular-ectopy-30s`<br>`ventricular-ectopy-30s` | 调用回放，取 MLII，3600 点预热后评 10800 点。按 0.5/40 Hz 前端、±5 mV 16 位量化、0.35 mV 峰值检测，与 `100.atr` 逐搏匹配。 | 项目配对窗 80 ms。比较事件、匹配、误差及统计量，`1e-12/1e-12`。三个窗口预期多检/漏检依次 0/0、0/0、1/1。 |
-| 制药 [dissolution-f2](../../authoring/health/dissolution-f2/) · 2<br>`published-dip1`<br>`identical-profile-reference` | `disprofas` 0.2.1 `dip1` 实测数据，两组各 6 片。独立按时间点均值重算相似因子，另以相同曲线为对照。 | f2 分别约 42.11196719 和 100，连同均值、均方差等比较，依次 `1e-10/1e-12`、`1e-12/0`。 |
-| 食品 [food-nutrition-balance](../../authoring/health/food-nutrition-balance/) · 2<br>`sr-legacy-five-ingredient-batch`<br>`doubled-batch-scaling` | USDA FoodData Central SR Legacy 2018-04，按每 100 g 营养值和五种原料质量加权。 | 总质量、营养总量和每 100 g 值，双倍批量保持归一值，`1e-6/1e-12`。 |
-| 消费化学品 [aqueous-mix-fill](../../authoring/health/aqueous-mix-fill/) · 2<br>`aqueous-batch-theoretical-fill`<br>`exact-three-fill-boundary` | NIST SI 体积与换算资料，项目假定均匀、无损耗。质量手算例与正好三瓶边界。 | 对照总量、活性物质量、单瓶量、整瓶数和余量，`1e-10/1e-12`。 |
+| Health data exchange [fhir-r4-sampleddata-reader](../../authoring/health/fhir-r4-sampleddata-reader/) (3 cases)<br>`official-fhir-r4-example-initial-window`<br>`official-fhir-r4-example-tail-window`<br>`constructed-interlaced-and-special-markers` | Initial and final windows from the HL7 FHIR R4 Observation example and a constructed interleaved case. Decode using the dimensions, offsets and `origin + raw × factor`. Preserve the E/L/U markers. | Use `1e-12/1e-12` for the first two cases and `1e-12/0` for the constructed case. |
+| Medical sampling [mit-bih-ecg-playback](../../authoring/health/mit-bih-ecg-playback/) (3 cases)<br>`initial-baseline`<br>`varying-waveform`<br>`record-tail` | PhysioNet MIT-BIH 1.0.0 files `100.hea` and `100.dat` in WFDB format. Convert at 360 Hz with a zero level of 1024 and gain of 200. | Compare sample indices, leads, time axis, ADC values and waveforms. `1e-9/0`. |
+| Medical signals [mit-bih-ecg-signal-chain](../../authoring/health/mit-bih-ecg-signal-chain/) (3 cases)<br>`normal-rhythm-30s`<br>`supraventricular-ectopy-30s`<br>`ventricular-ectopy-30s` | Call playback and select MLII. After 3600 warm-up samples, score 10800 samples. Use a 0.5/40 Hz front end, 16-bit quantization over ±5 mV and a 0.35 mV peak detector. Match beats against `100.atr`. | The project uses an 80 ms matching window. Compare events, matches, errors and statistics with `1e-12/1e-12`. The expected counts of extra and missed detections are 0/0, 0/0 and 1/1, respectively. |
+| Pharmaceuticals [dissolution-f2](../../authoring/health/dissolution-f2/) (2 cases)<br>`published-dip1`<br>`identical-profile-reference` | Measured `dip1` data from `disprofas` 0.2.1, with six tablets in each of two groups. Independently recalculate the similarity factor from the means at each time point. Use identical profiles as a control. | Compare f2 values of about 42.11196719 and 100, along with the means and mean squared differences, using `1e-10/1e-12` and `1e-12/0`, respectively. |
+| Food [food-nutrition-balance](../../authoring/health/food-nutrition-balance/) (2 cases)<br>`sr-legacy-five-ingredient-batch`<br>`doubled-batch-scaling` | USDA FoodData Central SR Legacy 2018-04. Weight nutrient values per 100 g by the masses of the five ingredients. | Check total mass, nutrient totals and values per 100 g. Doubling the batch must preserve the normalized values. `1e-6/1e-12`. |
+| Consumer chemicals [aqueous-mix-fill](../../authoring/health/aqueous-mix-fill/) (2 cases)<br>`aqueous-batch-theoretical-fill`<br>`exact-three-fill-boundary` | NIST SI volume and conversion references. The project assumes homogeneous mixing with no losses. The cases cover a hand-calculated mass balance and an exact three-bottle fill. | Compare total quantity, active ingredient mass, quantity per bottle, number of full bottles and remainder. `1e-10/1e-12`. |
 
-FHIR 示例和 ECG 采样分别验证，医疗组合没有调用 FHIR。固定信号窗、描述性 f2、配方账目和理论灌装各有边界。临床效能、生物等效性、食品加工损耗、化学稳定性、工艺窗口与批次放行均缺专门证据。
+The FHIR examples and ECG sampling have separate checks. The [medical device integration](#medical-device-software-and-hardware) does not call FHIR. The evidence covers only the fixed signal windows, descriptive f2 calculations, recipe accounting and theoretical filling. Clinical performance, bioequivalence, food processing losses, chemical stability, process windows and batch release each require separate evidence.
 
-## 11 环境、农业、资源与地理信息
+## 11 Environment, agriculture, resources and geographic information
 
-| 分支、组件与案例 | 输入、参考和检查量 | 项目判据 |
+| Field, component and cases | Inputs, references and quantities checked | Project criteria |
 |---|---|---|
-| 环境监测 [paqmon-sensor-calibration](../../authoring/health/paqmon-sensor-calibration/) · 2<br>`pa25-m1-block-b1`<br>`pa10-n48-block-b2` | PAQMON Bor 2025，Zenodo `10.5281/zenodo.23077840`。M1 的 PM2.5 取 B1 的 309 对，N48 的 PM10 取 B2 的 522 对。 | 对照独立 NumPy 回归系数、协方差、残差、R²、预测标准误等，`1e-8/1e-10`。 |
-| 环境留出 [paqmon-holdout-calibration](../../authoring/health/paqmon-holdout-calibration/) · 2<br>`pm25-m1-independent-b2`<br>`pm10-n48-independent-b2` | 同源 CSV，两例均以 B1 训练、后续 B2 留出。重查窗口无交叠，采用 Newey–West 协方差。 | 核对训练、逐点预测和区间、偏差、MAE、RMSE、最大误差与覆盖率，`1e-8/1e-10`。 |
-| 农业 [fao56-reference-eto](../../authoring/earth/fao56-reference-eto/) · 3<br>`fao56-example-18-uccle-daily`<br>`zero-radiation-polar-night`<br>`negative-daily-net-eto-retained` | FAO-56 第 4 章例 18 的取整值 3.9 mm/day 及气象中间量，另有极夜和负净值代数例。检查蒸气压、净辐射及日尺度方程。 | 依次 `0.06/0.002`、默认 `0.01/1e-4`、`1e-9/1e-4`（相对项默认）。负值约 −0.0571528 mm/day 须保留。 |
-| 水资源 [reservoir-water-balance](../../authoring/earth/reservoir-water-balance/) · 2<br>`capacity-overflow-with-rain-and-evaporation`<br>`one-hour-continuity` | HEC-HMS 水库连续方程。将流率和日雨蒸量换算成分时体积，检查容量、最低库容和溢流。 | 手算六小时溢流与一小时连续性，默认 `1e-7/1e-10`。 |
-| 资源分配 [water-allocation-plan](../../authoring/earth/water-allocation-plan/) · 2<br>`lexicographic-priority-then-cost`<br>`unreachable-high-priority-demand` | SciPy 线性规划和 OR-Tools 最小费用流资料。先逐级满足需求，再比成本。第二例有高优先级需求不可达。 | 手算各级供水、逐边分配与总成本，默认 `1e-7/1e-9`。 |
-| 地下热输运 [stallman-heat-column](../../authoring/earth/stallman-heat-column/) · 1<br>`surface-boundary-and-downward-advection` | Stallman 1965，DOI `10.1029/JZ070i012p02821`，USGS `ex-gwt-stallman` 参数。 | 直接求闭式解，核对表面周期边界、向下对流及深度温度，`1e-8/1e-8`（相对项默认）。 |
-| 数值热柱 [modflow-heat-column](../../authoring/earth/modflow-heat-column/) · 1<br>`usgs-ex-gwt-stallman-600-periods` | USGS MODFLOW 6.6.1，另次运行由 FloPy 3.10.0 读取。检查 72000 条记录结构，比较 600 期每期 8 层及 284349600 s 的 120 层剖面。 | `1e-8/0` °C 用于复现，取自求解收敛量级与边界精度。解析差异单列，未设解析误差验收线。 |
-| GIS 投影 [france-lambert93-reprojection](../../authoring/earth/france-lambert93-reprojection/) · 1<br>`natural-earth-metropolitan-france-to-lambert93` | Natural Earth v5.1.2、EPSG:2154、OGR/Fiona 转换参考。查 GeoPackage、XY 顺序、法国本土范围及 Lille、Lyon、Paris。 | 1 个面要素、3 个点。城市坐标 `0.05/0` m，边界同值内定。 |
-| GIS 测地 [wgs84-geodesic-polygon-area](../../authoring/earth/wgs84-geodesic-polygon-area/) · 2<br>`one-degree-equatorial-square`<br>`published-antarctic-polygon` | WGS84 赤道方形用 pyproj/PROJ 独立计算，南极多边形取 GeographicLib 公开例。比较面积、周长、顶点数及椭球。 | 依次默认 `1e-5/1e-10`、`0.1/1e-9`。绝对项分别沿用 m² 或 m。 |
+| Environmental monitoring [paqmon-sensor-calibration](../../authoring/health/paqmon-sensor-calibration/) (2 cases)<br>`pa25-m1-block-b1`<br>`pa10-n48-block-b2` | PAQMON Bor 2025, Zenodo `10.5281/zenodo.23077840`. Use 309 pairs from B1 for M1 PM2.5 and 522 pairs from B2 for N48 PM10. | Compare regression coefficients, covariance, residuals, R², prediction standard errors and related statistics with independent NumPy calculations. `1e-8/1e-10`. |
+| Environmental holdout [paqmon-holdout-calibration](../../authoring/health/paqmon-holdout-calibration/) (2 cases)<br>`pm25-m1-independent-b2`<br>`pm10-n48-independent-b2` | Use the same source CSV. Both cases fit on B1 and hold out the later B2 block. Recheck that the windows do not overlap. Use Newey–West covariance. | Check the fit, individual predictions and intervals, bias, MAE, RMSE, maximum error and coverage. `1e-8/1e-10`. |
+| Agriculture [fao56-reference-eto](../../authoring/earth/fao56-reference-eto/) (3 cases)<br>`fao56-example-18-uccle-daily`<br>`zero-radiation-polar-night`<br>`negative-daily-net-eto-retained` | The rounded 3.9 mm/day result and intermediate meteorological quantities from FAO-56, Chapter 4, Example 18, plus algebraic cases for polar night and a negative net value. Check vapor pressure, net radiation and the daily equation. | In order, `0.06/0.002`, default `0.01/1e-4` and `1e-9/1e-4` with the default relative tolerance. Retain the negative value of about −0.0571528 mm/day. |
+| Water resources [reservoir-water-balance](../../authoring/earth/reservoir-water-balance/) (2 cases)<br>`capacity-overflow-with-rain-and-evaporation`<br>`one-hour-continuity` | HEC-HMS reservoir continuity equation. Convert flow rates and daily precipitation and evaporation to interval volumes. Check capacity, minimum storage and overflow. | Hand calculations for six-hour overflow and one-hour continuity. Default `1e-7/1e-10`. |
+| Resource allocation [water-allocation-plan](../../authoring/earth/water-allocation-plan/) (2 cases)<br>`lexicographic-priority-then-cost`<br>`unreachable-high-priority-demand` | SciPy linear programming and OR-Tools minimum cost flow references. Satisfy demand in priority order before comparing costs. The second case has an unreachable high-priority demand. | Hand calculations of supply at each priority level, allocation on each edge and total cost. Default `1e-7/1e-9`. |
+| Subsurface heat transport [stallman-heat-column](../../authoring/earth/stallman-heat-column/) (1 case)<br>`surface-boundary-and-downward-advection` | Stallman (1965), DOI `10.1029/JZ070i012p02821`, with USGS `ex-gwt-stallman` parameters. | Evaluate the closed form directly. Check the periodic surface boundary, downward advection and temperature at depth. `1e-8/1e-8` with the default relative tolerance. |
+| Numerical heat column [modflow-heat-column](../../authoring/earth/modflow-heat-column/) (1 case)<br>`usgs-ex-gwt-stallman-600-periods` | USGS MODFLOW 6.6.1. Read a separate run with FloPy 3.10.0. Check the structure of 72000 records. Compare 8 layers in each of 600 periods and the 120-layer profile at 284349600 s. | The reproducibility tolerance of `1e-8/0` °C reflects the solver convergence scale and boundary precision. Report differences from the analytical solution separately. There is no acceptance threshold for analytical error. |
+| GIS projection [france-lambert93-reprojection](../../authoring/earth/france-lambert93-reprojection/) (1 case)<br>`natural-earth-metropolitan-france-to-lambert93` | Natural Earth v5.1.2, EPSG:2154 and an OGR/Fiona reference transformation. Check the GeoPackage, XY order, metropolitan France extent and Lille, Lyon and Paris. | One polygon feature and three points. City coordinates use `0.05/0` m. The code fixes the same tolerance for the bounds. |
+| GIS geodesy [wgs84-geodesic-polygon-area](../../authoring/earth/wgs84-geodesic-polygon-area/) (2 cases)<br>`one-degree-equatorial-square`<br>`published-antarctic-polygon` | Independently compute the WGS84 equatorial square with pyproj/PROJ. Use the published GeographicLib example for the Antarctic polygon. Compare area, perimeter, vertex count and ellipsoid. | Default `1e-5/1e-10` for the first and `0.1/1e-9` for the second. The absolute term uses m² for area and m for perimeter. |
 
-FAO 的[检查代码](../../authoring/earth/fao56-reference-eto/check.py)要求实际蒸气压非负，并复算带符号的 ETo。第三例明确要求负值。水量、分配、农业和空间转换各有独立输入，缺流域联算、作物实测和跨站点外推证据。投影数值吻合也不能提高原始地理数据的位置精度。
+The [FAO checker](../../authoring/earth/fao56-reference-eto/check.py) requires nonnegative actual vapor pressure and recomputes signed ETo. The third case explicitly requires a negative result. Water balance, allocation, agriculture and spatial transformations have independent inputs. Evidence is still needed for coupled watershed calculations, crop measurements and extrapolation across sites. Agreement on a projection cannot improve the positional accuracy of the source data.
 
-### 两日配水
+### Two-day water allocation
 
-合成工况为两天各需水 10 m³，初始库容中有 10 m³ 可用水，取水成本为每立方米 1，外购充足。第一天外购单价为 3，第二天为 `p`。无额外入流、损耗或跨库调水。已购水回执是固定事实，脚本不触发实际采购。
+The synthetic scenario requires 10 m³ on each of two days. The reservoir initially holds 10 m³ of usable water. Withdrawals cost 1 per cubic meter and sufficient water is available for purchase. The purchase price is 3 per cubic meter on day one and `p` on day two. There are no further inflows, losses or transfers between reservoirs. A receipt for water already purchased is a fixed fact. The script makes no purchases.
 
-| 组件与案例 | 输入、交付与判据 | 来源与界限 |
+| Component and cases | Inputs, deliverables and criteria | Sources and limits |
 |---|---|---|
-| [water-horizon-model](../../authoring/earth/water-horizon-model/) · 2<br>`shared-reservoir-two-days`<br>`first-day-already-purchased` | 复用分级配水与水库连续方程，核对两日共享库存。首日外购 10、次日取库水 10，成本 40。已有首日回执时外购量上下界都为 10。 | 对照手算方案及约束；资格对库存 `[10,10,0]` 使用 `1e-9/1e-9`，方案和首日购买界精确匹配。 |
-| [water-exchange-certificate](../../authoring/earth/water-exchange-certificate/) · 2<br>`exchange-threshold`<br>`receipt-removes-substitution` | 首日用库水成本 `10 + 10p`，次日用库水成本 40。次日用库水最优的条件原为 `p ≥ 3`，首日外购已执行后变为 `p ≥ 1`。 | 对照可行顶点的有理数仿射成本，独立按每立方米节省额核对。条件仅涉及给定的固定方案。 |
-| [water-price-proof](../../authoring/earth/water-price-proof/) · 3<br>`entirely-above-threshold`<br>`quantifier-split`<br>`equal-marginal-price` | 对 `[4,7]` 全段成立；对 `[2,5]`，`p = 2` 时有成本 30 的反例，全称判定为 `fail`，实际价格下是否最优仍为 `unknown`。`p = 3` 的等价方案否定唯一性，不否定最优性。 | 复核上游证书和区间端点、折点，精确对照手算结论。无价格分布假设，不作价格预测。 |
+| [water-horizon-model](../../authoring/earth/water-horizon-model/) (2 cases)<br>`shared-reservoir-two-days`<br>`first-day-already-purchased` | Reuse priority allocation and reservoir continuity to check the shared inventory across both days. Buy 10 m³ on day one and withdraw 10 m³ on day two for a cost of 40. A day-one purchase receipt fixes both purchase bounds at 10. | Compare with the plan and constraints calculated by hand. Use `1e-9/1e-9` for storage `[10,10,0]` and match the plan and day-one purchase bounds exactly. |
+| [water-exchange-certificate](../../authoring/earth/water-exchange-certificate/) (2 cases)<br>`exchange-threshold`<br>`receipt-removes-substitution` | Using reservoir water on day one costs `10 + 10p`. Using it on day two costs 40. The latter plan is optimal for `p ≥ 3` initially and for `p ≥ 1` once the first-day purchase has taken place. | Compare the affine costs at feasible vertices using rational arithmetic. Independently check savings per cubic meter. The condition applies only to the specified plan. |
+| [water-price-proof](../../authoring/earth/water-price-proof/) (3 cases)<br>`entirely-above-threshold`<br>`quantifier-split`<br>`equal-marginal-price` | Optimality holds throughout `[4,7]`. On `[2,5]`, a counterexample costing 30 at `p = 2` gives `fail` for the universal claim. Optimality at the actual price remains `unknown`. The tie at `p = 3` rules out uniqueness while preserving optimality. | Recheck the upstream certificate, interval endpoints and breakpoints. Match the hand-derived conclusions exactly. The model assumes no price distribution and makes no price forecast. |
 
-## 12 软件、AI、数据与数字服务
+## 12 Software, AI, data and digital services
 
-| 分支、组件与案例 | 来源与交付 | 精确判据 |
+| Field, component and cases | Sources and deliverables | Exact criteria |
 |---|---|---|
-| 执行 [python-process-runner](../../authoring/core/python-process-runner/) · 1<br>`isolated-standard-library-call` | Python `subprocess`、`importlib.metadata`，固定入口在临时目录完成整数乘法。 | 值为 42，入口摘要、解释器及依赖版本与请求一致。 |
-| 独立程序 [python-offline-product](../../authoring/core/python-offline-product/) · 2<br>`standalone-arithmetic`<br>`nested-embedded-coefficient` | 固定构建请求与具名源码树，交付含许可、清单及入口的 `.pyz`。 | 核对文件内容及成员、摘要，独立运行得到 22 和 −28。两例仅验证标准库打包与执行，纵向模型的物理判据另查。 |
-| 软件构建 [roman-wheel](../../authoring/digital/roman-wheel/) · 2<br>`encode-v1`<br>`roundtrip-v2` | Python wheel 规范、Exercism 罗马数字语料。核查包成员与 RECORD，安装后检验 v1 编码、v2 往返。 | 版本、编码、解码、27 个规范样例计数与预期 wheel 摘要。 |
-| 数字服务 [roman-local-service](../../authoring/digital/roman-local-service/) · 1<br>`local-version-upgrade-and-restore` | 分两次调用上项生成 `previous` 和 `candidate`，验证字节后离线安装，回环 HTTP 探测。 | 版本 1→2→1，健康与编码均 200，解码 404→200→404，`MCMXCIV` 对应 1994。 |
-| 数据 [survey-data-product](../../authoring/digital/survey-data-product/) · 2<br>`inventory-and-missingness`<br>`radiation-joined-by-site` | Software Carpentry `sql-novice-survey` 四份 CSV。检查 SQLite 完整性、外键与 SQL 报表，直接读 CSV 独立统计。 | 核对来源和数据库摘要、表计数、缺失人员 2 行、缺失日期 1 行与站点辐射汇总。 |
-| AI [digit-centroid-model](../../authoring/digital/digit-centroid-model/) · 1<br>`uci-optdigits-heldout-reference` | UCI Optdigits 固定训练与测试分区，按类别均值和平方距离重算全部分类。 | 训练 3823 条、测试 1797 条、正确 1606 条。核对预测、混淆矩阵、准确率、中心和模型字节。 |
+| Execution [python-process-runner](../../authoring/core/python-process-runner/) (1 case)<br>`isolated-standard-library-call` | Python `subprocess` and `importlib.metadata`. A pinned entry point multiplies integers in a temporary directory. | The value is 42. The entry point digest, interpreter and dependency versions match the request. |
+| Standalone program [python-offline-product](../../authoring/core/python-offline-product/) (2 cases)<br>`standalone-arithmetic`<br>`nested-embedded-coefficient` | A fixed build request and named source tree produce a `.pyz` with a license, manifest and entry point. | Check archive members, contents and digests. Independent runs return 22 and −28. These cases cover standard library packaging and execution. The longitudinal model has separate physical checks. |
+| Software build [roman-wheel](../../authoring/digital/roman-wheel/) (2 cases)<br>`encode-v1`<br>`roundtrip-v2` | Python wheel specification and Exercism Roman numeral corpus. Check archive members and `RECORD`. After installation, test encoding in v1 and round trips in v2. | Versions, encoding, decoding, a count of 27 canonical examples and the expected wheel digest. |
+| Digital service [roman-local-service](../../authoring/digital/roman-local-service/) (1 case)<br>`local-version-upgrade-and-restore` | Call the preceding component twice to produce `previous` and `candidate`. Verify the bytes, install offline and probe HTTP over loopback. | Versions 1→2→1. Health and encoding return 200 throughout. Decoding returns 404→200→404. `MCMXCIV` corresponds to 1994. |
+| Data [survey-data-product](../../authoring/digital/survey-data-product/) (2 cases)<br>`inventory-and-missingness`<br>`radiation-joined-by-site` | Four CSV files from Software Carpentry's `sql-novice-survey`. Check SQLite integrity, foreign keys and SQL reports. Independently calculate the statistics directly from the CSV files. | Source and database digests, table counts, two rows missing a person, one row missing a date and radiation summary statistics by site. |
+| AI [digit-centroid-model](../../authoring/digital/digit-centroid-model/) (1 case)<br>`uci-optdigits-heldout-reference` | Fixed training and test partitions of UCI Optdigits. Recompute all classifications using class means and squared distances. | 3823 training records, 1797 test records and 1606 correct predictions. Check predictions, confusion matrix, accuracy, centroids and model bytes. |
 
-回滚只覆盖本地版本切换。缺生产负载、服务连续性、跨版本数据迁移、模型漂移与其他人群泛化证据。
+Rollback coverage extends only to switching local versions. Production loads, service continuity, data migration across versions, model drift and generalization to other populations still require evidence.
 
-## 五个跨领域组合
+## Five cross-domain integrations
 
-下列链条按实际调用顺序书写，省略共用的 Python 进程。固定案例约束组合最终结果，上游的运行检查随调用执行，上游自己的固定案例另行计数。
+The descriptions below follow the actual call order and omit the shared Python process runner. Fixed cases constrain the final integration result. Each upstream call includes its runtime checks. The upstream component's own fixed cases count separately.
 
-### 工业智能设备
+### Industrial device
 
-[industrial-device](../../authoring/integration/industrial-device/) · 4 例。准备 256 种输入 → `dual-pump-interlock` 一次 RTL 仿真 → 每拍按模拟状态查命令表 → 双电机、定排量泵、热容、水箱和遥测。拍首读液位与温度，拍末结算 L/s 对应的供液量、滑行和温升。许可、液位或看门狗异常全局锁存，过热逐泵锁存，解除后须复位。未调用 PCB、ASIC 或独立电机案例。
+[industrial-device](../../authoring/integration/industrial-device/) has four cases. Prepare all 256 input combinations and run one RTL simulation of `dual-pump-interlock`. At each time step, look up the command for the simulated state, then update the two motors, fixed-displacement pumps, thermal capacity, tank and telemetry. Read the liquid level and temperature at the start of the step. At the end, calculate the volume delivered from the flow in L/s, the effects of coasting and the temperature rise. Permissive, level and watchdog faults latch globally. Overheating latches separately for each pump. Clearing the fault requires a subsequent reset. The workflow makes no calls to the PCB, ASIC or standalone motor cases.
 
-依据 MathWorks 直流电机和定排量泵模型、Modelica 热元件。项目用矩阵指数复核轨迹，另按手算命令和每拍 1024 子步 RK4 固定全结果，`1e-9/1e-9`。逐拍溢出或供液不足拒绝，单独丢遥测为未知。缺真实扬程、驱动板与现场实时性证据。
+The references are the MathWorks DC motor and fixed-displacement pump models and Modelica thermal components. The project rechecks trajectories with a matrix exponential. Hand-calculated commands and RK4 integration with 1024 substeps per time step provide a separate fixed reference for the full result, with tolerances of `1e-9/1e-9`. Overflow or unmet demand at any step leads to rejection. Missing telemetry alone leaves the result unknown. Actual pump head, drive electronics and real-time field performance still require evidence.
 
-| 案例 | 预期的 `assessment.integration` |
+| Case | Expected `assessment.integration` |
 |---|---|
-| `hysteresis-coast-restart` | `pass`，命令 3、3、0、0、3，覆盖滑行重启。 |
-| `interlock-sensor-watchdog-recovery` | `unknown`，水箱通过，遥测有缺口。 |
-| `thermal-isolation-hot-reset` | `pass`，核对逐泵热隔离和热态复位逻辑。 |
-| `capacity-breach-and-unserved-draw` | `rejected`，溢出或供液不足。 |
+| `hysteresis-coast-restart` | `pass`. The command sequence 3, 3, 0, 0, 3 covers coasting and restart. |
+| `interlock-sensor-watchdog-recovery` | `unknown`. The tank check passes and telemetry has a gap. |
+| `thermal-isolation-hot-reset` | `pass`. Check thermal isolation for each pump and reset logic while hot. |
+| `capacity-breach-and-unserved-draw` | `rejected`. The tank overflows or cannot meet demand. |
 
-### 储能与电网设备
+### Storage and grid equipment
 
-[storage-inverter-grid](../../authoring/earth/storage-inverter-grid/) · 4 例。`battery-dispatch` → `inverter-capability-limit` → 延迟、故障和可用电量约束 → `ac-grid-storage-power-flow`。向母线注入的 P/Q 为正，时钟秒数须等于调度小时数乘 3600，绝对误差至多 `1e-9` s。按实际功率重算荷电量和损耗驱动的单节点温度，检查终值、控制、热限、电压及线路负载。
+[storage-inverter-grid](../../authoring/earth/storage-inverter-grid/) has four cases. It calls `battery-dispatch` and `inverter-capability-limit`, applies delay, fault and available energy constraints, then calls `ac-grid-storage-power-flow`. Positive P and Q indicate injection into the bus. Clock time in seconds must equal the dispatch duration in hours multiplied by 3600, within an absolute error of `1e-9` s. Recompute state of charge from actual power and the single-node temperature from losses. Check the terminal state, controls, thermal limits, voltage and line loading.
 
-依据 PyPSA、pandapower，项目另用能力圆、热平衡和两母线高电压解验证。每段首尾温度须严格低于上限，母线电压在规定闭区间内，线路负载率至多 100%，控制器无跳闸。荷电量上下界和期末目标允许 `1e-8` kWh 绝对偏差。上述条件全部满足才通过。另对完整轨迹数值用 `1e-8/5e-6` 比较，状态精确匹配。局限于平衡串联馈线、等间隔快照及拍首保护，缺暂态和现场保护配合。
+The models draw on PyPSA and pandapower. The project also verifies the results with the capability circle, heat balance and high-voltage solution of the two-bus equations. A passing result requires temperatures strictly below the limit at both ends of each interval, bus voltages within the specified inclusive range, line loading at most 100% and no controller trips. The state of charge bounds and terminal target allow an absolute deviation of `1e-8` kWh. Separately, compare all trajectory values using `1e-8/5e-6` and match statuses exactly. Coverage is limited to a balanced series feeder, equally spaced snapshots and protection evaluated at the start of each step. Transients and field protection coordination remain unverified.
 
-| 案例 | 预期的 `status` |
+| Case | Expected `status` |
 |---|---|
-| `two-interval-dispatch-inverter-network` | `pass`，一小时两段，荷电量 0→1.8→0 kWh。 |
-| `half-hour-delay-capability-energy-guard` | `pass`，半小时延迟与限幅后 0→0→0.6→0 kWh。 |
-| `sensor-loss-latches` | `rejected`，测量恢复后仍闭锁，终值不达标。 |
-| `sampled-overtemperature-trip` | `rejected`，热限越界，下一拍跳闸。 |
+| `two-interval-dispatch-inverter-network` | `pass`. State of charge follows 0→1.8→0 kWh over two one-hour intervals. |
+| `half-hour-delay-capability-energy-guard` | `pass`. With a half-hour delay and limiting, state of charge follows 0→0→0.6→0 kWh. |
+| `sensor-loss-latches` | `rejected`. The lockout persists after measurements resume and the terminal target is missed. |
+| `sampled-overtemperature-trip` | `rejected`. Temperature exceeds the limit and the controller trips at the next step. |
 
-### 建筑能源系统
+### Building energy system
 
-[boptest-building-energy-closed-loop](../../authoring/building/boptest-building-energy-closed-loop/) · 2 例 `same-day-ifc-baseline-feedback-clock-fault`、`same-day-threshold-feedback-clock-fault`。调用 `ifc-space-inventory` 得到 192 m²。按额外输入 `policy` 分别选比例或阈值策略，核对代码摘要，与 `boptest-heat-pump-simulation` 的 FMU 在同一 FMI 仿真内逐步反馈。IFC 面积只用于归一化。BOPTEST v0.8.0 自带 Brussels 天气，每例三次独立初始化，各 86400 s，步长 900 s。占用期 08:00 至 18:00，舒适度累计超出 20–26 °C 范围的 K·h。
+[boptest-building-energy-closed-loop](../../authoring/building/boptest-building-energy-closed-loop/) has two cases, `same-day-ifc-baseline-feedback-clock-fault` and `same-day-threshold-feedback-clock-fault`. The workflow calls `ifc-space-inventory` to obtain 192 m². It uses this area only for normalization. The extra `policy` input selects proportional or threshold control. After checking the code digest, the selected policy exchanges feedback at each step with the FMU from `boptest-heat-pump-simulation` in the same FMI simulation.
 
-项目本地复跑参考按 `1e-6/1e-7` 比较用电、单位面积用电、占用不适积分与拒收数。基线、反馈、时钟故障用电，比例策略分别约 75.519、31.355、35.780 kWh，阈值策略分别约 75.519、38.016、38.922 kWh，均拒收 0、0、56 次。故障从 10:00 起偏移 −900 s，过期超过 300 s 时保持上次有效读数。两种策略分别取证，不能据一天的能耗差作全年节能承诺，缺现场占用、空间热拓扑与气象校准。
+Each case uses the Brussels weather supplied with BOPTEST v0.8.0 and three independently initialized runs of 86400 s each, with a 900 s time step. During occupancy from 08:00 to 18:00, the discomfort integral accumulates K⋅h outside the 20–26 °C band.
 
-### 医疗设备软件与硬件
+The project uses a separate local run as the reference for electricity consumption, consumption per unit area, the occupied discomfort integral and rejected reading counts. The comparison tolerances are `1e-6/1e-7`. For the baseline, feedback and clock fault runs, the proportional policy uses about 75.519, 31.355 and 35.780 kWh, respectively. The threshold policy uses about 75.519, 38.016 and 38.922 kWh. Both policies reject 0, 0 and 56 readings in those runs. The clock shifts by −900 s starting at 10:00. If a reading is more than 300 s out of date, the controller holds the last valid reading.
 
-[medical-device](../../authoring/integration/medical-device/) · 5 例。`mit-bih-ecg-playback` 在 `mit-bih-ecg-signal-chain` 内采样，组合接收检测结果并模拟 `ecg-link/1` 的供电、帧、告警及恢复。依据 MIT-BIH 100、WFDB、TI SLLSE11H §7.3 和 SBAS473F 表 7-1。器件资料给出 3.0–3.6 V 与选定档位 2 mV/码。项目要求整个量化区间落在界内，全窗零饱和、零多检、零漏检且 30 帧齐全。错序、丢帧、版本、CRC 或供电异常均锁存，连续两帧正常并由操作员当帧确认才恢复。
+The two policies have separate evidence. A one-day difference in energy use cannot establish annual savings. Field occupancy data, the thermal connections between spaces and weather calibration remain unverified.
 
-电源码中心上下各 1 mV 都要合格，所以仅接受 1501 至 1799，1500 和 1800 落在不确定边界。按手定状态表、逐位 CRC 与独立事件参考对照，规范化 JSON 全量精确相等。恢复保留历史丢帧。`freeze.json` 的 `scope` 仅写 `medical-device`，具体范围见[协议](../../authoring/integration/medical-device/PROTOCOL.md)及规格的 `verification`。缺真实收发器与供电测试、临床样本扩展和风险验证。
+### Medical device software and hardware
 
-| 案例 | 预期的 `assessment.integration` 及原因 |
+[medical-device](../../authoring/integration/medical-device/) has five cases. `mit-bih-ecg-signal-chain` calls `mit-bih-ecg-playback` for samples. The integration receives the detection results and simulates the power supply, frames, alarms and recovery for `ecg-link/1`. The references are MIT-BIH record 100, WFDB, TI SLLSE11H §7.3 and SBAS473F Table 7-1. The device documentation specifies a supply range of 3.0–3.6 V and 2 mV per code at the selected setting.
+
+The project requires the whole quantization interval to lie within the supply limits. The full window must have no saturation, extra detections or missed detections, and all 30 frames must arrive. Out-of-order or missing frames, a version mismatch, a CRC error or a power fault latch the alarm. Recovery requires two consecutive valid frames and operator confirmation on the current frame.
+
+Both endpoints 1 mV above and below the supply code center must meet the limits. Only codes 1501 through 1799 qualify. Codes 1500 and 1800 lie on uncertain boundaries. Compare the complete normalized JSON for exact equality against a hand-defined state table, a bitwise CRC calculation and an independent event reference. Recovery preserves the record of earlier lost frames.
+
+The `scope` field in `freeze.json` says only `medical-device`. See the [protocol](../../authoring/integration/medical-device/PROTOCOL.md) and the specification's `verification` field for the precise scope. Physical transceiver and power supply tests, a wider clinical sample and risk validation remain outstanding.
+
+| Case | Expected `assessment.integration` and reason |
 |---|---|
-| `clean-link` | `pass`，36 个事件配对，30 帧交付。 |
-| `power-and-link-restore` | `rejected`，恢复通过，历史交付有缺口。 |
-| `measurement-mismatch` | `rejected`，帧交付通过，事件比较失败。 |
-| `operator-confirmation-pending` | `rejected`，恢复子项为 `waiting`。 |
-| `terminal-corruption` | `rejected`，末帧电源和 CRC 异常，恢复失败。 |
+| `clean-link` | `pass`. All 36 events match and 30 frames arrive. |
+| `power-and-link-restore` | `rejected`. Recovery succeeds but an earlier delivery gap remains. |
+| `measurement-mismatch` | `rejected`. Frame delivery passes and event comparison fails. |
+| `operator-confirmation-pending` | `rejected`. The recovery check is `waiting`. |
+| `terminal-corruption` | `rejected`. The final frame has power and CRC faults. Recovery fails. |
 
-### 科学仪器
+### Scientific instrument
 
-[scientific-instrument](../../authoring/integration/scientific-instrument/) · 4 例。仪器分别接收协议 `request`、模型 `model` 和观测 `observations`。固定案例逐口提供材料；组合时后两项可从 `paqmon-holdout-calibration` 的报告投影，也可沿用先前模型更换时窗。仪器核对传感器、单位、关系、适用范围和来源，使用模型的系数与不确定度。项目模拟每分钟启停的采样泵、逐小时质量积分器和 3.3 V ADC，按码区间中点解码。PAQMON Bor 2025 的 B1 拟合，B2 连取三小时，保留时间与 CSV 摘要。依据 Zenodo `10.5281/zenodo.23077840`、CTMS、Analog Devices MT-001。参考用 50 位 Decimal、滞后 24 的 HAC 协方差、角冲量及量化区间独立推导。
+[scientific-instrument](../../authoring/integration/scientific-instrument/) has four cases. The instrument takes a protocol in `request`, a model in `model` and measurements in `observations`. Each fixed case supplies material for each port. A composition can project the model and observations from the `paqmon-holdout-calibration` report or reuse an earlier model with a different time window. The instrument checks sensor identity, units, relation, scope and provenance before using the model coefficients and uncertainties.
 
-合并拟合、残差、体积、增益与量化标准不确定度，按估计值上下各 `1.96 × 合成标准不确定度` 判单点覆盖。三点均有效且均覆盖才通过。浮点全结果 `1e-11/1e-11`，整数、状态和缺值精确匹配。该倍数是项目近似预测带，不能推断三点联合覆盖率。缺真实泵、ADC、采样代表性与计量溯源链。
+The project simulates a sampling pump that starts and stops every minute, an hourly mass integrator and a 3.3 V ADC. It decodes each code at the midpoint of its interval. Fit on B1 of PAQMON Bor 2025 and take three consecutive hours from B2, retaining timestamps and the CSV digest. The references are Zenodo `10.5281/zenodo.23077840`, CTMS and Analog Devices MT-001. The independent derivation uses 50-digit Decimal arithmetic, HAC covariance with a lag of 24, angular impulse and quantization intervals.
 
-| 案例 | 预期的 `decision` |
+Combine the standard uncertainties from the fit, residuals, volume, gain and quantization. Check coverage of each point with a band extending `1.96 × combined standard uncertainty` on either side of the estimate. All three points must be valid and covered to pass. Compare all floating-point results using `1e-11/1e-11` and match integers, statuses and missing values exactly. The multiplier defines an approximate prediction band for this project. It gives no joint coverage probability for the three points. Tests on a physical pump and ADC, evidence of representative sampling and a chain of metrological traceability are still needed.
+
+| Case | Expected `decision` |
 |---|---|
-| `m1-duty-cycle` | `pass`，3 个有效点全部覆盖。 |
-| `n48-reference-miss` | `rejected`，3 个有效点只覆盖 2 个。 |
-| `m1-range` | `unknown`，超训练范围点停报，另两点覆盖。 |
-| `m1-pump-adc-recovery` | `rejected`，泵或 ADC 异常，恢复后仅 1 个有效点。 |
+| `m1-duty-cycle` | `pass`. All three valid points are covered. |
+| `n48-reference-miss` | `rejected`. Only two of the three valid points are covered. |
+| `m1-range` | `unknown`. The instrument withholds the point outside the training range. Both other points are covered. |
+| `m1-pump-adc-recovery` | `rejected`. After a pump or ADC fault and recovery, only one valid point remains. |
 
-## 按覆盖矩阵复查生命周期
+## Lifecycle review against the coverage matrix
 
-| 节点 | 现有材料能支持的判断 | 缺口或适用条件 |
+| Stage | What the available evidence supports | Gaps and conditions |
 |---|---|---|
-| 目标和边界 | 按各节主张及冻结 `scope` 确定对象和指标。 | 范围名过短时须回到规格与协议，尤其是医疗组合。 |
-| 输入材料与假设 | `request`、资源及摘要固定工况、数据窗口或构建输入。 | 合成参数和公开样本的代表性仍需实测。 |
-| 结构或过程分解 | `engineering-study` 有需求分配，五个组合列出调用及内部模型。 | 单公式和单构建例只分解到算法或工序，缺产品级架构。 |
-| 接口闭合 | 量纲、时钟、符号、版本、编码和异常状态按各分支检查。 | 跨组件同领域不自动构成调用链，硬件接口需实物联调。 |
-| 方案比较 | 有限方案支配、调度优先级、基线与反馈等有明确比较对象。 | 固定参考复现只判断吻合度。单一工况没有备选设计排序。 |
-| 可执行模型或构建计划 | 每项都有绑定入口，组合另有准备和接收步骤。 | 源码和清单只能确认设计，运行环境须与实际回执核对。 |
-| 独立验证 | 各节给出解析、手算、数据标注、跨实现或复跑来源。 | 同引擎复跑缺外部真值，抽点比较缺全场独立参考。 |
-| 运行或交付 | 交付形态包括数值、轨迹、检查表、制造文件、数据库、模型及软件包。 | 逐例是否交付需查产物与执行记录，现场验收另计。 |
-| 证据包 | 可用修订、案例、输入、参考摘要关联提案、计划、执行和评估图。 | 需逐项目核对导出根、依赖、回执和产物，单独发布不能代替评估。 |
-| 变更、恢复和后续反馈 | 需求影响、板卡修订、软件回滚、控制闭锁、帧恢复和时钟故障各有实例。 | 静态解析例没有在线恢复过程。长期监控、重新标定与变更后全链回归仍缺证据。 |
+| Goals and boundaries | The claims in each section and the frozen `scope` identify the subject and metrics. | When the scope name is too brief, consult the specification and protocol, especially for the medical device integration. |
+| Inputs and assumptions | The `request`, resources and digests pin the operating conditions, data window or build inputs. | Measurements are still needed to establish whether synthetic parameters and public samples are representative. |
+| Structural or process decomposition | `engineering-study` allocates requirements. The five integrations identify calls and internal models. | Single-formula and single-build cases describe only an algorithm or process step. They lack product-level architecture. |
+| Interface consistency | Each branch checks dimensions, clocks, signs, versions, encodings and fault states. | Components in the same domain do not automatically form a call chain. Hardware interfaces require physical integration tests. |
+| Comparison of alternatives | Explicit comparisons cover dominance among finite alternatives, dispatch priorities, and baseline and feedback operation. | Reproducing a fixed reference measures agreement. A single scenario provides no ranking of alternative designs. |
+| Executable model or build plan | Every component has a bound entry point. Integrations include preparation and result handling. | Source files and manifests establish the design. Check the runtime environment against actual receipts. |
+| Independent verification | The sections identify analytical results, hand calculations, data annotations, other implementations and separate runs. | Repeating a run with the same engine supplies no external ground truth. Spot checks lack an independent reference for the full field. |
+| Execution or delivery | Deliverables include numbers, trajectories, checklists, fabrication files, databases, models and software packages. | Check the artifacts and execution records to establish delivery for each case. Field acceptance is separate. |
+| Evidence bundle | Revision, case, input and reference digests link the proposal, plan, execution and assessment graphs. | Check export roots, dependencies, receipts and artifacts for each project. Publication alone cannot establish an assessment result. |
+| Changes, recovery and feedback | Examples cover requirements impact, board revisions, software rollback, control lockouts, frame recovery and clock faults. | Static analytical cases have no online recovery process. Long-term monitoring, recalibration and full regression after changes still require evidence. |

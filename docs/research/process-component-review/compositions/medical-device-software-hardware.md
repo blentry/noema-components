@@ -1,61 +1,61 @@
-# 医疗设备软件与硬件
+# Medical device software and hardware
 
-## 组合目标
+## Goal of the composition
 
-把电子产品、机电控制、软件 AI、医疗质量与风险在同一个工程目标下组成一条可追踪路线。
+Bring electronics, mechatronic control, software and AI, and healthcare quality and risk management together in a traceable route for a single engineering goal.
 
-## 组成路线
+## Constituent routes
 
-- [电子产品与 PCB](../components/route-03-electronics-and-pcb.md)
-- [机电与信息物理系统](../components/route-02-mechatronic-cyberphysical-system.md)
-- [医疗、制药、食品与消费化学品](../components/route-10-health-pharma-food-chemicals.md)
-- [软件、AI、数据与数字服务](../components/route-12-software-ai-data-service.md)
+- [Electronic products and PCB design](../components/route-03-electronics-and-pcb.md)
+- [Mechatronic and cyber-physical systems](../components/route-02-mechatronic-cyberphysical-system.md)
+- [Healthcare, pharmaceuticals, food, and consumer chemicals](../components/route-10-health-pharma-food-chemicals.md)
+- [Software, AI, data, and digital services](../components/route-12-software-ai-data-service.md)
 
-## 主要交付物
+## Main deliverables
 
-测量链、硬件接口、控制逻辑、用户交互、报警和证据
+The measurement chain, hardware interfaces, control logic, user interactions, alarms, and supporting evidence.
 
-## 路线
+## Route
 
 ```mermaid
 flowchart LR
-    A[目标与边界] --> B[跨域系统分解]
-    B --> C[接口与共享模型]
-    C --> D[各域分析或实现]
-    D --> E[联合验证]
-    E --> F[证据分域归档]
-    F --> G[集成决定]
+    A[Goal and boundaries] --> B[Decompose the system across domains]
+    B --> C[Define interfaces and shared models]
+    C --> D[Analyze or implement each part in its domain]
+    D --> E[Verify the integrated system]
+    E --> F[Archive evidence by domain]
+    F --> G[Make the integration decision]
 ```
 
-具体顺序是：用途和用户 → 风险与边界 → 电子/机械架构 → 测量和控制 → 模拟数据验证 → 变更影响 → 放行证据
+Intended use and users → Risks and boundaries → Electronic and mechanical architecture → Measurement and control → Verification with simulated data → Impact of changes → Evidence for release
 
-## 关键接口
+## Critical interfaces
 
-测量误差、报警状态、用户角色、软件版本和风险控制不能被单一“整体通过”结论覆盖。
+An overall pass cannot replace separate assessments of measurement errors, alarm states, user roles, software versions, and risk controls.
 
-## 直接引用的候选片段
+## Candidate fragments referenced directly
 
 - `fragment-01-intent-clarification`
 - `fragment-02-system-boundary`
 - `fragment-05-interface-closure`
 - `fragment-04-design-trade-study`
 - `fragment-24-evidence-package`
-- 组合涉及领域路线中实际匹配的动态仿真、场求解、状态行为、风险分析和监测片段。
+- Include fragments for dynamic simulation, field analysis, state behavior, risk analysis, and monitoring where they match the needs of the constituent routes.
 
-## 证据边界
+## Limits of the evidence
 
-每个领域保留自己的主张和证据。联合运行只能增加一个明确的集成主张，不能把机械、控制、软件或安全结论自动互相替代。
+Each domain retains its own claims and supporting evidence. A joint run can add only an explicitly stated claim about integration. A finding about mechanics, control, software, or safety cannot automatically stand in for a finding in another domain.
 
-## Noema 中的组合方式
+## Composition in Noema
 
-组合以一个目标为根，向各领域路线分派交付物。共享对象通过稳定概念、端口、单位、时间和状态关系连接。各领域路线可以独立返回 `pass`、`unknown`、`waiting` 或 `rejected`。只有满足目标要求的证据才能推进集成节点。
+The composition starts from one goal and assigns deliverables to the domain routes. The routes connect shared objects through stable concepts, ports, units, and explicit relationships between times and states. Each route can independently return `pass`, `unknown`, `waiting`, or `rejected`. Integration can proceed only when the evidence meets the requirements of the goal.
 
-## 适用范围
+## Scope
 
-适合具有真实跨域接口、可离线建模或仿真、并且可以把现实验证延后到明确节点的项目。只有一个领域的问题应直接使用更小的路线或片段。
+Use this composition for projects with real interfaces between domains, where the team can model or simulate the system offline and defer real-world verification to an explicit checkpoint. For a problem confined to one domain, use a smaller route or fragment directly.
 
-## 后续实现问题
+## Open implementation questions
 
-- 共享概念和领域词汇如何保持宽而稳定。
-- 一个联合模型中的局部结果如何映射为各领域独立证据。
-- 如何在搜索中避免把同一交付物重复生成多次。
+- How can shared concepts and domain terminology stay stable while covering a broad range of applications?
+- How can individual results from a combined model serve as independent evidence for each domain?
+- How can the search avoid generating the same deliverable more than once?

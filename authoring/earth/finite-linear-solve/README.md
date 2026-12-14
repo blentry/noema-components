@@ -1,6 +1,6 @@
-# 有界线性模型、候选与证明
+# Bounded linear models, candidates and proofs
 
-两个 `6.0.0` 修订共享同一份 [linear_model.py](linear_model.py) 语法，不共享求解逻辑。领域制作者声明 `dependencies` 中的 `finite-linear-solve` 为 `urn:noema:component:finite-linear-solve:6.0.0`，并设 `imports: {"finite-linear-solve":["model"]}`。离线 runner 将导出的文件放在与领域入口同级的 `../finite-linear-solve/`。模型文件仅用 Python 标准库。
+The two `6.0.0` revisions share the model syntax in [linear_model.py](linear_model.py). Their solution and verification logic is independent. In the domain component's `dependencies`, set `finite-linear-solve` to `urn:noema:component:finite-linear-solve:6.0.0` and declare `imports: {"finite-linear-solve":["model"]}`. The offline runner places the exported file in `../finite-linear-solve/`, a sibling of the domain entry point's directory. The model file uses only the Python standard library.
 
 ```python
 import sys
@@ -18,12 +18,16 @@ model = program(
 )
 ```
 
-`variable(lower, upper, unit, domain="continuous")` 的另一种域为 `integer`。上下界均有限、闭合，固定量可用相等的上下界。`row(terms, sense, rhs, unit)` 支持 `<=`、`=`、`>=`。`program(variables, constraints, terms, *, unit, offset=0)` 最小化仿射成本。每行、每个变量和目标均声明单位，系数含义为行单位或目标单位除以变量单位。建模者负责量纲换算以及整数域是否代表现实可选行动。数值可用整数、有限十进制数、`"a/b"`；`rational(value)` 按十进制文本读为 `Fraction`，`number(fraction)` 转回整数或分数字符串。
+`variable(lower, upper, unit, domain="continuous")` also accepts the domain `integer`. Both bounds must be finite and inclusive. Equal bounds fix a variable. `row(terms, sense, rhs, unit)` supports `<=`, `=` and `>=`. `program(variables, constraints, terms, *, unit, offset=0)` minimizes an affine cost.
 
-组合时使用 `urn:noema:concept:` 前缀：领域产出 `FiniteLinearProgram`，求解器接到 `request`，把 `report.value` 投影到 `FiniteLinearCandidate`。求解器用 SciPy HiGHS 分别处理原模型与连续松弛，重建的有理数不保证满足原模型。无候选也不能证明不可行。模型与候选直接交给 [finite-linear-proof](../finite-linear-proof/) 的 `request`、`candidate`，交付 `FiniteLinearProof`。候选也可以是外部提供的值：
+Every row, variable and objective declares a unit. A coefficient has the unit of the row or objective divided by the unit of the variable. The modeler handles unit conversions and decides whether the integer domain reflects the actions available in practice. Values may be integers, finite decimals or fractions of the form `"a/b"`. `rational(value)` reads decimal text into a `Fraction`. `number(fraction)` returns an integer or a fraction string.
+
+Use the concept prefix `urn:noema:concept:` when composing components. The domain component produces a `FiniteLinearProgram`. The solver receives it at `request` and projects `report.value` to `FiniteLinearCandidate`. It uses SciPy HiGHS to solve the original model and its continuous relaxation separately. Reconstructing rational values does not guarantee that they satisfy the original model. Failure to find a candidate cannot prove infeasibility.
+
+Pass the model and candidate directly to `request` and `candidate` on [finite-linear-proof](../finite-linear-proof/) to obtain a `FiniteLinearProof`. An external caller can also supply a candidate such as the following.
 
 ```json
 {"point":{"z":"10/3"},"cost":"4/3","dual":{"cap":"-2/3"}}
 ```
 
-候选的 `point` 须完整，`cost` 是要核对的成本。`dual` 可省；提供时每一约束有一个乘子，未用行填 0。还可给 `alternative`（相同变量表的另一个点）作为反例。具体输入见 [求解案例](cases.json) 与 [证明案例](../finite-linear-proof/cases.json)。
+The `point` must specify every variable. `cost` is the value to check. The optional `dual` must include one multiplier per constraint, with 0 for unused rows. An `alternative` point over the same variables can serve as a counterexample. The [solver cases](cases.json) and [proof cases](../finite-linear-proof/cases.json) show complete inputs.

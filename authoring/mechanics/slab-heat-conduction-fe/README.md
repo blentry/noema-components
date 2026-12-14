@@ -1,5 +1,5 @@
-# NAFEMS T3 瞬态杆导热基准
+# NAFEMS T3 transient heat conduction benchmark
 
-有限元求解 100 mm 长均匀杆的瞬态导热，两端温度随时间按 100 sin(πt/40 s) °C 变化，初始温度为零。材料参数为导热系数 35 W/(m·K)、密度 7200 kg/m³、比热 440.5 J/(kg·K)。输出 x=80 mm、t=32 s 的温度和相对于 NAFEMS 公布参考 36.6 °C 的实际偏差。
+The finite element model solves transient heat conduction in a uniform bar 100 mm long. Both ends follow `100 sin(πt/40 s) °C` and the initial temperature is zero. The material has thermal conductivity 35 W/(m·K), density 7200 kg/m³ and specific heat 440.5 J/(kg·K). The output gives the temperature at x=80 mm and t=32 s and its actual deviation from the published NAFEMS reference of 36.6 °C.
 
-默认用 20 个 P1 杆单元和 Crank–Nicolson 时间积分，步长 0.25 s。该离散算例的温度略偏离连续基准值，检查器保留并检查数值偏差。resources/solver.py 是随组件固定的实现，运行时复制到摘要命名的临时目录。环境为 CPython 3.12.3、NumPy 2.5.5、SciPy 1.18.1。
+The default discretization uses 20 P1 bar elements and Crank–Nicolson time integration with a step of 0.25 s. Its temperature differs slightly from the continuous benchmark. The checker retains and verifies this numerical deviation. The component pins the implementation in `resources/solver.py` and copies it to a temporary directory named by digest at runtime. The environment uses CPython 3.12.3, NumPy 2.5.5 and SciPy 1.18.1.

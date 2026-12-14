@@ -44,7 +44,10 @@ class CampaignTests(unittest.IsolatedAsyncioTestCase):
                  if p.parent.name in original}
         self.assertEqual(sum(map(len, cases.values())), 129)
         for spec in specs:
-            self.assertEqual(spec["version"], "6.0.1" if spec["key"] == "motion-verify" else "6.0.0", spec["key"])
+            self.assertRegex(spec["version"], r"^6\.0\.[01]$", spec["key"])
+            if spec["version"] == "6.0.1":
+                self.assertIn({"component": spec["component"], "graph": spec["component"] + ":6.0.0"},
+                              spec["compared"], spec["key"])
             if spec["key"] in original:
                 self.assertEqual(spec["decision"]["choice"], "revise")
                 self.assertIn({"component": spec["component"], "graph": spec["component"] + ":5.0.0"},

@@ -26,7 +26,15 @@ CAMPAIGN = "/kit/library/tools/campaign/"
 N = "https://w3id.org/noema/"
 BASELINE_PIN = "17d221c622bc06a2139b10317ac1d9dc7ca11ab71af01aac2766afd3a3dabf32"
 PREVIOUS_INVENTORY = "d3f02de85cb27cc06e10fcf7a5d3efd05669da848e209e81238330ad219456af"
-REVISIONS = {"motion-verify": "urn:noema:component:motion-verify:6.0.1"}
+REVISIONS = {
+    key: f"urn:noema:component:{key}:6.0.1"
+    for key in (
+        "motion-verify", "aqueous-mix-fill", "dissolution-f2", "fhir-r4-sampleddata-reader",
+        "food-nutrition-balance", "mit-bih-ecg-playback", "mit-bih-ecg-signal-chain",
+        "paqmon-holdout-calibration", "paqmon-sensor-calibration", "energyplus-5zone-annual",
+        "dual-pump-pmod-stimulus", "medical-device",
+    )
+}
 CORE_VERSION = "0.6.0"
 SEMANTICS = "7.0.0"
 METHOD_SUITES = (
@@ -224,12 +232,12 @@ def previous_release(kit):
 def review_revisions(specs, original, previous):
     if specs.keys() != previous.keys():
         raise ValueError("Declarations differ from freeze")
-    for key in original.keys() | REVISIONS.keys():
-        spec = specs[key]
-        old = previous if key in REVISIONS else original
-        revision = {"component": spec["component"], "graph": old[key]["revision"]}
-        if spec["decision"]["choice"] != "revise" or revision not in spec["compared"]:
-            raise ValueError(f"Missing explicit comparison with previous revision: {key}")
+    for old, keys in ((original, original.keys()), (previous, REVISIONS.keys())):
+        for key in keys:
+            spec = specs[key]
+            revision = {"component": spec["component"], "graph": old[key]["revision"]}
+            if spec["decision"]["choice"] != "revise" or revision not in spec["compared"]:
+                raise ValueError(f"Missing explicit comparison with previous revision: {key}")
 
 
 def release(kit):
@@ -239,7 +247,7 @@ def release(kit):
     previous, old_index = previous_release(kit)
     frozen = load(kit / "freeze.json")
     original = load(prior)
-    baseline = continuity(original, frozen, {k: row["revision"] for k, row in previous.items()})
+    baseline = continuity(original, frozen, {k: row["revision"] for k, row in previous.items()} | REVISIONS)
     changes = check_revision(previous, frozen, old_index, load(kit / "library/library.json"))
     specs = unique(
         (spec["key"], spec)

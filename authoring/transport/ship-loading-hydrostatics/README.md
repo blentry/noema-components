@@ -1,24 +1,26 @@
-# 船舶装载静水力与吃水平衡
+# Ship loading, hydrostatics and equilibrium draft
 
-## 运行方式
+## Run the calculation
 
-入口为 `run(inputs, parameters)`，`inputs` 只含一个 `request` 对象。请求给出垂线间长 Lpp、型宽 B、设计吃水 T、目标排水质量、海水密度和 KG，单位分别是 m、m、m、kg、kg/m³ 和 m。组件以 1963 年 Series 60 母型 CB=0.60 的离散型线按比例缩放，沿站位和水线重建半宽，求静水中的平衡吃水。
+Call `run(inputs, parameters)` with a single `request` object in `inputs`. Supply the length between perpendiculars Lpp, molded beam B and design draft T in m, the target displacement mass in kg, seawater density in kg/m³ and KG in m. The component scales the discrete offsets of the 1963 Series 60 parent hull with CB=0.60. It reconstructs half-breadths across stations and waterlines and solves for the equilibrium draft in still water.
 
-输出包含排水体积与质量、方形系数 CB、浮心 KB/LCB、漂心 LCF、水线面面积、横/纵稳心半径、KM/GM、每厘米吃水吨数 TPC，以及每厘米纵倾力矩 MCT。LCB、LCF 的纵向位置以 AP 为零点。静水力由 25 个原始站位和最多 8 条水线间的分段线性型线得出，站间积分按分段线性表面进行。目标排水质量需处于型线表提供的 0 至 1.5T 范围。
+The output includes displacement volume and mass, block coefficient CB, center of buoyancy coordinates KB and LCB, longitudinal center of flotation LCF, waterplane area, transverse and longitudinal metacentric radii, KM and GM, tonnes per centimeter of immersion TPC, and moment to change trim by one centimeter MCT. Longitudinal positions LCB and LCF use the aft perpendicular (AP) as the origin.
 
-## 使用边界
+The calculation uses piecewise linear interpolation across 25 original stations and up to 8 waterlines. Integration between stations follows the resulting piecewise linear surface. The target displacement mass must correspond to a draft within the offset table's range of 0 to 1.5T.
 
-这是一个公开母型型线的真实静水力计算器，不是特定营运船舶的模型。需要实际船舶的排水量、纵倾、横倾、自由液面、压载舱液位、海水密度和船体变形时，应使用对应实船型线、舱容表及载荷数据。此组件只覆盖对称船体、静水、直立、无纵倾/横倾的初步计算，不作规范稳性或安全结论。
+## Scope and limitations
 
-CSV 源文件标注 Series 60 母型、DTMB 4210W、CB=0.60，追溯至 F. H. Todd 的 DTMB Report 1712 Table 3。记录说明其偏移从两份扫描件转录，并对照页面图像逐项复核。源表的几个小数位和有限站线会让分段线性重建的设计水线排水系数与母型名义 `CB=0.60` 略有差别。用例特意区分名义目标质量和由离散几何算出的排水结果，不把名义系数说成逐点数据的精确数值。
+The calculator derives hydrostatic properties from public parent-hull offsets. It represents no particular ship in service. For a specific vessel, use its hull lines, tank capacity tables and loading data to account for actual displacement, trim, heel, free surfaces, ballast tank levels, seawater density and hull deformation. This preliminary calculation assumes a symmetric hull upright in still water with zero trim and heel. It provides no finding on statutory stability or safety.
 
-`oracle.py` 从固定偏移 CSV 重新读入型线，使用 2 点 Gauss-Legendre 积分独立计算，并对目标排水量独立二分求解。`check.py` 不调用运行器或 oracle，只检查质量闭合、系数定义、GM/TPC/MCT 关系和材料摘要。两个 cases 是该公开母型的尺度化合成装载工况，不是实船测量值。
+The source CSV identifies the Series 60 parent hull as DTMB 4210W with CB=0.60 and traces the offsets to Table 3 of F. H. Todd's DTMB Report 1712. The source notes describe transcription from two scans and item-by-item checks against page images. The limited decimal precision and finite number of stations and waterlines produce a small difference between the block coefficient reconstructed at the design waterline and the nominal `CB=0.60`. The cases distinguish the nominal target mass from the displacement computed from the discrete geometry. The nominal coefficient is only an approximation to the value implied by the tabulated points.
 
-## 来源、许可和集成
+`oracle.py` rereads the pinned offsets CSV, performs an independent integration using 2-point Gauss-Legendre quadrature and solves for the target displacement by a separate bisection. `check.py` calls neither the runner nor the oracle. It checks mass closure, coefficient definitions, the GM/TPC/MCT relationships and material digests. The two cases use synthetic loading conditions scaled to this public parent hull. Neither contains measurements from a ship in service.
 
-- F. H. Todd, *Series 60: Methodical Experiments with Models of Single-Screw Merchant Ships*, David Taylor Model Basin Report 1712, July 1963, DTIC accession AD0419990. 原书由美国政府出版。
-- 组件中 `resources/series60_cb060_offsets.csv` 是 OpenNAOE 发布的 CC0-1.0 转录文件。来源文件头注明来源表格、扫描件和转录校验方法。
-- 材料 SHA-256 为 `721275d83a5b8ca15796027651361c5a332092932bcebc1aeb71d122bc61b586`。运行器和 oracle 在使用前检查该摘要。
-- 自编 Python 代码按 MIT License 提供，无第三方 distribution。环境为 Python 3.10+ 标准库。
+## Sources, licenses and integration
 
-集成时请把 `resources/series60_cb060_offsets.csv` 作为材料 blob pin，摘要使用上面的 SHA-256。解包运行时将 CSV 放在三个 Python 文件旁的 `resources/` 子目录。
+- F. H. Todd, *Series 60: Methodical Experiments with Models of Single-Screw Merchant Ships*, David Taylor Model Basin Report 1712, July 1963, DTIC accession AD0419990. The US government published the original report.
+- `resources/series60_cb060_offsets.csv` is OpenNAOE's CC0-1.0 transcription. The file header identifies the source table, scans and transcription checks.
+- The file has SHA-256 `721275d83a5b8ca15796027651361c5a332092932bcebc1aeb71d122bc61b586`. The runner and oracle check this digest before use.
+- The component authors' Python code uses the MIT License. It requires only the Python 3.10+ standard library and no third-party distributions.
+
+For integration, pin `resources/series60_cb060_offsets.csv` as a material blob using the SHA-256 above. When unpacking for execution, put the CSV in the `resources/` subdirectory next to the three Python files.

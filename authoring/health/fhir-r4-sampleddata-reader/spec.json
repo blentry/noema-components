@@ -1,7 +1,7 @@
 {
   "key": "fhir-r4-sampleddata-reader",
   "component": "urn:noema:component:fhir-r4-sampleddata-reader",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "FHIR R4 设备采样数据离线解析",
@@ -186,13 +186,17 @@
     {
       "component": "urn:noema:component:fhir-r4-sampleddata-reader",
       "graph": "urn:noema:component:fhir-r4-sampleddata-reader:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:fhir-r4-sampleddata-reader",
+      "graph": "urn:noema:component:fhir-r4-sampleddata-reader:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确FHIR R4 设备采样数据离线解析的参数和交付边界。交错通道和特殊标记都会影响窗口解码，使用明确的样本材料及首尾对照。",
-    "boundary": "R4 SampledData 离线解码",
-    "evidence_limits": "所列窗口不代表完整 FHIR 实现。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Offline R4 SampledData decoding",
+    "evidence_limits": "These windows cover only a subset of FHIR."
   }
 }

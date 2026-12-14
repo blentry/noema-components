@@ -1,48 +1,48 @@
-# 多领域路线与组件审阅包
+# Reviewing engineering routes and components across domains
 
-## 目的
+## Purpose
 
-这是一套候选设计稿，用来回答一个问题：面对一个真实的复杂工程目标，Noema 应该如何从目标、材料和证据出发，逐步形成一条可执行路线，并在路线中复用经过验证的工作片段。
+These design proposals explore a practical question. Given a complex engineering goal, how should Noema use the available materials and evidence to build an executable route step by step and reuse work that has already been verified?
 
-这里不把“流程”“能力”“算法”“工具”设成互斥类别。每张卡片只描述一个具有独立交付物、独立边界和独立证据要求的候选知识片段。
+Processes, capabilities, algorithms, and tools can overlap. Each card describes one proposed unit of knowledge with its own deliverable, boundaries, and evidence requirements.
 
-## 当前状态
+## Current status
 
-- [资格依据](../../qualification/basis.md)逐项记录正式组件、固定案例和适用限制。
-- 本目录没有可执行组件和 JSON-LD 发布图。
-- 本目录中的路线和工作片段都需要作者审阅。
-- 公开方法、标准和开源软件只作为设计依据、边界来源或可替换后端。
+- The [qualification basis](../../qualification/basis.md) lists the formally qualified components, their fixed cases, and the limits of their applicability.
+- This directory contains no executable components or JSON-LD publication graphs.
+- All routes and work fragments in this directory require author review.
+- Public methods, standards, and open-source software serve only as design references, sources of scope limits, or interchangeable backends.
 
-## 设计内核
+## Core design
 
-一个组件回答四个问题。
+Each component answers four questions.
 
-1. 它交付什么可以单独检查的东西。
-2. 它需要哪些输入、前提和资源。
-3. 它在哪些范围内成立，在哪些情况下必须返回未知或等待。
-4. 它的结果如何被更大的路线继续使用。
+1. What does it deliver that someone can check independently?
+2. What inputs, preconditions, and resources does it need?
+3. Where does it apply, and when must it report an unknown result or wait for more information?
+4. How can a larger route use its results?
 
-一条路线是在具体目标下把多个交付物连接起来。路线本身也可以作为更大路线的一个交付物。一次运行是路线在一组具体材料上的实例。证据只支持明确写出的结论，并且带有范围、来源和限制。
+A route connects several deliverables to meet a specific goal. The route itself can serve as a deliverable within a larger route. A run is one instance of a route using a particular set of materials. Evidence supports only the claims explicitly stated and carries its own scope, provenance, and limitations.
 
-## 目录
+## Contents
 
-- [覆盖矩阵](coverage.md) 记录领域和跨领域组合。
-- [来源登记](sources.md) 记录公开方法、标准和开源后端的用途。
-- [候选组件卡片](components/README.md) 汇总 12 条端到端路线和 25 个可复用工作片段。
-- [工作片段](components/fragment-01-intent-clarification.md) 至 [工作片段](components/fragment-25-external-decision.md) 描述可跨路线复用的交付物。
-- [跨领域组合](compositions/README.md) 展示路线之间如何组合。
-- [证据审阅规则](evidence/README.md) 描述准入前要检查的证据。
+- The [coverage matrix](coverage.md) identifies the domains and cross-domain combinations under review.
+- The [source register](sources.md) explains how the proposals use public methods, standards, and open-source backends.
+- The [candidate component cards](components/README.md) cover 12 end-to-end routes and 25 reusable work fragments.
+- The work fragments, from [clarifying intent](components/fragment-01-intent-clarification.md) to [recording an external decision](components/fragment-25-external-decision.md), describe deliverables that different routes can share.
+- The [cross-domain compositions](compositions/README.md) show how routes fit together.
+- The [evidence review guidelines](evidence/README.md) describe the checks required before admission to the library.
 
-## 审阅顺序
+## Review sequence
 
-先审阅覆盖矩阵，再审阅路线卡片。路线卡片确认端到端目标是否有完整路径。之后审阅工作片段，检查它们是否真正跨路线复用。最后审阅跨领域组合和证据规则。
+Start with the coverage matrix. Read the route cards to see whether each goal has a complete path from start to finish. Then examine the work fragments for genuine reuse across routes. Finish with the cross-domain compositions and the evidence review guidelines.
 
-审阅时优先发现三类问题。
+Give priority to three questions during review.
 
-- 一个交付物是否被不同卡片重复定义。
-- 一个路线是否把无法检查的愿望写成了看似确定的承诺。
-- 一个片段的范围是否太窄，以至于只适用于某个案例或某个工具。
+- Do multiple cards define the same deliverable?
+- Does a route make a firm promise about something no one can check?
+- Is a fragment so narrowly scoped that it works for only one case or tool?
 
-## 卡片结构
+## Card structure
 
-每张卡片固定说明承诺、问题、输入、交付物、范围、流程图、依赖、替换实现、公开依据、组合方式、机器可检查内容、需要外部判断的内容、正例、反例、失败与等待状态、多领域复用和后续问题。
+Each card states its promise, the problem it addresses, its inputs, deliverables, and scope. It includes a flowchart and describes dependencies, alternative implementations, public sources, and how the component fits into a route. It distinguishes automated checks from questions requiring outside judgment, gives an example and a counterexample, and covers failure and waiting states, reuse across domains, and open implementation questions.

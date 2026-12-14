@@ -1,89 +1,89 @@
-# 外部决定接收
+# Recording an external decision
 
-## 一句话承诺
+## What this fragment promises
 
-把不能由机器替代的作者或专家决定作为路线中的明确输入，并记录其范围和依据。
+When a decision requires an author or expert, make it an explicit input to the route and record its scope and rationale.
 
-## 真实使用问题
+## The practical problem
 
-系统不知道验收条件或风险取舍，需要人与 AI 对话形成决定。
+The system lacks acceptance criteria or a basis for weighing risks. A person needs to discuss the options with the AI to reach a decision.
 
-## 输入
+## Inputs
 
-候选方案、证据、问题、决定者和决定范围。
+Alternatives, evidence, the question to resolve, the decision maker, and the scope of the decision.
 
-## 交付物
+## Deliverables
 
-决定记录、选择理由、边界、待复核条件。
+A decision record, reasons for the choice, limits on its applicability, and conditions to revisit.
 
-## 适用范围
+## Scope
 
-所有需要专业判断、伦理判断或现实取舍的领域。
+This fragment applies to all fields that require professional judgment, ethical judgment, or practical trade-offs.
 
-## 研发流程图
+## Development workflow
 
 ```mermaid
 flowchart LR
-    A[输入与前提] --> B[形成候选模型或方案]
-    B --> C[执行检查或分析]
-    C --> D[交付结果与范围]
-    D --> E[记录证据和限制]
+    A[Inputs and preconditions] --> B[Develop a candidate model or design]
+    B --> C[Run checks or analyses]
+    C --> D[Deliver results and state their scope]
+    D --> E[Record evidence and limitations]
 ```
 
-## 直接引用的组件
+## Direct component references
 
-这个片段优先依赖 `fragment-01-intent-clarification`、`fragment-02-system-boundary`、`fragment-05-interface-closure` 或 `fragment-24-evidence-package` 中实际适用的部分。它们不是强制前置类别，最终依赖由目标和输入决定。
+First consider the relevant parts of `fragment-01-intent-clarification`, `fragment-02-system-boundary`, `fragment-05-interface-closure`, or `fragment-24-evidence-package`. None is a mandatory prerequisite. The goal and the inputs determine the actual dependencies.
 
-## 可替换实现和开源后端
+## Alternative implementations and open-source backends
 
-优先使用能离线运行并产生机器可读结果的实现。具体后端应在发布时按材料摘要固定，并允许使用同一契约替换。
+Prefer implementations that run offline and produce machine-readable results. At publication, pin the chosen backend by the digests of its materials. Other implementations should be able to fulfill the same contract.
 
-后端产生材料或执行检查。Noema 负责把输入、交付物、证据范围和状态连接起来。
+The backend produces materials or runs checks. Noema links the inputs and deliverables to the scope of the evidence and the status of the work.
 
-## 公开方法、框架与案例依据
+## Public methods, frameworks, and case studies
 
-NASA 技术评审实践、工程评审记录和需求追踪方法。
+NASA technical review practices, engineering review records, and requirements traceability methods.
 
-这些依据支持方法选择和边界说明。它们不自动证明当前项目的结果。
+These sources inform the choice of method and explain its limits. The current project still needs evidence for its own results.
 
-## Noema 中的组合方式
+## Composition in Noema
 
-片段作为路线中的一个交付物，也可以递归调用其他片段。它不要求上层路线知道内部算法或文件布局。只要输入输出、范围和证据契约保持一致，就可以替换实现。
+The fragment provides a deliverable within a route and can call other fragments recursively. The parent route needs no knowledge of the internal algorithm or file layout. Implementations are interchangeable as long as they honor the same contract for inputs, outputs, scope, and evidence.
 
-## 可机器检查内容
+## Automated checks
 
-- 输入是否齐全，类型、单位、范围和版本是否一致。
-- 过程是否按声明的步骤执行，材料和工具是否固定。
-- 结果格式、摘要、日志和证据链接是否完整。
-- 可重放的规则、仿真或独立比较是否通过。
+- Are all inputs present, with consistent types, units, ranges, and versions?
+- Did the run follow the declared steps and use pinned materials and tools?
+- Does the result follow the required format, with complete digests, logs, and links to evidence?
+- Do the applicable rule checks, simulations, or independent comparisons pass on replay?
 
-## 需要外部证据或专业判断的内容
+## Questions requiring external evidence or expert judgment
 
-- 当前问题是否真的适合这个片段。
-- 模型、采样或阈值是否代表现实目标。
-- 结果是否足以支撑下一阶段或现实决定。
+- Does the fragment fit the problem at hand?
+- Do the model, sampling plan, or thresholds represent the real-world goal?
+- Does the result provide enough support to proceed to the next stage or make a real-world decision?
 
-## 正例
+## Example
 
-一个拥有明确输入、可观察输出和适用边界的真实工程任务。
+An engineering task has well-defined inputs, observable outputs, and clear limits on where its results apply.
 
-## 反例
+## Counterexample
 
-只有一个宽泛名词、没有输入材料、没有可检查输出，或者要求片段替使用者承担最终专业决定的任务。
+The request names only a broad topic, supplies no input materials, identifies no checkable output, or asks the fragment to make the final professional judgment on the user's behalf.
 
-## 失败、未知和等待状态
+## Failure, uncertainty, and waiting states
 
-- `rejected`：输入或硬约束不满足。
-- `unknown`：范围、材料或证据不足。
-- `waiting`：需要外部决定、补充材料或现场观察。
-- `pass`：在声明范围内完成并得到证据支持。
+- `rejected` means an input requirement or hard constraint was violated.
+- `unknown` means the scope, materials, or evidence are insufficient to reach a conclusion.
+- `waiting` means the task needs an external decision, additional materials, or an on-site observation.
+- `pass` means the work is complete and the evidence supports the result within the stated scope.
 
-## 多领域复用
+## Reuse across domains
 
-所有需要专业判断、伦理判断或现实取舍的领域。。它可以被至少两条路线调用，并可以与需求澄清、接口闭合和证据包交付组合。
+The fragment is reusable in all fields that require professional judgment, ethical judgment, or practical trade-offs. At least two routes can call it, and it can be combined with requirements clarification, interface closure, and evidence package delivery.
 
-## 后续实现问题
+## Open implementation questions
 
-- 如何把这张卡片的交付物映射为稳定概念和端口。
-- 哪些结果可以独立验证，哪些必须由上层路线解释。
-- 如何保留替换实现之间的共同语义。
+- How should the deliverables on this card map to stable concepts and ports?
+- Which results can be verified independently, and which need interpretation by the parent route?
+- How can alternative implementations preserve the same semantics?

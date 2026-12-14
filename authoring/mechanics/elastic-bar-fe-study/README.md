@@ -1,5 +1,5 @@
-# 一维轴向弹性杆有限元校核
+# Finite element verification of a one-dimensional elastic bar
 
-求解均匀轴向分布载荷下的小变形线弹性杆。案例采用 E=200 GPa、截面积 0.01 m²、长度 2 m、线载荷 1000 N/m。闭式端部伸长为 1 μm，固定端反力为 2000 N。组件逐点核对有限元离散值，展示 P1 对杆内二次解析位移的误差。
+This small-deformation, linear elastic model solves for a bar under a uniformly distributed axial load. The case uses E=200 GPa, a cross-sectional area of 0.01 m², a length of 2 m and a line load of 1000 N/m. The closed-form solution gives an end extension of 1 μm and a fixed-end reaction of 2000 N. The component checks the finite element values point by point and shows the error of the P1 approximation against the quadratic analytical displacement inside the bar.
 
-这是独立的解析结构场资格案例，范围不等于三维 NAFEMS LE10 厚弯板。运行环境为 Python 3.12.3、NumPy 2.5.5、SciPy 1.18.1。依赖采用 BSD 3-Clause 许可。
+This standalone structural qualification case uses an analytical reference. Its scope excludes the three-dimensional NAFEMS LE10 thick curved plate benchmark. The runtime uses Python 3.12.3, NumPy 2.5.5 and SciPy 1.18.1. The dependencies use the BSD 3-Clause license.

@@ -1,7 +1,7 @@
 {
   "key": "medical-device",
   "component": "urn:noema:component:medical-device",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "离线心电回放设备的电源监测、数据质量报警与恢复",
@@ -110,7 +110,7 @@
   ],
   "dependencies": {
     "python-process-runner": "urn:noema:component:offline-python-process-runner:6.0.0",
-    "mit-bih-ecg-signal-chain": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.0"
+    "mit-bih-ecg-signal-chain": "urn:noema:component:mit-bih-ecg-signal-chain:6.0.1"
   },
   "execution": {
     "mode": "process",
@@ -147,13 +147,17 @@
     {
       "component": "urn:noema:component:medical-device",
       "graph": "urn:noema:component:medical-device:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:medical-device",
+      "graph": "urn:noema:component:medical-device:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确离线心电回放设备的电源监测、数据质量报警与恢复的参数和交付边界。信号链提供事件而非交付保证，组合其实际结果与供电、传输、恢复状态检查。",
-    "boundary": "离线回放设备的信号与交付完整性",
-    "evidence_limits": "故障案例不验证医疗器械临床性能。"
+    "reason": "Pin the signal chain revision that delivers the English source notes. Preserve the original processing, transport checks and qualification cases.",
+    "boundary": "Signal and delivery integrity for an offline playback device",
+    "evidence_limits": "The fault cases cannot establish clinical performance."
   }
 }

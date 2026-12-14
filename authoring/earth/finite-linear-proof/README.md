@@ -1,21 +1,23 @@
-# 有界线性候选的独立证明
+# Independent proofs for bounded linear programs
 
-按[模型约定](../finite-linear-solve/README.md)给出问题和候选。这里不导入 SciPy 或求解器，精确复算下列五个判断。`adopt` 取 `["urn:noema:component:finite-linear-proof:6.0.0"]`；各 `decide` 采用 `scope: "urn:noema:scope:bounded-linear"` 和 `urn:noema:relation:` 前缀。模型参数为 `model`，候选参数为 `candidate`。`report.value` 每项内有独立的 `verdict`。
+Supply the problem and candidate in the [model format](../finite-linear-solve/README.md). The verifier recomputes five judgments exactly without importing SciPy or the solver. Set `adopt` to `["urn:noema:component:finite-linear-proof:6.0.0"]`. Each `decide` entry uses `scope: "urn:noema:scope:bounded-linear"` and the relation prefix `urn:noema:relation:`. The arguments are `model` and `candidate`. Each item in `report.value` has its own `verdict`.
 
-`feasible` 和 `optimal` 用 `{"port":"candidate","pointer":"/point"}` 将候选点纳入命题。证明输入仍保留成本、乘子和反例。固定案例 `feasible-without-bound` 与 `strict-counterexample` 都询问同一模型中的 `z=2`。补充 `z=3` 后，最优性从 `unknown` 变为 `fail`，可行性仍为 `pass`。成本一致性和松弛下界核查使用整份候选材料。
+For `feasible` and `optimal`, `{"port":"candidate","pointer":"/point"}` identifies the candidate point in the proposition. The proof inputs still include the cost, multipliers and any counterexample. The fixed cases `feasible-without-bound` and `strict-counterexample` ask about the same point `z=2` in the same model. Adding `z=3` changes optimality from `unknown` to `fail` while feasibility stays `pass`. Cost consistency and the relaxation bound use the entire candidate record.
 
-| 关系 | 路径末段 | 依据 |
+| Relation | Final path segment | Basis for the judgment |
 | --- | --- | --- |
-| `feasible` | `feasible` | 每一变量的区间、整数域及每一行，逐项列出违反处。 |
-| `cost-consistent` | `cost` | 复算的仿射目标是否与声明值相等。不可行点也可算对账。 |
-| `relaxation-bound` | `lower_bound` | 乘子与原模型推导的连续下界，不采信自报界。 |
-| `integer-cost` | `integer_cost` | 常量含固定项为整数，所有可变非零项都是整数系数乘整数变量。此项仅依赖 `model`。 |
-| `optimal` | `optimal` | 不可行即否；可行且账目一致、达到有效下界即是；另一个可行点严格便宜即可否定。其余未知。 |
+| `feasible` | `feasible` | Check every variable's bounds and integer domain and every constraint row. List each violation. |
+| `cost-consistent` | `cost` | Compare the recomputed affine objective with the stated cost. Even an infeasible point can have a correctly reported cost. |
+| `relaxation-bound` | `lower_bound` | Derive a continuous lower bound from the original model and multipliers independently of any claimed bound. |
+| `integer-cost` | `integer_cost` | The constant, including fixed contributions, is an integer. Each nonzero variable term has an integer coefficient and an integer variable. This test depends only on `model`. |
+| `optimal` | `optimal` | An infeasible point fails. A feasible point with consistent cost passes if it attains a valid lower bound. A strictly cheaper feasible point disproves optimality. Otherwise the verdict is unknown. |
 
-最小化 `c*x+k`，行 `A*x` 与 `b` 比较，盒界 `l<=x<=u`。取 `>=` 行的乘子非负，`<=` 行非正，等式自由。任意可行点都有 `y*A*x>=y*b`。写 `r=c-y*A`，则
+Consider minimizing `c*x+k` with rows comparing `A*x` to `b` and box bounds `l<=x<=u`. Assign nonnegative multipliers to `>=` rows and nonpositive multipliers to `<=` rows. Equality multipliers are unrestricted. Every feasible point satisfies `y*A*x>=y*b`. With `r=c-y*A`, this gives
 
 ```
 c*x+k >= y*b+k + sum(min(r_i*l_i, r_i*u_i)) = L
 ```
 
-这对连续松弛已成立，不需要乘子达到最优。若已独立证实成本为整数，原问题可将 `L` 加强到 `ceil(L)`。缺乘子、符号错误、整数性未证明而存在间隙，都不能把可行成本当作最优。整性判据只是充分条件，不推演任意行组合；缺少候选也不证明不可行。固定参考验证有限实例，不外推到模型外的物理假设。方法背景：Boyd 与 Vandenberghe《Convex Optimization》第 5 章，具体符号及证明如上。
+This inequality holds even for the continuous relaxation. The multipliers need not be optimal. If an independent check establishes that costs are integral, the lower bound `L` for the original problem can be tightened to `ceil(L)`. A feasible cost alone cannot establish optimality if multipliers are missing, their signs are incorrect or a gap remains without proof of integrality.
+
+The integrality test gives a sufficient condition only. It does not derive consequences of arbitrary combinations of constraint rows. The absence of a candidate cannot prove infeasibility. The fixed references cover finite instances only and say nothing about physical assumptions outside the model. For background see Chapter 5 of Boyd and Vandenberghe's *Convex Optimization*. The derivation above specifies the sign conventions and proof used here.

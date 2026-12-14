@@ -1,7 +1,9 @@
-# ECG 信号链来源与重放
+# ECG signal chain and replay
 
-原始 ECG 波形、WFDB 头文件和人工节律标注来自 PhysioNet MIT-BIH Arrhythmia Database 记录 100，许可为 ODC-By 1.0。每个文件的来源、大小、SHA-256 和归属见 `manifest.json`。`record-100-beat-annotations.json` 是对原始 `100.atr` 的派生展开，保留 MIT-BIH 文档定义的逐搏注释符号类别和样本索引。派生标注及独立案例参考由 WFDB Python 4.3.0、SciPy 1.18.1 和 NumPy 2.5.5 处理。运行时代码只用 Python 标准库。
+The waveform, WFDB header and manual rhythm annotations come from record 100 of the PhysioNet MIT-BIH Arrhythmia Database under ODC-By 1.0. See `manifest.json` for each file's origin, size, SHA-256 and attribution. `record-100-beat-annotations.json` expands `100.atr` into MIT-BIH beat symbols and sample indices. The derived annotations and independent case references were prepared using WFDB Python 4.3.0, SciPy 1.18.1 and NumPy 2.5.5. Runtime code uses the Python standard library.
 
-回放先把记录中的 MLII ADC 计数按头文件 ADC zero=1024 和增益=200 ADC/mV 换成 mV。模型串联一个 0.5 Hz 一阶高通与 40 Hz 一阶低通，采样率 360 Hz，启动前读取最多 10 秒作为滤波器预热。之后对 ±5 mV、16 位模拟 ADC 量化并还原输入等效 mV。检测器用 0.35 mV 正阈值、局部最大值和 250 ms 不应期。算法完全不读取逐搏参考注释。评估时才用请求中声明的一对一匹配时间窗（随附案例为 80 ms）将事件和参考注释匹配。
+Playback converts MLII counts to mV using the header's ADC zero of 1024 and gain of 200 counts/mV. A first-order high-pass filter at 0.5 Hz feeds a first-order low-pass filter at 40 Hz. Sampling is at 360 Hz, with up to 10 seconds of preceding data to initialize the filters. A simulated 16-bit ADC with a range of ±5 mV quantizes the result, which is converted back to input-equivalent mV.
 
-这是算法链路的离线可重放试验。模拟电路由一阶离散模型代替，单导联简单阈值检测器不代表实际硬件芯片、抗混叠设计或临床级 QRS 算法。真实记录加人工标注让末端观测可计算，但不形成临床或设备合格结论。
+The detector uses a positive 0.35 mV threshold, local maxima and a 250 ms refractory period. Only the evaluation reads the reference annotations. It matches events one to one within the requested time window (80 ms in the supplied cases).
+
+This offline experiment uses first-order discrete approximations and a simple single-lead detector. It supports comparison against annotated observations. It does not qualify a hardware implementation, an anti-aliasing design, a clinical QRS detector or a medical device.

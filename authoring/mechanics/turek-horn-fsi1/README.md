@@ -1,15 +1,15 @@
-# Turek–Hron FSI1 流固耦合基准
+# Turek–Hron FSI1 fluid–structure interaction benchmark
 
-## 运行
+## Run the benchmark
 
-本组件用独立 Python 子进程调用上游有限元模型。组件必须能导入 Nutils 9.1 及其依赖，并在 PATH 中找到 Gmsh 4.12.1。默认请求使用 4 mm 网格和 10 倍远场粗化。求解及 Gmsh 输出只写入名称含输入和材料 SHA-256 的临时目录。
+The component launches the upstream finite element model in a separate Python process. It must be able to import Nutils 9.1 and its dependencies and find Gmsh 4.12.1 on `PATH`. The default request uses a 4 mm mesh with a far-field coarsening factor of 10. Solver and Gmsh output goes only to a temporary directory whose name includes the SHA-256 digests of the inputs and materials.
 
-结果包含单位跨度阻力和升力、弹性梁尖端 x/y 位移、流体和固体三角形单元数、请求参数及材料摘要。数值量单位分别为 N/m 和 mm。
+The result includes drag and lift per unit span in N/m, x and y displacements of the elastic beam tip in mm, fluid and solid triangle counts, request parameters and material digests.
 
-## 方法、数据和许可
+## Method, data and licenses
 
-模型及 Gmsh 几何文件完整副本保存在 resources/。resources/UPSTREAM.md 记录 Nutils v9.1 的 Git 提交、逐文件 SHA-256 和来源。上游程序及几何采用 MIT License，许可全文在 resources/NUTILS-LICENSE.txt。Gmsh 按其官方许可分发。本组件不捆绑网格，网格由 Gmsh 在运行时从已固定的几何脚本生成。
+`resources/` contains full copies of the model and Gmsh geometry files. `resources/UPSTREAM.md` records the Nutils v9.1 Git commit, per-file SHA-256 digests and sources. The upstream program and geometry use the MIT License. The full text is in `resources/NUTILS-LICENSE.txt`. Gmsh is distributed under its own license. The component bundles no mesh. Gmsh generates it at runtime from the pinned geometry script.
 
-测试环境为 CPython 3.12.3、Nutils 9.1、NumPy 2.5.5、SciPy 1.18.1、Gmsh Python 依赖 meshio 5.3.5、Matplotlib 3.10.8 和 Gmsh CLI 4.12.1。spec.json 列出直接 Python 依赖。运行环境还需 Nutils 依赖 appdirs 1.4.4、nutils-poly 1.0.1、stringly 1.0b3 和 treelog 1.0。
+The test environment used CPython 3.12.3, Nutils 9.1, NumPy 2.5.5, SciPy 1.18.1, the Gmsh-related Python dependency meshio 5.3.5, Matplotlib 3.10.8 and Gmsh CLI 4.12.1. `spec.json` lists the direct Python dependencies. Nutils also requires appdirs 1.4.4, nutils-poly 1.0.1, stringly 1.0b3 and treelog 1.0 at runtime.
 
-FSI1 稳态基准量来源于 Turek–Hron 文献。它验证公开基准的数值复现，不代表真实设备资格或动态 FSI2/FSI3 结果。
+The steady FSI1 reference quantities come from the Turek–Hron literature. The study checks numerical reproduction of the published benchmark. Its results do not qualify physical equipment or cover the dynamic FSI2/FSI3 cases.

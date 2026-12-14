@@ -4,6 +4,7 @@ import base64
 import hashlib
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -203,6 +204,7 @@ class OfflineTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "test"):
                 replay.continuity(previous, {"test": current["test"] | row}, expected)
 
+    @patch.object(replay, "REVISIONS", {"motion-verify": "urn:noema:component:motion-verify:6.0.1"})
     def test_patch_only_changes_the_named_graph_and_keeps_qualification_inputs(self):
         key = "motion-verify"
         old = "urn:noema:component:motion-verify:6.0.0"
@@ -245,6 +247,7 @@ class OfflineTests(unittest.TestCase):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 check(manifest={"revisions": rows})
 
+    @patch.object(replay, "REVISIONS", {"motion-verify": "urn:noema:component:motion-verify:6.0.1"})
     def test_author_must_compare_the_replaced_revision_as_well_as_the_original_batch(self):
         key = "motion-verify"
         original = {"other": {"revision": "urn:old:5"}}
@@ -258,6 +261,8 @@ class OfflineTests(unittest.TestCase):
             for name, owner, old in ((key, "urn:verify", previous), ("other", "urn:old", original))
         }
         replay.review_revisions(specs, original, previous)
+        with self.assertRaisesRegex(ValueError, key):
+            replay.review_revisions(specs, {**original, key: {"revision": "urn:verify:5"}}, previous)
         for name, spec in specs.items():
             for change in ({"compared": []}, {"decision": {"choice": "create"}}):
                 with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):

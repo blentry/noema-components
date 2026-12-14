@@ -225,8 +225,9 @@ async def main(root, library):
         project = await call("open-project")
         note = Path(project["tasks_dir"]) / "natural-studies.md"
         note.write_text(
-            "# 两个新目标的仿真验收\n\n按同一馈线改价、改负荷和预算，另开独立工程重算；"
-            "用 Bor 校准模型回放两个时窗。仅检验固定工况，不作现场合格判断。详见 natural/。\n\n"
+            "# Two simulation studies\n\nVary prices, loads and budget on one feeder, then repeat "
+            "the calculations in a separate project. Replay two windows with the Bor calibration "
+            "model. Results cover only these cases and do not qualify field performance. See natural/.\n\n"
         )
         receipts = {}
 

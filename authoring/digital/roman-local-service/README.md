@@ -1,9 +1,11 @@
-# 罗马数字本机服务版本切换与恢复
+# Upgrading and rolling back a local Roman numeral service
 
-此组件使用 `roman-wheel` 交付的两个真实 wheel 文件，在新的临时安装目录中完全离线安装。服务以独立 Python 进程绑定 `127.0.0.1` 的临时端口，提供 `GET /health`、`POST /encode` 和 v2 增加的 `POST /decode`。测试先运行 v1，再原子替换 `current` 目录符号链接到 v2，确认解码接口和版本报告，再恢复到 v1 并确认新增接口消失、原编码功能仍可用。服务进程和安装目录在一次运行结束后清理。
+The component installs both wheel files delivered by `roman-wheel` offline in fresh temporary installation directories. The service runs as a separate Python process on an ephemeral port at `127.0.0.1`. It exposes `GET /health` and `POST /encode`. Version 2 adds `POST /decode`.
 
-固定 wheel 的 SHA-256 是 v1 `68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb`、v2 `00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589`。源 wheel 同时存放于本目录 `resources/`，由相邻 `roman-wheel` 目录的确定性构建器生成。真实运行还会在临时目标目录分别安装并通过 HTTP 验证，因此这些资源不是模拟响应。
+The test starts v1, atomically replaces the `current` directory symlink to point to v2, and checks decoding and the reported version. It then rolls back to v1 and verifies that the new endpoint has disappeared and encoding still works. Each run cleans up the service process and installation directories.
 
-本地 HTTP 客户端与服务器都只使用标准库。运行需 CPython 3.8+、pip、支持目录符号链接的本机文件系统。该资格范围覆盖正常请求、单进程版本切换与回退，未覆盖并发切换、崩溃恢复或生产环境部署。服务只绑定回环地址。
+The pinned SHA-256 digests are `68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb` for v1 and `00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589` for v2. The deterministic builder in the neighboring `roman-wheel` directory generated both wheels. Copies are also stored in this directory's `resources/`. Each run installs the two packages in separate temporary targets and checks the running service over HTTP. The resources contain no simulated responses.
 
-输入使用固定公开验证请求 `{ "roman": "MCMXCIV", "number": 1994 }`。检查器验证 wheel 摘要、升级版本序列和响应。oracle 根据公开罗马数字位值规则验证独立期望，不调用服务实现。
+Both the local HTTP client and server use only the standard library. The run requires CPython 3.8+, pip and a local file system that supports directory symlinks. Qualification covers normal requests, single-process version changes and rollback. Concurrent upgrades, crash recovery and production deployment are outside its scope. The service binds only to the loopback address.
+
+The fixed public verification request is `{ "roman": "MCMXCIV", "number": 1994 }`. The checker verifies the wheel digests, version sequence and responses. The oracle derives expected results independently from the published Roman numeral place-value rules without calling the service implementation.

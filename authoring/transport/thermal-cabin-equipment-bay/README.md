@@ -1,20 +1,24 @@
-# 客舱与航天器设备舱单节点热平衡
+# Single-node heat balance for an aircraft cabin or spacecraft equipment bay
 
-## 输入和运行
+## Inputs and execution
 
-调用 `run(inputs, parameters)`，输入结构为 `{"request": {...}}`。场景标识为 `civil_aircraft_cabin` 或 `spacecraft_equipment_bay`。给出热容 J/K、初始绝对温度 K 和一个或多个时间步。每步可给内部发热 W、吸收太阳热 W、到环境的热导 W/K、环境边界温度 K、送风质量流量 kg/s、送风温度 K、发射率、辐射面积 m² 和辐射环境等效温度 K。空气比热可指定，默认 1005 J/(kg·K)。
+Call `run(inputs, parameters)` with `{"request": {...}}`. Select `civil_aircraft_cabin` or `spacecraft_equipment_bay`. Supply the heat capacity in J/K, the initial absolute temperature in K and one or more time steps.
 
-温度未知量用隐式中点法计算，每步由二分法求单调热平衡方程根。输出每步各热流积分 J、节点温度历史和能量平衡残差。NASA 的航天器热控资料用于确认航天器热控涉及导热、辐射、内部热负荷和环境边界。民航支路可用质量流量及送风温度表达通风显热，但 FAA 14 CFR 25.831 还包含通风量、空气质量、失效工况和人员舒适等要求。本组件只算热量与节点温度，不能证明适航或乘客舒适合格。
+Each step can specify internal heat generation in W, absorbed solar power in W, thermal conductance to the surroundings in W/K, ambient boundary temperature in K, supply air mass flow in kg/s, supply air temperature in K, emissivity, radiating area in m² and effective radiative environment temperature in K. Air specific heat is configurable and defaults to 1005 J/(kg·K).
 
-## 验证边界
+The implicit midpoint method determines the unknown temperature. At each step the component uses bisection to find the root of the monotone heat balance equation. It reports the integral of each heat flow in J per step, the node temperature history and the energy balance residual.
 
-`cases.json` 给出一组客舱通风加热/冷却过程和一组航天器设备舱辐射散热过程。用例数值由集中参数热平衡独立求解，不是舱内实测温度或热真空试验数据。`oracle.py` 采用独立 Newton 求根实现重新计算参考；`check.py` 直接从输入和输出检查逐步热量闭合、温度连续性和时间累计，不调用运行实现。
+NASA spacecraft thermal control material provides the basis for including conduction, radiation, internal heat loads and environmental boundaries. The aircraft case represents sensible heat from ventilation using mass flow and supply air temperature. FAA 14 CFR 25.831 also addresses ventilation rates, air quality, failure conditions and occupant comfort. This component calculates only heat transfer and node temperature. It cannot establish airworthiness or compliance with passenger comfort requirements.
 
-单节点模型假定每一步内热负荷和边界不变，节点内部温度均匀，辐射用灰体对环境交换关系。没有建模多节点结构、接触热阻网络、流体流场、相变、温控器动态或空间视因数网络。使用前应以实际几何、材料、风量和热载荷替换示例输入。
+## Verification scope
 
-## 来源、许可和环境
+`cases.json` covers a cabin heating and cooling sequence driven by ventilation and a spacecraft equipment bay losing heat by radiation. The case values come from independent solutions of the lumped heat balance. They include no measured cabin temperatures or thermal vacuum test data. `oracle.py` recomputes the references with an independent Newton root solver. `check.py` uses the inputs and outputs directly to verify heat balance at each step, temperature continuity and cumulative time without calling the runtime implementation.
 
-- NASA Small Spacecraft Systems Virtual Institute 的 Thermal Control 资料作为航天器热控背景来源。没有复制 NASA 代码或下载数据资产。
-- NIST CODATA 2022 给出 Stefan–Boltzmann 常数 `5.670374419…×10⁻⁸ W/(m²·K⁴)`，本组件使用其列示精度。
-- 美国政府出版局 2026 年《联邦法规汇编》14 CFR §25.831 是民用运输飞机客舱通风背景要求来源。引用该要求仅用于限定应用边界，本组件不是法规检查器。
-- 自编代码按 MIT License 提供。无外部二进制、无 `resources/` 资产、无第三方 Python distribution。Python 3.10+ 标准库即可运行。
+The single-node model assumes that heat loads and boundary conditions remain constant within each step, the node temperature is uniform and radiation follows gray-body exchange with the surroundings. It excludes multiple structural nodes, thermal contact resistance networks, fluid flow fields, phase changes, controller dynamics and spatial view-factor networks. Replace the example inputs with actual geometry, material properties, airflow and heat loads before use.
+
+## Sources, licenses and environment
+
+- The *Thermal Control* material from NASA's Small Spacecraft Systems Virtual Institute provides background on spacecraft thermal control. The component uses no copied NASA code or downloaded data assets.
+- NIST CODATA 2022 lists the Stefan–Boltzmann constant as `5.670374419…×10⁻⁸ W/(m²·K⁴)`. The component uses the precision shown.
+- The US Government Publishing Office's 2026 *Code of Federal Regulations*, 14 CFR §25.831, provides background on ventilation requirements for civil transport aircraft cabins. This reference defines the scope of the example. The component performs no regulatory compliance checks.
+- The authors' code uses the MIT License and runs with the Python 3.10+ standard library. It needs no external binaries, `resources/` assets or third-party Python distributions.

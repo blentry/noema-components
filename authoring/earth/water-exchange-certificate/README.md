@@ -1,11 +1,13 @@
-# 次日单价未定时的换水证书
+# Water exchange certificate for an unknown second-day price
 
-令 `S` 为初始库存，`d1,d2` 为两日需水，`a,c` 为首日外购和库水单价。只适用于 `0<S<=min(d1,d2)`、非负价格、两日均可足额外购、无其他水量变化的连续模型。给定 `(x,y)` 两日取水量，足额供水需要外购 `(d1-x,d2-y)`；供足水还不够，取水量必须落在 `x>=0,y>=0,x+y<=S` 内，且不得改写首日回执。
+Let `S` denote the initial water stock, `d1,d2` the two daily demands, and `a,c` the unit costs of first-day purchases and reservoir water, respectively. The continuous model assumes `0<S<=min(d1,d2)`, nonnegative prices, enough external supply to meet all demand on either day and no other changes in water volume. For daily withdrawals `(x,y)`, meeting demand requires purchases of `(d1-x,d2-y)`. The withdrawals must also satisfy `x>=0,y>=0,x+y<=S` and respect any first-day receipt.
 
-每个可行点都是 `(0,0),(S,0),(0,S)` 的凸组合，权重为 `1-(x+y)/S,x/S,y/S`。成本是仿射函数，所以无须假设供水量是整数，逐一比较顶点就能覆盖整片可行域。已执行首日取水 `h` 时只剩 `(h,0)` 和 `(h,S-h)` 之间的线段；若 `h=S` 就是单点。
+Every feasible point is a convex combination of `(0,0),(S,0),(0,S)` with weights `1-(x+y)/S,x/S,y/S`. Cost is affine, so comparing the vertices covers the entire feasible region without requiring integer volumes. Once the first-day withdrawal `h` has occurred, the feasible set shrinks to the line segment between `(h,0)` and `(h,S-h)`. If `h=S`, only one point remains.
 
-[生成器](run.py)把各顶点费用写成 `intercept + slope*p`，逐行求「候选不比顶点贵」的非负价格交集。`optimal_prices: null` 表示交集为空；仅 `upper: null` 表示没有有限上界。[检查器](check.py)改用边际节省量复核：不用库水为 0，首日取用可省 `a-c`，次日可省 `p-c`。每一份正分配都必须达到可选项中的最高节省额；若已执行首日，只比较后两种未来选择（留存或次日取用）。
+The [generator](run.py) writes each vertex cost as `intercept + slope*p`. For each vertex it finds the nonnegative prices at which the candidate costs no more than that vertex, then intersects those price sets. `optimal_prices: null` means the intersection is empty. An interval with `upper: null` has no finite upper bound.
 
-对于把全部库存留到第二天的方案，事前条件为 `p>=max(a,c)`，首日已经全额外购后变成 `p>=c`。所以[固定案例](cases.json)的阈值 3 和 1 都是推导结果。`tests/test_exchange.py` 还覆盖不同库存、首日价格、剩余水量、部分行动及不等需求。
+The [checker](check.py) independently compares marginal savings per unit. Leaving water unused saves 0, withdrawing it on day one saves `a-c`, and withdrawing it on day two saves `p-c`. Every option assigned a positive volume must attain the highest available saving. Once day one is complete, the remaining choices are to retain the water or withdraw it on day two.
 
-`WaterExchangeCertificate` 绑定完整事实和方案，包含实际交付量、剩余库存、成本系数、比较顶点和成立条件。证书只为该情境服务，不声称实际价格已知。见[区间核查](../water-price-proof/)与[完整演示](../water-horizon-model/)。
+For a schedule that reserves all water for day two, the initial condition is `p>=max(a,c)`. After all first-day demand has been purchased, the condition becomes `p>=c`. This derivation gives the thresholds 3 and 1 in the [fixed cases](cases.json). `tests/test_exchange.py` also varies initial stock, first-day price and remaining volume, and covers partial actions and unequal demands.
+
+The `WaterExchangeCertificate` binds the complete facts and schedule. It records actual deliveries, remaining stock, cost coefficients, comparison vertices and the conditions under which the result holds. It applies only to that situation and leaves the actual price unresolved. See the [interval check](../water-price-proof/) and [full example](../water-horizon-model/).

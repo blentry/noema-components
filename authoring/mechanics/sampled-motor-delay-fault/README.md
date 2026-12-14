@@ -1,5 +1,5 @@
-# 机电采样延迟与执行器失效响应
+# Sampled motor response to command delay and actuator failure
 
-组件用精确离散化的一阶电机速度近似，零阶保持比例控制器，支持整数采样拍命令延迟和指定采样时刻后的执行器 stuck-zero 故障。输出每拍速度、控制命令、实际执行命令和跟踪误差。cases.json 包含无延迟、单拍延迟和第 3 拍起执行器归零三个独立逐拍参考轨迹。
+The component uses an exactly discretized first-order approximation of motor speed with a proportional controller and zero-order hold. It supports command delays of an integer number of samples and a stuck-zero actuator fault starting at a specified sample. Each step reports speed, the controller command, the command actually applied and tracking error. `cases.json` contains three independent sample-by-sample reference trajectories covering no delay, a one-step delay and an actuator forced to zero from step 3 onward.
 
-离散模型为 y[k+1]=exp(-Ts/τ)y[k]+K(1-exp(-Ts/τ))u[k]。故障从指定拍开始将执行器电压强制为零。此模型用于控制时序和故障注入复验，不等同于物理电机硬件的故障安全认证。纯 Python 3.12.3，无第三方依赖。
+The discrete model is `y[k+1]=exp(-Ts/τ)y[k]+K(1-exp(-Ts/τ))u[k]`. The fault forces the actuator voltage to zero beginning at the specified step. The model supports replay of control timing and fault injection. It cannot certify the fail-safe behavior of physical motor hardware. The component uses Python 3.12.3 with no third-party dependencies.

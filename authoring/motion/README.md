@@ -1,37 +1,39 @@
-# 采样定位与独立控制器
+# Sampled position control and standalone controllers
 
-本组只做仿真。每台装置用一个固定控制器覆盖给定的有限工况，启动时将物理状态和控制器状态清零。每拍只向控制器提供当前时刻、当前参考、驱动侧位置和它自己的内部状态。扰动、实际惯量、负载侧真值与未来轨迹只在试验台使用。
+These studies cover simulations only. Each stage uses one fixed controller across the specified finite set of scenarios. The plant and controller states start at zero. At each sample the controller receives only the current time, current reference, drive-side position and its own internal state. Only the test bench has access to the disturbance, actual inertia, true load-side state and future trajectory.
 
-## 从物理量到控制器
+## From physical inputs to a controller
 
-| 装置 | 工程输入概念 | 状态顺序 | 施力位置和量纲 |
+| Stage | Engineering input concept | State order | Applied loads and units |
 | --- | --- | --- | --- |
-| [直线台](motion-linear/cases.json) | `LinearPositionTable` | 位移、速度 | 驱动力与脉冲共同作用于滑台，单位 N，位移用 m |
-| [刚性旋转台](motion-rotary/cases.json) | `RigidRotaryStage` | 转角、角速度 | 两个转矩共同作用于转子，单位 N m，转角用 rad |
-| [柔性旋转台](motion-transmission/cases.json) | `CompliantRotaryStage` | 驱动角、驱动角速度、负载角、负载角速度 | 命令转矩施加于驱动侧，扰动转矩施加于负载侧，正方向一致 |
+| [Linear stage](motion-linear/cases.json) | `LinearPositionTable` | Displacement, velocity | Both the drive force and the disturbance pulse act on the carriage. Force is in N and displacement in m. |
+| [Rigid rotary stage](motion-rotary/cases.json) | `RigidRotaryStage` | Angle, angular velocity | Both torques act on the rotor. Torque is in N m and angle in rad. |
+| [Compliant rotary stage](motion-transmission/cases.json) | `CompliantRotaryStage` | Drive angle, drive angular velocity, load angle, load angular velocity | The command torque acts on the drive side and the disturbance torque on the load side. Both use the same positive direction. |
 
-概念前缀为 `urn:noema:concept:`。给出相应案例的 `request` 并请求 `MotionVerificationReport`，可从 [motion_study.py](../../tools/motion_study.py) 查看带判定的完整调用。三种动力学各自交付两个独立投影。
+All concepts use the prefix `urn:noema:concept:`. Supply the `request` from the relevant case and ask for a `MotionVerificationReport`. [motion_study.py](../../tools/motion_study.py) shows the full calls, including the requested verdicts. Each of the three dynamics models supplies two separate projections.
 
-- `MotionDesignRequest` 提供标称模型、采样周期、限幅和设计权重。它不包含工况数组。
-- `MotionBench` 提供采样周期、步数、执行器边界、评分阈值与逐工况模型。另给 `MotionController` 时可以直接检验已有控制律。
+- `MotionDesignRequest` contains the nominal model, sample period, actuator limit and design weights. It excludes the scenario array.
+- `MotionBench` contains the sample period, step count, actuator bounds, scoring thresholds and a model for each scenario. Supply a `MotionController` alongside it to test an existing control law directly.
 
-模型约定为 `dx/dt = A x + b u + e d`，`u` 是实际命令，`d` 是另行注入的脉冲。`sense` 和 `load` 是两个行向量。前者乘以状态给出唯一传感器测量，后者给出评分所需的位置。柔性台的轴传输转矩为 `k (theta_m - theta_l) + c (omega_m - omega_l)`，分别从驱动侧扣除、向负载侧添加。角度连续展开，假设无传动比、齿隙及干摩擦。
+The plant follows `dx/dt = A x + b u + e d`, where `u` is the applied command and `d` is a separately injected pulse. The row vector `sense` multiplies the state to produce the sole sensor reading. The row vector `load` gives the position used for scoring. On the compliant stage, the shaft transmits a torque of `k (theta_m - theta_l) + c (omega_m - omega_l)`. The model subtracts it from the drive side and adds it to the load side. Angles are unwrapped. The model assumes direct transmission with no gearing, backlash or dry friction.
 
-## 设计和证据
+## Design and verification
 
-[通用设计](motion-design/run.py) 对标称模型做零阶保持离散化，得到 `F, G`。位置常值参考用单位负载位置的平衡解作前馈。离散 LQR 状态惩罚为 `diag(q)`，命令惩罚归一到 1。用对偶 Riccati 方程求预测协方差和当拍位置修正增益。`diag(w)` 是相对于单位传感器方差的调节参数，题面采用精确位置采样。设计与检查分别使用 Riccati 求解和闭环矩阵恒等式，检查器还核对每个基向量上的控制律。
+The [general design procedure](motion-design/run.py) discretizes the nominal model under a zero-order hold to obtain `F, G`. For a constant position reference, the equilibrium solution at unit load position supplies the feedforward term. The discrete LQR uses a state penalty of `diag(q)` and a command penalty normalized to 1. A dual Riccati equation gives the prediction covariance and the gain for correcting the estimate with the current position measurement. `diag(w)` provides tuning weights relative to unit sensor variance. The specified scenarios use exact position samples. The design procedure solves Riccati equations. The checker uses closed-loop matrix identities and also tests the control law on every basis vector.
 
-控制器的输入向量 `v` 为 `[reference, measured_position]`。状态 `z` 从零开始，程序计算 `u = clip(C z + D v, -limit, limit)`，再返回 `z_next = A z + B v` 与 `u`。预测按线性限幅前命令展开，实际被控对象收到限幅后命令。此设计未加入抗积分饱和或执行器动态，标称闭环极点的适用范围限于未限幅线性模型。改变周期、单位、测量条件或工况需要重新核验。
+The controller input vector `v` is `[reference, measured_position]`. Its state `z` starts at zero. The controller computes `u = clip(C z + D v, -limit, limit)` and returns `z_next = A z + B v` and `u`. The predictor uses the linear command before clipping. The plant receives the clipped command. This design includes neither anti-windup nor actuator dynamics. The nominal closed-loop poles apply only to the unsaturated linear model. Changes to the period, units, measurement conditions or scenarios require fresh verification.
 
-直线台采用 `q=[160000,784]`，刚性旋转台采用 `q=[196,0.64]`。两台都把位置和速度的观测器过程权重设为 `[0.0001,10000]`。柔性台对驱动角的直接惩罚取零，给负载角和两侧速度分配代价，取 `q=[0,0.25,36,0.36]`，两对状态都沿用上述观测器权重。这些值是按公开的标称模型和边界试算选择的固定候选，未证明最优。
+The linear stage uses `q=[160000,784]` and the rigid rotary stage uses `q=[196,0.64]`. Both set the observer process weights for position and velocity to `[0.0001,10000]`. On the compliant stage, `q=[0,0.25,36,0.36]` gives zero direct penalty to the drive angle and assigns costs to the load angle and both velocities. Both state pairs use the same observer weights as above. Trial runs with the public nominal models and limits led to these fixed candidate values. Their optimality remains unproven.
 
-[闭环回放](motion-verify/run.py) 用离散化矩阵逐拍推进。[独立实现](motion-verify/check.py) 用标准库 RK4 对连续动力学的每个基向量积分，每拍分 32 个子步，独立构造转移并复算全部命令、负载轨迹和指标。数值核对用绝对容差 `2e-9` 和相对容差 `2e-8`，判定必须相同。成品复查会另外运行部署的 `controller.py`。
+The [closed-loop replay](motion-verify/run.py) advances the state one sample at a time using the discretized matrices. The [independent implementation](motion-verify/check.py) uses a standard-library RK4 integrator to integrate the continuous dynamics for each basis vector in 32 substeps per sample. It independently constructs the transition and recomputes every command, load trajectory and metric. Comparisons use an absolute tolerance of `2e-9` and a relative tolerance of `2e-8`. Verdicts must match exactly. Product verification also runs the deployed `controller.py`.
 
-从零时刻到最终边界均计分。命令采样于区间左端并保持一拍，脉冲区间左闭右开。对有符号参考 `r` 和负载位置 `y`，超调比例取 `max(0,max(y/r-1))`。调节时间取此后一直留在相对误差 2% 带内的首个采样时刻，未达到用 `null`。稳态误差取末尾 0.2 秒含两端的最大绝对相对误差。各指标上限均含等号。判定 `urn:noema:relation:meets-position-limits` 只涉及这一份固定控制器和本次列出的试验，未涵盖采样间峰值、连续参数区间和实物性能。
+Scoring includes time zero and the final boundary. The command is sampled at the left endpoint of each interval and held for one sample period. Disturbance intervals include the left endpoint and exclude the right. For a signed reference `r` and load position `y`, the overshoot ratio is `max(0,max(y/r-1))`. Settling time is the first sample time from which the relative error stays within the 2% band. It is `null` if the response never settles. Steady-state error is the largest absolute relative error over the final 0.2 seconds, including both endpoints. All metric limits are inclusive.
 
-## 已有控制程序
+The verdict for `urn:noema:relation:meets-position-limits` covers only the fixed controller and the listed tests. It excludes peaks between samples, continuous parameter ranges and physical hardware performance.
 
-带时变参考整形或按限幅后指令更新内部状态的控制器，可能无法等价表示为固定矩阵。`motion-verify` 的 `6.0.1` 修订提供 [bench 交付组](motion-verify/USAGE.md)。通过 `discover` 取得实现 IRI，再由 `deliver` 在本机还原代码和工况结构。图内 `run` 的输入仍是 `MotionBench` 和 `MotionController`，本地调用可以直接用控制器的 `init` 和 `step`。
+## Test an existing controller program
+
+Fixed matrices may not represent a controller exactly if it shapes the reference over time or updates its state with the clipped command. Revision `6.0.1` of `motion-verify` provides the [bench delivery group](motion-verify/USAGE.md). Use `discover` to obtain the implementation IRI and `deliver` to materialize the code and scenario structure locally. Within the graph, `run` still takes a `MotionBench` and a `MotionController`. Local calls can use the controller's `init` and `step` functions directly.
 
 ```python
 evaluate = bench(request)
@@ -39,11 +41,13 @@ report = evaluate(init, step)
 verified = verify_program(request, init, step, report)
 ```
 
-`bench` 固定一次工况并为每个对象建立一次离散转移。调参时可反复调用 `evaluate`，各工况重新初始化。传给 `step` 的只有控制器状态、当前时间、参考和驱动侧测量值。程序实际返回的指令原样计分，超限会留下失败证据。`verified` 只说明独立积分与报告一致，性能是否达标另看 `report["decision"]`。本地回放应同时保存程序和工况摘要，程序的确定性、信息来源及适用性仍须逐项核查。
+`bench` fixes the scenarios and constructs one discrete transition per plant. Call `evaluate` repeatedly while tuning. Each call reinitializes every scenario. `step` receives only the controller state, current time, reference and drive-side measurement. The bench scores the commands exactly as the program returns them and records evidence of any limit violation.
 
-## 重放
+`verified` indicates agreement between independent integration and the report. Check `report["decision"]` for performance against the limits. Keep digests of both the program and the scenarios for local replay. Determinism, the sources of information used by the program and its applicability still require separate checks.
 
-在组件仓中使用含本批核心的解释器和提供 `mechanics` 环境的 `NOEMA_RUNTIME`，以空工程和已收录的库运行下列命令。
+## Replay
+
+Run these commands from the component repository with an interpreter containing the core for this release and a `NOEMA_RUNTIME` that provides the `mechanics` environment. Use an empty project and a library containing the admitted revisions.
 
 ```bash
 ../noema/.venv/bin/python -B tools/motion_study.py "$PROJECT" "$LIBRARY"
@@ -54,6 +58,10 @@ verified = verify_program(request, init, step, report)
 /usr/bin/python3 -I -S -B "$PROJECT/C/product/verify.py"
 ```
 
-设计和模拟环境为 CPython 3.12.3、NumPy 2.5.5、SciPy 1.18.1。每台的 `product` 目录可独立搬移。部署和复查只需 Python 3.12 标准库。`controller.py` 暴露 `state = init()` 和 `state, command = step(state, time_s, reference, measured_position)`。`model.json`、`design.json`、`controller.json`、`environment.json`、`report.json`、`traces.json` 和 `independent.json` 记录具体模型与单位、固定参数、环境、原始样本和复查。`motion.json` 汇总五次工程回执，`motion/<题名>/evidence` 存放逐题导出包。
+Design and simulation use CPython 3.12.3, NumPy 2.5.5 and SciPy 1.18.1. Each stage's `product` directory can be moved independently. Deployment and verification require only the Python 3.12 standard library. `controller.py` exposes `state = init()` and `state, command = step(state, time_s, reference, measured_position)`.
 
-在柔性台上，`incumbent` 使用原样交付的[指定刚性控制器](motion-transmission/incumbent.py)，`rigid` 使用本次生成的刚性旋转台程序。两者均在相同的三份工况上检查。两项预期命题判定均为 `fail`，表示控制器超过限值。独立重放成功时程序退出码仍为零。重载工况可复现指定程序约 43.54% 的超调和刚性旋转台程序约 39.05% 的超调。换成四状态设计后，该工况超调约为 0.335%，调节时间为 0.43 秒。
+`model.json`, `design.json`, `controller.json`, `environment.json`, `report.json`, `traces.json` and `independent.json` record the specific model and units, fixed parameters, environment, raw samples and verification results. `motion.json` summarizes the five project receipts. `motion/<question-name>/evidence` holds each question's exported bundle.
+
+On the compliant stage, `incumbent` runs the [specified rigid controller](motion-transmission/incumbent.py) exactly as supplied. `rigid` runs the rigid rotary stage program generated in this study. Both face the same three scenarios. Each has an expected verdict of `fail` because the controller exceeds the limits. A successful independent replay still exits with code zero.
+
+In the heavy-load scenario the specified controller produces about 43.54% overshoot and the rigid rotary stage program about 39.05%. With the four-state design, overshoot in that scenario falls to about 0.335% and the settling time is 0.43 seconds.

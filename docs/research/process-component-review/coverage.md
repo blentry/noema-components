@@ -1,45 +1,45 @@
-# 覆盖矩阵
+# Coverage matrix
 
-## 领域路线
+## Routes by domain
 
-| 路线 | 主要对象 | 典型交付物 | 主要外部后端 | 相关组合 |
+| Route | Main subject | Typical deliverables | Primary external backends | Related compositions |
 |---|---|---|---|---|
-| 通用工程系统 | 任何有边界、接口和验收条件的系统 | 系统边界、架构、验证矩阵、发布包 | SysML v2、Capella、OpenMBEE | 全部 |
-| [机电与信息物理系统](components/route-02-mechatronic-cyberphysical-system.md) | 传感、执行、控制和物理装置 | 植物模型、控制方案、闭环验证 | OpenModelica、FMI、FMPy、OpenMDAO | 工业智能设备、科学仪器 |
-| [电子产品与 PCB](components/route-03-electronics-and-pcb.md) | 原理图、板级接口、信号和电源 | 可制造设计、规则检查、测试计划 | KiCad、ngspice、FreeCAD | 医疗设备、能源设备 |
-| [数字芯片与物理实现](components/route-04-digital-chip-implementation.md) | RTL、逻辑综合、布局布线 | 网表、时序报告、物理实现证据 | Yosys、OpenROAD、OpenLane | 科学仪器、工业控制 |
-| [工业控制设备](components/route-05-industrial-control-device.md) | 过程控制、状态、报警和安全 | 控制逻辑、状态机、仿真和调试包 | OpenPLC、OpenModelica、FMI | 工业智能设备、能源设备 |
-| 结构、流体、热和多物理场 | 结构、流体、热、耦合系统 | 参数化模型、场结果、收敛和不确定度报告 | FreeCAD、Gmsh、OpenFOAM、NGSolve、Nutils | 设备、建筑、交通工具 |
-| [电网、储能与能源设备](components/route-07-grid-storage-energy.md) | 发电、储能、负荷和电网约束 | 调度、潮流、保护和运行边界 | pandapower、PyPSA、EnergyPlus、OR-Tools | 建筑能源、工业智能设备 |
-| [建筑与基础设施](components/route-08-building-infrastructure.md) | 建筑、场地、管网和运行系统 | BIM 协同模型、能耗和维护方案 | IfcOpenShell、IfcTester、EnergyPlus、QGIS | 建筑能源、交通工具 |
-| [汽车、铁路、民航、航天与船舶](components/route-09-vehicles-aircraft-spacecraft-vessels.md) | 复杂移动系统及其任务环境 | 任务场景、系统分解、仿真和资格证据 | OpenModelica、FMI、OpenMDAO、QGIS | 工业控制、科学仪器 |
-| [医疗、制药、食品与消费化学品](components/route-10-health-pharma-food-chemicals.md) | 产品、工艺、风险和批次 | 工艺窗口、质量属性、验证和放行包 | SciPy、R、OpenFOAM、QGIS | 医疗设备、环境资源 |
-| [环境、农业、资源与地理信息](components/route-11-environment-agriculture-geospatial.md) | 空间对象、观测、资源和干预 | 地理数据链、采样设计、预测和决策包 | QGIS、GDAL、PDAL、R、SciPy | 建筑能源、能源设备 |
-| [软件、AI、数据与数字服务](components/route-12-software-ai-data-service.md) | 软件系统、数据产品和模型服务 | 需求、架构、测试、发布和监测包 | Python、SciPy、R、StrictDoc、Doorstop | 全部 |
+| General engineering systems | Any system with boundaries, interfaces, and acceptance criteria | System boundary, architecture, verification matrix, release package | SysML v2, Capella, OpenMBEE | All |
+| [Mechatronic and cyber-physical systems](components/route-02-mechatronic-cyberphysical-system.md) | Sensing, actuation, control, and the physical plant | Plant model, control strategy, closed-loop verification | OpenModelica, FMI, FMPy, OpenMDAO | Intelligent industrial equipment, scientific instruments |
+| [Electronic products and PCB design](components/route-03-electronics-and-pcb.md) | Schematics, board-level interfaces, signals, and power supplies | A design ready for manufacture, rule checks, test plan | KiCad, ngspice, FreeCAD | Medical devices, energy equipment |
+| [Digital chips and physical implementation](components/route-04-digital-chip-implementation.md) | RTL, logic synthesis, placement, and routing | Netlist, timing report, evidence of physical implementation | Yosys, OpenROAD, OpenLane | Scientific instruments, industrial control |
+| [Industrial control equipment](components/route-05-industrial-control-device.md) | Process control, states, alarms, and safety | Control logic, state machines, simulation and commissioning package | OpenPLC, OpenModelica, FMI | Intelligent industrial equipment, energy equipment |
+| Structural, fluid, thermal, and multiphysics analysis | Structures, fluids, heat transfer, and coupled systems | Parametric model, field results, convergence and uncertainty reports | FreeCAD, Gmsh, OpenFOAM, NGSolve, Nutils | Equipment, buildings, vehicles |
+| [Power grids, energy storage, and energy equipment](components/route-07-grid-storage-energy.md) | Generation, storage, loads, and grid constraints | Dispatch plan, power flow results, protection scheme, operating limits | pandapower, PyPSA, EnergyPlus, OR-Tools | Building energy systems, intelligent industrial equipment |
+| [Buildings and infrastructure](components/route-08-building-infrastructure.md) | Buildings, sites, pipe networks, and systems that support operations | Coordinated BIM model, energy use and maintenance plans | IfcOpenShell, IfcTester, EnergyPlus, QGIS | Building energy systems, vehicles |
+| [Road vehicles, railways, civil aviation, spacecraft, and vessels](components/route-09-vehicles-aircraft-spacecraft-vessels.md) | Complex mobile systems and their mission environments | Mission scenarios, system decomposition, simulation and qualification evidence | OpenModelica, FMI, OpenMDAO, QGIS | Industrial control, scientific instruments |
+| [Healthcare, pharmaceuticals, food, and consumer chemicals](components/route-10-health-pharma-food-chemicals.md) | Products, processes, risks, and batches | Process window, quality attributes, verification and release package | SciPy, R, OpenFOAM, QGIS | Medical devices, environmental resources |
+| [Environment, agriculture, resources, and geospatial information](components/route-11-environment-agriculture-geospatial.md) | Spatial features, observations, resources, and interventions | Geospatial data pipeline, sampling design, forecasts, decision package | QGIS, GDAL, PDAL, R, SciPy | Building energy systems, energy equipment |
+| [Software, AI, data, and digital services](components/route-12-software-ai-data-service.md) | Software systems, data products, and model services | Requirements, architecture, tests, release and monitoring package | Python, SciPy, R, StrictDoc, Doorstop | All |
 
-## 跨领域组合
+## Cross-domain compositions
 
-| 组合 | 需要连接的路线 | 需要特别验证的接口 |
+| Composition | Routes to connect | Interface details that need special verification |
 |---|---|---|
-| 工业智能设备 | 机电、工业控制、软件、结构与能源 | 物理量单位、时序、状态和故障安全 |
-| 储能与电网设备 | 机电、能源、控制、热和软件 | 功率方向、时间尺度、热边界和调度约束 |
-| 建筑能源系统 | 建筑、能源、环境、软件 | 空间拓扑、天气数据、占用模型和控制周期 |
-| 医疗设备软件与硬件 | 电子、软件、控制、医疗和风险 | 诊断/控制边界、可追溯性、报警和验证范围 |
-| 科学仪器 | 机电、电子、软件、数据和实验方法 | 校准、测量不确定度、样本链和数据溯源 |
+| Intelligent industrial equipment | Mechatronics, industrial control, software, structures, and energy | Units of physical quantities, timing, states, and fail-safe behavior |
+| Energy storage and grid equipment | Mechatronics, energy, control, thermal analysis, and software | Power flow direction, time scales, thermal boundaries, and dispatch constraints |
+| Building energy systems | Buildings, energy, environment, and software | Spatial topology, weather data, occupancy models, and control intervals |
+| Medical device software and hardware | Electronics, software, control, healthcare, and risk analysis | Boundaries between diagnosis and control, traceability, alarms, and scope of verification |
+| Scientific instruments | Mechatronics, electronics, software, data, and experimental methods | Calibration, measurement uncertainty, sample traceability, and data provenance |
 
-## 覆盖标准
+## Coverage criteria
 
-每条路线都必须包含以下节点或明确说明为什么不适用。
+Every route must include each of the following stages or explain why it does not apply.
 
-- 目标和边界
-- 输入材料与假设
-- 结构或过程分解
-- 接口闭合
-- 方案比较
-- 可执行模型或构建计划
-- 独立验证
-- 运行或交付
-- 证据包
-- 变更、恢复和后续反馈
+- Goal and boundaries
+- Input materials and assumptions
+- Structural or process decomposition
+- Interface closure
+- Comparison of alternatives
+- Executable model or build plan
+- Independent verification
+- Operation or delivery
+- Evidence package
+- Change, recovery, and subsequent feedback
 
-路线不要求每个节点都由单独组件完成。一个组件可以交付多个相关结果，但每个结果需要单独声明它的主张和证据。
+A single component can cover several stages and deliver related results. Each result must have a separate statement of its claim and supporting evidence.

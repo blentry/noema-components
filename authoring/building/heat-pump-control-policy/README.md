@@ -1,8 +1,6 @@
-# 热泵温度反馈控制策略
+# Heat pump temperature feedback policy
 
-入口为 `run(inputs, parameters)`。调用时将唯一输入键设为 `request`。
-
-请求体示例：
+Call `run(inputs, parameters)` with `request` as the sole input key. The following request body supplies two temperature predictions.
 
 ```json
 {
@@ -13,8 +11,8 @@
 }
 ```
 
-默认参数为占用设定温度 20 °C、非占用回退温度 17 °C、死区 0.3 °C 和比例增益 0.5 每 °C。参数可在第二个函数参数里覆盖。第一条预测必须位于仿真相对时间 0 秒，后续时间严格递增。
+The defaults are an occupied setpoint of 20 °C, an unoccupied setback of 17 °C, a deadband of 0.3 °C and a proportional gain of 0.5 per °C. Override them in the second argument. The first prediction must be at 0 seconds relative to the simulation start. Subsequent times must increase strictly.
 
-返回值为 `{"result": {"controller": ..., "schedule": [...], "units": ..., "policy": ...}}`。把整个 `result` 对象传给仿真组件请求的 `strategy_result` 字段即可。该策略仅实现可解释的比例温控规则，预测室温来自调用方，不是内置建筑状态估计。
+The return value has the form `{"result": {"controller": ..., "schedule": [...], "units": ..., "policy": ...}}`. Pass the entire `result` object to `strategy_result` in the simulation request. This policy implements a simple proportional temperature rule. The caller supplies predicted room temperatures. The policy has no built-in building state estimator.
 
-另一个输出 `policy` 投影自 `report.value.policy`，是默认策略实现的精确标识和摘要，不含自定义覆盖参数。[闭环](../boptest-building-energy-closed-loop/README.md)可据此逐步求值，或改用[二位开关](../heat-pump-threshold-policy/README.md)。`delivery/policy` 包含运行入口和本地使用说明。固定调制、饱和与死区案例不验证另一种策略。
+A separate output, `policy`, projects `report.value.policy` and gives the exact implementation ID and digest of the default policy. It excludes custom parameter overrides. The [closed loop](../boptest-building-energy-closed-loop/README.md) can evaluate this policy at each step or use the [on/off controller](../heat-pump-threshold-policy/README.md). `delivery/policy` includes the entry point and local usage instructions. The fixed modulation, saturation and deadband cases qualify only the proportional policy.

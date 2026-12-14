@@ -1,7 +1,7 @@
-# 跨价格复用同一份证书
+# Reusing a certificate across price ranges
 
-`request` 是非负闭区间 `{"lower":2,"upper":5}`，两端相同即点价。`facts`、`schedule` 与 `certificate` 分别为两日事实、受测方案和[换水证书](../water-exchange-certificate/)。核查先运行证书组件导出的同一份独立检查器，拒绝旧事实、已改变的首日行动和被篡改的阈值。
+The `request` is a closed interval of nonnegative prices, for example `{"lower":2,"upper":5}`. Equal endpoints specify a single price. The `facts`, `schedule` and `certificate` inputs supply the two-day facts, the schedule under review and the [water exchange certificate](../water-exchange-certificate/). Verification starts with the same independent checker exported by the certificate component. It rejects stale facts, changed first-day actions and altered thresholds.
 
-令 `I` 为给定区间、`P` 为该方案最优的价格集合。`all_prices` 在 `I` 包含于 `P` 时为 `pass`，否则为 `fail`。`optimal` 在二者无交集时为 `fail`，完全包含时为 `pass`，其余情形为 `unknown`，并询问 `SecondDayWaterTariff`。一个严格更便宜的端点方案只反驳全称，不代表实际价格恰是该端点。非负单价且供应足额的边界见[组合说明](../water-horizon-model/)。
+Let `I` denote the requested interval and `P` the set of prices at which the schedule is optimal. `all_prices` returns `pass` when `I` is a subset of `P` and `fail` otherwise. `optimal` returns `fail` if the sets are disjoint and `pass` if `P` contains all of `I`. With partial overlap it returns `unknown` and asks for `SecondDayWaterTariff`. A strictly cheaper schedule at one endpoint refutes the universal claim. It leaves the actual price unresolved. The [combined workflow](../water-horizon-model/) describes the assumptions of nonnegative unit prices and sufficient supply.
 
-`cost` 单独核对方案声明的账单。若改变单价会改变该方案费用，账单只在区间内某个价格成立时，成本一致性也保留未知。结果中的 `counterexample` 或 `tie` 是具体的端点见证；没有给出并列见证并不证明唯一性。`check.py` 按端点与边际节省额改变的折点独立复核，包含「区间内部只有单点成立」的回归。
+`cost` checks the schedule's stated bill separately. If the bill depends on the unit price and matches only at a particular price in the interval, cost consistency also remains unknown. A `counterexample` or `tie` in the result provides a concrete witness at an endpoint. Absence of a tie witness cannot establish uniqueness. `check.py` independently checks the endpoints and the breakpoints where marginal savings change. A regression case covers a claim that holds at just one interior point.

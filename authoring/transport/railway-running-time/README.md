@@ -1,30 +1,32 @@
-# 列车线路运行时分计算
+# Train running time over a route
 
-## 使用范围
+## Scope and inputs
 
-此组件用纯 Python 标准库计算单列车在分段线路上的纵向速度包络。线路段给出长度、纵坡和限速。列车给出质量、Davis 阻力系数、牵引力上限、牵引功率上限和制动力上限。输出包括线路距离、运行时间、节点速度、分段时间和轮周牵引能量。
+The component uses only the Python standard library to compute a longitudinal speed envelope for one train on a route divided into sections. Each section supplies length, grade and speed limit. The train data supplies mass, Davis resistance coefficients, maximum tractive effort, maximum traction power and maximum braking force. The output includes route distance, running time, speeds at the nodes, times by segment and traction energy at the wheels.
 
-正式输入端口 `request` 采用 [cases.json](cases.json) 中的请求结构。长度用 m，速度用 m/s，质量用 kg，力用 N，功率用 W，坡度用无量纲小数（例如 1% 填 `0.01`）。Davis 阻力为 `A + B*v + C*v^2`，三个系数的单位依次为 N、N/(m/s)、N/(m/s)^2。
+The `request` input port uses the request structure in [cases.json](cases.json). Give length in m, speed in m/s, mass in kg, force in N and power in W. Enter grade as a dimensionless fraction, for example `0.01` for 1%. Davis resistance is `A + B*v + C*v^2`, with coefficient units of N, N/(m/s) and N/(m/s)^2, respectively.
 
-`prepare.py` 从 `train` 提取实际质量 `mass_kg` 与旋转等效质量 `rotating_mass_kg`（默认零）。流程通过 `n:Invoke` 生成一次[纵向模型](../longitudinal-balance/README.md)，将 `report.value` 绑定给本地 `run.py` 的 `inputs.balance`，原请求保留在 `inputs.request`。本地直接调用示例见 [test_component.py](test_component.py) 的 `_solve`。
+`prepare.py` reads the actual mass `mass_kg` and equivalent rotating mass `rotating_mass_kg` from `train`. The latter defaults to zero. The workflow uses `n:Invoke` to generate the [longitudinal model](../longitudinal-balance/README.md) once. It binds `report.value` to `inputs.balance` in the local `run.py` and keeps the original request in `inputs.request`. See `_solve` in [test_component.py](test_component.py) for a direct local call.
 
-## 假设与数值方法
+## Assumptions and numerical method
 
-组件沿距离把线路分成不超过 `step_m` 的单元，在每个单元中点计算 Davis 阻力和牵引可用力。采用小坡度近似，重力投影取 `grade`，只有实际质量贡献重力。共享模型用制动力和牵引力分别求加速度，先从终点向前构造制动速度包络，再从起点向前构造牵引可达速度。步内时间为 `2*dx/(v0+v1)`。按实际速度变化反求轮周力，逐段累加共享模型给出的正功。输出能量是轮周机械能，不含电机、逆变器、制动回收或辅助负载效率。
+The component subdivides the route into cells no longer than `step_m` and evaluates Davis resistance and available tractive effort at each midpoint. Under the small-grade approximation, the gravity projection equals `grade`. Only actual mass contributes to weight.
 
-使用者应提供与目标车辆和线路适配的阻力系数及牵引、制动限值。当前模型是运行方案级一维计算，不包括曲线阻力、隧道压力波、牵引电网、信号系统、列车编组纵向冲击和安全认证。
+The shared model computes accelerations from braking force and tractive effort separately. A backward pass from the destination constructs the braking speed envelope. A forward pass from the origin computes the speeds reachable under traction. Each cell takes `2*dx/(v0+v1)`. The component recovers wheel force from the actual speed change and accumulates the positive work returned by the shared model over the route. The output is mechanical energy at the wheels. It excludes motor and inverter efficiencies, regenerative braking and auxiliary load effects.
 
-## 资格用例
+Supply resistance coefficients and traction and braking limits appropriate to the train and route. This one-dimensional model supports operating plan studies. It excludes curve resistance, tunnel pressure waves, the traction power network, signaling, longitudinal shocks within the train and safety certification.
 
-`cases.json` 的 3 条用例由常数加速度/减速度和恒定阻力的解析运动学独立推导。它们检验数值实现能否复现力平衡、限速、加速/制动距离、时分和轮周功。它们不是外部测量，也不是 FRA 模拟器的基准结果。`oracle.py` 从输入重新推导封闭形式参考，再与传入参考数据和结果比较。`check.py` 单独检查速度剖面、路线覆盖、力/功率/制动力边界及由剖面重算的时间和能量。
+## Qualification cases
 
-后两例的速度曲线完全相同，运行时间都是 110 s。第三例牵引力和阻力同时增加 20 kN，制动力相应减少 20 kN。加速 100 m 和巡航 1800 m 合计多做 38 MJ 正功，制动 100 m 不计正功。仅核对速度和时分无法发现能量错误。
+The 3 cases in `cases.json` derive their references independently from analytical kinematics with constant acceleration, deceleration and resistance. They check whether the numerical implementation reproduces force balance, speed limits, acceleration and braking distances, running times and wheel work. The references come from neither external measurements nor FRA simulator results. `oracle.py` derives closed-form references from the inputs and compares them with both the supplied references and the results. `check.py` separately checks the speed profile, route coverage, force, power and braking limits, and the time and energy recomputed from the profile.
 
-## 来源、许可和环境
+The last two cases have identical speed profiles and running times of 110 s. In the third case, tractive effort and resistance both increase by 20 kN and braking force decreases by 20 kN. Acceleration over 100 m and cruising over 1800 m together require an extra 38 MJ of positive work. Braking over 100 m contributes no positive work. Checking speed and running time alone would miss an energy error.
 
-- FRA, *The USDOT/TSC Train Performance Simulator*。官方报告说明以牛顿运动定律和列车阻力、牵引力、制动力建模的性能模拟背景，并记录了速度相关阻力公式。报告中的模拟器不被本组件冒称为本实现或本用例的上游基准。
-- W. J. Davis, *The Tractive Resistance of Electric Locomotives and Cars*, General Electric Review, October 1926。FRA 国家交通图书馆记录该材料为公有领域，报告其为阻力经验公式的早期来源。此组件接受调用者给定的 SI 系数，不从 Davis 报告默认系数。
-- 代码由本组件作者编写，MIT License。运行时使用纵向模型修订导出的 `resources/balance.py`，独立检查与解析对照不导入该实现。
-- 运行环境为 Python 3.10+ 标准库，无第三方 distribution。
+## Sources, licenses and environment
 
-详细来源核对见 [research.md](research.md)。
+- FRA, *The USDOT/TSC Train Performance Simulator*. This official report describes train performance simulation using Newton's laws, train resistance, tractive effort and braking force. It documents speed-dependent resistance formulas. The simulator is separate from this implementation and supplies no benchmark results for these cases.
+- W. J. Davis, *The Tractive Resistance of Electric Locomotives and Cars*, General Electric Review, October 1926. The FRA record in the National Transportation Library identifies this work as public domain. It is an early source for the empirical resistance equation. Callers supply SI coefficients. The component takes no defaults from the Davis paper.
+- The component authors wrote the code under the MIT License. At runtime it uses `resources/balance.py` exported by the longitudinal model revision. The independent checks and analytical comparison do not import that implementation.
+- The runtime requires the Python 3.10+ standard library with no third-party distributions.
+
+See [research.md](research.md) for the detailed source review.

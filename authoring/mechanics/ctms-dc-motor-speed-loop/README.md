@@ -1,15 +1,15 @@
-# CTMS 直流电机速度 PID 闭环
+# Closed-loop PID speed control for the CTMS DC motor
 
-## 运行
+## Run the model
 
-在包含 NumPy 2.5.5 和 SciPy 1.18.1 的 Python 3.12.3 环境中，从本目录导入 run.py。调用 run({"request": request}, parameters)，并从返回对象读取 result。独立复算入口是 check(outputs, parameters)。案例外部参考入口是 oracle.check(outputs, parameters)。
+Import `run.py` from this directory in a Python 3.12.3 environment with NumPy 2.5.5 and SciPy 1.18.1. Call `run({"request": request}, parameters)` and read `result` from the returned object. Use `check(outputs, parameters)` for an independent calculation and `oracle.check(outputs, parameters)` to compare against the external case reference.
 
-请求可设置 plant 的 J、b、K、R、L，pid 的 Kp、Ki、Kd，setpoint_rad_s、stop_time_s 和 report_step_s。缺省值对应 CTMS Motor Speed 示例。速度单位为 rad/s，时间为 s，电压是无饱和理想控制量。
+The request can set `J`, `b`, `K`, `R` and `L` under `plant`, and `Kp`, `Ki` and `Kd` under `pid`. It can also set `setpoint_rad_s`, `stop_time_s` and `report_step_s`. The defaults match the CTMS Motor Speed example. Speed is in rad/s and time in s. The model treats voltage as an ideal control input without saturation.
 
-## 参考和许可
+## References and licenses
 
-电机参数与速度环结构依据 University of Michigan Control Tutorials for MATLAB and Simulink 的 Motor Speed System Modeling 和 Control PID 页面。cases.json 中的参考量由独立闭环传递函数阶跃响应数值计算得到。
+The motor parameters and speed loop structure follow the Motor Speed System Modeling and Control PID pages of the University of Michigan's *Control Tutorials for MATLAB and Simulink*. The reference values in `cases.json` come from an independent numerical calculation of the step response of the closed-loop transfer function.
 
-组件没有捆绑外部二进制或数据资产。实现依赖 NumPy 和 SciPy，均采用 BSD 3-Clause 许可。测试环境为 CPython 3.12.3、NumPy 2.5.5、SciPy 1.18.1。
+The component bundles no external binaries or data. NumPy and SciPy both use the BSD 3-Clause license. Tests ran with CPython 3.12.3, NumPy 2.5.5 and SciPy 1.18.1.
 
-该模型没有电压饱和、电流限幅、摩擦非线性或传感器动态。输出只覆盖请求的仿真时间。
+The model omits voltage saturation, current limits, nonlinear friction and sensor dynamics. Results cover only the requested simulation interval.

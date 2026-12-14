@@ -1,7 +1,7 @@
 {
   "key": "mit-bih-ecg-playback",
   "component": "urn:noema:component:mit-bih-ecg-playback",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "MIT-BIH 心电信号离线回放",
@@ -138,13 +138,17 @@
     {
       "component": "urn:noema:component:mit-bih-ecg-playback",
       "graph": "urn:noema:component:mit-bih-ecg-playback:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:mit-bih-ecg-playback",
+      "graph": "urn:noema:component:mit-bih-ecg-playback:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确MIT-BIH 心电信号离线回放的参数和交付边界。采样窗口可供多个处理链复用，保留记录读取入口并明确采样频率单位。",
-    "boundary": "记录 100 双导联离线采样",
-    "evidence_limits": "三个窗口不包含采集硬件验证。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Offline playback of both leads in record 100",
+    "evidence_limits": "The three windows do not validate acquisition hardware."
   }
 }

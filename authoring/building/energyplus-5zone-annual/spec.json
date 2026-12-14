@@ -1,7 +1,7 @@
 {
   "key": "energyplus-5zone-annual",
   "component": "urn:noema:component:energyplus-5zone-annual",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "building",
   "title": "EnergyPlus 五区建筑年度能耗仿真",
@@ -125,13 +125,17 @@
     {
       "component": "urn:noema:component:energyplus-5zone-annual",
       "graph": "urn:noema:component:energyplus-5zone-annual:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:energyplus-5zone-annual",
+      "graph": "urn:noema:component:energyplus-5zone-annual:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确EnergyPlus 五区建筑年度能耗仿真的参数和交付边界。五区样例与 BESTEST 的版本和气象输入均不同，单独固定 26.2.0 命令和芝加哥气象材料。",
-    "boundary": "5ZoneAirCooled 年度逐时负荷及用电",
-    "evidence_limits": "该建筑样例不代表其他建筑或实测用电。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Annual hourly loads and electricity for 5ZoneAirCooled",
+    "evidence_limits": "The example does not represent other buildings or measured electricity consumption."
   }
 }

@@ -1,7 +1,7 @@
 {
   "key": "dissolution-f2",
   "component": "urn:noema:component:dissolution-f2",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "effect": "pure",
   "group": "health",
   "title": "溶出曲线相似因子计算",
@@ -145,13 +145,17 @@
     {
       "component": "urn:noema:component:dissolution-f2",
       "graph": "urn:noema:component:dissolution-f2:5.0.0"
+    },
+    {
+      "component": "urn:noema:component:dissolution-f2",
+      "graph": "urn:noema:component:dissolution-f2:6.0.0"
     }
   ],
   "decision": {
     "author": "urn:noema:author:local-engineering",
     "choice": "revise",
-    "reason": "固定首用结构与原有资格输入，明确溶出曲线相似因子计算的参数和交付边界。保留描述性计算，固定公开曲线与完全相同曲线以核对差异和上界。",
-    "boundary": "给定曲线的描述性 f2",
-    "evidence_limits": "不推导监管判定或生物等效性。"
+    "reason": "Publish the English documentation with the pinned materials. The implementation, case inputs and independent reference values are unchanged.",
+    "boundary": "Descriptive f2 for the supplied curves",
+    "evidence_limits": "No regulatory decision or bioequivalence conclusion."
   }
 }

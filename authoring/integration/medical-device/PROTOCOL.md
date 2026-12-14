@@ -1,21 +1,23 @@
-# ecg-link/1 离线台架试验规程
+# Offline bench test protocol for ecg-link/1
 
-范围为 `medical-device`。判据在运行前固定。台架操作员确认接收端的数据质量报警，观察员可以尝试确认并查看结果。所有故障均在检测事件产生后注入，结论限于这条非临床回放路径。
+This protocol covers `medical-device`. The acceptance criteria are fixed before the run. The bench operator acknowledges data quality alarms at the receiver. An observer can attempt an acknowledgment and inspect the outcome. All faults are injected after detection events have been generated. The conclusions apply only to this nonclinical replay path.
 
-## 固定来源和输入
+## Fixed sources and inputs
 
-- Moody G、Mark R，MIT-BIH Arrhythmia Database v1.0.0，PhysioNet 2005，DOI 10.13026/C2F305，ODC-By 1.0。原始论文见 Moody GB、Mark RG，IEEE Eng Med Biol Mag 20(3)，2001，45–50。记录 100 的头文件、波形、标注与摘要见 [上游清单](../../health/mit-bih-ecg-signal-chain/resources/manifest.json)。
-- `start_sample` 取 3600、65000、544792 之一。沿用 [上游固定案例](../../health/mit-bih-ecg-signal-chain/cases.json) 的 10 秒预热、30 秒计分、360 Hz、80 ms 配对窗及 WFDB、SciPy、NumPy 独立计算的检测位置。标注按 [WFDB MIT 格式](https://physionet.org/physiotools/wag/annot-5.htm) 从 100.atr 解码。台架计分只用采样位置。配对误差以整数点累计，1 点为 1/360 秒。判据为所有参考事件一一配对，且上游 ADC 零饱和。标注仅用于事后计分。
-- `overrides` 按 `frame` 递增且唯一。每帧 360 点，帧号 0 至 29，左闭右开。默认各帧 3300 mV、当前报文、无确认。可逐帧指定整数 `rail_mv`（0 至 5000）、`link`（drop、duplicate、bit_flip 或 v2）及 `ack`（operator 或 observer）。覆盖只影响该帧。
+- Moody G and Mark R, MIT-BIH Arrhythmia Database v1.0.0, PhysioNet 2005, DOI 10.13026/C2F305, ODC-By 1.0. The original paper is Moody GB and Mark RG, *IEEE Eng Med Biol Mag* 20(3), 2001, 45–50. The [upstream manifest](../../health/mit-bih-ecg-signal-chain/resources/manifest.json) lists the header, waveform, annotations and digests for record 100.
+- Set `start_sample` to 3600, 65000 or 544792. The bench uses the [fixed upstream cases](../../health/mit-bih-ecg-signal-chain/cases.json) with a 10-second warm-up, a 30-second scoring period, 360 Hz sampling, an 80 ms matching window and detection positions independently computed with WFDB, SciPy and NumPy. Annotations are decoded from 100.atr according to the [WFDB MIT format](https://physionet.org/physiotools/wag/annot-5.htm). Bench scoring uses only sample positions and accumulates matching errors in whole samples (1 sample = 1/360 second). All reference events must match one-to-one and the upstream ADC must have zero saturation events. Annotations are used only for scoring after the run.
+- Entries in `overrides` must have unique `frame` numbers in increasing order. Frames 0 through 29 each span 360 samples and include the left endpoint but exclude the right. By default each frame has a 3300 mV supply, the current message and no acknowledgment. Each override applies to one frame only. It can set an integer `rail_mv` from 0 to 5000, `link` to `drop`, `duplicate`, `bit_flip` or `v2`, and `ack` to `operator` or `observer`.
 
-## 电子与软件接口
+## Electronic and software interfaces
 
-1. 收发器电源界限取 [TI SN65HVD75 SLLSE11H §7.3](https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf) 的 3000 至 3600 mV。监测 ADC 由独立 5 V 供电，取 [TI ADS1015 SBAS473F 表 7-1](https://www.ti.com/lit/ds/symlink/ads1015.pdf) 的 ±4.096 V 档。每帧电压恒定，理想单端转换，每码 2 mV，半码向上取整，最大码 2047。保守地要求码中心 ±1 mV 都在界内。1501 至 1799 合格，1500 与 1800 为边界不确定，2047 报监测饱和，其余按低压或高压报警。模型只包含量化误差。
-2. 每帧按大端发送版本字节 1、帧号字节、事件数字节、每事件 4 字节绝对样点及 2 字节 CRC。CRC 取 [Python 3.12 crc_hqx](https://docs.python.org/3.12/library/binascii.html#binascii.crc_hqx) 的 0x1021 多项式，初值 0xffff，无反射和终值异或。drop 令报文缺失，duplicate 重放上一帧的原始 v1 报文，bit_flip 在校验生成后翻转正文末字节最低位，v2 发送校验正确的版本 2。首帧禁止重放。每帧保存接收字节。物理层波形与瞬态不在模型内。
-3. 以下是台架软件规则。初态 ready。任一供电或报文故障在该帧末触发 alarm，停止显示，取消既往确认。第一帧健康进入 recovering，第二帧起进入 await_ack。仅在第二帧或其后仍健康时接受 operator 当帧确认，转回 ready 并交付当前帧。observer、提前或故障帧的确认无效。再次故障重新计数。只交付 ready 帧的已验报文，停报期间无补发。
+1. The transceiver supply limits of 3000 to 3600 mV come from [TI SN65HVD75 SLLSE11H §7.3](https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf). The monitoring ADC has an independent 5 V supply and uses the ±4.096 V range from [TI ADS1015 SBAS473F Table 7-1](https://www.ti.com/lit/ds/symlink/ads1015.pdf). Voltage is constant within each frame. The ideal single-ended conversion uses 2 mV per code, rounds half codes up and caps the result at 2047. The conservative test requires the entire interval within ±1 mV of the code center to lie inside the supply limits. Codes 1501 through 1799 pass. Codes 1500 and 1800 are indeterminate at the boundaries. Code 2047 indicates monitor saturation. Other codes raise an undervoltage or overvoltage alarm. Quantization is the only error modeled.
+2. Each big-endian frame contains a version byte set to 1, a frame number byte, an event count byte, a 4-byte absolute sample index per event and a 2-byte CRC. The CRC uses the 0x1021 polynomial from [Python 3.12 crc_hqx](https://docs.python.org/3.12/library/binascii.html#binascii.crc_hqx), an initial value of 0xffff, no reflection and no final XOR. `drop` omits the message. `duplicate` replays the previous frame's original v1 message and is forbidden on the first frame. `bit_flip` toggles the least significant bit of the last payload byte after CRC generation. `v2` sends a version 2 message with a valid CRC. The bench retains the received bytes for each frame. Physical-layer waveforms and transients are outside the model.
+3. The bench software starts in `ready`. Any power or message fault triggers `alarm` at the end of that frame, stops the display and clears any prior acknowledgment. The first healthy frame after a fault enters `recovering`. The second consecutive healthy frame enters `await_ack`. Only a current-frame `operator` acknowledgment on the second or a later consecutive healthy frame can return the receiver to `ready` and deliver that frame. The software ignores `observer` acknowledgments, early acknowledgments and those on faulty frames. Another fault resets the count. Only verified messages from `ready` frames are delivered. The receiver never backfills suppressed frames.
 
-## 独立判据
+## Independent criteria
 
-`event_agreement` 和 `delivery` 分别要求事件计分合格与全部 30 帧交付。二者都通过才给 `integration=pass`，否则为 rejected。发生故障后，末帧 ready、alarm、recovering、await_ack 对应 `recovery` 的 pass、rejected、unknown、waiting。全程无故障时为 not_exercised。案例通过表示逐项重现了预期证据，包含预期拒绝和未完成的恢复。
+`event_agreement` requires a passing event score. `delivery` requires delivery of all 30 frames. Both must pass for `integration=pass`. Otherwise integration is `rejected`.
 
-[固定案例](cases.json) 采用独立的事件序列和预先指定的故障、抑制区间及确认结果。更换上游窗口、ADC 档位、协议字段或状态转换时，应按相应源材料重新核对测量参考、报文和状态时间线。
+After a fault, the final states `ready`, `alarm`, `recovering` and `await_ack` give `recovery` values of `pass`, `rejected`, `unknown` and `waiting`, respectively. If no fault occurs, `recovery` is `not_exercised`. A case passes when the observed evidence matches each expectation, including expected rejection or incomplete recovery.
+
+The [fixed cases](cases.json) use independent event sequences and specify faults, suppression intervals and acknowledgment outcomes in advance. Changes to the upstream window, ADC range, protocol fields or state transitions require a fresh comparison of measurement references, messages and state timelines against the relevant source materials.

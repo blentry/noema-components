@@ -1,9 +1,17 @@
-# UCI 手写数字最近类中心模型
+# Nearest-centroid classifier for UCI handwritten digits
 
-运行 `run(inputs, parameters)` 时传入一个 `request`，其中 `queries` 是一个或多个 64 维整数数组，每个强度在 0 到 16 之间。组件从固定的 UCI Optical Recognition of Handwritten Digits 训练集计算 10 个逐类均值向量，使用平方欧氏距离分类。它会在固定的 1797 行官方测试划分上输出混淆矩阵和准确率，并返回可摘要固定的 JSON 模型文件 Base64。
+Call `run(inputs, parameters)` with a `request` whose `queries` field contains one or more arrays of 64 integers. Each intensity must be between 0 and 16. The component computes 10 class mean vectors from the pinned training split of UCI's Optical Recognition of Handwritten Digits dataset. It assigns each query to the nearest centroid by squared Euclidean distance. It reports the confusion matrix and accuracy on the official 1797-row test split and returns a Base64-encoded JSON model file that can be pinned by digest.
 
-训练和测试材料分别为 `resources/optdigits.tra` 与 `resources/optdigits.tes`。SHA-256 分别为 `e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd` 和 `6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8`。它们从 UCI 官方数据集 ZIP 中原样提取。`resources/optdigits-centroid-v1.json` 是由该训练集实际拟合的模型，SHA-256 为 `45e74d4ef8ecf5f402fc7f62d2241e628441914b9e060e9d5c302304ac923aea`。`optdigits.names` 记录 3823 行训练、1797 行测试、64 个 0..16 特征和 0..9 标签，并报告 1-NN 文献基准 98%。本组件是均值分类基线，固定测试准确率约 89.37%，这个数字由 1606/1797 独立计算得出，不与 1-NN 基准混淆。
+The training and test files come directly from the official UCI ZIP archive. The component fits the model to this training set. The pinned files have the following SHA-256 digests.
 
-数据页将数据集许可标为 CC BY 4.0。归属信息为 E. Alpaydin 与 C. Kaynak, “Optical Recognition of Handwritten Digits”, UCI Machine Learning Repository, DOI `10.24432/C50P49`。原始材料来自 UCI 官方 ZIP `https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip`，SHA-256 为 `0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0`，组件中提取文件各自固定摘要，许可和引用信息保存在 `resources/optdigits.names`。本地组件代码单独按 MIT License。只用 Python 标准库，无额外包。
+| File | SHA-256 |
+| --- | --- |
+| `resources/optdigits.tra` | `e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd` |
+| `resources/optdigits.tes` | `6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8` |
+| `resources/optdigits-centroid-v1.json` | `45e74d4ef8ecf5f402fc7f62d2241e628441914b9e060e9d5c302304ac923aea` |
 
-用例参考值由固定训练数据与算法确定。`check.py` 重新计算类中心、整个留出集混淆矩阵和请求预测。`oracle.py` 用另一种直接平方损失循环重新计算，二者都不调用 `run.py`。
+`optdigits.names` documents 3823 training rows, 1797 test rows, 64 features in the range 0..16 and labels 0..9. It cites a published 1-NN benchmark of 98%. The nearest-centroid baseline scores lower than 1-NN on this split. An independent count of 1606/1797 correct predictions gives an accuracy of about 89.37%.
+
+The dataset page lists the license as CC BY 4.0. Credit goes to E. Alpaydin and C. Kaynak, “Optical Recognition of Handwritten Digits”, UCI Machine Learning Repository, DOI `10.24432/C50P49`. The original UCI ZIP is `https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip` with SHA-256 `0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0`. Each extracted file has its own pinned digest. `resources/optdigits.names` preserves the licensing and citation information. The local component code has a separate MIT license and uses only the Python standard library.
+
+The fixed training data and algorithm determine the case references. `check.py` recomputes the centroids, the confusion matrix for the entire holdout set and the predictions for the request. `oracle.py` independently computes the same results with a direct loop over squared losses. Neither calls `run.py`.

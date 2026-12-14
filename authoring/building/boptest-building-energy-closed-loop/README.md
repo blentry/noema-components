@@ -1,16 +1,20 @@
-# IFC 面积到 BOPTEST 热泵闭环与时钟故障联合工程
+# Closed-loop BOPTEST heat pump simulation with IFC floor areas and a clock fault
 
-这个离线联合工程把显式 IFC 面积、热泵反馈控制和真实 BOPTEST FMI 2.0 建筑模型串在一起。`request` 给出 IFC 路径、一天仿真配置和故障时刻；`policy` 是由选中策略输出的实现标识和源码摘要。内置资格样例以 900 秒步长运行 86400 秒，在同一 FMU 和同一天气时间轴上分别启动基线、反馈、时钟注错三个独立场景。
+This offline study combines explicit IFC floor areas, heat pump feedback control and the BOPTEST FMI 2.0 building model. `request` specifies the IFC path, the settings for a one-day simulation and the time of fault injection. `policy` carries the implementation ID and source digest returned by the selected controller. The built-in qualification cases run for 86400 seconds in 900-second steps. Three independent scenarios use the same FMU and weather timeline. They cover baseline operation, feedback control and feedback with a clock fault.
 
-反馈可选择[比例控制器](../heat-pump-control-policy/README.md)或[二位开关控制器](../heat-pump-threshold-policy/README.md)。两者提供同一种 `HeatPumpFeedbackPolicy`，不是预计算的一日命令表。回路用[登记表](resources/SOURCES.json)核对入口与摘要，每 900 秒把最近已接受的室温和占用状态传给选中的代码，再将返回的 BOPTEST 控制量送入 FMU。基线保留官方初始化控制值，调用策略 0 次；另外两个场景各调用 96 次。时钟错误场景从第 10 小时起把温度样本时间戳向过去偏 900 秒。超过 300 秒的数据被拒收，控制器保持最后一条有效温度。三个场景分别重新初始化模型，不共享上一场景的热状态。
+The [proportional controller](../heat-pump-control-policy/README.md) and the [on/off controller](../heat-pump-threshold-policy/README.md) both supply a `HeatPumpFeedbackPolicy` that the loop evaluates at each step. Neither supplies a precomputed daily schedule. The loop verifies the entry point and digest against the [registry](resources/SOURCES.json). Every 900 seconds it passes the latest accepted room temperature and occupancy state to the selected code and sends the resulting BOPTEST control inputs to the FMU.
 
-占用时间假设为相对仿真起点第 8 到第 18 小时。舒适度指标是占用时段操作温度处于 20 至 26 °C 区间之外的时间积分，单位 K·h。能耗是压缩机、室外风机和水循环泵电功率积分，不含生活热水或其他建筑负荷。面积能耗用 IFC 中明确声明的面积总和归一化。随组件提供的 IFC4 输入有两个显式空间，48 m² 与 144 m²。
+The baseline keeps the official initial control settings and makes 0 policy calls. Each of the other scenarios makes 96 calls. Starting at hour 10, the clock fault shifts temperature timestamps back by 900 seconds. The controller rejects samples older than 300 seconds and holds the last valid temperature. The model is reinitialized for each scenario so that no thermal state carries over.
 
-[两个固定案例](cases.json)各自绑定策略及参考值。以下为本机仿真回放，不是现场数据。两者故障场景均拒收 56 个样本；不把比例策略的资格当作开关策略的资格。
+The study assumes occupancy from hour 8 to hour 18 relative to the simulation start. Discomfort is the time integral of the amount by which operative temperature falls outside 20 to 26 °C during occupied hours, in K·h. Energy use integrates the electrical power of the compressor, outdoor fan and water circulation pump. It excludes domestic hot water and other building loads. Energy use per unit area uses the sum of the areas explicitly declared in the IFC file. The supplied IFC4 input declares two spaces of 48 m² and 144 m².
 
-| 控制器 | 基线 kWh | 反馈 kWh | 反馈不适 K·h | 时钟故障 kWh | 故障不适 K·h |
+Each of the [two fixed cases](cases.json) binds a specific policy to its own reference values. The table shows local simulation replays. No field measurements are involved. Both fault scenarios reject 56 samples. Qualifying the proportional policy does not qualify the on/off policy.
+
+| Controller | Baseline kWh | Feedback kWh | Feedback discomfort K·h | Clock fault kWh | Fault discomfort K·h |
 |---|---:|---:|---:|---:|---:|
-| 比例 | 75.519 | 31.355 | 20.069 | 35.780 | 17.227 |
-| 二位开关 | 75.519 | 38.016 | 12.846 | 38.922 | 12.846 |
+| Proportional | 75.519 | 31.355 | 20.069 | 35.780 | 17.227 |
+| On/off | 75.519 | 38.016 | 12.846 | 38.922 | 12.846 |
 
-发布工作流调用 `ifc-space-inventory` 提取面积。独立运行时，交付目录中的 `run.py` 直接读取所附 IFC。`delivery/loop` 携带两个候选控制器及其许可、FMU 和 Fortran 库，所需 Python 环境另按[离线说明](../../../docs/qualification/offline.md)准备。见[验收命令](../../core/python-offline-product/README.md)：脚本先通过同一目标选出两条不同控制路线，逐项重做资格，再停止 MCP，单独加载交付物，核对完整温度、功率、下发命令及积分轨迹。`used_policy` 和每个场景的 `policy_calls` 才说明这次运行实际调用的是谁。
+The published workflow calls `ifc-space-inventory` to extract the areas. In a standalone run, `run.py` in the delivery directory reads the bundled IFC file directly. `delivery/loop` includes both candidate controllers and their licenses, the FMU and the Fortran library. Prepare the Python environment separately using the [offline instructions](../../../docs/qualification/offline.md).
+
+The [acceptance script](../../core/python-offline-product/README.md) selects two control paths for the same goal and reruns qualification for each. It then stops MCP, loads the delivered files independently and compares the complete histories of temperature, power, commands and integrated quantities. Check `used_policy` and each scenario's `policy_calls` to see which implementation actually ran.

@@ -1,17 +1,17 @@
-# 双泵低压命令故障联锁逻辑
+# Fault interlock for low-voltage commands to two pumps
 
-这个组件把两台泵的自动/手动请求选择、总安全许可和单泵故障信号实现为组合逻辑。输入字段见 `cases.json`。`auto_request`、`manual_request` 和 `pump_fault` 都是 2 位整数，bit 0 对应泵 1，bit 1 对应泵 2。两个请求位可以同时为真。
+This component implements combinational logic for two pumps. It selects automatic or manual requests and applies a common safety permissive and individual pump fault signals. See `cases.json` for the input fields. `auto_request`, `manual_request` and `pump_fault` are 2-bit integers. Bit 0 corresponds to pump 1 and bit 1 to pump 2. Both request bits may be set at once.
 
-运行入口是 `run.run(inputs, parameters)`。调用形态为 `inputs={"request":{"vectors":[...]}}`，输出为 `{"result":{...}}`。运行会用 Icarus Verilog 仿真请求中的全部向量，用 Yosys 综合，并在 iCE40HX1K-TQ144 上执行放置布线和 IceStorm 位流打包。`parameters.tools` 可覆盖 `yosys`、`iverilog`、`vvp`、`nextpnr-ice40` 和 `icepack` 的可执行文件路径。
+Call `run.run(inputs, parameters)` with `inputs={"request":{"vectors":[...]}}`. The output has the form `{"result":{...}}`. Each run simulates all requested vectors with Icarus Verilog, synthesizes the design with Yosys, places and routes it for the iCE40HX1K-TQ144 and packs the bitstream with IceStorm. Use `parameters.tools` to override the executable paths for `yosys`, `iverilog`, `vvp`, `nextpnr-ice40` and `icepack`.
 
-`check.check(outputs, parameters)` 和 `oracle.check(outputs, parameters)` 分别独立重算命令方程，不调用 `run.py`。离线资格数据包含全部 256 种输入组合。可用 `python3 tests/qualify.py` 重跑。工具须在 PATH 中，或者用 `NOEMA_YOSYS`、`NOEMA_IVERILOG`、`NOEMA_VVP`、`NOEMA_NEXTPNR_ICE40`、`NOEMA_ICEPACK` 指向对应可执行文件。
+`check.check(outputs, parameters)` and `oracle.check(outputs, parameters)` independently recompute the command equations without calling `run.py`. The offline qualification data covers all 256 input combinations. Rerun qualification with `python3 tests/qualify.py`. Put the tools on PATH or set `NOEMA_YOSYS`, `NOEMA_IVERILOG`, `NOEMA_VVP`, `NOEMA_NEXTPNR_ICE40` and `NOEMA_ICEPACK` to the corresponding executables.
 
-## 方程与边界
+## Equations and scope
 
-设所选请求 `r = auto_mode ? auto_request : manual_request`。输出逐位计算为 `pump_command = r AND {2{safety_ok}} AND NOT pump_fault`。安全输入为假时两个命令都为假，泵自身故障只闭锁相应泵。此实现允许两台泵同时运行。
+The selected request is `r = auto_mode ? auto_request : manual_request`. The bitwise output is `pump_command = r AND {2{safety_ok}} AND NOT pump_fault`. When the safety input is false, both commands are false. A pump fault inhibits only the affected pump. The logic allows both pumps to run at once.
 
-这是 3.3 V 逻辑级演示设计。它不含任何传感器、诊断覆盖、状态机、驱动器、电气隔离或电机负载，也没有定义断线/上电期间的硬件电平。位流不能直接驱动泵接触器。iCEstick 的 Pmod 输入和板载 LED 输出只用于 FPGA 板级逻辑演示。
+This demonstration operates at 3.3 V logic levels. It includes no sensors, diagnostic coverage, state machine, drivers, electrical isolation or motor loads. Hardware levels during open-circuit conditions and power-up are unspecified. The bitstream cannot drive pump contactors directly. The iCEstick Pmod inputs and onboard LED outputs serve only to demonstrate the logic on an FPGA board.
 
-## 来源与许可
+## Sources and licenses
 
-RTL、PCF、检查器和用例由本组件作者编写，许可为 MIT，见 `LICENSE`。iCEstick 引脚号据 Lattice iCEstick User Guide 的连接器/LED 表选取，工具按各上游项目许可运行。没有复制 KiCad 示例或其他外部设计文件，也没有外部运行时资产。工具包精确版本和本次执行记录见 `qualification.md`。
+The component authors wrote the RTL, PCF, checkers and test cases under the MIT license in `LICENSE`. The iCEstick pin assignments follow the connector and LED tables in the Lattice iCEstick User Guide. Each tool runs under its upstream license. The design uses no copied KiCad examples, other external design files or external runtime assets. See `qualification.md` for the exact tool versions and run record.
