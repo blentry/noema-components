@@ -1,0 +1,256 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:poiseuille-channel-fe",
+  "version": "6.0.0",
+  "title": "平行板泊肃叶流有限元与解析复验",
+  "scope": "充分发展、稳态、不可压缩牛顿流体的平行板流。求解 μu''=-G，壁面无滑移。每单位跨度的截面速度场参考案例，不代表入口发展段或复杂几何 CFD。",
+  "promise": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。",
+  "sources": [
+    "https://www.grc.nasa.gov/www/k-12/airplane/pois.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:PlanePoiseuilleFlowRequest",
+      "schema": {
+        "description": "平行板半间距 m、动力黏度 Pa·s、驱动压力梯度 Pa/m 和单元数。",
+        "type": "object",
+        "properties": {
+          "half_gap_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "dynamic_viscosity_pa_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "pressure_gradient_pa_per_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "elements": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:PlanePoiseuilleFlowSolution",
+      "schema": {
+        "description": "用一维有限元求解两静止平行板间的稳态层流速度剖面，并报告流量及解析解偏差。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "center_velocity_m_per_s": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "center_velocity_m_per_s"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/center_velocity_m_per_s",
+            "unitCode": "m/s",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:poiseuille-channel-fe/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "poiseuille-channel-fe/run.py",
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:poiseuille-channel-fe/scope"
+        },
+        "entry_file": "poiseuille-channel-fe/invariant.py",
+        "modules": {
+          "poiseuille-channel-fe/criterion.py": "check.py"
+        },
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:poiseuille-channel-fe/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "laminar-plane-channel-32-element-reference",
+      "basis": "解析平行板泊肃叶解 u=G(H²-y²)/(2μ)，给出中心速度 1.25 m/s 和单位跨度流量 2GH³/(3μ)=0.0083333333333 m²/s，H=5 mm、μ=0.001 Pa·s、G=100 Pa/m。组件另输出 P1 离散值及其偏差。 P1 均匀网格节点解等于二次解析解在节点上的取值。分段线性积分恰为解析流量的 (1−1/N²) 倍。本例独立比较真实离散积分和中心速度。误差限只覆盖浮点舍入。",
+      "inputs": {
+        "request": {
+          "half_gap_m": 0.005,
+          "dynamic_viscosity_pa_s": 0.001,
+          "pressure_gradient_pa_per_m": 100.0,
+          "elements": 32
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "half_gap_m": 0.005,
+              "dynamic_viscosity_pa_s": 0.001,
+              "pressure_gradient_pa_per_m": 100.0,
+              "elements": 32
+            }
+          },
+          "reference": {
+            "center_velocity_m_per_s": 1.25,
+            "flow_per_span_m2_per_s": 0.0083251953125
+          },
+          "scope": "urn:noema:component:poiseuille-channel-fe:6.0.0/case/laminar-plane-channel-32-element-reference/scope",
+          "case_scope": "urn:noema:component:poiseuille-channel-fe:6.0.0/case/laminar-plane-channel-32-element-reference/scope",
+          "comparison": "poiseuille-channel-fe"
+        },
+        "entry_file": "poiseuille-channel-fe/qualification.py",
+        "modules": {
+          "poiseuille-channel-fe/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "poiseuille-channel-fe",
+    "group": "fields",
+    "verification": "check.py 独立重组粘性刚度矩阵和压力梯度载荷，复算壁面条件和代数残差，逐节点检查速度绝对误差不超过 1e-10 m/s。oracle.py 比较中心速度和线性单元离散剖面的单位跨度流量。",
+    "regression": {
+      "profile": "mechanics",
+      "env": {}
+    },
+    "license": "Implementation authored for this component. No third-party code or datasets. NumPy and SciPy are BSD 3-Clause.",
+    "environment": "CPython 3.12.3, NumPy 2.5.5, SciPy 1.18.1."
+  }
+}

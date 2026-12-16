@@ -33,6 +33,7 @@ PIP = "pip==25.3"
 UV = "uv==0.11.28"
 BUILD = (PIP, UV, "setuptools==80.9.0", "wheel==0.45.1", "cython==3.2.4")
 DOMAIN = {
+    "semantic": ("owlready2==0.51", "rdflib==7.6.0"),
     "mechanics": (
         "numpy==2.5.5",
         "scipy==1.18.1",
@@ -78,7 +79,10 @@ def resolve(source):
                 "--no-emit-project",
             ]
         else:
-            args = ["pip", "compile", "--python", PYTHON, "--only-binary", ":all:", "-"]
+            args = ["pip", "compile", "--python", PYTHON]
+            if profile != "semantic":
+                args.extend(["--only-binary", ":all:"])
+            args.append("-")
         result = subprocess.check_output(
             ["uv", "--no-config", *args, "--format", "pylock.toml"],
             input="\n".join(pins),
@@ -160,7 +164,7 @@ def acquire(directory, source, building, kit):
     if manifest.exists():
         previous = json.loads(manifest.read_text())
         if all(previous["wheels"].get(pin) == artifacts[pin] for pin in locks["build"]):
-            for pin in locks["core"]:
+            for pin in locks["semantic"]:
                 old = previous["wheels"].get(pin, {})
                 if old.get("sdist") == artifacts[pin]:
                     path = kit / "wheels" / old["file"]
@@ -312,7 +316,7 @@ def prepare(kit, source, building):
         (lock_dir / "build.lock").write_text(lock_text(locks["build"], artifacts))
         uv = unpack_uv(wheels, artifacts[UV], work)
         python = install(uv, wheels, lock_dir / "build.lock", work / "build")
-        (owl,) = [pin for pin in locks["core"] if pin.startswith("owlready2==")]
+        (owl,) = [pin for pin in locks["semantic"] if pin.startswith("owlready2==")]
         sdist = artifacts[owl]
         archive = wheels / sdist["file"]
         if not archive.name.endswith(".whl"):

@@ -1,0 +1,1445 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:water-price-proof",
+  "version": "6.0.0",
+  "title": "给定价格或价格区间的供水成本与最优性判断",
+  "scope": "沿用两日换水证书边界。价格为闭合非负有限区间，点价用左右相等表示。判定针对同一固定供水方案，不以区间平均值代替真价，不假定价格分布。",
+  "promise": "先验证换水证书与本次事实、方案和回执一致，再判断成本一致、整个价格区间是否最优及未知实际价格下是否最优；存在严格更优方案时给出具体价格与方案。",
+  "sources": [
+    "urn:noema:component:water-exchange-certificate:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:SecondDayWaterPriceRange",
+      "schema": {
+        "description": "次日外购单价闭区间，币种每 m³。下界不超过上界。有确切报价时两个边界相同。",
+        "type": "object",
+        "properties": {
+          "lower": {
+            "type": "number",
+            "minimum": 0
+          },
+          "upper": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "lower",
+          "upper"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "facts": {
+      "concept": "urn:noema:concept:TwoDayWaterFacts",
+      "schema": {
+        "description": "两日无损配水。初始库容不超过任一天需求。价格为同一币种每 m³。首日未执行填写 null，已执行填写不可更改的回执及两份实测水量。",
+        "type": "object",
+        "properties": {
+          "demand_m3": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "initial_storage_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "first_unit_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reservoir_unit_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "executed_first_day": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "receipt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reservoir_m3": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "purchase_m3": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "receipt",
+                  "reservoir_m3",
+                  "purchase_m3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "demand_m3",
+          "initial_storage_m3",
+          "first_unit_cost",
+          "reservoir_unit_cost",
+          "executed_first_day"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "schedule": {
+      "concept": "urn:noema:concept:TwoDayWaterSchedule",
+      "schema": {
+        "description": "按首日、次日的顺序给出库水量和外购量，单位 m³。cost 是计划申报的总费用。",
+        "type": "object",
+        "properties": {
+          "reservoir_m3": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "purchase_m3": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reservoir_m3",
+          "purchase_m3",
+          "cost"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "certificate": {
+      "concept": "urn:noema:concept:WaterExchangeCertificate",
+      "schema": {
+        "description": "由同一工况、执行回执和计划生成的交换证书。含首日行动一致性、成本截距斜率和可行顶点。",
+        "type": "object",
+        "properties": {
+          "facts": {
+            "type": "object"
+          },
+          "schedule": {
+            "type": "object"
+          },
+          "supply": {
+            "type": "object",
+            "properties": {
+              "verdict": {
+                "type": "string",
+                "minLength": 1
+              },
+              "delivered_m3": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "verdict",
+              "delivered_m3"
+            ]
+          },
+          "feasible": {
+            "type": "object",
+            "properties": {
+              "verdict": {
+                "type": "string",
+                "minLength": 1
+              },
+              "storage_m3": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "matches_receipt": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "verdict",
+              "storage_m3",
+              "matches_receipt"
+            ]
+          },
+          "cost_form": {
+            "type": "object",
+            "properties": {
+              "intercept": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "slope": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "intercept",
+              "slope"
+            ],
+            "additionalProperties": false
+          },
+          "optimal_prices": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lower": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "upper": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "lower",
+                  "upper"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "corners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "reservoir_m3": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "intercept": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "slope": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "reservoir_m3",
+                "intercept",
+                "slope"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "facts",
+          "schedule",
+          "supply",
+          "feasible",
+          "cost_form",
+          "optimal_prices",
+          "corners"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:WaterPriceProof",
+      "schema": {
+        "description": "先验证换水证书与本次事实、方案和回执一致，再判断成本一致、整个价格区间是否最优及未知实际价格下是否最优；存在严格更优方案时给出具体价格与方案。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "cost": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "all_prices": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "optimal": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "counterexample": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "tie": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "cost",
+              "all_prices",
+              "optimal",
+              "counterexample",
+              "tie"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:water-price-proof/scope"
+          },
+          "inputs": {
+            "object": {
+              "facts": {
+                "input": "facts"
+              },
+              "schedule": {
+                "input": "schedule"
+              },
+              "certificate": {
+                "input": "certificate"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "water-exchange-certificate": "../water-exchange-certificate/component.json"
+  },
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "water-price-proof/run.py",
+        "resources": {
+          "water-exchange-certificate/check.py": "_materials/water-exchange-certificate/check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "certificate": {
+          "input": "certificate"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:water-price-proof/scope"
+        },
+        "entry_file": "water-price-proof/invariant.py",
+        "modules": {
+          "water-price-proof/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "certificate": {
+          "input": "certificate"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:water-price-proof/scope"
+            },
+            "inputs": {
+              "object": {
+                "facts": {
+                  "input": "facts"
+                },
+                "schedule": {
+                  "input": "schedule"
+                },
+                "certificate": {
+                  "input": "certificate"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "certificate": {
+          "input": "certificate"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    },
+    {
+      "id": "assertion-0",
+      "required": false,
+      "relation": "urn:noema:relation:cost-consistent",
+      "scope": "urn:noema:scope:two-day-water",
+      "arguments": {
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "price": {
+          "input": "request"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/cost"
+      }
+    },
+    {
+      "id": "assertion-1",
+      "required": false,
+      "relation": "urn:noema:relation:optimal-for-all-prices",
+      "scope": "urn:noema:scope:two-day-water",
+      "arguments": {
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "price": {
+          "input": "request"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/all_prices"
+      }
+    },
+    {
+      "id": "assertion-2",
+      "required": false,
+      "relation": "urn:noema:relation:optimal",
+      "scope": "urn:noema:scope:two-day-water",
+      "arguments": {
+        "facts": {
+          "input": "facts"
+        },
+        "schedule": {
+          "input": "schedule"
+        },
+        "price": {
+          "input": "request"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/optimal"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "entirely-above-threshold",
+      "basis": "Even at p=4, using reservoir water on day one costs 50, a premium of 10. Saving for day two is optimal throughout [4,7].",
+      "inputs": {
+        "request": {
+          "lower": 4,
+          "upper": 7
+        },
+        "facts": {
+          "demand_m3": [
+            10,
+            10
+          ],
+          "initial_storage_m3": 10,
+          "first_unit_cost": 3,
+          "reservoir_unit_cost": 1,
+          "executed_first_day": null
+        },
+        "schedule": {
+          "reservoir_m3": [
+            0,
+            10
+          ],
+          "purchase_m3": [
+            10,
+            0
+          ],
+          "cost": 40
+        },
+        "certificate": {
+          "facts": {
+            "demand_m3": [
+              10,
+              10
+            ],
+            "initial_storage_m3": 10,
+            "first_unit_cost": 3,
+            "reservoir_unit_cost": 1,
+            "executed_first_day": null
+          },
+          "schedule": {
+            "reservoir_m3": [
+              0,
+              10
+            ],
+            "purchase_m3": [
+              10,
+              0
+            ],
+            "cost": 40
+          },
+          "supply": {
+            "verdict": "pass",
+            "delivered_m3": [
+              10,
+              10
+            ]
+          },
+          "feasible": {
+            "verdict": "pass",
+            "storage_m3": [
+              10,
+              10,
+              0
+            ],
+            "matches_receipt": true
+          },
+          "cost_form": {
+            "intercept": 40,
+            "slope": 0
+          },
+          "optimal_prices": {
+            "lower": 3,
+            "upper": null
+          },
+          "corners": [
+            {
+              "reservoir_m3": [
+                0,
+                0
+              ],
+              "intercept": 30,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                10,
+                0
+              ],
+              "intercept": 10,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "intercept": 40,
+              "slope": 0
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "lower": 4,
+              "upper": 7
+            },
+            "facts": {
+              "demand_m3": [
+                10,
+                10
+              ],
+              "initial_storage_m3": 10,
+              "first_unit_cost": 3,
+              "reservoir_unit_cost": 1,
+              "executed_first_day": null
+            },
+            "schedule": {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "purchase_m3": [
+                10,
+                0
+              ],
+              "cost": 40
+            },
+            "certificate": {
+              "facts": {
+                "demand_m3": [
+                  10,
+                  10
+                ],
+                "initial_storage_m3": 10,
+                "first_unit_cost": 3,
+                "reservoir_unit_cost": 1,
+                "executed_first_day": null
+              },
+              "schedule": {
+                "reservoir_m3": [
+                  0,
+                  10
+                ],
+                "purchase_m3": [
+                  10,
+                  0
+                ],
+                "cost": 40
+              },
+              "supply": {
+                "verdict": "pass",
+                "delivered_m3": [
+                  10,
+                  10
+                ]
+              },
+              "feasible": {
+                "verdict": "pass",
+                "storage_m3": [
+                  10,
+                  10,
+                  0
+                ],
+                "matches_receipt": true
+              },
+              "cost_form": {
+                "intercept": 40,
+                "slope": 0
+              },
+              "optimal_prices": {
+                "lower": 3,
+                "upper": null
+              },
+              "corners": [
+                {
+                  "reservoir_m3": [
+                    0,
+                    0
+                  ],
+                  "intercept": 30,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    10,
+                    0
+                  ],
+                  "intercept": 10,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    0,
+                    10
+                  ],
+                  "intercept": 40,
+                  "slope": 0
+                }
+              ]
+            }
+          },
+          "reference": {
+            "cost": {
+              "verdict": "pass",
+              "range": [
+                40,
+                40
+              ]
+            },
+            "all_prices": "pass",
+            "optimal": "pass",
+            "counterexample": null,
+            "tie": null
+          },
+          "scope": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope",
+          "case_scope": "urn:noema:component:water-price-proof:6.0.0/case/entirely-above-threshold/scope",
+          "comparison": "water-price-proof"
+        },
+        "entry_file": "water-price-proof/qualification.py",
+        "modules": {
+          "water-price-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "quantifier-split",
+      "basis": "At p=2 the competing cost is 30; at p=5 it is 60. Universality fails, but neither endpoint reveals the actual price.",
+      "inputs": {
+        "request": {
+          "lower": 2,
+          "upper": 5
+        },
+        "facts": {
+          "demand_m3": [
+            10,
+            10
+          ],
+          "initial_storage_m3": 10,
+          "first_unit_cost": 3,
+          "reservoir_unit_cost": 1,
+          "executed_first_day": null
+        },
+        "schedule": {
+          "reservoir_m3": [
+            0,
+            10
+          ],
+          "purchase_m3": [
+            10,
+            0
+          ],
+          "cost": 40
+        },
+        "certificate": {
+          "facts": {
+            "demand_m3": [
+              10,
+              10
+            ],
+            "initial_storage_m3": 10,
+            "first_unit_cost": 3,
+            "reservoir_unit_cost": 1,
+            "executed_first_day": null
+          },
+          "schedule": {
+            "reservoir_m3": [
+              0,
+              10
+            ],
+            "purchase_m3": [
+              10,
+              0
+            ],
+            "cost": 40
+          },
+          "supply": {
+            "verdict": "pass",
+            "delivered_m3": [
+              10,
+              10
+            ]
+          },
+          "feasible": {
+            "verdict": "pass",
+            "storage_m3": [
+              10,
+              10,
+              0
+            ],
+            "matches_receipt": true
+          },
+          "cost_form": {
+            "intercept": 40,
+            "slope": 0
+          },
+          "optimal_prices": {
+            "lower": 3,
+            "upper": null
+          },
+          "corners": [
+            {
+              "reservoir_m3": [
+                0,
+                0
+              ],
+              "intercept": 30,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                10,
+                0
+              ],
+              "intercept": 10,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "intercept": 40,
+              "slope": 0
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "lower": 2,
+              "upper": 5
+            },
+            "facts": {
+              "demand_m3": [
+                10,
+                10
+              ],
+              "initial_storage_m3": 10,
+              "first_unit_cost": 3,
+              "reservoir_unit_cost": 1,
+              "executed_first_day": null
+            },
+            "schedule": {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "purchase_m3": [
+                10,
+                0
+              ],
+              "cost": 40
+            },
+            "certificate": {
+              "facts": {
+                "demand_m3": [
+                  10,
+                  10
+                ],
+                "initial_storage_m3": 10,
+                "first_unit_cost": 3,
+                "reservoir_unit_cost": 1,
+                "executed_first_day": null
+              },
+              "schedule": {
+                "reservoir_m3": [
+                  0,
+                  10
+                ],
+                "purchase_m3": [
+                  10,
+                  0
+                ],
+                "cost": 40
+              },
+              "supply": {
+                "verdict": "pass",
+                "delivered_m3": [
+                  10,
+                  10
+                ]
+              },
+              "feasible": {
+                "verdict": "pass",
+                "storage_m3": [
+                  10,
+                  10,
+                  0
+                ],
+                "matches_receipt": true
+              },
+              "cost_form": {
+                "intercept": 40,
+                "slope": 0
+              },
+              "optimal_prices": {
+                "lower": 3,
+                "upper": null
+              },
+              "corners": [
+                {
+                  "reservoir_m3": [
+                    0,
+                    0
+                  ],
+                  "intercept": 30,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    10,
+                    0
+                  ],
+                  "intercept": 10,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    0,
+                    10
+                  ],
+                  "intercept": 40,
+                  "slope": 0
+                }
+              ]
+            }
+          },
+          "reference": {
+            "cost": {
+              "verdict": "pass",
+              "range": [
+                40,
+                40
+              ]
+            },
+            "all_prices": "fail",
+            "optimal": "unknown",
+            "threshold": 3,
+            "counterexample": {
+              "price": 2,
+              "reservoir_m3": [
+                10,
+                0
+              ],
+              "purchase_m3": [
+                0,
+                10
+              ],
+              "cost": 30
+            },
+            "tie": null
+          },
+          "scope": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope",
+          "case_scope": "urn:noema:component:water-price-proof:6.0.0/case/quantifier-split/scope",
+          "comparison": "water-price-proof"
+        },
+        "entry_file": "water-price-proof/qualification.py",
+        "modules": {
+          "water-price-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "equal-marginal-price",
+      "basis": "At p=3 any split exhausting ten cubic metres of water costs 40. A distinct equal cost plan disproves uniqueness, not optimality.",
+      "inputs": {
+        "request": {
+          "lower": 3,
+          "upper": 3
+        },
+        "facts": {
+          "demand_m3": [
+            10,
+            10
+          ],
+          "initial_storage_m3": 10,
+          "first_unit_cost": 3,
+          "reservoir_unit_cost": 1,
+          "executed_first_day": null
+        },
+        "schedule": {
+          "reservoir_m3": [
+            0,
+            10
+          ],
+          "purchase_m3": [
+            10,
+            0
+          ],
+          "cost": 40
+        },
+        "certificate": {
+          "facts": {
+            "demand_m3": [
+              10,
+              10
+            ],
+            "initial_storage_m3": 10,
+            "first_unit_cost": 3,
+            "reservoir_unit_cost": 1,
+            "executed_first_day": null
+          },
+          "schedule": {
+            "reservoir_m3": [
+              0,
+              10
+            ],
+            "purchase_m3": [
+              10,
+              0
+            ],
+            "cost": 40
+          },
+          "supply": {
+            "verdict": "pass",
+            "delivered_m3": [
+              10,
+              10
+            ]
+          },
+          "feasible": {
+            "verdict": "pass",
+            "storage_m3": [
+              10,
+              10,
+              0
+            ],
+            "matches_receipt": true
+          },
+          "cost_form": {
+            "intercept": 40,
+            "slope": 0
+          },
+          "optimal_prices": {
+            "lower": 3,
+            "upper": null
+          },
+          "corners": [
+            {
+              "reservoir_m3": [
+                0,
+                0
+              ],
+              "intercept": 30,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                10,
+                0
+              ],
+              "intercept": 10,
+              "slope": 10
+            },
+            {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "intercept": 40,
+              "slope": 0
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "lower": 3,
+              "upper": 3
+            },
+            "facts": {
+              "demand_m3": [
+                10,
+                10
+              ],
+              "initial_storage_m3": 10,
+              "first_unit_cost": 3,
+              "reservoir_unit_cost": 1,
+              "executed_first_day": null
+            },
+            "schedule": {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "purchase_m3": [
+                10,
+                0
+              ],
+              "cost": 40
+            },
+            "certificate": {
+              "facts": {
+                "demand_m3": [
+                  10,
+                  10
+                ],
+                "initial_storage_m3": 10,
+                "first_unit_cost": 3,
+                "reservoir_unit_cost": 1,
+                "executed_first_day": null
+              },
+              "schedule": {
+                "reservoir_m3": [
+                  0,
+                  10
+                ],
+                "purchase_m3": [
+                  10,
+                  0
+                ],
+                "cost": 40
+              },
+              "supply": {
+                "verdict": "pass",
+                "delivered_m3": [
+                  10,
+                  10
+                ]
+              },
+              "feasible": {
+                "verdict": "pass",
+                "storage_m3": [
+                  10,
+                  10,
+                  0
+                ],
+                "matches_receipt": true
+              },
+              "cost_form": {
+                "intercept": 40,
+                "slope": 0
+              },
+              "optimal_prices": {
+                "lower": 3,
+                "upper": null
+              },
+              "corners": [
+                {
+                  "reservoir_m3": [
+                    0,
+                    0
+                  ],
+                  "intercept": 30,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    10,
+                    0
+                  ],
+                  "intercept": 10,
+                  "slope": 10
+                },
+                {
+                  "reservoir_m3": [
+                    0,
+                    10
+                  ],
+                  "intercept": 40,
+                  "slope": 0
+                }
+              ]
+            }
+          },
+          "reference": {
+            "cost": {
+              "verdict": "pass",
+              "range": [
+                40,
+                40
+              ]
+            },
+            "all_prices": "pass",
+            "optimal": "pass",
+            "counterexample": null,
+            "tie": {
+              "price": 3,
+              "reservoir_m3": [
+                10,
+                0
+              ],
+              "purchase_m3": [
+                0,
+                10
+              ],
+              "cost": 40
+            }
+          },
+          "scope": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope",
+          "case_scope": "urn:noema:component:water-price-proof:6.0.0/case/equal-marginal-price/scope",
+          "comparison": "water-price-proof"
+        },
+        "entry_file": "water-price-proof/qualification.py",
+        "modules": {
+          "water-price-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "water-exchange-certificate/check.py": "_materials/water-exchange-certificate/check.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "water-price-proof",
+    "group": "earth",
+    "verification": "复用上游独立检查器验证证书；运行检查再以价格端点和最大节省额的折点核对两种量词、供水替代及账目。固定全通过、跨界和并列三例。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    },
+    "license": "MIT. Synthetic prices.",
+    "environment": "Python 3.12.3 standard library."
+  }
+}

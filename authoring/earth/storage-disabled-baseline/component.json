@@ -1,0 +1,729 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:storage-disabled-baseline",
+  "version": "6.0.0",
+  "title": "同负荷停用储能的交流馈线基线",
+  "scope": "等时段平衡两母线，同电压等级，纯串联线路，负荷全部位于储能所在的 PQ 母线。使用原工况的网络负荷，不用调度计划的净购电量。仅作无储能反事实，不判断控制、保护或运行许可。",
+  "promise": "沿用工况中的馈线、实际负荷和控制时钟，逐拍令储能有功和无功同时为零，求出含线路损耗的送端交换功率（MW，正购负售）。",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/sgen.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:StorageFeederWindow",
+      "schema": {
+        "description": "从 0 秒开始等间隔计量。用 storage_bus 指定网络中储能所在的 PQ 母线 id。",
+        "type": "object",
+        "properties": {
+          "network": {
+            "description": "两个同电压等级母线由一条无并联电纳的线路连接，负荷与储能同在非平衡母线。",
+            "type": "object",
+            "properties": {
+              "sn_mva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "buses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_kv": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "slack": {
+                      "type": "boolean"
+                    },
+                    "vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "va_degree": {
+                      "type": "number"
+                    },
+                    "min_vm_pu": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max_vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "vn_kv"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "slack": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "slack"
+                  ]
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "from_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "length_km": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "r_ohm_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "x_ohm_per_km": {
+                      "type": "number"
+                    },
+                    "max_i_ka": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "c_nf_per_km": {
+                      "const": 0
+                    },
+                    "g_us_per_km": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "from_bus",
+                    "to_bus",
+                    "length_km",
+                    "r_ohm_per_km",
+                    "x_ohm_per_km"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "loads": {
+                "type": "array",
+                "items": {
+                  "description": "负荷以 MW、Mvar 给出。正值表示消耗，负值表示反送。可用恒定值或每个时段一个值。",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "p_mw": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    },
+                    "q_mvar": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "bus",
+                    "p_mw"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "buses",
+              "lines"
+            ],
+            "additionalProperties": false
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          }
+        },
+        "required": [
+          "network",
+          "storage_bus",
+          "clock_s"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:DisabledStorageFeederReport",
+      "schema": {
+        "description": "沿用工况中的馈线、实际负荷和控制时钟，逐拍令储能有功和无功同时为零，求出含线路损耗的送端交换功率（MW，正购负售）。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "exchange": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "exchange"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:storage-disabled-baseline/scope"
+          }
+        }
+      }
+    },
+    "exchange": {
+      "concept": "urn:noema:concept:StorageDisabledGridExchange",
+      "schema": {
+        "description": "停用储能的送端轨迹。在原馈线和原负荷上将储能的有功和无功置零。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "disabled"
+          },
+          "network": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "grid_p_mw": {
+            "description": "平衡母线送端有功 MW，正购电、负售电。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "mode",
+          "network",
+          "storage_bus",
+          "clock_s",
+          "grid_p_mw"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/exchange"
+      }
+    }
+  },
+  "dependencies": {
+    "ac-grid-storage-power-flow": "../ac-grid-storage-power-flow/component.json"
+  },
+  "process": [
+    {
+      "id": "prepare-network",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "storage-disabled-baseline/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "call-network",
+      "op": "call",
+      "component": "ac-grid-storage-power-flow",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-network",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "storage-disabled-baseline/run.py",
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "network": {
+          "step": "call-network",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:storage-disabled-baseline/scope"
+        },
+        "entry_file": "storage-disabled-baseline/invariant.py",
+        "modules": {
+          "storage-disabled-baseline/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:storage-disabled-baseline/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "disabled-half-hour",
+      "basis": "Zero P and Q at storage. For the 11 kV, 0.4+j0.3 ohm feeder and 1+j0.2 kVA load, the high-voltage root gives a sending-end loss of 3.43804266948 mW in each interval.",
+      "inputs": {
+        "request": {
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": 0.001,
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            1800,
+            3600,
+            5400
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-10,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": 0.001,
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                1800,
+                3600,
+                5400
+              ]
+            }
+          },
+          "reference": {
+            "clock_s": [
+              0,
+              1800,
+              3600,
+              5400
+            ],
+            "grid_p_mw": [
+              0.0010000034380426696,
+              0.0010000034380426696,
+              0.0010000034380426696
+            ]
+          },
+          "scope": "urn:noema:component:storage-disabled-baseline:6.0.0/case/disabled-half-hour/scope",
+          "case_scope": "urn:noema:component:storage-disabled-baseline:6.0.0/case/disabled-half-hour/scope",
+          "comparison": "storage-disabled-baseline"
+        },
+        "entry_file": "storage-disabled-baseline/qualification.py",
+        "modules": {
+          "storage-disabled-baseline/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "disabled-reverse-flow",
+      "basis": "With P=2 and -1 kW and Q=0.2 kvar, solve u^2+(2(rP+xQ)-V^2)u+(r^2+x^2)(P^2+Q^2)=0 in MW/Mvar/kV. Meter P+r(P^2+Q^2)/u on the high-voltage branch; losses reduce export.",
+      "inputs": {
+        "request": {
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": [
+                  0.002,
+                  -0.001
+                ],
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            3600,
+            7200
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-10,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": [
+                      0.002,
+                      -0.001
+                    ],
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                3600,
+                7200
+              ]
+            }
+          },
+          "reference": {
+            "clock_s": [
+              0,
+              3600,
+              7200
+            ],
+            "grid_p_mw": [
+              0.0020000133555617495,
+              -0.000999996562002792
+            ]
+          },
+          "scope": "urn:noema:component:storage-disabled-baseline:6.0.0/case/disabled-reverse-flow/scope",
+          "case_scope": "urn:noema:component:storage-disabled-baseline:6.0.0/case/disabled-reverse-flow/scope",
+          "comparison": "storage-disabled-baseline"
+        },
+        "entry_file": "storage-disabled-baseline/qualification.py",
+        "modules": {
+          "storage-disabled-baseline/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "storage-disabled-baseline",
+    "group": "earth",
+    "verification": "单独调用交流潮流，核对零 P/Q 和快照顺序。独立按两母线接收端电压平方的高压根核对送端有功、负荷、损耗与时间轴。固定对照覆盖恒负荷和负荷反送。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "MIT. Synthetic two-bus feeder.",
+    "environment": "Python 3.12 standard library; AC snapshots by the pinned pandapower component."
+  }
+}

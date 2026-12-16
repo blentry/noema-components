@@ -2,7 +2,7 @@
 
 ## Criteria fixed before the run
 
-The criteria were frozen on 2026-12-11. For all 256 Boolean input combinations in `cases.json`, each Icarus Verilog output must match the reference equation exactly. A false common safety permissive must set both pump commands to zero. An individual pump fault may inhibit only its own channel. Both `check.py` and `oracle.py` must pass.
+The criteria were frozen on 2026-12-11. For all 256 Boolean input combinations in `component.json`, each Icarus Verilog output must match the reference equation exactly. A false common safety permissive must set both pump commands to zero. An individual pump fault may inhibit only its own channel. Both `check.py` and `oracle.py` must pass.
 
 Synthesis, placement and routing on the target device, and bitstream packing must all succeed. All ten interface pins in the PCF must bind successfully. After one output bit is flipped, the independent `check.py` must reject the altered result.
 
@@ -27,11 +27,11 @@ Synthesis, placement and routing on the target device, and bitstream packing mus
 - IceStorm tools and data 0~20230218gitd20a5e9-1
 - The device database and nextpnr came from the same distribution release.
 
-To repeat the test locally, add `iverilog`, `vvp`, `yosys`, `nextpnr-ice40` and `icepack` to `PATH` and run `python3 tests/qualify.py` in this directory. A full library retest uses the tools and device database from the [offline environment](../../../docs/qualification/offline.md).
+To repeat the local vector regression, add `iverilog`, `vvp`, `yosys`, `nextpnr-ice40` and `icepack` to `PATH` and run `python3 tests/qualify.py` in this directory. Use the [current qualification driver](../../../tools/qualify_library.py) with `--component dual-pump-interlock` for the exact library revision under its prepared [offline environment](../../../docs/qualification/offline.md).
 
 ## Materials, references and licenses
 
-- The authors created `pump.v`, `pump.pcf`, `run.py`, `check.py`, `oracle.py`, `cases.json` and the test scripts in this directory under the MIT license.
+- The authors created `pump.v`, `pump.pcf`, `run.py`, `check.py`, `oracle.py`, `component.json` and the test scripts in this directory under the MIT license.
 - The iCEstick assignments follow the Pmod and onboard LED tables in Lattice's *EB82 iCEstick Evaluation Kit User’s Guide*, version 1.1, dated 2014-08-31. The eight Pmod FPGA I/O pins are 78, 79, 80, 81, 87, 88, 90 and 91. The LED outputs use 99 and 98. The guide establishes only the pin mapping. Logic correctness is checked independently.
 - Yosys, nextpnr and Project IceStorm each use the ISC license. Icarus Verilog uses GPL-2+. The tools run separately. The component distributes none of their source code or binaries.
 - The qualification reference comes from the Boolean equations stated by the component authors. It carries no status as an upstream benchmark, device vendor certification, standards compliance finding or field test of a pump installation.

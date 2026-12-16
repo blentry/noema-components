@@ -1,5 +1,7 @@
 # Upgrading and rolling back a local Roman numeral service
 
+The [definition](component.json) explicitly calls the previous and candidate wheel builds, then binds their results to the service run. Select this component as the root and supply `inputs.request`. Use the [qualification commands](../../README.md#qualify-a-fixed-component) with `--component roman-local-service` to check the selected revision.
+
 The component installs both wheel files delivered by `roman-wheel` offline in fresh temporary installation directories. The service runs as a separate Python process on an ephemeral port at `127.0.0.1`. It exposes `GET /health` and `POST /encode`. Version 2 adds `POST /decode`.
 
 The test starts v1, atomically replaces the `current` directory symlink to point to v2, and checks decoding and the reported version. It then rolls back to v1 and verifies that the new endpoint has disappeared and encoding still works. Each run cleans up the service process and installation directories.

@@ -1,0 +1,137 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:python-production",
+  "version": "1.0.0",
+  "title": "Produce a standalone constant-mass wheel-work application",
+  "scope": "A fixed-mass model supplies the unchanged source tree for a standard-library executable ZIP.",
+  "promise": "Produce a standalone constant-mass wheel-work application",
+  "sources": [
+    "urn:noema:component:longitudinal-balance",
+    "urn:noema:component:python-offline-product"
+  ],
+  "metadata": {
+    "key": "python-production",
+    "group": "studies"
+  },
+  "dependencies": {
+    "balance": "../../transport/longitudinal-balance/component.json",
+    "package": "../../core/python-offline-product/component.json"
+  },
+  "inputs": {
+    "masses": {
+      "concept": "urn:noema:concept:LongitudinalMassProperties",
+      "schema": {
+        "description": "一维、恒质量。两个量均以 kg 给出。填写协议 constant-mass，若有连续质量流应改用变质量方法。",
+        "type": "object",
+        "properties": {
+          "mass_kg": {
+            "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rotating_mass_kg": {
+            "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "mass_kg",
+          "rotating_mass_kg"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {
+        "protocol": "constant-mass"
+      }
+    },
+    "build": {
+      "concept": "urn:noema:concept:PythonZipBuildRequest",
+      "schema": {
+        "description": "指定 .pyz 文件名和向程序标准输入提交的 JSON 探针。程序需从标准输出返回 JSON。",
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[\\w-]+\\.pyz$"
+          },
+          "probe": {
+            "description": "入口程序接受的一次 JSON 请求。"
+          }
+        },
+        "required": [
+          "filename",
+          "probe"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "product": {
+      "concept": "urn:noema:concept:OfflinePythonApplication",
+      "schema": {
+        "description": "核对源码树、许可和资源摘要，构建可重复的 .pyz，交付字节和清单，并在独立解释器中以 JSON 探针试运行。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "package",
+        "pointer": "/report"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "balance",
+      "op": "call",
+      "component": "balance",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "masses"
+        }
+      }
+    },
+    {
+      "id": "package",
+      "op": "call",
+      "component": "package",
+      "effect": "external",
+      "inputs": {
+        "request": {
+          "input": "build"
+        },
+        "source": {
+          "step": "balance",
+          "pointer": "/report/value/source"
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

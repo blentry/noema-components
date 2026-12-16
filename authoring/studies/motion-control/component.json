@@ -1,0 +1,968 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:motion-control",
+  "version": "1.0.0",
+  "title": "Design and independently replay a sampled position controller",
+  "scope": "Choose the physical device explicitly. Test either a new design or a supplied state-space controller.",
+  "promise": "Design and independently replay a sampled position controller",
+  "sources": [
+    "urn:noema:component:motion-linear",
+    "urn:noema:component:motion-rotary",
+    "urn:noema:component:motion-transmission",
+    "urn:noema:component:motion-design",
+    "urn:noema:component:motion-verify"
+  ],
+  "metadata": {
+    "key": "motion-control",
+    "group": "studies"
+  },
+  "dependencies": {
+    "linear": "../../motion/motion-linear/component.json",
+    "rotary": "../../motion/motion-rotary/component.json",
+    "transmission": "../../motion/motion-transmission/component.json",
+    "design": "../../motion/motion-design/component.json",
+    "verify": "../../motion/motion-verify/component.json"
+  },
+  "inputs": {
+    "device": {
+      "concept": "urn:noema:concept:MotionDevice",
+      "schema": {
+        "enum": [
+          "linear",
+          "rotary",
+          "transmission"
+        ]
+      },
+      "default": "linear"
+    },
+    "linear": {
+      "concept": "urn:noema:concept:LinearPositionTable",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "description": "Carriage model with one nominal design, fixed cost and observer weights, signed steps and pulse tests in SI units.",
+            "$defs": {
+              "mass": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Translating mass in kg"
+              },
+              "drag": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Viscous drag in N s/m"
+              },
+              "weights": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "required": [
+              "nominal",
+              "q",
+              "w",
+              "dt_s",
+              "steps",
+              "limit",
+              "limits",
+              "cases"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nominal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "mass",
+                  "damping"
+                ],
+                "properties": {
+                  "mass": {
+                    "$ref": "#/$defs/mass"
+                  },
+                  "damping": {
+                    "$ref": "#/$defs/drag"
+                  }
+                }
+              },
+              "dt_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Sample period in seconds"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of command intervals covering at least 0.2 s"
+              },
+              "limit": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Absolute applied force limit in N"
+              },
+              "q": {
+                "$ref": "#/$defs/weights",
+                "description": "Position and velocity penalties per unit effort penalty"
+              },
+              "w": {
+                "$ref": "#/$defs/weights",
+                "description": "Process covariance diagonal relative to unit sensor variance"
+              },
+              "limits": {
+                "type": "object",
+                "required": [
+                  "overshoot_fraction",
+                  "settling_s",
+                  "steady_fraction"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "overshoot_fraction": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "settling_s": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Permanent entry into 2 percent band in seconds"
+                  },
+                  "steady_fraction": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Maximum relative error over last 0.2 s"
+                  }
+                }
+              },
+              "cases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "mass",
+                    "damping",
+                    "reference",
+                    "pulse"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mass": {
+                      "$ref": "#/$defs/mass"
+                    },
+                    "damping": {
+                      "$ref": "#/$defs/drag"
+                    },
+                    "reference": {
+                      "type": "number",
+                      "not": {
+                        "const": 0
+                      },
+                      "description": "Signed position step in m"
+                    },
+                    "pulse": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "[first tick, end exclusive, force in N]",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "$defs": {
+          "mass": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Translating mass in kg"
+          },
+          "drag": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Viscous drag in N s/m"
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "default": null
+    },
+    "rotary": {
+      "concept": "urn:noema:concept:RigidRotaryStage",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "description": "Rigid inertia, one nominal tuning, angular references and torque disturbances. SI, unwrapped angles.",
+            "$defs": {
+              "inertia": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Total polar inertia in kg m^2"
+              },
+              "drag": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Viscous torque per angular velocity in N m s/rad"
+              },
+              "weights": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            },
+            "required": [
+              "nominal",
+              "q",
+              "w",
+              "dt_s",
+              "steps",
+              "limit",
+              "limits",
+              "cases"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nominal": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "inertia",
+                  "damping"
+                ],
+                "properties": {
+                  "inertia": {
+                    "$ref": "#/$defs/inertia"
+                  },
+                  "damping": {
+                    "$ref": "#/$defs/drag"
+                  }
+                }
+              },
+              "dt_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Sample period in seconds"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of command intervals covering at least 0.2 s"
+              },
+              "limit": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Absolute applied torque limit in N m"
+              },
+              "q": {
+                "$ref": "#/$defs/weights",
+                "description": "Angle and angular rate penalties per unit torque penalty"
+              },
+              "w": {
+                "$ref": "#/$defs/weights",
+                "description": "Process covariance diagonal relative to unit sensor variance"
+              },
+              "limits": {
+                "type": "object",
+                "required": [
+                  "overshoot_fraction",
+                  "settling_s",
+                  "steady_fraction"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "overshoot_fraction": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "settling_s": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Permanent entry into 2 percent band in seconds"
+                  },
+                  "steady_fraction": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Maximum relative error over last 0.2 s"
+                  }
+                }
+              },
+              "cases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "inertia",
+                    "damping",
+                    "reference",
+                    "pulse"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "inertia": {
+                      "$ref": "#/$defs/inertia"
+                    },
+                    "damping": {
+                      "$ref": "#/$defs/drag"
+                    },
+                    "reference": {
+                      "type": "number",
+                      "not": {
+                        "const": 0
+                      },
+                      "description": "Signed angle step in rad"
+                    },
+                    "pulse": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "[first tick, end exclusive, torque in N m]",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "$defs": {
+          "inertia": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Total polar inertia in kg m^2"
+          },
+          "drag": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Viscous torque per angular velocity in N m s/rad"
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "default": null
+    },
+    "transmission": {
+      "concept": "urn:noema:concept:CompliantRotaryStage",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "description": "Two coupled inertias, nominal tuning, finite tests. Use radians, seconds and N m.",
+            "$defs": {
+              "inertia": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Moment of inertia in kg m^2"
+              },
+              "drag": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Viscous coefficient in N m s/rad"
+              },
+              "weights": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "physics": {
+                "type": "object",
+                "required": [
+                  "drive_inertia",
+                  "load_inertia",
+                  "drive_damping",
+                  "load_damping",
+                  "coupling_damping",
+                  "stiffness"
+                ],
+                "properties": {
+                  "drive_inertia": {
+                    "$ref": "#/$defs/inertia"
+                  },
+                  "load_inertia": {
+                    "$ref": "#/$defs/inertia"
+                  },
+                  "drive_damping": {
+                    "$ref": "#/$defs/drag"
+                  },
+                  "load_damping": {
+                    "$ref": "#/$defs/drag"
+                  },
+                  "coupling_damping": {
+                    "$ref": "#/$defs/drag"
+                  },
+                  "stiffness": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "description": "Torsional spring stiffness in N m/rad"
+                  }
+                }
+              }
+            },
+            "required": [
+              "nominal",
+              "q",
+              "w",
+              "dt_s",
+              "steps",
+              "limit",
+              "limits",
+              "cases"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "nominal": {
+                "$ref": "#/$defs/physics",
+                "unevaluatedProperties": false
+              },
+              "dt_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Sample period in seconds"
+              },
+              "steps": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Number of intervals covering at least 0.2 s"
+              },
+              "limit": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Absolute drive torque limit in N m"
+              },
+              "q": {
+                "$ref": "#/$defs/weights",
+                "description": "State penalties [drive angle, drive rate, load angle, load rate] relative to unit torque penalty"
+              },
+              "w": {
+                "$ref": "#/$defs/weights",
+                "description": "Process covariance diagonal in state order relative to unit sensor variance"
+              },
+              "limits": {
+                "type": "object",
+                "required": [
+                  "overshoot_fraction",
+                  "settling_s",
+                  "steady_fraction"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "overshoot_fraction": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "settling_s": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Permanent entry into 2 percent band in seconds"
+                  },
+                  "steady_fraction": {
+                    "type": "number",
+                    "minimum": 0,
+                    "description": "Maximum relative error over last 0.2 s"
+                  }
+                }
+              },
+              "cases": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/physics",
+                  "unevaluatedProperties": false,
+                  "required": [
+                    "id",
+                    "reference",
+                    "pulse"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reference": {
+                      "type": "number",
+                      "not": {
+                        "const": 0
+                      },
+                      "description": "Signed load angle step in rad"
+                    },
+                    "pulse": {
+                      "type": "array",
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "[first tick, end exclusive, load torque in N m]",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "$defs": {
+          "inertia": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Moment of inertia in kg m^2"
+          },
+          "drag": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Viscous coefficient in N m s/rad"
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "physics": {
+            "type": "object",
+            "required": [
+              "drive_inertia",
+              "load_inertia",
+              "drive_damping",
+              "load_damping",
+              "coupling_damping",
+              "stiffness"
+            ],
+            "properties": {
+              "drive_inertia": {
+                "$ref": "#/$defs/inertia"
+              },
+              "load_inertia": {
+                "$ref": "#/$defs/inertia"
+              },
+              "drive_damping": {
+                "$ref": "#/$defs/drag"
+              },
+              "load_damping": {
+                "$ref": "#/$defs/drag"
+              },
+              "coupling_damping": {
+                "$ref": "#/$defs/drag"
+              },
+              "stiffness": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Torsional spring stiffness in N m/rad"
+              }
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "default": null
+    },
+    "controller": {
+      "concept": "urn:noema:concept:MotionController",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "description": "Zero initial state. For v=[reference,drive position], u=clip(C z+D v,+/-limit), z_next=A z+B v. SI units as on the connected bench.",
+            "$defs": {
+              "vector": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "pair": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              }
+            },
+            "required": [
+              "dt_s",
+              "limit",
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dt_s": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Sample period in seconds"
+              },
+              "limit": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Absolute actuator limit (command units)"
+              },
+              "A": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/vector"
+                },
+                "description": "n by n memory transition"
+              },
+              "B": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/pair"
+                },
+                "description": "n by 2 update inputs"
+              },
+              "C": {
+                "$ref": "#/$defs/vector",
+                "description": "n output coefficients"
+              },
+              "D": {
+                "$ref": "#/$defs/pair",
+                "description": "Direct reference and measurement coefficients"
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "$defs": {
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "pair": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "semantics": {
+        "preferGiven": true
+      },
+      "default": null
+    }
+  },
+  "outputs": {
+    "model": {
+      "concept": "urn:noema:concept:MotionDeviceModel",
+      "schema": {
+        "type": "object"
+      },
+      "binding": {
+        "step": "model"
+      }
+    },
+    "design": {
+      "concept": "urn:noema:concept:MotionDesignReport",
+      "schema": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "binding": {
+        "step": "selected",
+        "pointer": "/design"
+      }
+    },
+    "verification": {
+      "concept": "urn:noema:concept:MotionVerificationReport",
+      "schema": {
+        "type": "object",
+        "description": "value contains per-case metrics and traces and one decision for the same fixed law.",
+        "required": [
+          "request",
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "object",
+            "required": [
+              "decision",
+              "metrics",
+              "traces"
+            ],
+            "properties": {
+              "decision": {
+                "type": "object",
+                "required": [
+                  "basis",
+                  "verdict"
+                ],
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "minProperties": 1
+              },
+              "traces": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "binding": {
+        "step": "verify",
+        "pointer": "/report"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "model",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "input": "device"
+      },
+      "cases": {
+        "linear": [
+          {
+            "id": "map-linear",
+            "op": "call",
+            "component": "linear",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "linear"
+              }
+            }
+          }
+        ],
+        "rotary": [
+          {
+            "id": "map-rotary",
+            "op": "call",
+            "component": "rotary",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "rotary"
+              }
+            }
+          }
+        ],
+        "transmission": [
+          {
+            "id": "map-transmission",
+            "op": "call",
+            "component": "transmission",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "transmission"
+              }
+            }
+          }
+        ]
+      },
+      "results": {
+        "linear": {
+          "step": "map-linear"
+        },
+        "rotary": {
+          "step": "map-rotary"
+        },
+        "transmission": {
+          "step": "map-transmission"
+        }
+      }
+    },
+    {
+      "id": "provided",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "options.py",
+        "function": "select",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "controller": {
+          "input": "controller"
+        }
+      }
+    },
+    {
+      "id": "selected",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "step": "provided",
+        "pointer": "/controller"
+      },
+      "cases": {
+        "true": [],
+        "false": [
+          {
+            "id": "design",
+            "op": "call",
+            "component": "design",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "step": "model",
+                "pointer": "/design"
+              }
+            }
+          }
+        ]
+      },
+      "results": {
+        "true": {
+          "object": {
+            "controller": {
+              "input": "controller"
+            },
+            "design": {
+              "literal": null
+            }
+          }
+        },
+        "false": {
+          "object": {
+            "controller": {
+              "step": "design",
+              "pointer": "/controller"
+            },
+            "design": {
+              "step": "design",
+              "pointer": "/report"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "verify",
+      "op": "call",
+      "component": "verify",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "model",
+          "pointer": "/bench"
+        },
+        "controller": {
+          "step": "selected",
+          "pointer": "/controller"
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

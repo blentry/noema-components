@@ -1,0 +1,868 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:motion-verify",
+  "version": "6.1.0",
+  "title": "Sampled position control simulation, zero-order hold and performance scoring for controller programs or state space laws",
+  "scope": "Zero reset per case. A program supplies init() and step(state, time_s, reference, measured_position) returning (next_state, applied_command). Only the drive is measured. Commands are held, violations preserved. The matrix realization clips internally. A rectangular load pulse is independent of the command. Finite SI simulations. Null settling time means no permanent entry. Only deterministic simulation callbacks are appropriate for the delivered bench.",
+  "promise": "Evaluate a fixed controller on every listed plant and signed step. Includes ZOH discretization of command and disturbance, load traces, command traces, overshoot, settling, steady error, peak and verdict. For local Python programs deliver the bench group. Prepare once with evaluate = bench(request) and use evaluate(init, step) for each candidate. Check results with check.verify_program(request, init, step, result). The component accepts a matrix control law.",
+  "sources": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.cont2discrete.html",
+    "https://ctms.engin.umich.edu/CTMS/index.php?example=Introduction&section=ControlDigital"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:MotionBench",
+      "schema": {
+        "type": "object",
+        "description": "Finite family of continuous state space plants. Zero reset, simultaneous sampled feedback, zero-order hold, positive and negative steps. Same law, units and timing for every case.",
+        "$defs": {
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "plant": {
+            "type": "object",
+            "required": [
+              "A",
+              "b",
+              "e",
+              "sense",
+              "load",
+              "state_units",
+              "position_unit",
+              "command_unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "A": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/vector"
+                },
+                "description": "Square generator of xdot=A x+b u+e d"
+              },
+              "b": {
+                "$ref": "#/$defs/vector",
+                "description": "Command column"
+              },
+              "e": {
+                "$ref": "#/$defs/vector",
+                "description": "Additive load disturbance column"
+              },
+              "sense": {
+                "$ref": "#/$defs/vector",
+                "description": "Measured drive position row"
+              },
+              "load": {
+                "$ref": "#/$defs/vector",
+                "description": "Scored load position row"
+              },
+              "state_units": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "position_unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "command_unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "required": [
+          "dt_s",
+          "steps",
+          "limit",
+          "limits",
+          "cases"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dt_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Sample period in seconds"
+          },
+          "steps": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Number of commands. Horizon at least 0.2 s."
+          },
+          "limit": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Absolute actuator bound in command units"
+          },
+          "limits": {
+            "type": "object",
+            "required": [
+              "overshoot_fraction",
+              "settling_s",
+              "steady_fraction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "overshoot_fraction": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Allowed max(0, y/r - 1)"
+              },
+              "settling_s": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Latest permanent entry in +/-2% band in seconds"
+              },
+              "steady_fraction": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Allowed peak abs(y/r - 1) over final 0.2 seconds, endpoints included"
+              }
+            }
+          },
+          "cases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "plant",
+                "reference",
+                "pulse"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "plant": {
+                  "$ref": "#/$defs/plant"
+                },
+                "reference": {
+                  "type": "number",
+                  "not": {
+                    "const": 0
+                  },
+                  "description": "Signed step from zero in position units"
+                },
+                "pulse": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "description": "[first tick, end exclusive, load effort in command units]",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "semantics": {}
+    },
+    "controller": {
+      "concept": "urn:noema:concept:MotionController",
+      "schema": {
+        "type": "object",
+        "description": "Zero initial state. For v=[reference,drive position], u=clip(C z+D v,+/-limit), z_next=A z+B v. SI units as on the connected bench.",
+        "$defs": {
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "pair": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "dt_s",
+          "limit",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "dt_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Sample period in seconds"
+          },
+          "limit": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Absolute actuator limit (command units)"
+          },
+          "A": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/vector"
+            },
+            "description": "n by n memory transition"
+          },
+          "B": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/pair"
+            },
+            "description": "n by 2 update inputs"
+          },
+          "C": {
+            "$ref": "#/$defs/vector",
+            "description": "n output coefficients"
+          },
+          "D": {
+            "$ref": "#/$defs/pair",
+            "description": "Direct reference and measurement coefficients"
+          }
+        }
+      },
+      "semantics": {
+        "preferGiven": true
+      }
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:MotionVerificationReport",
+      "schema": {
+        "type": "object",
+        "description": "value contains per-case metrics and traces and one decision for the same fixed law.",
+        "required": [
+          "request",
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "object",
+            "required": [
+              "decision",
+              "metrics",
+              "traces"
+            ],
+            "properties": {
+              "decision": {
+                "type": "object",
+                "required": [
+                  "basis",
+                  "verdict"
+                ],
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail"
+                    ]
+                  }
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "minProperties": 1
+              },
+              "traces": {
+                "type": "object",
+                "minProperties": 1
+              }
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:motion-verify/scope"
+          },
+          "inputs": {
+            "object": {
+              "controller": {
+                "input": "controller"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "held-linear-transition": "../held-linear-transition/component.json"
+  },
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "motion-verify/run.py",
+        "resources": {
+          "held-linear-transition/resources/transition.py": "_materials/held-linear-transition/resources/transition.py"
+        },
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "controller": {
+          "input": "controller"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:motion-verify/scope"
+        },
+        "entry_file": "motion-verify/invariant.py",
+        "modules": {
+          "motion-verify/criterion.py": "check.py"
+        },
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "controller": {
+          "input": "controller"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:motion-verify/scope"
+            },
+            "inputs": {
+              "object": {
+                "controller": {
+                  "input": "controller"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "controller": {
+          "input": "controller"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    },
+    {
+      "id": "assertion-0",
+      "required": false,
+      "relation": "urn:noema:relation:meets-position-limits",
+      "scope": "urn:noema:scope:finite-position-steps",
+      "arguments": {
+        "bench": {
+          "input": "request"
+        },
+        "controller": {
+          "input": "controller"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/decision"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "one-tick-step",
+      "basis": "A velocity of ten for 0.1 seconds moves exactly one metre. Equality to both inclusive limits is sufficient.",
+      "inputs": {
+        "request": {
+          "dt_s": 0.1,
+          "limit": 10,
+          "steps": 4,
+          "limits": {
+            "overshoot_fraction": 0.01,
+            "settling_s": 0.1,
+            "steady_fraction": 0.01
+          },
+          "cases": [
+            {
+              "id": "step",
+              "reference": 1,
+              "pulse": [
+                0,
+                0,
+                0
+              ],
+              "plant": {
+                "A": [
+                  [
+                    0
+                  ]
+                ],
+                "b": [
+                  1
+                ],
+                "e": [
+                  1
+                ],
+                "sense": [
+                  1
+                ],
+                "load": [
+                  1
+                ],
+                "state_units": [
+                  "m"
+                ],
+                "position_unit": "m",
+                "command_unit": "m/s"
+              }
+            }
+          ]
+        },
+        "controller": {
+          "dt_s": 0.1,
+          "limit": 10,
+          "A": [
+            [
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              0
+            ]
+          ],
+          "C": [
+            0
+          ],
+          "D": [
+            10,
+            -10
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-11,
+          "inputs": {
+            "request": {
+              "dt_s": 0.1,
+              "limit": 10,
+              "steps": 4,
+              "limits": {
+                "overshoot_fraction": 0.01,
+                "settling_s": 0.1,
+                "steady_fraction": 0.01
+              },
+              "cases": [
+                {
+                  "id": "step",
+                  "reference": 1,
+                  "pulse": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "plant": {
+                    "A": [
+                      [
+                        0
+                      ]
+                    ],
+                    "b": [
+                      1
+                    ],
+                    "e": [
+                      1
+                    ],
+                    "sense": [
+                      1
+                    ],
+                    "load": [
+                      1
+                    ],
+                    "state_units": [
+                      "m"
+                    ],
+                    "position_unit": "m",
+                    "command_unit": "m/s"
+                  }
+                }
+              ]
+            },
+            "controller": {
+              "dt_s": 0.1,
+              "limit": 10,
+              "A": [
+                [
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "C": [
+                0
+              ],
+              "D": [
+                10,
+                -10
+              ]
+            }
+          },
+          "reference": {
+            "verdict": "pass",
+            "load": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "command": [
+              10,
+              0,
+              0,
+              0
+            ],
+            "settling_s": 0.1,
+            "steady_fraction": 0,
+            "overshoot_fraction": 0
+          },
+          "scope": "urn:noema:component:motion-verify:6.1.0/case/one-tick-step/scope",
+          "case_scope": "urn:noema:component:motion-verify:6.1.0/case/one-tick-step/scope",
+          "comparison": "motion-verify"
+        },
+        "entry_file": "motion-verify/qualification.py",
+        "modules": {
+          "motion-verify/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "negative-pulse-recovery",
+      "basis": "The disturbance causes a one-tick excursion of 0.1 m in the direction of a negative step at the inclusive start of the final window. Recovery at 0.3 s is late.",
+      "inputs": {
+        "request": {
+          "dt_s": 0.1,
+          "limit": 10,
+          "steps": 4,
+          "limits": {
+            "overshoot_fraction": 0.01,
+            "settling_s": 0.2,
+            "steady_fraction": 0.01
+          },
+          "cases": [
+            {
+              "id": "step",
+              "reference": -1,
+              "pulse": [
+                1,
+                2,
+                -1
+              ],
+              "plant": {
+                "A": [
+                  [
+                    0
+                  ]
+                ],
+                "b": [
+                  1
+                ],
+                "e": [
+                  1
+                ],
+                "sense": [
+                  1
+                ],
+                "load": [
+                  1
+                ],
+                "state_units": [
+                  "m"
+                ],
+                "position_unit": "m",
+                "command_unit": "m/s"
+              }
+            }
+          ]
+        },
+        "controller": {
+          "dt_s": 0.1,
+          "limit": 10,
+          "A": [
+            [
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              0
+            ]
+          ],
+          "C": [
+            0
+          ],
+          "D": [
+            10,
+            -10
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-11,
+          "inputs": {
+            "request": {
+              "dt_s": 0.1,
+              "limit": 10,
+              "steps": 4,
+              "limits": {
+                "overshoot_fraction": 0.01,
+                "settling_s": 0.2,
+                "steady_fraction": 0.01
+              },
+              "cases": [
+                {
+                  "id": "step",
+                  "reference": -1,
+                  "pulse": [
+                    1,
+                    2,
+                    -1
+                  ],
+                  "plant": {
+                    "A": [
+                      [
+                        0
+                      ]
+                    ],
+                    "b": [
+                      1
+                    ],
+                    "e": [
+                      1
+                    ],
+                    "sense": [
+                      1
+                    ],
+                    "load": [
+                      1
+                    ],
+                    "state_units": [
+                      "m"
+                    ],
+                    "position_unit": "m",
+                    "command_unit": "m/s"
+                  }
+                }
+              ]
+            },
+            "controller": {
+              "dt_s": 0.1,
+              "limit": 10,
+              "A": [
+                [
+                  0
+                ]
+              ],
+              "B": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "C": [
+                0
+              ],
+              "D": [
+                10,
+                -10
+              ]
+            }
+          },
+          "reference": {
+            "verdict": "fail",
+            "load": [
+              0,
+              -1,
+              -1.1,
+              -1,
+              -1
+            ],
+            "command": [
+              -10,
+              0,
+              1,
+              0
+            ],
+            "settling_s": 0.3,
+            "steady_fraction": 0.1,
+            "overshoot_fraction": 0.1
+          },
+          "scope": "urn:noema:component:motion-verify:6.1.0/case/negative-pulse-recovery/scope",
+          "case_scope": "urn:noema:component:motion-verify:6.1.0/case/negative-pulse-recovery/scope",
+          "comparison": "motion-verify"
+        },
+        "entry_file": "motion-verify/qualification.py",
+        "modules": {
+          "motion-verify/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "held-linear-transition/resources/transition.py": "_materials/held-linear-transition/resources/transition.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py",
+    "motion-verify/run.py": "run.py",
+    "motion-verify/check.py": "check.py",
+    "motion-verify/schemas/bench.json": "schemas/bench.json",
+    "motion-verify/USAGE.md": "USAGE.md",
+    "motion-verify/LICENSE": "LICENSE"
+  },
+  "metadata": {
+    "key": "motion-verify",
+    "group": "fields",
+    "verification": "ZOH matrix exponential versus independently integrated RK4 basis transitions (32 substeps). Check every command and load position within absolute 2e-9 and relative 2e-8, recompute all scores and require the same verdict. Analytic signed integrator cases exercise inclusive bounds and recovery.",
+    "regression": {
+      "profile": "mechanics",
+      "env": {}
+    }
+  },
+  "delivery": {
+    "bench": {
+      "entry": "motion-verify/run.py",
+      "function": "bench",
+      "license": "motion-verify/LICENSE",
+      "environment": {
+        "python": "3.12.3",
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "files": {
+        "motion-verify/run.py": "run.py",
+        "motion-verify/check.py": "check.py",
+        "motion-verify/schemas/bench.json": "schemas/bench.json",
+        "motion-verify/USAGE.md": "USAGE.md",
+        "motion-verify/LICENSE": "LICENSE"
+      },
+      "dependencies": {
+        "held-linear-transition": "transition"
+      }
+    }
+  }
+}

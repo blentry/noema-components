@@ -1,0 +1,451 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:instrument-study",
+  "version": "1.0.0",
+  "title": "Calibrate and replay a particulate instrument",
+  "scope": "Fit the retained training window and separately select the held-out observations for replay.",
+  "promise": "Calibrate and replay a particulate instrument",
+  "sources": [
+    "urn:noema:component:paqmon-holdout-calibration",
+    "urn:noema:component:scientific-instrument"
+  ],
+  "metadata": {
+    "key": "instrument-study",
+    "group": "studies"
+  },
+  "dependencies": {
+    "calibration": "../../health/paqmon-holdout-calibration/component.json",
+    "instrument": "../../integration/scientific-instrument/component.json"
+  },
+  "inputs": {
+    "calibration": {
+      "concept": "urn:noema:concept:SensorCalibrationIndependentTemporalHoldoutRequest",
+      "schema": {
+        "description": "训练和留出时间窗依次排列且不得重叠，每段至少三条整点观测。传感器与参考须对应同一粒径。",
+        "type": "object",
+        "properties": {
+          "training_start": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "training_end": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "holdout_start": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "holdout_end": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+          },
+          "sensor_column": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^PM(10|25)_(M1|M3|N48)$"
+          },
+          "reference_column": {
+            "enum": [
+              "PM10_SEPA",
+              "PM25_SEPA"
+            ]
+          },
+          "sensor_unit": {
+            "const": "µg/m³"
+          },
+          "reference_unit": {
+            "const": "µg/m³"
+          }
+        },
+        "required": [
+          "training_start",
+          "training_end",
+          "holdout_start",
+          "holdout_end",
+          "sensor_column",
+          "reference_column",
+          "sensor_unit",
+          "reference_unit"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "sampling": {
+      "concept": "urn:noema:concept:ParticulateInstrumentSamplingReplayRequest",
+      "schema": {
+        "description": "三小时留出回放。逐小时给出驱动电压，开机时间按秒每分钟，流量下限 L/min，增益 V/µg。两项相对标准不确定度按比值。",
+        "type": "object",
+        "properties": {
+          "series_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sensor_column": {
+            "enum": [
+              "PM25_M1",
+              "PM10_N48"
+            ]
+          },
+          "holdout_start": {
+            "enum": [
+              "2025-09-09 18:00:00",
+              "2025-09-11 16:00:00"
+            ]
+          },
+          "drive_v": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "on_s_per_min": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "min_flow_l_min": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "gain_v_per_ug": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "adc_bits": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 24
+          },
+          "u_volume_rel": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "u_gain_rel": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 1
+          }
+        },
+        "required": [
+          "series_id",
+          "sensor_column",
+          "holdout_start",
+          "drive_v",
+          "on_s_per_min",
+          "min_flow_l_min",
+          "gain_v_per_ug",
+          "adc_bits",
+          "u_volume_rel",
+          "u_gain_rel"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "observations": {
+      "concept": "urn:noema:concept:ParticulateHourlyCollocationObservations",
+      "schema": {
+        "anyOf": [
+          {
+            "description": "同一来源的留出观测，按原始时间戳给出逐时传感器和参考值。",
+            "type": "object",
+            "properties": {
+              "sensor_column": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reference_column": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "const": "µg/m³"
+              },
+              "csv_sha256": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "timestamp": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+                    },
+                    "sensor_value": {
+                      "type": "number"
+                    },
+                    "reference_value": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "timestamp",
+                    "sensor_value",
+                    "reference_value"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 3
+              }
+            },
+            "required": [
+              "sensor_column",
+              "reference_column",
+              "unit",
+              "csv_sha256",
+              "rows"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "semantics": {},
+      "default": null
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:ParticulateInstrumentAcquisitionAndUncertaintyReport",
+      "schema": {
+        "description": "在 Bor 的三个连续小时内回放 PAQMON 原始浓度，计算直流泵的模拟采气体积，把质量积分传感器的电压量化成 ADC 码，再用上游 B1 校准模型换算浓度，原样交付该模型。逐小时追踪样品、传播不确定度，对照同时段 GRIMM 参考值并报告故障和集成判定。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "instrument",
+        "pointer": "/report"
+      }
+    },
+    "model": {
+      "concept": "urn:noema:concept:ParticulateLinearCalibrationWithHAC",
+      "schema": {
+        "description": "Bor 同址校准。保留对象、截距和斜率、HAC 协方差、训练范围、训练时窗及 CSV 摘要。",
+        "type": "object",
+        "properties": {
+          "object": {
+            "type": "object"
+          },
+          "variables": {
+            "type": "object"
+          },
+          "relation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "coefficients": {
+            "type": "object",
+            "properties": {
+              "intercept": {
+                "type": "number"
+              },
+              "slope": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "intercept",
+              "slope"
+            ]
+          },
+          "uncertainty": {
+            "type": "object",
+            "properties": {
+              "coefficient_covariance": {
+                "type": "object",
+                "properties": {
+                  "intercept_intercept": {
+                    "type": "number"
+                  },
+                  "intercept_slope": {
+                    "type": "number"
+                  },
+                  "slope_slope": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "intercept_intercept",
+                  "intercept_slope",
+                  "slope_slope"
+                ],
+                "additionalProperties": false
+              },
+              "residual_standard_deviation": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "coefficient_covariance",
+              "residual_standard_deviation"
+            ]
+          },
+          "applicability": {
+            "type": "object",
+            "properties": {
+              "sensor_range": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "sensor_range"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "training_start": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+              },
+              "training_end": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+              },
+              "csv_sha256": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "training_start",
+              "training_end",
+              "csv_sha256"
+            ]
+          }
+        },
+        "required": [
+          "object",
+          "variables",
+          "relation",
+          "coefficients",
+          "uncertainty",
+          "applicability",
+          "source"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "calibration",
+        "pointer": "/model"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "calibration",
+      "op": "call",
+      "component": "calibration",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "calibration"
+        }
+      }
+    },
+    {
+      "id": "provided",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "options.py",
+        "function": "select",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "observations": {
+          "input": "observations"
+        }
+      }
+    },
+    {
+      "id": "observations",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "step": "provided",
+        "pointer": "/observations"
+      },
+      "cases": {
+        "true": [],
+        "false": []
+      },
+      "results": {
+        "true": {
+          "input": "observations"
+        },
+        "false": {
+          "step": "calibration",
+          "pointer": "/observations"
+        }
+      }
+    },
+    {
+      "id": "instrument",
+      "op": "call",
+      "component": "instrument",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "sampling"
+        },
+        "model": {
+          "step": "calibration",
+          "pointer": "/model"
+        },
+        "observations": {
+          "step": "observations"
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

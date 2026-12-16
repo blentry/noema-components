@@ -1,0 +1,338 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:pglib-ac-operating-point",
+  "version": "6.0.0",
+  "title": "PGLib 五母线交流 OPF 与潮流",
+  "scope": "MATPOWER v2 case5_pjm，小型平衡正序稳态系统，使用 PYPOWER 非线性 AC OPF / Newton 潮流。OPF 结果按官方数据的发电机成本曲线求解。单时刻、无储能和不确定性。通用储能接网在 ac-grid-storage-power-flow 中处理。",
+  "promise": "读取固定的 PGLib-OPF v23.07 case5_pjm 算例，执行交流最优潮流或由 OPF 设定点执行交流潮流，并输出母线电压、发电机出力、线路潮流和成本。",
+  "sources": [
+    "https://github.com/power-grid-lib/pglib-opf/tree/v23.07",
+    "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/pglib_opf_case5_pjm.m",
+    "https://github.com/power-grid-lib/pglib-opf/blob/v23.07/BASELINE.md",
+    "https://github.com/rwl/PYPOWER"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:PGLibSmallACOperatingPointRequest",
+      "schema": {
+        "description": "固定五台机组的 PGLib 网络。opf 求最优潮流，pf 需按原始机组顺序给定有功 MW。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "pf",
+              "opf"
+            ]
+          },
+          "generator_p_mw": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "mode": {
+              "const": "pf"
+            }
+          },
+          "required": [
+            "mode"
+          ]
+        },
+        "then": {
+          "required": [
+            "generator_p_mw"
+          ]
+        }
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:PGLibSmallACOperatingPointResult",
+      "schema": {
+        "description": "读取固定的 PGLib-OPF v23.07 case5_pjm 算例，执行交流最优潮流或由 OPF 设定点执行交流潮流，并输出母线电压、发电机出力、线路潮流和成本。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:pglib-ac-operating-point/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:opf",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "pglib-ac-operating-point/run.py",
+        "resources": {
+          "pglib-ac-operating-point/resources/ENVIRONMENT.md": "resources/ENVIRONMENT.md",
+          "pglib-ac-operating-point/resources/PGLib-LICENSE": "resources/PGLib-LICENSE",
+          "pglib-ac-operating-point/resources/SOURCES.md": "resources/SOURCES.md",
+          "pglib-ac-operating-point/resources/baseline-row.md": "resources/baseline-row.md",
+          "pglib-ac-operating-point/resources/pglib_opf_case5_pjm.m": "resources/pglib_opf_case5_pjm.m"
+        },
+        "packages": {
+          "PYPOWER": "5.1.19",
+          "numpy": "1.26.4",
+          "scipy": "1.13.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:opf",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:pglib-ac-operating-point/scope"
+        },
+        "entry_file": "pglib-ac-operating-point/invariant.py",
+        "resources": {
+          "pglib-ac-operating-point/resources/ENVIRONMENT.md": "resources/ENVIRONMENT.md",
+          "pglib-ac-operating-point/resources/PGLib-LICENSE": "resources/PGLib-LICENSE",
+          "pglib-ac-operating-point/resources/SOURCES.md": "resources/SOURCES.md",
+          "pglib-ac-operating-point/resources/baseline-row.md": "resources/baseline-row.md",
+          "pglib-ac-operating-point/resources/pglib_opf_case5_pjm.m": "resources/pglib_opf_case5_pjm.m"
+        },
+        "modules": {
+          "pglib-ac-operating-point/criterion.py": "check.py"
+        },
+        "packages": {
+          "PYPOWER": "5.1.19",
+          "numpy": "1.26.4",
+          "scipy": "1.13.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:pglib-ac-operating-point/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "pglib-case5-ac-opf",
+      "basis": "PGLib-OPF v23.07 BASELINE.md reports $17,552/h AC cost for pglib_opf_case5_pjm. The local PYPOWER AC-OPF result is independently solved from the pinned upstream case file. Published rounded target is used with 0.2 cost-unit absolute tolerance.",
+      "inputs": {
+        "request": {
+          "mode": "opf"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 0.2,
+          "rtol": 0,
+          "inputs": {
+            "request": {
+              "mode": "opf"
+            }
+          },
+          "reference": {
+            "objective": 17552.0
+          },
+          "scope": "urn:noema:component:pglib-ac-operating-point:6.0.0/case/pglib-case5-ac-opf/scope",
+          "case_scope": "urn:noema:component:pglib-ac-operating-point:6.0.0/case/pglib-case5-ac-opf/scope",
+          "comparison": "PGLib v23.07 case5_pjm AC solve"
+        },
+        "entry_file": "pglib-ac-operating-point/qualification.py",
+        "modules": {
+          "pglib-ac-operating-point/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "pglib-case5-ac-power-flow",
+      "basis": "Fixed-setpoint Newton AC power flow for the published PGLib case data with generator real-power setpoints equal to the original MATPOWER case values [20, 85, 260, 100, 300] MW. Independent reference is separately recomputed by pandapower 3.5.6 Newton-Raphson from the same PGLib bus, generator, load, and branch records. Bus 2 is the only PQ load bus without a voltage setpoint.",
+      "inputs": {
+        "request": {
+          "mode": "pf",
+          "generator_p_mw": [
+            20,
+            85,
+            260,
+            100,
+            300
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-05,
+          "rtol": 0,
+          "inputs": {
+            "request": {
+              "mode": "pf",
+              "generator_p_mw": [
+                20,
+                85,
+                260,
+                100,
+                300
+              ]
+            }
+          },
+          "reference": {
+            "bus_vm_pu": {
+              "1": 1.0,
+              "2": 0.9893809896697583,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0
+            },
+            "bus_va_degree": {
+              "1": 1.2052771324390994,
+              "2": -2.4253745315954567,
+              "3": -2.0044292699979303,
+              "4": 0.0,
+              "5": 1.9048646330710963
+            },
+            "slack_generation": {
+              "bus": 4,
+              "p_mw": 337.7425300346701,
+              "q_mvar": 141.34133829849827
+            }
+          },
+          "scope": "urn:noema:component:pglib-ac-operating-point:6.0.0/case/pglib-case5-ac-power-flow/scope",
+          "case_scope": "urn:noema:component:pglib-ac-operating-point:6.0.0/case/pglib-case5-ac-power-flow/scope",
+          "comparison": "PGLib v23.07 case5_pjm AC solve"
+        },
+        "entry_file": "pglib-ac-operating-point/qualification.py",
+        "modules": {
+          "pglib-ac-operating-point/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "pglib-ac-operating-point/resources/ENVIRONMENT.md": "resources/ENVIRONMENT.md",
+    "pglib-ac-operating-point/resources/PGLib-LICENSE": "resources/PGLib-LICENSE",
+    "pglib-ac-operating-point/resources/SOURCES.md": "resources/SOURCES.md",
+    "pglib-ac-operating-point/resources/baseline-row.md": "resources/baseline-row.md",
+    "pglib-ac-operating-point/resources/pglib_opf_case5_pjm.m": "resources/pglib_opf_case5_pjm.m",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "pglib-ac-operating-point",
+    "group": "earth",
+    "verification": "check 由线路两端复功率独立重算母线 P/Q 注入与线路损耗，并检查母线电压和发电机 P/Q 限值。oracle 对照 PGLib v23.07 已发布的 case5_pjm AC-OPF 基准目标值。潮流固定设定点另用 pandapower 独立 Newton 潮流结果交叉验证母线电压、相角和 slack 出力。",
+    "regression": {
+      "profile": "opf",
+      "env": {}
+    },
+    "license": "Component code MIT. PGLib case data CC BY 4.0, with its upstream LICENSE and attribution retained in resources/.",
+    "environment": "OPF/PYPOWER run: Python 3.12; PYPOWER 5.1.19; NumPy 1.26.4; SciPy 1.13.1. Independent pandapower PF: Python 3.12; pandapower 3.5.6; NumPy 2.4.6; SciPy 1.18.1."
+  }
+}

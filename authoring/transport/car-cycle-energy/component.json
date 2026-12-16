@@ -1,0 +1,488 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:longitudinal-drive-cycle-energy",
+  "version": "6.0.0",
+  "title": "汽车循环工况轮端与电池能耗",
+  "scope": "纯电车辆的直线纵向准稳态能量核算。使用固定车速循环与调用者提供的车辆参数。旋转等效质量只计入惯性，未给定时按零处理。输出是模型计算值，不是 EPA 燃耗标签或实车能耗测量。无法跟踪目标循环的参数组合会被标记 cycle_feasible=false。",
+  "promise": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。",
+  "sources": [
+    "https://www.epa.gov/vehicle-and-fuel-emissions-testing/dynamometer-drive-schedules",
+    "https://www.epa.gov/sites/default/files/2015-10/uddscol.txt",
+    "https://www.nrel.gov/docs/fy15osti/63623.pdf"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:vehicle-cycle-definition",
+      "schema": {
+        "description": "EPA UDDS 逐秒速度。grade 是有符号坡度比，正为上坡。功率 W、力 N，效率按 0 到 1 的比值。",
+        "type": "object",
+        "properties": {
+          "cycle_id": {
+            "const": "EPA_UDDS_1Hz"
+          },
+          "grade": {
+            "type": "number"
+          },
+          "vehicle": {
+            "type": "object",
+            "properties": {
+              "mass_kg": {
+                "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rotating_mass_kg": {
+                "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+                "type": "number",
+                "minimum": 0
+              },
+              "rolling_resistance_coefficient": {
+                "type": "number",
+                "minimum": 0
+              },
+              "drag_area_m2": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "air_density_kg_m3": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "drive_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "regenerative_efficiency": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "max_drive_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_drive_power_W": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_regen_power_W": {
+                "type": "number",
+                "minimum": 0
+              },
+              "max_brake_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "auxiliary_power_W": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "mass_kg",
+              "rolling_resistance_coefficient",
+              "drag_area_m2",
+              "air_density_kg_m3",
+              "drive_efficiency",
+              "regenerative_efficiency",
+              "max_drive_force_N",
+              "max_drive_power_W",
+              "max_regen_power_W",
+              "max_brake_force_N"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "cycle_id",
+          "vehicle"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:vehicle-energy-analysis",
+      "schema": {
+        "description": "重放 EPA UDDS 速度—时间循环，按纵向惯性、滚阻、气动阻力、坡度、传动效率、再生制动和附件负载估算轮端需求及电池净能量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "distance_km": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "distance_km"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/distance_km",
+            "unitCode": "km",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "longitudinal-balance": "../longitudinal-balance/component.json"
+  },
+  "process": [
+    {
+      "id": "prepare-balance",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "car-cycle-energy/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "call-balance",
+      "op": "call",
+      "component": "longitudinal-balance",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-balance",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "car-cycle-energy/run.py",
+        "resources": {
+          "car-cycle-energy/LICENSE": "LICENSE",
+          "car-cycle-energy/resources/uddscol.txt": "resources/uddscol.txt",
+          "longitudinal-balance/resources/balance.py": "_materials/longitudinal-balance/resources/balance.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "balance": {
+          "step": "call-balance",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+        },
+        "entry_file": "car-cycle-energy/invariant.py",
+        "resources": {
+          "car-cycle-energy/LICENSE": "LICENSE",
+          "car-cycle-energy/resources/uddscol.txt": "resources/uddscol.txt"
+        },
+        "modules": {
+          "car-cycle-energy/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:longitudinal-drive-cycle-energy/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "epa-udds-compact-ev-flat-road",
+      "basis": "EPA's bundled 1 Hz UDDS speed trace is read from resources/uddscol.txt, converted from mph to m/s, and integrated interval by interval. The expected quantities were independently recomputed from Newton's longitudinal force balance, the listed road-load inputs, and the listed efficiencies. Vehicle parameters are an explicitly selected illustrative analysis case, not a claim about a particular production vehicle or an EPA-tested result.",
+      "inputs": {
+        "request": {
+          "cycle_id": "EPA_UDDS_1Hz",
+          "grade": 0,
+          "vehicle": {
+            "mass_kg": 1600,
+            "rotating_mass_kg": 40,
+            "rolling_resistance_coefficient": 0.01,
+            "drag_area_m2": 0.62,
+            "air_density_kg_m3": 1.2,
+            "drive_efficiency": 0.9,
+            "regenerative_efficiency": 0.65,
+            "max_drive_force_N": 7000,
+            "max_drive_power_W": 150000,
+            "max_regen_power_W": 50000,
+            "max_brake_force_N": 12000,
+            "auxiliary_power_W": 750
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-08,
+          "inputs": {
+            "request": {
+              "cycle_id": "EPA_UDDS_1Hz",
+              "grade": 0,
+              "vehicle": {
+                "mass_kg": 1600,
+                "rotating_mass_kg": 40,
+                "rolling_resistance_coefficient": 0.01,
+                "drag_area_m2": 0.62,
+                "air_density_kg_m3": 1.2,
+                "drive_efficiency": 0.9,
+                "regenerative_efficiency": 0.65,
+                "max_drive_force_N": 7000,
+                "max_drive_power_W": 150000,
+                "max_regen_power_W": 50000,
+                "max_brake_force_N": 12000,
+                "auxiliary_power_W": 750
+              }
+            }
+          },
+          "reference": {
+            "cycle_id": "EPA_UDDS_1Hz",
+            "cycle_sha256": "cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6",
+            "cycle_duration_s": 1369.0,
+            "distance_km": 11.990238655999999,
+            "maximum_speed_mps": 25.347168,
+            "wheel_positive_traction_energy_Wh": 1486.9726915178685,
+            "battery_traction_energy_Wh": 1652.1918794642984,
+            "battery_regeneration_energy_Wh": 450.34732758314686,
+            "auxiliary_energy_Wh": 285.2083333333333,
+            "net_battery_energy_Wh": 1487.0528852144848,
+            "net_energy_kWh_per_100km": 12.402195885153239,
+            "peak_wheel_drive_force_N": 2621.826155321264,
+            "peak_wheel_drive_power_kW": 34.79715965429177,
+            "peak_braking_force_N": 2262.2716832207943,
+            "cycle_feasible": true
+          },
+          "scope": "urn:noema:component:longitudinal-drive-cycle-energy:6.0.0/case/epa-udds-compact-ev-flat-road/scope",
+          "case_scope": "urn:noema:component:longitudinal-drive-cycle-energy:6.0.0/case/epa-udds-compact-ev-flat-road/scope",
+          "comparison": "EPA UDDS model-energy calculation"
+        },
+        "entry_file": "car-cycle-energy/qualification.py",
+        "resources": {
+          "car-cycle-energy/LICENSE": "LICENSE",
+          "car-cycle-energy/resources/uddscol.txt": "resources/uddscol.txt"
+        },
+        "modules": {
+          "car-cycle-energy/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "epa-udds-uphill-heavy-vehicle",
+      "basis": "Same EPA speed trace and independent interval force/energy integration as the flat-road case. A constant 1% uphill grade and a second explicit parameter set exercise grade force, altered road load, and capped regeneration. Values are model-derived qualification references, not measured vehicle data.",
+      "inputs": {
+        "request": {
+          "cycle_id": "EPA_UDDS_1Hz",
+          "grade": 0.01,
+          "vehicle": {
+            "mass_kg": 1800,
+            "rotating_mass_kg": 45,
+            "rolling_resistance_coefficient": 0.011,
+            "drag_area_m2": 0.75,
+            "air_density_kg_m3": 1.2,
+            "drive_efficiency": 0.88,
+            "regenerative_efficiency": 0.5,
+            "max_drive_force_N": 8500,
+            "max_drive_power_W": 120000,
+            "max_regen_power_W": 30000,
+            "max_brake_force_N": 14000,
+            "auxiliary_power_W": 400
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-08,
+          "inputs": {
+            "request": {
+              "cycle_id": "EPA_UDDS_1Hz",
+              "grade": 0.01,
+              "vehicle": {
+                "mass_kg": 1800,
+                "rotating_mass_kg": 45,
+                "rolling_resistance_coefficient": 0.011,
+                "drag_area_m2": 0.75,
+                "air_density_kg_m3": 1.2,
+                "drive_efficiency": 0.88,
+                "regenerative_efficiency": 0.5,
+                "max_drive_force_N": 8500,
+                "max_drive_power_W": 120000,
+                "max_regen_power_W": 30000,
+                "max_brake_force_N": 14000,
+                "auxiliary_power_W": 400
+              }
+            }
+          },
+          "reference": {
+            "cycle_id": "EPA_UDDS_1Hz",
+            "cycle_sha256": "cc9f3edf2f0626976a6552d9f5c88867e1805ed3f321df9ec943a3e0353687b6",
+            "cycle_duration_s": 1369.0,
+            "distance_km": 11.990238655999999,
+            "maximum_speed_mps": 25.347168,
+            "wheel_positive_traction_energy_Wh": 2192.3505887832366,
+            "battery_traction_energy_Wh": 2491.307487253678,
+            "battery_regeneration_energy_Wh": 314.655032935727,
+            "auxiliary_energy_Wh": 152.11111111111111,
+            "net_battery_energy_Wh": 2328.7635654290625,
+            "net_energy_kWh_per_100km": 19.42216191221292,
+            "peak_wheel_drive_force_N": 3147.5637098713937,
+            "peak_wheel_drive_power_kW": 42.17055437327038,
+            "peak_braking_force_N": 2350.8853683649677,
+            "cycle_feasible": true
+          },
+          "scope": "urn:noema:component:longitudinal-drive-cycle-energy:6.0.0/case/epa-udds-uphill-heavy-vehicle/scope",
+          "case_scope": "urn:noema:component:longitudinal-drive-cycle-energy:6.0.0/case/epa-udds-uphill-heavy-vehicle/scope",
+          "comparison": "EPA UDDS model-energy calculation"
+        },
+        "entry_file": "car-cycle-energy/qualification.py",
+        "resources": {
+          "car-cycle-energy/LICENSE": "LICENSE",
+          "car-cycle-energy/resources/uddscol.txt": "resources/uddscol.txt"
+        },
+        "modules": {
+          "car-cycle-energy/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "car-cycle-energy/LICENSE": "LICENSE",
+    "car-cycle-energy/resources/uddscol.txt": "resources/uddscol.txt",
+    "longitudinal-balance/resources/balance.py": "_materials/longitudinal-balance/resources/balance.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "car-cycle-energy",
+    "group": "software",
+    "verification": "Call the longitudinal balance model and use the same revision's delivered implementation for forces and positive wheel work. Derive wheel force from the speed trace and account separately for recovery and net battery energy. check.py verifies the cycle digest, distance, time, limits and energy ledger. oracle.py independently reads the pinned EPA speed cycle and integrates force and power to reproduce the cases.json reference values. These are model predictions without vehicle measurements.",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

@@ -1,1 +1,0 @@
-{"all_prices":"fail","cost":{"range":[40,40],"verdict":"pass"},"counterexample":{"cost":30,"price":2,"purchase_m3":[0,10],"reservoir_m3":[10,0]},"optimal":"unknown","threshold":3,"tie":null}

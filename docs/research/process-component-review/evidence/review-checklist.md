@@ -26,4 +26,4 @@
 - [ ] Dependencies rely on stable relationships between inputs and outputs.
 - [ ] The composition works independently of any component's internal file names.
 - [ ] Each cross-domain connection specifies units, semantics, states, and resource relationships.
-- [ ] The route can use a different implementation without changing the higher-level goal.
+- [ ] The process can use a different implementation without changing the higher-level goal.

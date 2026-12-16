@@ -1,0 +1,685 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:battery-dispatch",
+  "version": "6.0.0",
+  "title": "电池储能逐时经济调度",
+  "scope": "确定性、单节点、离散等时段、无启停成本的电池调度。功率单位 kW，能量单位 kWh，时长单位 h，电价单位 currency/kWh。各时段要求购电价不低于上网价，允许负电价。正 battery_p_kw 表示电池向交流母线放电。未建模退化、备用、网络约束、预测不确定性和热状态。",
+  "promise": "在给定逐时负荷、可再生出力、电价和电池边界下，求解满足能量平衡与期末荷电状态约束的最低购电净成本调度，并输出可直接传给交流潮流的逐时电池有功注入。",
+  "sources": [
+    "https://docs.pypsa.org/latest/user-guide/optimization/storage/",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:BatteryDispatchRequest",
+      "schema": {
+        "description": "等时段有功经济调度。负荷与发电量用非负 kW 表示，价格与负荷等长。",
+        "type": "object",
+        "properties": {
+          "interval_hours": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "battery": {
+            "description": "电池容量和各 SOC 均为电量 kWh。上下限覆盖初末电量且不超容量，充放限值为正 kW，效率按比值。",
+            "type": "object",
+            "properties": {
+              "capacity_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "initial_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minimum_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "maximum_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "terminal_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "charge_limit_kw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "discharge_limit_kw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "charge_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "discharge_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "capacity_kwh",
+              "initial_soc_kwh",
+              "minimum_soc_kwh",
+              "maximum_soc_kwh",
+              "terminal_soc_kwh",
+              "charge_limit_kw",
+              "discharge_limit_kw",
+              "charge_efficiency",
+              "discharge_efficiency"
+            ],
+            "additionalProperties": false
+          },
+          "load_kw": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "generation_kw": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "buy_price_per_kwh": {
+            "description": "逐段购电单价，每 kWh 货币数。不得低于同段售电单价。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          },
+          "sell_price_per_kwh": {
+            "description": "逐段售电单价，与购电使用同一币种。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "interval_hours",
+          "battery",
+          "load_kw",
+          "generation_kw",
+          "buy_price_per_kwh",
+          "sell_price_per_kwh"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:BatteryDispatchResult",
+      "schema": {
+        "description": "在给定逐时负荷、可再生出力、电价和电池边界下，求解满足能量平衡与期末荷电状态约束的最低购电净成本调度，并输出可直接传给交流潮流的逐时电池有功注入。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "interval_hours": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "interval_hours"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/interval_hours",
+            "unitCode": "h",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:battery-dispatch/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "battery-dispatch/run.py",
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:battery-dispatch/scope"
+        },
+        "entry_file": "battery-dispatch/invariant.py",
+        "modules": {
+          "battery-dispatch/criterion.py": "check.py"
+        },
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:battery-dispatch/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "idle-terminal-preserved",
+      "basis": "One interval with fixed equal initial and terminal SOC admits no net battery energy shift. Grid balance is 2 kW import for one hour at 50 currency/kWh.",
+      "inputs": {
+        "request": {
+          "interval_hours": 1,
+          "battery": {
+            "capacity_kwh": 10,
+            "initial_soc_kwh": 4,
+            "minimum_soc_kwh": 0,
+            "maximum_soc_kwh": 10,
+            "terminal_soc_kwh": 4,
+            "charge_limit_kw": 3,
+            "discharge_limit_kw": 3,
+            "charge_efficiency": 0.9,
+            "discharge_efficiency": 0.9
+          },
+          "load_kw": [
+            2
+          ],
+          "generation_kw": [
+            0
+          ],
+          "buy_price_per_kwh": [
+            50
+          ],
+          "sell_price_per_kwh": [
+            20
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "interval_hours": 1,
+              "battery": {
+                "capacity_kwh": 10,
+                "initial_soc_kwh": 4,
+                "minimum_soc_kwh": 0,
+                "maximum_soc_kwh": 10,
+                "terminal_soc_kwh": 4,
+                "charge_limit_kw": 3,
+                "discharge_limit_kw": 3,
+                "charge_efficiency": 0.9,
+                "discharge_efficiency": 0.9
+              },
+              "load_kw": [
+                2
+              ],
+              "generation_kw": [
+                0
+              ],
+              "buy_price_per_kwh": [
+                50
+              ],
+              "sell_price_per_kwh": [
+                20
+              ]
+            }
+          },
+          "reference": {
+            "battery_p_kw": [
+              0
+            ],
+            "soc_kwh": [
+              4,
+              4
+            ],
+            "grid_p_kw": [
+              2
+            ],
+            "net_cost": 100
+          },
+          "scope": "urn:noema:component:battery-dispatch:6.0.0/case/idle-terminal-preserved/scope",
+          "case_scope": "urn:noema:component:battery-dispatch:6.0.0/case/idle-terminal-preserved/scope",
+          "comparison": "battery-dispatch"
+        },
+        "entry_file": "battery-dispatch/qualification.py",
+        "modules": {
+          "battery-dispatch/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "two-period-efficiency-arbitrage",
+      "basis": "At the first interval, 2 kW for one hour stores 1.8 kWh. Returning SOC to zero requires 1.62 kWh AC discharge because discharge efficiency is 0.9. The second-interval export earns 162 currency units.",
+      "inputs": {
+        "request": {
+          "interval_hours": 1,
+          "battery": {
+            "capacity_kwh": 4,
+            "initial_soc_kwh": 0,
+            "minimum_soc_kwh": 0,
+            "maximum_soc_kwh": 4,
+            "terminal_soc_kwh": 0,
+            "charge_limit_kw": 2,
+            "discharge_limit_kw": 2,
+            "charge_efficiency": 0.9,
+            "discharge_efficiency": 0.9
+          },
+          "load_kw": [
+            0,
+            0
+          ],
+          "generation_kw": [
+            0,
+            0
+          ],
+          "buy_price_per_kwh": [
+            0,
+            100
+          ],
+          "sell_price_per_kwh": [
+            0,
+            100
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "interval_hours": 1,
+              "battery": {
+                "capacity_kwh": 4,
+                "initial_soc_kwh": 0,
+                "minimum_soc_kwh": 0,
+                "maximum_soc_kwh": 4,
+                "terminal_soc_kwh": 0,
+                "charge_limit_kw": 2,
+                "discharge_limit_kw": 2,
+                "charge_efficiency": 0.9,
+                "discharge_efficiency": 0.9
+              },
+              "load_kw": [
+                0,
+                0
+              ],
+              "generation_kw": [
+                0,
+                0
+              ],
+              "buy_price_per_kwh": [
+                0,
+                100
+              ],
+              "sell_price_per_kwh": [
+                0,
+                100
+              ]
+            }
+          },
+          "reference": {
+            "charge_kw": [
+              2,
+              0
+            ],
+            "discharge_kw": [
+              0,
+              1.62
+            ],
+            "battery_p_kw": [
+              -2,
+              1.62
+            ],
+            "soc_kwh": [
+              0,
+              1.8,
+              0
+            ],
+            "grid_p_kw": [
+              2,
+              -1.62
+            ],
+            "net_cost": -162
+          },
+          "scope": "urn:noema:component:battery-dispatch:6.0.0/case/two-period-efficiency-arbitrage/scope",
+          "case_scope": "urn:noema:component:battery-dispatch:6.0.0/case/two-period-efficiency-arbitrage/scope",
+          "comparison": "battery-dispatch"
+        },
+        "entry_file": "battery-dispatch/qualification.py",
+        "modules": {
+          "battery-dispatch/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "renewable-surplus-charging",
+      "basis": "The first interval has 2 kW renewable surplus and zero export tariff, so storing it has no foregone export revenue. In the second interval, generation exactly serves load and the 2 kW battery discharge is exported at 10 currency/kWh, restoring terminal SOC.",
+      "inputs": {
+        "request": {
+          "interval_hours": 1,
+          "battery": {
+            "capacity_kwh": 5,
+            "initial_soc_kwh": 1,
+            "minimum_soc_kwh": 0,
+            "maximum_soc_kwh": 5,
+            "terminal_soc_kwh": 1,
+            "charge_limit_kw": 2,
+            "discharge_limit_kw": 2,
+            "charge_efficiency": 1,
+            "discharge_efficiency": 1
+          },
+          "load_kw": [
+            1,
+            1
+          ],
+          "generation_kw": [
+            3,
+            1
+          ],
+          "buy_price_per_kwh": [
+            40,
+            40
+          ],
+          "sell_price_per_kwh": [
+            0,
+            10
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "interval_hours": 1,
+              "battery": {
+                "capacity_kwh": 5,
+                "initial_soc_kwh": 1,
+                "minimum_soc_kwh": 0,
+                "maximum_soc_kwh": 5,
+                "terminal_soc_kwh": 1,
+                "charge_limit_kw": 2,
+                "discharge_limit_kw": 2,
+                "charge_efficiency": 1,
+                "discharge_efficiency": 1
+              },
+              "load_kw": [
+                1,
+                1
+              ],
+              "generation_kw": [
+                3,
+                1
+              ],
+              "buy_price_per_kwh": [
+                40,
+                40
+              ],
+              "sell_price_per_kwh": [
+                0,
+                10
+              ]
+            }
+          },
+          "reference": {
+            "battery_p_kw": [
+              -2,
+              2
+            ],
+            "soc_kwh": [
+              1,
+              3,
+              1
+            ],
+            "grid_p_kw": [
+              0,
+              -2
+            ],
+            "net_cost": -20
+          },
+          "scope": "urn:noema:component:battery-dispatch:6.0.0/case/renewable-surplus-charging/scope",
+          "case_scope": "urn:noema:component:battery-dispatch:6.0.0/case/renewable-surplus-charging/scope",
+          "comparison": "battery-dispatch"
+        },
+        "entry_file": "battery-dispatch/qualification.py",
+        "modules": {
+          "battery-dispatch/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "negative-wholesale-price",
+      "basis": "SOC is fixed at 1 kWh, so battery power must be zero. One kWh is imported at -5 currency/kWh. The lower export tariff (-10) is not selected because export would increase cost.",
+      "inputs": {
+        "request": {
+          "interval_hours": 1,
+          "battery": {
+            "capacity_kwh": 2,
+            "initial_soc_kwh": 1,
+            "minimum_soc_kwh": 1,
+            "maximum_soc_kwh": 1,
+            "terminal_soc_kwh": 1,
+            "charge_limit_kw": 1,
+            "discharge_limit_kw": 1,
+            "charge_efficiency": 0.95,
+            "discharge_efficiency": 0.95
+          },
+          "load_kw": [
+            1
+          ],
+          "generation_kw": [
+            0
+          ],
+          "buy_price_per_kwh": [
+            -5
+          ],
+          "sell_price_per_kwh": [
+            -10
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "interval_hours": 1,
+              "battery": {
+                "capacity_kwh": 2,
+                "initial_soc_kwh": 1,
+                "minimum_soc_kwh": 1,
+                "maximum_soc_kwh": 1,
+                "terminal_soc_kwh": 1,
+                "charge_limit_kw": 1,
+                "discharge_limit_kw": 1,
+                "charge_efficiency": 0.95,
+                "discharge_efficiency": 0.95
+              },
+              "load_kw": [
+                1
+              ],
+              "generation_kw": [
+                0
+              ],
+              "buy_price_per_kwh": [
+                -5
+              ],
+              "sell_price_per_kwh": [
+                -10
+              ]
+            }
+          },
+          "reference": {
+            "battery_p_kw": [
+              0
+            ],
+            "soc_kwh": [
+              1,
+              1
+            ],
+            "grid_p_kw": [
+              1
+            ],
+            "net_cost": -5
+          },
+          "scope": "urn:noema:component:battery-dispatch:6.0.0/case/negative-wholesale-price/scope",
+          "case_scope": "urn:noema:component:battery-dispatch:6.0.0/case/negative-wholesale-price/scope",
+          "comparison": "battery-dispatch"
+        },
+        "entry_file": "battery-dispatch/qualification.py",
+        "modules": {
+          "battery-dispatch/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "battery-dispatch",
+    "group": "earth",
+    "verification": "check 独立重算功率平衡、SOC 递推、设备边界、期末 SOC、目标成本和输入输出序列长度。oracle 将结果与 cases.json 中手工推导的数值参考比较。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "Implementation: MIT. No external data assets. PyPSA documentation is cited as method reference and is not redistributed.",
+    "environment": "Python 3.12; scipy 1.18.1; scipy.optimize.milp with the HiGHS mixed-integer backend. One binary charge/discharge mode per interval prevents simultaneous charging and discharging."
+  }
+}

@@ -13,4 +13,4 @@ Nutils is distributed under the MIT License. These source files are the
 complete model and mesh recipe needed by this component. At runtime Gmsh
 generates the mesh in a temporary working directory. No mesh or solver output
 is written into the component library. The Python packages and executable
-versions tested are listed in spec.json and the component README.
+versions tested are listed in component.json and the component README.

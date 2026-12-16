@@ -5,7 +5,7 @@ from pathlib import Path
 import runpy
 import unittest
 from copy import deepcopy
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parent
@@ -49,17 +49,17 @@ class ReplayTests(unittest.TestCase):
             ticks.append((state, target, measured))
             return state + 1, max(-10.0, min(10.0, 10 * (target - measured)))
 
-        from scipy.signal import cont2discrete
-        from unittest.mock import Mock
-
-        zoh = Mock(wraps=cont2discrete)
-        with patch.dict(simulation["bench"].__globals__, cont2discrete=zoh):
+        zoh = Mock(wraps=simulation["transition"])
+        with patch.dict(simulation["bench"].__globals__, transition=zoh):
             trial = simulation["bench"](self.bench)
             self.bench["limits"]["settling_s"] = 0
             self.case["reference"] = 100
             report = trial(init, step)
             self.assertEqual(report, trial(init, step))
             self.assertEqual(zoh.call_count, 2)
+            for call in zoh.call_args_list:
+                channels = call.args[0]["channels"]
+                self.assertEqual([v["name"] for v in channels], ["command", "disturbance"])
         self.assertEqual(len(resets), 4)
         self.assertEqual(len(ticks), 16)
         self.assertEqual(ticks[:2], [(0, -1, 0.0), (1, -1, -1.0)])
@@ -67,6 +67,46 @@ class ReplayTests(unittest.TestCase):
         self.assertTrue(reference["verify_program"](original, init, step, report))
         report["traces"]["step"]["command"][0] = 0
         self.assertFalse(reference["verify_program"](original, init, step, report))
+
+    def test_future_disturbance_cannot_reach_the_program(self):
+        self.case["pulse"] = [2, 3, 1.0]
+        self.bench["cases"].append({**self.case, "id": "other", "pulse": [2, 3, -1.0]})
+        samples = []
+
+        def step(state, t, r, y):
+            samples.append((state, t, r, y))
+            return state + 1, r - y
+
+        report = simulation["bench"](self.bench)(int, step)
+        self.assertEqual(samples[:3], samples[4:7])
+        self.assertNotEqual(samples[3][-1], samples[7][-1])
+        self.assertTrue(reference["verify_program"](self.bench, int, step, report))
+        # An anticipatory command cannot be justified by this feedback program.
+        report["traces"]["step"]["command"][1] += 1.0
+        self.assertFalse(reference["verify_program"](self.bench, int, step, report))
+
+    def test_swapped_held_forcings_fail_independent_replay(self):
+        self.case["plant"]["e"] = [-2]
+        original = simulation["transition"]
+
+        def swapped(model):
+            value = original(model)
+            g = value["G"]
+            g["command"], g["disturbance"] = g["disturbance"], g["command"]
+            return value
+
+        self.replay()
+        with patch.dict(simulation["bench"].__globals__, transition=swapped):
+            report = run(self.data, {})
+        self.assertFalse(verify(report, {"inputs": self.data}))
+
+    def test_mixed_command_units_rejected(self):
+        second = deepcopy(self.case)
+        second["id"] = "mismatch"
+        second["plant"]["command_unit"] = "N m"
+        self.bench["cases"].append(second)
+        with self.assertRaises(ValueError):
+            simulation["bench"](self.bench)
 
     def test_program_command_is_measured_as_applied(self):
         evaluate = simulation["bench"](self.bench)

@@ -1,0 +1,20 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ex: <urn:fixture:> .
+
+ex:terms a owl:Ontology ; owl:versionIRI ex:terms-v1 .
+ex:Instrument a owl:Class .
+ex:Probe a owl:Class .
+ex:ThermalProbe a owl:Class ; rdfs:subClassOf ex:Probe .
+ex:hasProbe a owl:ObjectProperty .
+ex:Calibrated a owl:Class .
+ex:Equipped a owl:Class ; owl:equivalentClass [
+    a owl:Class ; owl:intersectionOf (ex:Instrument [
+        a owl:Restriction ; owl:onProperty ex:hasProbe ; owl:someValuesFrom ex:Probe
+    ])
+] .
+ex:Thermometer a owl:Class ; owl:equivalentClass [
+    a owl:Class ; owl:intersectionOf (ex:Instrument [
+        a owl:Restriction ; owl:onProperty ex:hasProbe ; owl:someValuesFrom ex:ThermalProbe
+    ])
+] .

@@ -1,5 +1,7 @@
 # Installable Python package for Roman numerals
 
+Select the [definition](component.json) and use `advance` with the desired `inputs.request`. Its two fixed cases specify the build inputs, independent references and checker programs. Use the [qualification commands](../../README.md#qualify-a-fixed-component) with `--component roman-wheel` to replay both. The generated wheels are run outputs with their own digests.
+
 This component builds pure Python wheels using the public Exercism Roman Numerals specification data. Version 1.0.0 encodes integers 1..3999 as canonical uppercase Roman numerals. Version 2.0.0 adds strict decoding of canonical numerals. The component installs the generated wheel offline in a temporary directory with `pip --no-index --no-deps` and tests 27 public cases in a separate interpreter. It returns the Base64-encoded wheel, filename and SHA-256 digest so the caller can save and distribute the package directly.
 
 Running the component requires CPython 3.8+ and pip. The build itself uses only the standard library and has no additional Python dependencies. Each wheel follows the PyPA Binary Distribution Format and includes WHEEL, METADATA, LICENSE and a RECORD with per-member digests. `resources/` includes both installable wheels. Their SHA-256 digests are `68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb` for v1 and `00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589` for v2.

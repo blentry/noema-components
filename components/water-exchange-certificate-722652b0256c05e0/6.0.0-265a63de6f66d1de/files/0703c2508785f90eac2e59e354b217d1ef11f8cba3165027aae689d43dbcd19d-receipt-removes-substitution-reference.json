@@ -1,1 +1,0 @@
-{"corners":[{"intercept":30,"reservoir_m3":[0,0],"slope":10},{"intercept":40,"reservoir_m3":[0,10],"slope":0}],"cost_form":{"intercept":40,"slope":0},"optimal_prices":{"lower":1,"upper":null}}

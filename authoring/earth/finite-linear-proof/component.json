@@ -1,0 +1,1016 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:finite-linear-proof",
+  "version": "6.0.0",
+  "title": "有界线性候选的独立有理数证明",
+  "scope": "有界仿射最小化，十进制或显式分数按精确有理数解释；只共用模型语法，不调用求解器。连续松弛乘子和盒界给出下界，仅对已证明整数值成本向上取整。缺证保留未知。",
+  "promise": "对给定模型和候选逐项判断可行性、成本一致、连续下界、目标整性和最优性。接受外部候选；反例须可行且严格便宜。",
+  "sources": [
+    "https://docs.python.org/3/library/fractions.html",
+    "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+    "urn:noema:component:finite-linear-solve:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "schema": {
+        "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "integer",
+                    "continuous"
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "domain",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "minProperties": 1
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  }
+                },
+                "sense": {
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "rhs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "terms",
+                "sense",
+                "rhs",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              "offset": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "terms",
+              "offset",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "constraints",
+          "objective"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "candidate": {
+      "concept": "urn:noema:concept:FiniteLinearCandidate",
+      "schema": {
+        "description": "point 按变量名赋值，cost 是申报成本。dual 按约束名给松弛乘子，alternative 可提供更优点。未给足证明时保留未知。",
+        "type": "object",
+        "properties": {
+          "point": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternative": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:FiniteLinearProof",
+      "schema": {
+        "description": "对给定模型和候选逐项判断可行性、成本一致、连续下界、目标整性和最优性。接受外部候选；反例须可行且严格便宜。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feasible": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "cost": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "lower_bound": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "integer_cost": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "optimal": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              }
+            },
+            "required": [
+              "unit",
+              "feasible",
+              "cost",
+              "lower_bound",
+              "integer_cost",
+              "optimal"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:finite-linear-proof/scope"
+          },
+          "inputs": {
+            "object": {
+              "candidate": {
+                "input": "candidate"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "finite-linear-solve": "../finite-linear-solve/component.json"
+  },
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "finite-linear-proof/run.py",
+        "resources": {
+          "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:finite-linear-proof/scope"
+        },
+        "entry_file": "finite-linear-proof/invariant.py",
+        "modules": {
+          "finite-linear-proof/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:finite-linear-proof/scope"
+            },
+            "inputs": {
+              "object": {
+                "candidate": {
+                  "input": "candidate"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    },
+    {
+      "id": "assertion-0",
+      "required": false,
+      "relation": "urn:noema:relation:feasible",
+      "scope": "urn:noema:scope:bounded-linear",
+      "arguments": {
+        "model": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate",
+          "pointer": "/point"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/feasible"
+      }
+    },
+    {
+      "id": "assertion-1",
+      "required": false,
+      "relation": "urn:noema:relation:cost-consistent",
+      "scope": "urn:noema:scope:bounded-linear",
+      "arguments": {
+        "model": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/cost"
+      }
+    },
+    {
+      "id": "assertion-2",
+      "required": false,
+      "relation": "urn:noema:relation:relaxation-bound",
+      "scope": "urn:noema:scope:bounded-linear",
+      "arguments": {
+        "model": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/lower_bound"
+      }
+    },
+    {
+      "id": "assertion-3",
+      "required": false,
+      "relation": "urn:noema:relation:integer-cost",
+      "scope": "urn:noema:scope:bounded-linear",
+      "arguments": {
+        "model": {
+          "input": "request"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/integer_cost"
+      }
+    },
+    {
+      "id": "assertion-4",
+      "required": false,
+      "relation": "urn:noema:relation:optimal",
+      "scope": "urn:noema:scope:bounded-linear",
+      "arguments": {
+        "model": {
+          "input": "request"
+        },
+        "candidate": {
+          "input": "candidate",
+          "pointer": "/point"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/optimal"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "integer-ceiling-closes-gap",
+      "basis": "Multiply the row by 1/4. Every integer objective is at least ceil(13/4)=4. k=4 attains that bound.",
+      "inputs": {
+        "request": {
+          "variables": {
+            "k": {
+              "lower": 0,
+              "upper": 9,
+              "domain": "integer",
+              "unit": "1"
+            }
+          },
+          "constraints": {
+            "floor": {
+              "terms": {
+                "k": 4
+              },
+              "sense": ">=",
+              "rhs": 13,
+              "unit": "1"
+            }
+          },
+          "objective": {
+            "terms": {
+              "k": 1
+            },
+            "offset": 0,
+            "unit": "credit"
+          }
+        },
+        "candidate": {
+          "point": {
+            "k": 4
+          },
+          "cost": 4,
+          "dual": {
+            "floor": "1/4"
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "variables": {
+                "k": {
+                  "lower": 0,
+                  "upper": 9,
+                  "domain": "integer",
+                  "unit": "1"
+                }
+              },
+              "constraints": {
+                "floor": {
+                  "terms": {
+                    "k": 4
+                  },
+                  "sense": ">=",
+                  "rhs": 13,
+                  "unit": "1"
+                }
+              },
+              "objective": {
+                "terms": {
+                  "k": 1
+                },
+                "offset": 0,
+                "unit": "credit"
+              }
+            },
+            "candidate": {
+              "point": {
+                "k": 4
+              },
+              "cost": 4,
+              "dual": {
+                "floor": "1/4"
+              }
+            }
+          },
+          "reference": {
+            "unit": "credit",
+            "feasible": {
+              "verdict": "pass",
+              "violations": []
+            },
+            "cost": {
+              "verdict": "pass",
+              "value": 4
+            },
+            "lower_bound": {
+              "verdict": "pass",
+              "value": "13/4"
+            },
+            "integer_cost": {
+              "verdict": "pass"
+            },
+            "optimal": {
+              "verdict": "pass",
+              "basis": "integer_ceiling",
+              "bound": 4
+            }
+          },
+          "scope": "urn:noema:component:finite-linear-proof:6.0.0/case/integer-ceiling-closes-gap/scope",
+          "case_scope": "urn:noema:component:finite-linear-proof:6.0.0/case/integer-ceiling-closes-gap/scope",
+          "comparison": "finite-linear-proof"
+        },
+        "entry_file": "finite-linear-proof/qualification.py",
+        "modules": {
+          "finite-linear-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "feasible-without-bound",
+      "basis": "3*2 <= 10 and 8 - 2*2 = 4; neither a lower bound nor a competing witness has been supplied.",
+      "inputs": {
+        "request": {
+          "variables": {
+            "z": {
+              "lower": 1,
+              "upper": 8,
+              "domain": "continuous",
+              "unit": "m"
+            }
+          },
+          "constraints": {
+            "cap": {
+              "terms": {
+                "z": 3
+              },
+              "sense": "<=",
+              "rhs": 10,
+              "unit": "m"
+            }
+          },
+          "objective": {
+            "terms": {
+              "z": -2
+            },
+            "offset": 8,
+            "unit": "credit"
+          }
+        },
+        "candidate": {
+          "point": {
+            "z": 2
+          },
+          "cost": 4
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "variables": {
+                "z": {
+                  "lower": 1,
+                  "upper": 8,
+                  "domain": "continuous",
+                  "unit": "m"
+                }
+              },
+              "constraints": {
+                "cap": {
+                  "terms": {
+                    "z": 3
+                  },
+                  "sense": "<=",
+                  "rhs": 10,
+                  "unit": "m"
+                }
+              },
+              "objective": {
+                "terms": {
+                  "z": -2
+                },
+                "offset": 8,
+                "unit": "credit"
+              }
+            },
+            "candidate": {
+              "point": {
+                "z": 2
+              },
+              "cost": 4
+            }
+          },
+          "reference": {
+            "unit": "credit",
+            "feasible": {
+              "verdict": "pass",
+              "violations": []
+            },
+            "cost": {
+              "verdict": "pass",
+              "value": 4
+            },
+            "lower_bound": {
+              "verdict": "unknown"
+            },
+            "integer_cost": {
+              "verdict": "unknown"
+            },
+            "optimal": {
+              "verdict": "unknown"
+            }
+          },
+          "scope": "urn:noema:component:finite-linear-proof:6.0.0/case/feasible-without-bound/scope",
+          "case_scope": "urn:noema:component:finite-linear-proof:6.0.0/case/feasible-without-bound/scope",
+          "comparison": "finite-linear-proof"
+        },
+        "entry_file": "finite-linear-proof/qualification.py",
+        "modules": {
+          "finite-linear-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "strict-counterexample",
+      "basis": "z=3 costs 2 instead of 4 and satisfies all rows. It need not itself be optimal.",
+      "inputs": {
+        "request": {
+          "variables": {
+            "z": {
+              "lower": 1,
+              "upper": 8,
+              "domain": "continuous",
+              "unit": "m"
+            }
+          },
+          "constraints": {
+            "cap": {
+              "terms": {
+                "z": 3
+              },
+              "sense": "<=",
+              "rhs": 10,
+              "unit": "m"
+            }
+          },
+          "objective": {
+            "terms": {
+              "z": -2
+            },
+            "offset": 8,
+            "unit": "credit"
+          }
+        },
+        "candidate": {
+          "point": {
+            "z": 2
+          },
+          "cost": 4,
+          "alternative": {
+            "z": 3
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "variables": {
+                "z": {
+                  "lower": 1,
+                  "upper": 8,
+                  "domain": "continuous",
+                  "unit": "m"
+                }
+              },
+              "constraints": {
+                "cap": {
+                  "terms": {
+                    "z": 3
+                  },
+                  "sense": "<=",
+                  "rhs": 10,
+                  "unit": "m"
+                }
+              },
+              "objective": {
+                "terms": {
+                  "z": -2
+                },
+                "offset": 8,
+                "unit": "credit"
+              }
+            },
+            "candidate": {
+              "point": {
+                "z": 2
+              },
+              "cost": 4,
+              "alternative": {
+                "z": 3
+              }
+            }
+          },
+          "reference": {
+            "unit": "credit",
+            "feasible": {
+              "verdict": "pass",
+              "violations": []
+            },
+            "cost": {
+              "verdict": "pass",
+              "value": 4
+            },
+            "lower_bound": {
+              "verdict": "unknown"
+            },
+            "integer_cost": {
+              "verdict": "unknown"
+            },
+            "optimal": {
+              "verdict": "fail",
+              "basis": "cheaper_witness",
+              "cost": 2
+            }
+          },
+          "scope": "urn:noema:component:finite-linear-proof:6.0.0/case/strict-counterexample/scope",
+          "case_scope": "urn:noema:component:finite-linear-proof:6.0.0/case/strict-counterexample/scope",
+          "comparison": "finite-linear-proof"
+        },
+        "entry_file": "finite-linear-proof/qualification.py",
+        "modules": {
+          "finite-linear-proof/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "finite-linear-proof",
+    "group": "earth",
+    "verification": "检查器按列重组乘子与边界贡献，逐项复核违反的约束、成本、整性、界与反例。固定参考分别给出整数闭合、缺少下界、严格更优的可行反例。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    },
+    "license": "MIT. Synthetic exact arithmetic examples.",
+    "environment": "Python 3.12.3 standard library only."
+  }
+}

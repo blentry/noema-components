@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <urn:fixture:> .
+
+ex:survey a owl:Ontology ; owl:imports ex:terms-v1 .
+ex:instrument a owl:NamedIndividual, ex:Instrument ; ex:hasProbe ex:probe .
+ex:probe a owl:NamedIndividual, ex:ThermalProbe .

@@ -1,0 +1,363 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:heat-pump-threshold-policy",
+  "version": "6.0.0",
+  "title": "热泵开关温控策略",
+  "scope": "从零开始的递增时标。严格低于设定值时满功率，否则关闭。无死区、滞回或最小启停间隔；只适用于给定仿真接口。",
+  "promise": "按占用时 20 °C、空置时 17 °C 的阈值生成 BOPTEST 热泵开关、风机、水泵和设定温度控制序列，交付可供反馈回路使用的策略实现标识与摘要。",
+  "sources": [
+    "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:HeatPumpControlRequest",
+      "schema": {
+        "description": "按严格递增的时间顺序填写温区样本。起点 0 秒，预测操作温度用摄氏度，occupied 表示该拍是否有人。",
+        "type": "object",
+        "properties": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "predicted_zone_temperature_c": {
+                  "type": "number"
+                },
+                "occupied": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "time_s",
+                "predicted_zone_temperature_c",
+                "occupied"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "samples"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:HeatPumpControlSchedule",
+      "schema": {
+        "description": "按占用时 20 °C、空置时 17 °C 的阈值生成 BOPTEST 热泵开关、风机、水泵和设定温度控制序列，交付可供反馈回路使用的策略实现标识与摘要。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "policy": {
+                "type": "object"
+              },
+              "schedule": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "policy",
+              "schedule"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:heat-pump-threshold-policy/scope"
+          }
+        }
+      }
+    },
+    "policy": {
+      "concept": "urn:noema:concept:HeatPumpFeedbackPolicy",
+      "schema": {
+        "description": "单日闭环采用已交付的控制器。选择固定的实现 IRI 和对应源码摘要，整条轨迹共用该策略。",
+        "type": "object",
+        "properties": {
+          "implementation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^urn:noema:component:heat-pump-(control|threshold)-policy:6\\.0\\.0/delivery/policy$"
+          },
+          "digest": {
+            "description": "本次所选修订的 run.py 字节摘要。",
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "implementation",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/policy"
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "heat-pump-threshold-policy/run.py",
+        "resources": {
+          "heat-pump-threshold-policy/LICENSE": "LICENSE"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:heat-pump-threshold-policy/scope"
+        },
+        "entry_file": "heat-pump-threshold-policy/invariant.py",
+        "resources": {
+          "heat-pump-threshold-policy/run.py": "run.py"
+        },
+        "modules": {
+          "heat-pump-threshold-policy/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:heat-pump-threshold-policy/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "binary-occupied-and-setback-equality",
+      "basis": "Independent on/off table at 20 C occupied and 17 C unoccupied. Strictly below the target enables full power. Equality and above are off. Kelvin offset 273.15.",
+      "inputs": {
+        "request": {
+          "samples": [
+            {
+              "time_s": 0,
+              "predicted_zone_temperature_c": 18.0,
+              "occupied": true
+            },
+            {
+              "time_s": 900,
+              "predicted_zone_temperature_c": 20.0,
+              "occupied": true
+            },
+            {
+              "time_s": 1800,
+              "predicted_zone_temperature_c": 16.9,
+              "occupied": false
+            },
+            {
+              "time_s": 2700,
+              "predicted_zone_temperature_c": 17.1,
+              "occupied": false
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "samples": [
+                {
+                  "time_s": 0,
+                  "predicted_zone_temperature_c": 18.0,
+                  "occupied": true
+                },
+                {
+                  "time_s": 900,
+                  "predicted_zone_temperature_c": 20.0,
+                  "occupied": true
+                },
+                {
+                  "time_s": 1800,
+                  "predicted_zone_temperature_c": 16.9,
+                  "occupied": false
+                },
+                {
+                  "time_s": 2700,
+                  "predicted_zone_temperature_c": 17.1,
+                  "occupied": false
+                }
+              ]
+            }
+          },
+          "reference": {
+            "switches": [
+              [
+                0,
+                1,
+                293.15
+              ],
+              [
+                900,
+                0,
+                293.15
+              ],
+              [
+                1800,
+                1,
+                290.15
+              ],
+              [
+                2700,
+                0,
+                290.15
+              ]
+            ]
+          },
+          "scope": "urn:noema:component:heat-pump-threshold-policy:6.0.0/case/binary-occupied-and-setback-equality/scope",
+          "case_scope": "urn:noema:component:heat-pump-threshold-policy:6.0.0/case/binary-occupied-and-setback-equality/scope",
+          "comparison": "Binary thermostat truth table and Kelvin conversion"
+        },
+        "entry_file": "heat-pump-threshold-policy/qualification.py",
+        "modules": {
+          "heat-pump-threshold-policy/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "heat-pump-threshold-policy/LICENSE": "LICENSE",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "heat-pump-threshold-policy/run.py": "run.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "heat-pump-threshold-policy",
+    "group": "building",
+    "verification": "逐样本核验时序、单位、启停及源码摘要；独立开关表覆盖有人、无人、低于、等于及高于目标温度。",
+    "regression": {
+      "profile": "building",
+      "env": {}
+    }
+  },
+  "delivery": {
+    "policy": {
+      "entry": "heat-pump-threshold-policy/run.py",
+      "function": "run",
+      "license": "heat-pump-threshold-policy/LICENSE",
+      "environment": {
+        "python": "3.12.3",
+        "packages": {}
+      },
+      "files": {
+        "heat-pump-threshold-policy/run.py": "run.py",
+        "heat-pump-threshold-policy/LICENSE": "LICENSE"
+      },
+      "dependencies": {}
+    }
+  }
+}

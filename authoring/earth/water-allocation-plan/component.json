@@ -1,0 +1,576 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:water-allocation-plan",
+  "version": "6.0.0",
+  "title": "多水源分级优先资源分配",
+  "scope": "确定性单时段线性网络流。资源量单位 m³，成本为输入定义的 currency/m³。优先级数值越小越优先，同级以总供水量最大为目标。以词典序多次优化实现严格级别优先，不使用任意巨大权重。未建模时间动态、损耗、非线性成本、水质混配和用户间公平约束。",
+  "promise": "在多水源、多用户和有限输水通道下，先逐级最大化高优先级用户总供水量，再在所有等级服务量最优的前提下最小化取水与输送成本，输出可执行的水源—用户分配方案。",
+  "sources": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
+    "https://developers.google.com/optimization/flow/mincostflow"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationRequest",
+      "schema": {
+        "description": "指明水源和用户的唯一标识，按路径连接。水量以 m³ 计，单位成本同币种，较小的优先级数字先满足。",
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "available_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit_cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "available_m3",
+                "unit_cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "demands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "requested_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "requested_m3",
+                "priority"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "demand": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "capacity_m3": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "unit_cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "demand",
+                "capacity_m3",
+                "unit_cost"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "sources",
+          "demands",
+          "routes"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:PrioritizedWaterAllocationPlan",
+      "schema": {
+        "description": "在多水源、多用户和有限输水通道下，先逐级最大化高优先级用户总供水量，再在所有等级服务量最优的前提下最小化取水与输送成本，输出可执行的水源—用户分配方案。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:water-allocation-plan/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "water-allocation-plan/run.py",
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:water-allocation-plan/scope"
+        },
+        "entry_file": "water-allocation-plan/invariant.py",
+        "modules": {
+          "water-allocation-plan/criterion.py": "check.py"
+        },
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:water-allocation-plan/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "lexicographic-priority-then-cost",
+      "basis": "Tier 0 hospital demand of 8 m³ is served fully. After fixing that optimum, tier 1 town receives the remaining 7 m³. No supply remains for tier 2. The minimum-cost assignment uses 5 m³ recycled supply on the cheaper town route, 2 m³ reservoir supply on the town route, and 8 m³ reservoir supply for hospital. Cost is 10*0.2 + 5*0.05 + 2*0.1 + 5*0.02 = 2.55.",
+      "inputs": {
+        "request": {
+          "sources": [
+            {
+              "id": "reservoir",
+              "available_m3": 10,
+              "unit_cost": 0.2
+            },
+            {
+              "id": "recycled",
+              "available_m3": 5,
+              "unit_cost": 0.05
+            }
+          ],
+          "demands": [
+            {
+              "id": "hospital",
+              "requested_m3": 8,
+              "priority": 0
+            },
+            {
+              "id": "town",
+              "requested_m3": 7,
+              "priority": 1
+            },
+            {
+              "id": "irrigation",
+              "requested_m3": 6,
+              "priority": 2
+            }
+          ],
+          "routes": [
+            {
+              "id": "r-h",
+              "source": "reservoir",
+              "demand": "hospital",
+              "capacity_m3": 8,
+              "unit_cost": 0
+            },
+            {
+              "id": "x-h",
+              "source": "recycled",
+              "demand": "hospital",
+              "capacity_m3": 5,
+              "unit_cost": 0
+            },
+            {
+              "id": "r-t",
+              "source": "reservoir",
+              "demand": "town",
+              "capacity_m3": 7,
+              "unit_cost": 0.1
+            },
+            {
+              "id": "x-t",
+              "source": "recycled",
+              "demand": "town",
+              "capacity_m3": 5,
+              "unit_cost": 0.02
+            },
+            {
+              "id": "r-i",
+              "source": "reservoir",
+              "demand": "irrigation",
+              "capacity_m3": 6,
+              "unit_cost": 0
+            },
+            {
+              "id": "x-i",
+              "source": "recycled",
+              "demand": "irrigation",
+              "capacity_m3": 3,
+              "unit_cost": 0
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "sources": [
+                {
+                  "id": "reservoir",
+                  "available_m3": 10,
+                  "unit_cost": 0.2
+                },
+                {
+                  "id": "recycled",
+                  "available_m3": 5,
+                  "unit_cost": 0.05
+                }
+              ],
+              "demands": [
+                {
+                  "id": "hospital",
+                  "requested_m3": 8,
+                  "priority": 0
+                },
+                {
+                  "id": "town",
+                  "requested_m3": 7,
+                  "priority": 1
+                },
+                {
+                  "id": "irrigation",
+                  "requested_m3": 6,
+                  "priority": 2
+                }
+              ],
+              "routes": [
+                {
+                  "id": "r-h",
+                  "source": "reservoir",
+                  "demand": "hospital",
+                  "capacity_m3": 8,
+                  "unit_cost": 0
+                },
+                {
+                  "id": "x-h",
+                  "source": "recycled",
+                  "demand": "hospital",
+                  "capacity_m3": 5,
+                  "unit_cost": 0
+                },
+                {
+                  "id": "r-t",
+                  "source": "reservoir",
+                  "demand": "town",
+                  "capacity_m3": 7,
+                  "unit_cost": 0.1
+                },
+                {
+                  "id": "x-t",
+                  "source": "recycled",
+                  "demand": "town",
+                  "capacity_m3": 5,
+                  "unit_cost": 0.02
+                },
+                {
+                  "id": "r-i",
+                  "source": "reservoir",
+                  "demand": "irrigation",
+                  "capacity_m3": 6,
+                  "unit_cost": 0
+                },
+                {
+                  "id": "x-i",
+                  "source": "recycled",
+                  "demand": "irrigation",
+                  "capacity_m3": 3,
+                  "unit_cost": 0
+                }
+              ]
+            }
+          },
+          "reference": {
+            "priority_service_m3": {
+              "0": 8,
+              "1": 7,
+              "2": 0
+            },
+            "total_cost": 2.55,
+            "allocations_m3": {
+              "r-h": 8,
+              "x-h": 0,
+              "r-t": 2,
+              "x-t": 5,
+              "r-i": 0,
+              "x-i": 0
+            }
+          },
+          "scope": "urn:noema:component:water-allocation-plan:6.0.0/case/lexicographic-priority-then-cost/scope",
+          "case_scope": "urn:noema:component:water-allocation-plan:6.0.0/case/lexicographic-priority-then-cost/scope",
+          "comparison": "lexicographic water-allocation reference network"
+        },
+        "entry_file": "water-allocation-plan/qualification.py",
+        "modules": {
+          "water-allocation-plan/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "unreachable-high-priority-demand",
+      "basis": "The clinic route limits the top-priority tier to 2 m³ even though the source has 4 m³. The remaining 2 m³ flows to the park at cost 1 per m³. This checks route capacity and then allocation of residual resource.",
+      "inputs": {
+        "request": {
+          "sources": [
+            {
+              "id": "river",
+              "available_m3": 4,
+              "unit_cost": 0
+            }
+          ],
+          "demands": [
+            {
+              "id": "clinic",
+              "requested_m3": 6,
+              "priority": 0
+            },
+            {
+              "id": "park",
+              "requested_m3": 5,
+              "priority": 1
+            }
+          ],
+          "routes": [
+            {
+              "id": "river-clinic",
+              "source": "river",
+              "demand": "clinic",
+              "capacity_m3": 2,
+              "unit_cost": 0
+            },
+            {
+              "id": "river-park",
+              "source": "river",
+              "demand": "park",
+              "capacity_m3": 4,
+              "unit_cost": 1
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "sources": [
+                {
+                  "id": "river",
+                  "available_m3": 4,
+                  "unit_cost": 0
+                }
+              ],
+              "demands": [
+                {
+                  "id": "clinic",
+                  "requested_m3": 6,
+                  "priority": 0
+                },
+                {
+                  "id": "park",
+                  "requested_m3": 5,
+                  "priority": 1
+                }
+              ],
+              "routes": [
+                {
+                  "id": "river-clinic",
+                  "source": "river",
+                  "demand": "clinic",
+                  "capacity_m3": 2,
+                  "unit_cost": 0
+                },
+                {
+                  "id": "river-park",
+                  "source": "river",
+                  "demand": "park",
+                  "capacity_m3": 4,
+                  "unit_cost": 1
+                }
+              ]
+            }
+          },
+          "reference": {
+            "priority_service_m3": {
+              "0": 2,
+              "1": 2
+            },
+            "total_cost": 2,
+            "allocations_m3": {
+              "river-clinic": 2,
+              "river-park": 2
+            }
+          },
+          "scope": "urn:noema:component:water-allocation-plan:6.0.0/case/unreachable-high-priority-demand/scope",
+          "case_scope": "urn:noema:component:water-allocation-plan:6.0.0/case/unreachable-high-priority-demand/scope",
+          "comparison": "lexicographic water-allocation reference network"
+        },
+        "entry_file": "water-allocation-plan/qualification.py",
+        "modules": {
+          "water-allocation-plan/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "water-allocation-plan",
+    "group": "earth",
+    "verification": "check 独立核对源容量、需水上限、通道容量、逐边流量、总分配量及成本。oracle 对照手工推导的小型网络最优流和优先级结果。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "Implementation MIT. Qualification networks are explicitly authored synthetic engineering fixtures and contain no external asset data.",
+    "environment": "Python 3.12; SciPy 1.18.1; sequential HiGHS linear programs implement lexicographic priority, followed by minimum-cost flow."
+  }
+}

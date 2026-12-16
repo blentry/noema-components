@@ -1,0 +1,704 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:dissolution-f2",
+  "version": "6.0.1",
+  "title": "溶出曲线相似因子计算",
+  "scope": "对输入的参考批与测试批溶出百分比，在共同且递增的时间点上按均值曲线计算描述性 f2 数值。随附实测案例每批只有 6 个单位，低于 EMA 示例计算条件要求的每时间点至少 12 个个体值，因此案例仅核验数据解码和公式，不适合作为监管相似性论证。检查器只检查输入范围、均值和公式。f2 数值本身不构成药品等效性、生物等效性或监管接受结论。",
+  "promise": "从两批次的重复溶出测量值计算各时间点均值及相似因子 f2，保留输入曲线和计算范围。",
+  "sources": [
+    "https://cran.r-project.org/src/contrib/disprofas_0.2.1.tar.gz",
+    "https://cran.r-project.org/package=disprofas",
+    "https://doi.org/10.1177/009286159603000427",
+    "https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-investigation-bioequivalence-rev1_en.pdf"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:DissolutionProfileComparisonRequest",
+      "schema": {
+        "description": "以分钟给出严格递增的共同采样时刻。两组各按重复测量逐行填写等长的溶出百分数。",
+        "type": "object",
+        "properties": {
+          "time_min": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 1
+          },
+          "reference_replicates_percent": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          },
+          "test_replicates_percent": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "minItems": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "time_min",
+          "reference_replicates_percent",
+          "test_replicates_percent"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:DissolutionF2Calculation",
+      "schema": {
+        "description": "从两批次的重复溶出测量值计算各时间点均值及相似因子 f2，保留输入曲线和计算范围。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:dissolution-f2/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "dissolution-f2/run.py",
+        "resources": {
+          "dissolution-f2/LICENSE": "LICENSE",
+          "dissolution-f2/resources/LICENSE-dip1-GPL-2.0.txt": "resources/LICENSE-dip1-GPL-2.0.txt",
+          "dissolution-f2/resources/README.md": "resources/README.md",
+          "dissolution-f2/resources/dip1.json": "resources/dip1.json",
+          "dissolution-f2/resources/manifest.json": "resources/manifest.json"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:dissolution-f2/scope"
+        },
+        "entry_file": "dissolution-f2/invariant.py",
+        "resources": {
+          "dissolution-f2/LICENSE": "LICENSE",
+          "dissolution-f2/resources/LICENSE-dip1-GPL-2.0.txt": "resources/LICENSE-dip1-GPL-2.0.txt",
+          "dissolution-f2/resources/README.md": "resources/README.md",
+          "dissolution-f2/resources/dip1.json": "resources/dip1.json",
+          "dissolution-f2/resources/manifest.json": "resources/manifest.json"
+        },
+        "modules": {
+          "dissolution-f2/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:dissolution-f2/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "published-dip1",
+      "basis": "Measured tablet dissolution profiles extracted from disprofas 0.2.1 data/dip1.RData. The package source documents these as the reference and test batch values in Table 1 of Tsong et al. (1996), DOI 10.1177/009286159603000427. Expected means and f2 are recomputed directly from the published replicate percentages using the stated formula. The source dataset has six tablets per batch and is not a regulatory acceptance demonstration.",
+      "inputs": {
+        "request": {
+          "time_min": [
+            5,
+            10,
+            15,
+            20,
+            30,
+            60,
+            90,
+            120
+          ],
+          "reference_replicates_percent": [
+            [
+              42.06,
+              59.91,
+              65.58,
+              71.81,
+              77.77,
+              85.67,
+              93.14,
+              94.23
+            ],
+            [
+              44.16,
+              60.18,
+              67.17,
+              70.82,
+              76.11,
+              83.27,
+              88.01,
+              89.59
+            ],
+            [
+              45.63,
+              55.77,
+              65.56,
+              70.5,
+              76.92,
+              83.91,
+              86.83,
+              90.12
+            ],
+            [
+              48.52,
+              60.39,
+              66.51,
+              73.06,
+              78.45,
+              84.99,
+              88.0,
+              93.43
+            ],
+            [
+              50.49,
+              61.82,
+              69.06,
+              72.85,
+              78.99,
+              86.86,
+              89.7,
+              90.79
+            ],
+            [
+              49.77,
+              62.73,
+              69.77,
+              72.88,
+              80.18,
+              84.2,
+              88.88,
+              90.47
+            ]
+          ],
+          "test_replicates_percent": [
+            [
+              19.99,
+              36.7,
+              47.77,
+              55.08,
+              65.69,
+              81.37,
+              92.39,
+              97.1
+            ],
+            [
+              22.08,
+              39.29,
+              49.46,
+              56.79,
+              67.22,
+              82.42,
+              89.93,
+              95.62
+            ],
+            [
+              21.93,
+              38.54,
+              47.76,
+              55.14,
+              65.25,
+              83.49,
+              90.19,
+              95.62
+            ],
+            [
+              22.44,
+              39.46,
+              49.72,
+              58.67,
+              69.21,
+              84.93,
+              94.12,
+              95.51
+            ],
+            [
+              25.67,
+              42.35,
+              52.68,
+              59.71,
+              71.51,
+              86.61,
+              93.8,
+              96.7
+            ],
+            [
+              26.37,
+              41.34,
+              51.01,
+              57.75,
+              69.44,
+              85.9,
+              94.45,
+              98.07
+            ]
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-10,
+          "rtol": 1e-12,
+          "inputs": {
+            "request": {
+              "time_min": [
+                5,
+                10,
+                15,
+                20,
+                30,
+                60,
+                90,
+                120
+              ],
+              "reference_replicates_percent": [
+                [
+                  42.06,
+                  59.91,
+                  65.58,
+                  71.81,
+                  77.77,
+                  85.67,
+                  93.14,
+                  94.23
+                ],
+                [
+                  44.16,
+                  60.18,
+                  67.17,
+                  70.82,
+                  76.11,
+                  83.27,
+                  88.01,
+                  89.59
+                ],
+                [
+                  45.63,
+                  55.77,
+                  65.56,
+                  70.5,
+                  76.92,
+                  83.91,
+                  86.83,
+                  90.12
+                ],
+                [
+                  48.52,
+                  60.39,
+                  66.51,
+                  73.06,
+                  78.45,
+                  84.99,
+                  88.0,
+                  93.43
+                ],
+                [
+                  50.49,
+                  61.82,
+                  69.06,
+                  72.85,
+                  78.99,
+                  86.86,
+                  89.7,
+                  90.79
+                ],
+                [
+                  49.77,
+                  62.73,
+                  69.77,
+                  72.88,
+                  80.18,
+                  84.2,
+                  88.88,
+                  90.47
+                ]
+              ],
+              "test_replicates_percent": [
+                [
+                  19.99,
+                  36.7,
+                  47.77,
+                  55.08,
+                  65.69,
+                  81.37,
+                  92.39,
+                  97.1
+                ],
+                [
+                  22.08,
+                  39.29,
+                  49.46,
+                  56.79,
+                  67.22,
+                  82.42,
+                  89.93,
+                  95.62
+                ],
+                [
+                  21.93,
+                  38.54,
+                  47.76,
+                  55.14,
+                  65.25,
+                  83.49,
+                  90.19,
+                  95.62
+                ],
+                [
+                  22.44,
+                  39.46,
+                  49.72,
+                  58.67,
+                  69.21,
+                  84.93,
+                  94.12,
+                  95.51
+                ],
+                [
+                  25.67,
+                  42.35,
+                  52.68,
+                  59.71,
+                  71.51,
+                  86.61,
+                  93.8,
+                  96.7
+                ],
+                [
+                  26.37,
+                  41.34,
+                  51.01,
+                  57.75,
+                  69.44,
+                  85.9,
+                  94.45,
+                  98.07
+                ]
+              ]
+            }
+          },
+          "reference": {
+            "time_min": [
+              5.0,
+              10.0,
+              15.0,
+              20.0,
+              30.0,
+              60.0,
+              90.0,
+              120.0
+            ],
+            "reference_mean_percent": [
+              46.77166666666667,
+              60.13333333333333,
+              67.27499999999999,
+              71.98666666666666,
+              78.07000000000001,
+              84.81666666666666,
+              89.09333333333332,
+              91.43833333333333
+            ],
+            "test_mean_percent": [
+              23.08,
+              39.61333333333334,
+              49.73333333333333,
+              57.19,
+              68.05333333333333,
+              84.12,
+              92.48,
+              96.43666666666667
+            ],
+            "mean_squared_difference_percent_squared": 205.78608576388893,
+            "f2": 42.1119671857852,
+            "replicate_counts": {
+              "reference": 6,
+              "test": 6
+            },
+            "interpretation": "calculation_only"
+          },
+          "scope": "urn:noema:component:dissolution-f2:6.0.1/case/published-dip1/scope",
+          "case_scope": "urn:noema:component:dissolution-f2:6.0.1/case/published-dip1/scope",
+          "comparison": "descriptive f2 calculation"
+        },
+        "entry_file": "dissolution-f2/qualification.py",
+        "modules": {
+          "dissolution-f2/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "identical-profile-reference",
+      "basis": "Constructed arithmetic reference with identical reference and test replicate arrays. Identical means make every squared difference zero, so the stated equation gives f2 = 50 log10(100) = 100. This checks a mathematical boundary, not experimental data.",
+      "inputs": {
+        "request": {
+          "time_min": [
+            5,
+            10,
+            15
+          ],
+          "reference_replicates_percent": [
+            [
+              20,
+              40,
+              80
+            ],
+            [
+              22,
+              42,
+              78
+            ],
+            [
+              18,
+              38,
+              82
+            ]
+          ],
+          "test_replicates_percent": [
+            [
+              20,
+              40,
+              80
+            ],
+            [
+              22,
+              42,
+              78
+            ],
+            [
+              18,
+              38,
+              82
+            ]
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "rtol": 0.0,
+          "inputs": {
+            "request": {
+              "time_min": [
+                5,
+                10,
+                15
+              ],
+              "reference_replicates_percent": [
+                [
+                  20,
+                  40,
+                  80
+                ],
+                [
+                  22,
+                  42,
+                  78
+                ],
+                [
+                  18,
+                  38,
+                  82
+                ]
+              ],
+              "test_replicates_percent": [
+                [
+                  20,
+                  40,
+                  80
+                ],
+                [
+                  22,
+                  42,
+                  78
+                ],
+                [
+                  18,
+                  38,
+                  82
+                ]
+              ]
+            }
+          },
+          "reference": {
+            "time_min": [
+              5.0,
+              10.0,
+              15.0
+            ],
+            "reference_mean_percent": [
+              20.0,
+              40.0,
+              80.0
+            ],
+            "test_mean_percent": [
+              20.0,
+              40.0,
+              80.0
+            ],
+            "mean_squared_difference_percent_squared": 0.0,
+            "f2": 100.0,
+            "replicate_counts": {
+              "reference": 3,
+              "test": 3
+            },
+            "interpretation": "calculation_only"
+          },
+          "scope": "urn:noema:component:dissolution-f2:6.0.1/case/identical-profile-reference/scope",
+          "case_scope": "urn:noema:component:dissolution-f2:6.0.1/case/identical-profile-reference/scope",
+          "comparison": "descriptive f2 calculation"
+        },
+        "entry_file": "dissolution-f2/qualification.py",
+        "modules": {
+          "dissolution-f2/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "dissolution-f2/LICENSE": "LICENSE",
+    "dissolution-f2/resources/LICENSE-dip1-GPL-2.0.txt": "resources/LICENSE-dip1-GPL-2.0.txt",
+    "dissolution-f2/resources/README.md": "resources/README.md",
+    "dissolution-f2/resources/dip1.json": "resources/dip1.json",
+    "dissolution-f2/resources/manifest.json": "resources/manifest.json",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "dissolution-f2",
+    "group": "health",
+    "verification": "check.py 独立从请求中的重复测量重算均值及 f2 公式。oracle.py 将结果与 cases.json 的固定数值参考逐字段比较。开放实测样例来自 disprofas 0.2.1 的 dip1 数据集，其来源文献 Table 1 有六个参考片和六个测试片。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

@@ -1,10 +1,10 @@
 # Fault interlock for low-voltage commands to two pumps
 
-This component implements combinational logic for two pumps. It selects automatic or manual requests and applies a common safety permissive and individual pump fault signals. See `cases.json` for the input fields. `auto_request`, `manual_request` and `pump_fault` are 2-bit integers. Bit 0 corresponds to pump 1 and bit 1 to pump 2. Both request bits may be set at once.
+This component implements combinational logic for two pumps. It selects automatic or manual requests and applies a common safety permissive and individual pump fault signals. See `component.json` for the input fields. `auto_request`, `manual_request` and `pump_fault` are 2-bit integers. Bit 0 corresponds to pump 1 and bit 1 to pump 2. Both request bits may be set at once.
 
 Call `run.run(inputs, parameters)` with `inputs={"request":{"vectors":[...]}}`. The output has the form `{"result":{...}}`. Each run simulates all requested vectors with Icarus Verilog, synthesizes the design with Yosys, places and routes it for the iCE40HX1K-TQ144 and packs the bitstream with IceStorm. Use `parameters.tools` to override the executable paths for `yosys`, `iverilog`, `vvp`, `nextpnr-ice40` and `icepack`.
 
-`check.check(outputs, parameters)` and `oracle.check(outputs, parameters)` independently recompute the command equations without calling `run.py`. The offline qualification data covers all 256 input combinations. Rerun qualification with `python3 tests/qualify.py`. Put the tools on PATH or set `NOEMA_YOSYS`, `NOEMA_IVERILOG`, `NOEMA_VVP`, `NOEMA_NEXTPNR_ICE40` and `NOEMA_ICEPACK` to the corresponding executables.
+`check.check(outputs, parameters)` and `oracle.check(outputs, parameters)` independently recompute the command equations without calling `run.py`. The offline qualification data covers all 256 input combinations. Use the [qualification commands](../../README.md#qualify-a-fixed-component) with `--component dual-pump-interlock` for the selected revision. The local vector regression `python3 tests/qualify.py` accepts tools on `PATH` or explicit `NOEMA_YOSYS`, `NOEMA_IVERILOG`, `NOEMA_VVP`, `NOEMA_NEXTPNR_ICE40` and `NOEMA_ICEPACK` executable paths.
 
 ## Equations and scope
 

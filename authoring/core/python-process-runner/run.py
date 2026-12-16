@@ -90,8 +90,7 @@ def run(inputs: dict, parameters: dict) -> dict:
     request = inputs.get("request")
     if not isinstance(request, dict):
         raise ValueError("inputs must contain a request object")
-    # The component graph supplies defaults. A concrete invocation must be able
-    # to select its own digest-pinned entry, resources, interpreter, and packages.
+    # An invocation can override the driver's defaults with its own pinned files.
     settings = {**parameters, **request}
     required = {
         "python_executable",

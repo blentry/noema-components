@@ -1,0 +1,364 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:survey-data-product",
+  "version": "6.0.0",
+  "title": "调查数据关系型产品构建",
+  "scope": "固定公开教学数据快照。将 person、site、visited、survey 四张无表头 CSV 规范化为 UTF-8/SQLite 表，空 person/date 保留为 SQL NULL。报告只反映快照内容，不解释测量单位或代表真实环境监测结论。",
+  "promise": "将 Software Carpentry 公开调查 CSV 离线整理为有主外键约束的 SQLite 产品，运行数据清点和站点辐射统计报告。",
+  "sources": [
+    "https://github.com/swcarpentry/sql-novice-survey/tree/54132d71b4c0b42572999b8f7c839ff8c8a92feb/episodes/data",
+    "https://github.com/swcarpentry/sql-novice-survey/blob/54132d71b4c0b42572999b8f7c839ff8c8a92feb/bin/create-db.sql",
+    "https://github.com/swcarpentry/sql-novice-survey/blob/54132d71b4c0b42572999b8f7c839ff8c8a92feb/LICENSE.md"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:SurveyDataProductRequest",
+      "schema": {
+        "description": "选择调查清单或按站点汇总辐射读数。",
+        "type": "object",
+        "properties": {
+          "report": {
+            "enum": [
+              "inventory",
+              "radiation_by_site"
+            ]
+          }
+        },
+        "required": [
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:SurveySQLiteDataProduct",
+      "schema": {
+        "description": "将 Software Carpentry 公开调查 CSV 离线整理为有主外键约束的 SQLite 产品，运行数据清点和站点辐射统计报告。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:survey-data-product/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "survey-data-product/run.py",
+        "resources": {
+          "survey-data-product/LICENSE": "LICENSE",
+          "survey-data-product/resources/CARPENTRIES-LICENSE.md": "resources/CARPENTRIES-LICENSE.md",
+          "survey-data-product/resources/antarctic-survey.sqlite": "resources/antarctic-survey.sqlite",
+          "survey-data-product/resources/person.csv": "resources/person.csv",
+          "survey-data-product/resources/site.csv": "resources/site.csv",
+          "survey-data-product/resources/survey.csv": "resources/survey.csv",
+          "survey-data-product/resources/visited.csv": "resources/visited.csv"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:survey-data-product/scope"
+        },
+        "entry_file": "survey-data-product/invariant.py",
+        "resources": {
+          "survey-data-product/LICENSE": "LICENSE",
+          "survey-data-product/resources/CARPENTRIES-LICENSE.md": "resources/CARPENTRIES-LICENSE.md",
+          "survey-data-product/resources/antarctic-survey.sqlite": "resources/antarctic-survey.sqlite",
+          "survey-data-product/resources/person.csv": "resources/person.csv",
+          "survey-data-product/resources/site.csv": "resources/site.csv",
+          "survey-data-product/resources/survey.csv": "resources/survey.csv",
+          "survey-data-product/resources/visited.csv": "resources/visited.csv"
+        },
+        "modules": {
+          "survey-data-product/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:survey-data-product/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "inventory-and-missingness",
+      "basis": "The four pinned, headerless Software Carpentry CSV files determine all four table counts, the two missing Survey.person values, one missing Visited.dated value, and per-quantity statistics. SHA-256 pins deterministic SQLite output bytes under Python 3.12.3 / SQLite 3.40.1.",
+      "inputs": {
+        "request": {
+          "report": "inventory"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "report": "inventory"
+            }
+          },
+          "reference": {
+            "report": {
+              "table_rows": {
+                "Person": 5,
+                "Site": 3,
+                "Visited": 8,
+                "Survey": 21
+              },
+              "survey_missing_person_rows": 2,
+              "visit_missing_date_rows": 1,
+              "quantities": [
+                {
+                  "quant": "rad",
+                  "count": 8,
+                  "mean": 6.5625,
+                  "minimum": 1.46,
+                  "maximum": 11.25
+                },
+                {
+                  "quant": "sal",
+                  "count": 9,
+                  "mean": 7.203333333333333,
+                  "minimum": 0.05,
+                  "maximum": 41.6
+                },
+                {
+                  "quant": "temp",
+                  "count": 4,
+                  "mean": -20.5,
+                  "minimum": -26.0,
+                  "maximum": -16.0
+                }
+              ]
+            },
+            "database_sha256": "52764c2db95c0de5ba1e4ffcf12ae1db5f430c88cf2644854ae76f759939472b",
+            "row_counts": {
+              "Person": 5,
+              "Site": 3,
+              "Visited": 8,
+              "Survey": 21
+            }
+          },
+          "scope": "urn:noema:component:survey-data-product:6.0.0/case/inventory-and-missingness/scope",
+          "case_scope": "urn:noema:component:survey-data-product:6.0.0/case/inventory-and-missingness/scope",
+          "comparison": "survey-data-product"
+        },
+        "entry_file": "survey-data-product/qualification.py",
+        "resources": {
+          "survey-data-product/LICENSE": "LICENSE",
+          "survey-data-product/resources/CARPENTRIES-LICENSE.md": "resources/CARPENTRIES-LICENSE.md",
+          "survey-data-product/resources/antarctic-survey.sqlite": "resources/antarctic-survey.sqlite",
+          "survey-data-product/resources/person.csv": "resources/person.csv",
+          "survey-data-product/resources/site.csv": "resources/site.csv",
+          "survey-data-product/resources/survey.csv": "resources/survey.csv",
+          "survey-data-product/resources/visited.csv": "resources/visited.csv"
+        },
+        "modules": {
+          "survey-data-product/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "radiation-joined-by-site",
+      "basis": "Radiation values are grouped by the site's foreign-key path through Survey.taken and Visited.id. The expected means are independently recomputed from the source CSV values.",
+      "inputs": {
+        "request": {
+          "report": "radiation_by_site"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "report": "radiation_by_site"
+            }
+          },
+          "reference": {
+            "report": {
+              "rows": [
+                {
+                  "site": "DR-1",
+                  "count": 3,
+                  "mean": 9.623333333333333,
+                  "minimum": 7.8,
+                  "maximum": 11.25
+                },
+                {
+                  "site": "DR-3",
+                  "count": 4,
+                  "mean": 5.5424999999999995,
+                  "minimum": 2.19,
+                  "maximum": 8.41
+                },
+                {
+                  "site": "MSK-4",
+                  "count": 1,
+                  "mean": 1.46,
+                  "minimum": 1.46,
+                  "maximum": 1.46
+                }
+              ]
+            },
+            "database_sha256": "52764c2db95c0de5ba1e4ffcf12ae1db5f430c88cf2644854ae76f759939472b",
+            "row_counts": {
+              "Person": 5,
+              "Site": 3,
+              "Visited": 8,
+              "Survey": 21
+            }
+          },
+          "scope": "urn:noema:component:survey-data-product:6.0.0/case/radiation-joined-by-site/scope",
+          "case_scope": "urn:noema:component:survey-data-product:6.0.0/case/radiation-joined-by-site/scope",
+          "comparison": "survey-data-product"
+        },
+        "entry_file": "survey-data-product/qualification.py",
+        "resources": {
+          "survey-data-product/LICENSE": "LICENSE",
+          "survey-data-product/resources/CARPENTRIES-LICENSE.md": "resources/CARPENTRIES-LICENSE.md",
+          "survey-data-product/resources/antarctic-survey.sqlite": "resources/antarctic-survey.sqlite",
+          "survey-data-product/resources/person.csv": "resources/person.csv",
+          "survey-data-product/resources/site.csv": "resources/site.csv",
+          "survey-data-product/resources/survey.csv": "resources/survey.csv",
+          "survey-data-product/resources/visited.csv": "resources/visited.csv"
+        },
+        "modules": {
+          "survey-data-product/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "survey-data-product/LICENSE": "LICENSE",
+    "survey-data-product/resources/CARPENTRIES-LICENSE.md": "resources/CARPENTRIES-LICENSE.md",
+    "survey-data-product/resources/antarctic-survey.sqlite": "resources/antarctic-survey.sqlite",
+    "survey-data-product/resources/person.csv": "resources/person.csv",
+    "survey-data-product/resources/site.csv": "resources/site.csv",
+    "survey-data-product/resources/survey.csv": "resources/survey.csv",
+    "survey-data-product/resources/visited.csv": "resources/visited.csv",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "survey-data-product",
+    "group": "software",
+    "verification": "check.py 从返回数据库字节检查 SQLite 完整性、外键、表计数及 SQL 报告。oracle.py 从固定 CSV 独立推导统计，不调用 SQLite 构建器。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

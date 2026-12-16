@@ -1,0 +1,642 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:storage-cost-ceiling",
+  "version": "6.0.0",
+  "title": "储能实际净购电费预算复核",
+  "scope": "以同一计价单位的未舍入费用为准，等于预算算通过。按区间秒数、送端 MW 和每 kWh 购售单价核对两轨及差额。仅判电费，不判断运行许可、项目盈利或调度最优性。",
+  "promise": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。",
+  "sources": [
+    "urn:noema:component:storage-economic-comparison:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:StorageCostCeiling",
+      "schema": {
+        "description": "按账单币种给启用储能的总费用上限。等于上限视为通过。",
+        "type": "object",
+        "properties": {
+          "max_active_cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "max_active_cost"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "bill": {
+      "concept": "urn:noema:concept:StorageGridCostComparison",
+      "schema": {
+        "description": "输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "object"
+              },
+              "baseline": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "active",
+              "baseline"
+            ],
+            "additionalProperties": false
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "operating_status": {
+                "enum": [
+                  "pass",
+                  "rejected"
+                ]
+              },
+              "active_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "baseline_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "active_cost": {
+                "type": "number"
+              },
+              "baseline_cost": {
+                "type": "number"
+              },
+              "savings": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "operating_status",
+              "active_interval_cost",
+              "baseline_interval_cost",
+              "active_cost",
+              "baseline_cost",
+              "savings"
+            ]
+          }
+        },
+        "required": [
+          "request",
+          "inputs",
+          "value"
+        ]
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:StorageBudgetVerdict",
+      "schema": {
+        "description": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              }
+            },
+            "required": [
+              "decision"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:storage-cost-ceiling/scope"
+          },
+          "inputs": {
+            "object": {
+              "bill": {
+                "input": "bill"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "storage-cost-ceiling/run.py",
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "bill": {
+          "input": "bill"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:storage-cost-ceiling/scope"
+        },
+        "entry_file": "storage-cost-ceiling/invariant.py",
+        "modules": {
+          "storage-cost-ceiling/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "bill": {
+          "input": "bill"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:storage-cost-ceiling/scope"
+            },
+            "inputs": {
+              "object": {
+                "bill": {
+                  "input": "bill"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "bill": {
+          "input": "bill"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    },
+    {
+      "id": "assertion-0",
+      "required": false,
+      "relation": "urn:noema:relation:within-cost-ceiling",
+      "scope": "urn:noema:component:storage-cost-ceiling/scope",
+      "arguments": {
+        "budget": {
+          "input": "request"
+        },
+        "bill": {
+          "input": "bill"
+        }
+      },
+      "checks": [
+        "invariant"
+      ],
+      "result": {
+        "step": "solve",
+        "pointer": "/result/decision"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "exact-ceiling-with-export",
+      "basis": "Over two 30-minute periods, import 1 kWh at 4 and export 0.5 kWh at 1. The net cost 3.5 equals the inclusive limit; the baseline imports 1 kWh at 4.",
+      "inputs": {
+        "request": {
+          "max_active_cost": 3.5
+        },
+        "bill": {
+          "request": {
+            "clock_s": [
+              0,
+              1800,
+              3600
+            ],
+            "buy_price_per_kwh": [
+              4,
+              4
+            ],
+            "sell_price_per_kwh": [
+              1,
+              1
+            ]
+          },
+          "inputs": {
+            "active": {
+              "mode": "controlled",
+              "status": "pass",
+              "storage_bus": "bus",
+              "network": {
+                "site": "A"
+              },
+              "clock_s": [
+                0,
+                1800,
+                3600
+              ],
+              "grid_p_mw": [
+                0.002,
+                -0.001
+              ]
+            },
+            "baseline": {
+              "mode": "disabled",
+              "storage_bus": "bus",
+              "network": {
+                "site": "A"
+              },
+              "clock_s": [
+                0,
+                1800,
+                3600
+              ],
+              "grid_p_mw": [
+                0.001,
+                0.001
+              ]
+            }
+          },
+          "value": {
+            "active_interval_cost": [
+              4,
+              -0.5
+            ],
+            "baseline_interval_cost": [
+              2,
+              2
+            ],
+            "active_cost": 3.5,
+            "baseline_cost": 4,
+            "savings": 0.5,
+            "operating_status": "pass"
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "max_active_cost": 3.5
+            },
+            "bill": {
+              "request": {
+                "clock_s": [
+                  0,
+                  1800,
+                  3600
+                ],
+                "buy_price_per_kwh": [
+                  4,
+                  4
+                ],
+                "sell_price_per_kwh": [
+                  1,
+                  1
+                ]
+              },
+              "inputs": {
+                "active": {
+                  "mode": "controlled",
+                  "status": "pass",
+                  "storage_bus": "bus",
+                  "network": {
+                    "site": "A"
+                  },
+                  "clock_s": [
+                    0,
+                    1800,
+                    3600
+                  ],
+                  "grid_p_mw": [
+                    0.002,
+                    -0.001
+                  ]
+                },
+                "baseline": {
+                  "mode": "disabled",
+                  "storage_bus": "bus",
+                  "network": {
+                    "site": "A"
+                  },
+                  "clock_s": [
+                    0,
+                    1800,
+                    3600
+                  ],
+                  "grid_p_mw": [
+                    0.001,
+                    0.001
+                  ]
+                }
+              },
+              "value": {
+                "active_interval_cost": [
+                  4,
+                  -0.5
+                ],
+                "baseline_interval_cost": [
+                  2,
+                  2
+                ],
+                "active_cost": 3.5,
+                "baseline_cost": 4,
+                "savings": 0.5,
+                "operating_status": "pass"
+              }
+            }
+          },
+          "reference": {
+            "verdict": "pass",
+            "active_cost": 3.5,
+            "max_active_cost": 3.5,
+            "headroom": 0
+          },
+          "scope": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope",
+          "case_scope": "urn:noema:component:storage-cost-ceiling:6.0.0/case/exact-ceiling-with-export/scope",
+          "comparison": "storage-cost-ceiling"
+        },
+        "entry_file": "storage-cost-ceiling/qualification.py",
+        "modules": {
+          "storage-cost-ceiling/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "over-ceiling-despite-saving",
+      "basis": "The meter records 2 kWh at 3 instead of 3 kWh at 3. A saving of 3 does not imply compliance: actual cost 6 exceeds the budget by 1.",
+      "inputs": {
+        "request": {
+          "max_active_cost": 5
+        },
+        "bill": {
+          "request": {
+            "clock_s": [
+              0,
+              3600
+            ],
+            "buy_price_per_kwh": [
+              3
+            ],
+            "sell_price_per_kwh": [
+              0
+            ]
+          },
+          "inputs": {
+            "active": {
+              "mode": "controlled",
+              "status": "pass",
+              "storage_bus": "bus",
+              "network": {
+                "site": "B"
+              },
+              "clock_s": [
+                0,
+                3600
+              ],
+              "grid_p_mw": [
+                0.002
+              ]
+            },
+            "baseline": {
+              "mode": "disabled",
+              "storage_bus": "bus",
+              "network": {
+                "site": "B"
+              },
+              "clock_s": [
+                0,
+                3600
+              ],
+              "grid_p_mw": [
+                0.003
+              ]
+            }
+          },
+          "value": {
+            "active_interval_cost": [
+              6
+            ],
+            "baseline_interval_cost": [
+              9
+            ],
+            "active_cost": 6,
+            "baseline_cost": 9,
+            "savings": 3,
+            "operating_status": "pass"
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "max_active_cost": 5
+            },
+            "bill": {
+              "request": {
+                "clock_s": [
+                  0,
+                  3600
+                ],
+                "buy_price_per_kwh": [
+                  3
+                ],
+                "sell_price_per_kwh": [
+                  0
+                ]
+              },
+              "inputs": {
+                "active": {
+                  "mode": "controlled",
+                  "status": "pass",
+                  "storage_bus": "bus",
+                  "network": {
+                    "site": "B"
+                  },
+                  "clock_s": [
+                    0,
+                    3600
+                  ],
+                  "grid_p_mw": [
+                    0.002
+                  ]
+                },
+                "baseline": {
+                  "mode": "disabled",
+                  "storage_bus": "bus",
+                  "network": {
+                    "site": "B"
+                  },
+                  "clock_s": [
+                    0,
+                    3600
+                  ],
+                  "grid_p_mw": [
+                    0.003
+                  ]
+                }
+              },
+              "value": {
+                "active_interval_cost": [
+                  6
+                ],
+                "baseline_interval_cost": [
+                  9
+                ],
+                "active_cost": 6,
+                "baseline_cost": 9,
+                "savings": 3,
+                "operating_status": "pass"
+              }
+            }
+          },
+          "reference": {
+            "verdict": "fail",
+            "active_cost": 6,
+            "max_active_cost": 5,
+            "headroom": -1
+          },
+          "scope": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope",
+          "case_scope": "urn:noema:component:storage-cost-ceiling:6.0.0/case/over-ceiling-despite-saving/scope",
+          "comparison": "storage-cost-ceiling"
+        },
+        "entry_file": "storage-cost-ceiling/qualification.py",
+        "modules": {
+          "storage-cost-ceiling/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "storage-cost-ceiling",
+    "group": "earth",
+    "verification": "独立检查送端电表的工况、时钟及每段进出电量，复算分段费用、合计和差额；再核对预算、余额和判定。固定算例覆盖等号、超支及反送抵扣。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    },
+    "license": "MIT. Hand-calculated interval meter examples.",
+    "environment": "Python 3.12 standard library."
+  }
+}

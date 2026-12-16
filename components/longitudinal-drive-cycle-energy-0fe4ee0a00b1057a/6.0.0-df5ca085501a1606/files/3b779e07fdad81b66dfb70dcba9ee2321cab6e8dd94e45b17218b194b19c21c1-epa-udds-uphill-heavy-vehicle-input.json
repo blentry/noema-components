@@ -1,1 +1,0 @@
-{"cycle_id":"EPA_UDDS_1Hz","grade":0.01,"vehicle":{"air_density_kg_m3":1.2,"auxiliary_power_W":400,"drag_area_m2":0.75,"drive_efficiency":0.88,"mass_kg":1800,"max_brake_force_N":14000,"max_drive_force_N":8500,"max_drive_power_W":120000,"max_regen_power_W":30000,"regenerative_efficiency":0.5,"rolling_resistance_coefficient":0.011,"rotating_mass_kg":45}}

@@ -1,1 +1,0 @@
-{"evaporation_mm_day":[2],"inflow_m3_s":[0.2],"interval_hours":1,"precipitation_mm_day":[0],"release_m3_s":[0.1],"reservoir":{"capacity_m3":20000,"initial_storage_m3":10000,"minimum_storage_m3":0,"surface_area_m2":5000},"withdrawal_m3_s":[0.05]}

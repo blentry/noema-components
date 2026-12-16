@@ -1,0 +1,46 @@
+{
+  "format":"noema.component/1", "id":"urn:noema:component:integer-affine-certificate", "version":"1.0.0",
+  "title":"Integer affine source image certificate",
+  "scope":"One direct Python function of two positional arguments with one return dictionary and one integer affine expression in a single named input field. Closed input and output bounds, exact rational arithmetic, and one integer witness. The certificate concerns the supplied source; actual deployment identity is a separate premise.",
+  "promise":"Recover integer coefficients, check the full interval image and witness, preserve contract bounds and subject, and emit unknown outside the proved fragment.",
+  "metadata":{"key":"integer-affine-certificate"}, "sources":["https://docs.python.org/3/library/ast.html","https://docs.python.org/3/library/fractions.html"],
+  "inputs":{
+    "request":{"concept":"urn:noema:verification:AffineDomain","schema":{
+      "type":"object","required":["source","function","input","pointer","min","max","witness","output","input_contract","output_contract","scope","basis"],
+      "properties":{
+        "source":{"type":"object","required":["artifact"],"additionalProperties":false,"properties":{"artifact":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}},
+        "function":{"type":"string","minLength":1},"input":{"type":"string","minLength":1},"pointer":{"type":"string","pattern":"^/[A-Za-z_][A-Za-z_0-9]*$"},
+        "min":{"type":["integer","number","string"]},"max":{"type":["integer","number","string"]},"witness":{"type":"integer"},
+        "input_contract":{"type":"object","required":["type","min","max"],"properties":{"type":{"const":"integer"}}},
+        "output_contract":{"type":"object","required":["type","min","max"],"properties":{"type":{"enum":["integer","number"]}}},
+        "output":{"type":"object","required":["port","min","max"],"properties":{"port":{"type":"string","minLength":1}}},"scope":{"type":"string","minLength":1},"basis":{"type":"string","minLength":1},
+        "subject":{"type":"string","minLength":1},"witness_subject":{"type":"string","minLength":1}
+      }
+    }},
+    "actual":{"concept":"urn:noema:verification:IntegerWitness","schema":{"type":"integer"}}
+  },
+  "outputs":{"report":{"concept":"urn:noema:verification:AffineImage","schema":{"type":"object","required":["decision","scope","basis","execution_binding"]},"binding":{"step":"calculate","pointer":"/result"}}},
+  "process":[
+    {"id":"calculate","op":"run","effect":"pure","driver":{"kind":"python","source":"run.py","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"}}},
+    {"id":"verify","op":"run","effect":"pure","driver":{"kind":"python","source":"check.py","function":"check","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}
+  ],
+  "claims":[{"id":"report-integrity","checks":["verify"],"expected":"pass","relation":"urn:noema:relation:integer-affine-report-rechecked","scope":"urn:noema:scope:integer-affine-source","arguments":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}],
+  "materials":{"linear":"fixtures/linear.py","documentation":"README.md"},
+  "cases":[
+    {"id":"closed-image-and-witness","basis":"y=3x+2 maps x in [0,4] to [2,14] and x=2 to 8.","inputs":{"request":{
+      "source":{"artifact":"sha256:198f13662c3c87a7a0db570a247a9cf6b19b79cd914aa491e77c97ce0679f6bc"},"function":"run","input":"request","pointer":"/x","min":0,"max":4,"witness":2,
+      "input_contract":{"type":"integer","min":0,"max":10},"output_contract":{"type":"integer","min":0,"max":100},"output":{"port":"y","min":2,"max":14},
+      "scope":"Pinned direct affine fixture only.","basis":"Exact integer algebra, endpoints and witness.","subject":"urn:fixture:sample","witness_subject":"urn:fixture:sample"},"actual":8},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"pass","code":"integer_affine"},"certificate":{"coefficient":"3","intercept":"2","outputMin":"2","outputMax":"14"}}}},"expected_outcome":"pass"},
+    {"id":"wrong-actual","basis":"The same source at x=2 returns 8, so an actual value of 9 cannot establish this source certificate.","inputs":{"request":{
+      "source":{"artifact":"sha256:198f13662c3c87a7a0db570a247a9cf6b19b79cd914aa491e77c97ce0679f6bc"},"function":"run","input":"request","pointer":"/x","min":0,"max":4,"witness":2,
+      "input_contract":{"type":"integer","min":0,"max":10},"output_contract":{"type":"integer","min":0,"max":100},"output":{"port":"y","min":2,"max":14},
+      "scope":"Pinned direct affine fixture only.","basis":"Check disagreement with the exact witness."},"actual":9},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"unknown","code":"unverified_certificate"}}}},"expected_outcome":"pass"},
+    {"id":"image-outside-claim","basis":"x=4 gives 14, which exceeds the requested maximum 13 despite the supplied witness satisfying it.","inputs":{"request":{
+      "source":{"artifact":"sha256:198f13662c3c87a7a0db570a247a9cf6b19b79cd914aa491e77c97ce0679f6bc"},"function":"run","input":"request","pointer":"/x","min":0,"max":4,"witness":2,
+      "input_contract":{"type":"integer","min":0,"max":10},"output_contract":{"type":"integer","min":0,"max":100},"output":{"port":"y","min":2,"max":13},
+      "scope":"Pinned direct affine fixture only.","basis":"A point witness cannot replace full interval coverage."},"actual":8},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"unknown","code":"unverified_certificate"}}}},"expected_outcome":"pass"}
+  ]
+}

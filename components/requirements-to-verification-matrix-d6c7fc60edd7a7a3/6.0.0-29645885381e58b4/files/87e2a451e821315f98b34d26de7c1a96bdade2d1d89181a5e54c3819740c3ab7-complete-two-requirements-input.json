@@ -1,1 +1,0 @@
-{"requirements":[{"acceptance":"稳态液位处于 0.8 m 至 1.2 m。","evidence_kind":"simulation","id":"REQ-01","statement":"控制器在额定工况下将液位保持在允许区间内。","verification_method":"在固定供水和负荷下进行动态仿真，并检查稳态液位。"},{"acceptance":"注入主泵故障后 2 s 内备用泵启动。","evidence_kind":"test","id":"REQ-02","statement":"主泵失效后备用泵应接管。","verification_method":"故障注入仿真并检查状态转移和启动时间。"}]}

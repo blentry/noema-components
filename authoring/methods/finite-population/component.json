@@ -1,0 +1,37 @@
+{
+  "format":"noema.component/1", "id":"urn:noema:component:finite-population-upper-tail", "version":"1.0.0",
+  "title":"Exact finite population upper-tail inference",
+  "scope":"Fixed unique finite population, ordered preselected uniform sample without replacement, one correctly classified binary outcome per selected unit, all retained. Exact least-favourable null test for a declared minimum success fraction. Evidence of the sampling design is a separate premise.",
+  "promise":"Pin population identity and observed sample, report an exact rational hypergeometric probability, and preserve both sampling premises. Failure to establish the threshold remains unknown.",
+  "metadata":{"key":"finite-population-upper-tail"},"sources":["https://docs.python.org/3/library/math.html#math.comb","https://docs.python.org/3/library/fractions.html"],
+  "inputs":{
+    "request":{"concept":"urn:noema:verification:SamplingProtocol","schema":{"type":"object","required":["sample","parameters","scope","basis"],"properties":{
+      "sample":{"type":"object","required":["artifact"],"additionalProperties":false,"properties":{"artifact":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}},
+      "parameters":{"type":"object","required":["port","input","population_ref","sample_ids","alpha","minimum_fraction"],"additionalProperties":false,"properties":{
+        "port":{"type":"string","minLength":1},"input":{"type":"string","minLength":1},"population_ref":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},"sample_ids":{"type":"array","items":{"type":"string"}},"alpha":{"type":["number","string"]},"minimum_fraction":{"type":["number","string"]}
+      }},"scope":{"type":"string","minLength":1},"basis":{"type":"string","minLength":1}
+    }}},
+    "actual":{"concept":"urn:noema:verification:SampleRecord","schema":{"type":"object","required":["population","observations"],"properties":{"population":{"type":"array","items":{"type":"string"}},"observations":{"type":"array","items":{"type":"object","required":["id","success"],"properties":{"id":{"type":"string"},"success":{"type":"boolean"}},"additionalProperties":false}}}}}
+  },
+  "outputs":{"report":{"concept":"urn:noema:verification:SamplingInference","schema":{"type":"object","required":["decision","scope","basis"]},"binding":{"step":"calculate","pointer":"/result"}}},
+  "process":[
+    {"id":"calculate","op":"run","effect":"pure","driver":{"kind":"python","source":"run.py","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"}}},
+    {"id":"verify","op":"run","effect":"pure","driver":{"kind":"python","source":"check.py","function":"check","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}
+  ],
+  "claims":[{"id":"report-integrity","checks":["verify"],"expected":"pass","relation":"urn:noema:relation:finite-population-report-rechecked","scope":"urn:noema:scope:uniform-without-replacement","arguments":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}],
+  "materials":{"all-success":"fixtures/all-success.json","one-draw":"fixtures/one-draw.json","two-success":"fixtures/two-success.json","documentation":"README.md"},
+  "cases":[
+    {"id":"impossible-null-tail","basis":"Under K<=2 successes in N=5, drawing three successes has zero probability.","inputs":{"request":{
+      "sample":{"artifact":"sha256:d39367620a3969121f1bb3a27bb6c85b6b3d17e7505b1cc4ba657b89dc5ba520"},"parameters":{"port":"report","input":"sample","population_ref":"sha256:848cd8c6803ebb1bf67c2fd0f62d1a68f6712bc2aed3ec59ff86aba1d040c1f3","sample_ids":["u1","u2","u3"],"alpha":"1/20","minimum_fraction":"3/5"},"scope":"Five fixed qualification units only.","basis":"Preselected synthetic sample, conditional inference only."},
+      "actual":{"population":["u1","u2","u3","u4","u5"],"observations":[{"id":"u1","success":true},{"id":"u2","success":true},{"id":"u3","success":true}]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"verdict":"pass","certificate":{"pValue":"0","nullMaxSuccesses":2,"successes":3}}}},"expected_outcome":"pass"},
+    {"id":"insufficient-sample","basis":"One success in one draw has probability 2/5 at the least favourable null, above alpha=1/20.","inputs":{"request":{
+      "sample":{"artifact":"sha256:b645f4438ae49706e7a4d8d9820a0983e589cb9b166468cf5fffcabb15cd1501"},"parameters":{"port":"report","input":"sample","population_ref":"sha256:848cd8c6803ebb1bf67c2fd0f62d1a68f6712bc2aed3ec59ff86aba1d040c1f3","sample_ids":["u1"],"alpha":"1/20","minimum_fraction":"3/5"},"scope":"Five fixed qualification units only.","basis":"A small sample cannot establish this threshold."},
+      "actual":{"population":["u1","u2","u3","u4","u5"],"observations":[{"id":"u1","success":true}]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"verdict":"unknown","certificate":{"pValue":"2/5","nullMaxSuccesses":2,"successes":1}}}},"expected_outcome":"pass"},
+    {"id":"inclusive-alpha-boundary","basis":"Exactly C(2,2)C(3,1)/C(5,3)=3/10 of samples have at least two successes under K=2.","inputs":{"request":{
+      "sample":{"artifact":"sha256:e36a095263f54601e906d61f8f02ae0b5016a8f59f5b9741b1a3a084c038d8eb"},"parameters":{"port":"report","input":"sample","population_ref":"sha256:848cd8c6803ebb1bf67c2fd0f62d1a68f6712bc2aed3ec59ff86aba1d040c1f3","sample_ids":["u1","u2","u3"],"alpha":"3/10","minimum_fraction":"3/5"},"scope":"Five fixed qualification units only.","basis":"Exact probability at the chosen significance boundary."},
+      "actual":{"population":["u1","u2","u3","u4","u5"],"observations":[{"id":"u1","success":true},{"id":"u2","success":true},{"id":"u3","success":false}]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"verdict":"pass","certificate":{"pValue":"3/10","nullMaxSuccesses":2,"successes":2}}}},"expected_outcome":"pass"}
+  ]
+}

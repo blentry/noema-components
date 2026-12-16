@@ -1,0 +1,424 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:sampled-motor-delay-fault",
+  "version": "6.0.0",
+  "title": "机电采样延迟与执行器失效响应",
+  "scope": "离散采样下的一阶电机速度近似，零阶保持及精确离散化的一阶惯性植物。模型明确包含命令队列延迟和指定采样时刻后的执行器归零失效。用于重放控制行为和故障注入，不代替真实电机辨识或安全认证。",
+  "promise": "模拟带采样控制、整数拍命令延迟和执行器归零故障的电机速度一阶模型，输出逐拍速度与跟踪偏差。",
+  "sources": [
+    "https://ctms.engin.umich.edu/CTMS/index.php?example=MotorSpeed&section=SystemModeling"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:SampledMotorDelayFaultRequest",
+      "schema": {
+        "description": "等间隔采样，时间 s、角速度 rad/s、控制电压 V。命令延迟按整拍，故障拍从 0 开始。",
+        "type": "object",
+        "properties": {
+          "sample_period_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "time_constant_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "steady_gain_rad_s_per_v": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "proportional_gain_v_per_rad_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "setpoint_rad_s": {
+            "type": "number"
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "command_delay_samples": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failure": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "none",
+                  "stuck_zero"
+                ]
+              },
+              "at_sample": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:SampledMotorDelayFaultResponse",
+      "schema": {
+        "description": "模拟带采样控制、整数拍命令延迟和执行器归零故障的电机速度一阶模型，输出逐拍速度与跟踪偏差。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:sampled-motor-delay-fault/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "sampled-motor-delay-fault/run.py",
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:sampled-motor-delay-fault/scope"
+        },
+        "entry_file": "sampled-motor-delay-fault/invariant.py",
+        "modules": {
+          "sampled-motor-delay-fault/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:sampled-motor-delay-fault/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sampled-no-delay-nominal",
+      "basis": "Exact sampled first-order plant recurrence y[k+1]=a*y[k]+K(1-a)u[k], a=exp(-Ts/tau), with proportional control u[k]=Kp(r-y[k]), Ts=0.01 s, tau=0.05 s, K=1 and Kp=2. Reference trajectory independently evaluated from this recurrence.",
+      "inputs": {
+        "request": {
+          "sample_period_s": 0.01,
+          "time_constant_s": 0.05,
+          "steady_gain_rad_s_per_v": 1.0,
+          "proportional_gain_v_per_rad_s": 2.0,
+          "setpoint_rad_s": 1.0,
+          "sample_count": 6,
+          "command_delay_samples": 0,
+          "failure": {
+            "mode": "none",
+            "at_sample": null
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "sample_period_s": 0.01,
+              "time_constant_s": 0.05,
+              "steady_gain_rad_s_per_v": 1.0,
+              "proportional_gain_v_per_rad_s": 2.0,
+              "setpoint_rad_s": 1.0,
+              "sample_count": 6,
+              "command_delay_samples": 0,
+              "failure": {
+                "mode": "none",
+                "at_sample": null
+              }
+            }
+          },
+          "reference": {
+            "speed_rad_s": [
+              0.0,
+              0.36253849384403636,
+              0.5279257484100192,
+              0.6033741337189744,
+              0.63779310306862,
+              0.6534947704567388,
+              0.6606577495762647
+            ],
+            "delay_samples": 0,
+            "failure_mode": "none"
+          },
+          "scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/sampled-no-delay-nominal/scope",
+          "case_scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/sampled-no-delay-nominal/scope",
+          "comparison": "sampled-motor-delay-fault"
+        },
+        "entry_file": "sampled-motor-delay-fault/qualification.py",
+        "modules": {
+          "sampled-motor-delay-fault/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "one-sample-command-delay",
+      "basis": "Same exact discrete recurrence with a one-sample command queue. The first plant update receives the initialized zero command. The following trajectory is independently evaluated using u_applied[k]=u_command[k-1].",
+      "inputs": {
+        "request": {
+          "sample_period_s": 0.01,
+          "time_constant_s": 0.05,
+          "steady_gain_rad_s_per_v": 1.0,
+          "proportional_gain_v_per_rad_s": 2.0,
+          "setpoint_rad_s": 1.0,
+          "sample_count": 6,
+          "command_delay_samples": 1,
+          "failure": {
+            "mode": "none",
+            "at_sample": null
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "sample_period_s": 0.01,
+              "time_constant_s": 0.05,
+              "steady_gain_rad_s_per_v": 1.0,
+              "proportional_gain_v_per_rad_s": 2.0,
+              "setpoint_rad_s": 1.0,
+              "sample_count": 6,
+              "command_delay_samples": 1,
+              "failure": {
+                "mode": "none",
+                "at_sample": null
+              }
+            }
+          },
+          "reference": {
+            "speed_rad_s": [
+              0.0,
+              0.0,
+              0.36253849384403636,
+              0.6593599079287216,
+              0.7709425682932449,
+              0.754689535441017,
+              0.7009296679864463
+            ],
+            "delay_samples": 1,
+            "failure_mode": "none"
+          },
+          "scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/one-sample-command-delay/scope",
+          "case_scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/one-sample-command-delay/scope",
+          "comparison": "sampled-motor-delay-fault"
+        },
+        "entry_file": "sampled-motor-delay-fault/qualification.py",
+        "modules": {
+          "sampled-motor-delay-fault/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "actuator-stuck-zero-after-sample-three",
+      "basis": "The exact sampled plant and controller from the nominal case. At sample k=3 the actuator output is forced to zero before the plant update, representing a stuck-at-zero actuator fault. Subsequent temperature-free mechanical decay follows y[k+1]=exp(-Ts/tau)y[k].",
+      "inputs": {
+        "request": {
+          "sample_period_s": 0.01,
+          "time_constant_s": 0.05,
+          "steady_gain_rad_s_per_v": 1.0,
+          "proportional_gain_v_per_rad_s": 2.0,
+          "setpoint_rad_s": 1.0,
+          "sample_count": 6,
+          "command_delay_samples": 0,
+          "failure": {
+            "mode": "stuck_zero",
+            "at_sample": 3
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "sample_period_s": 0.01,
+              "time_constant_s": 0.05,
+              "steady_gain_rad_s_per_v": 1.0,
+              "proportional_gain_v_per_rad_s": 2.0,
+              "setpoint_rad_s": 1.0,
+              "sample_count": 6,
+              "command_delay_samples": 0,
+              "failure": {
+                "mode": "stuck_zero",
+                "at_sample": 3
+              }
+            }
+          },
+          "reference": {
+            "speed_rad_s": [
+              0.0,
+              0.36253849384403636,
+              0.5279257484100192,
+              0.6033741337189744,
+              0.49400095888751083,
+              0.4044537770912169,
+              0.33113874550312616
+            ],
+            "failure_mode": "stuck_zero",
+            "failure_at_sample": 3
+          },
+          "scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/actuator-stuck-zero-after-sample-three/scope",
+          "case_scope": "urn:noema:component:sampled-motor-delay-fault:6.0.0/case/actuator-stuck-zero-after-sample-three/scope",
+          "comparison": "sampled-motor-delay-fault"
+        },
+        "entry_file": "sampled-motor-delay-fault/qualification.py",
+        "modules": {
+          "sampled-motor-delay-fault/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "sampled-motor-delay-fault",
+    "group": "fields",
+    "verification": "check.py 独立按请求参数逐拍重算控制律、延迟队列和故障状态。oracle.py 比较案例固定逐拍速度数组及故障后行为。无随机性或外部数据。",
+    "regression": {
+      "profile": "mechanics",
+      "env": {}
+    },
+    "license": "Implementation authored for this component using the Python standard library. No third-party code, packages, or datasets.",
+    "environment": "CPython 3.12.3. The component has no third-party runtime dependencies."
+  }
+}

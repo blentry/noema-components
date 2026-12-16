@@ -1,0 +1,176 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:owl2dl-inference",
+  "version": "1.0.0",
+  "title": "OWL 2 DL inference over a pinned import closure",
+  "scope": "One explicit root ontology and caller-supplied imports, checked against the OWL API DL profile. Queries cover consistency, named subclass inclusion and named individual class membership. Open-world semantics. No proof reconstruction or automatic engineering assumptions.",
+  "promise": "Report the query, material digests, selected import closure, reasoner identity, operational status, verdict and basis. Unsupported inputs, missing imports, timeouts and non-entailment give unknown.",
+  "sources": ["https://www.w3.org/TR/owl2-direct-semantics/", "https://www.w3.org/TR/owl2-mapping-to-rdf/", "https://github.com/owlcs/hermit-reasoner"],
+  "metadata": {"key": "owl2dl-inference"},
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:OWL2DLQuery",
+      "schema": {
+        "type": "object", "additionalProperties": false, "required": ["root", "imports", "query", "scientific_scope", "basis"],
+        "$defs": {
+          "iri": {"type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9+.\\-]*:[^\\s<>]+$"},
+          "ontology": {
+            "type": "object", "required": ["iri", "document"], "additionalProperties": false,
+            "properties": {
+              "iri": {"$ref": "#/$defs/iri", "description": "Declared ontology IRI and base for relative IRIs."},
+              "format": {"enum": ["turtle", "nt", "xml"], "default": "turtle"},
+              "document": {
+                "type": "object", "required": ["artifact"], "additionalProperties": false,
+                "properties": {"artifact": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}}
+              }
+            }
+          }
+        },
+        "properties": {
+          "root": {"$ref": "#/$defs/ontology"},
+          "imports": {"type": "array", "items": {"$ref": "#/$defs/ontology"}},
+          "timeout_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 300, "default": 60},
+          "scientific_scope": {"type": "string", "minLength": 1, "description": "Caller-stated scientific applicability and limits, reported verbatim."},
+          "basis": {"type": "string", "minLength": 1, "description": "Caller-stated reason for this query and its use, reported verbatim."},
+          "query": {
+            "oneOf": [
+              {"type": "object", "required": ["kind"], "additionalProperties": false,
+               "properties": {"kind": {"const": "consistency"}}},
+              {"type": "object", "required": ["kind", "sub", "super"], "additionalProperties": false,
+               "properties": {"kind": {"const": "subclass"}, "sub": {"$ref": "#/$defs/iri"}, "super": {"$ref": "#/$defs/iri"}}},
+              {"type": "object", "required": ["kind", "individual", "class"], "additionalProperties": false,
+               "properties": {"kind": {"const": "entailment"}, "individual": {"$ref": "#/$defs/iri"}, "class": {"$ref": "#/$defs/iri"}}}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:OWL2DLInferenceReport",
+      "binding": {"step": "infer", "pointer": "/result"},
+      "schema": {
+        "type": "object", "required": ["query", "scope", "engine", "status", "verdict", "basis", "proof"],
+        "properties": {
+          "query": {"type": "object"},
+          "scope": {"type": "object", "required": ["semantics", "root", "documents", "used", "missing", "timeout_seconds"]},
+          "engine": {"type": "object", "required": ["name", "version", "jar", "owlready2", "rdflib", "procedure", "java", "java_executable", "java_executable_digest"]},
+          "status": {"type": "string", "minLength": 1},
+          "verdict": {"enum": ["pass", "fail", "unknown"]},
+          "basis": {"type": "string", "minLength": 1},
+          "proof": {"type": "null"}
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "infer", "op": "run", "effect": "pure", "fresh": true,
+      "driver": {
+        "kind": "python", "source": "run.py", "function": "run", "runtime": "profile:semantic",
+        "python_version": "3.12", "packages": {"owlready2": "0.51", "rdflib": "7.6.0"},
+        "tools": {"JAVA_EXE": "java"}, "options": {"java": "JAVA_EXE"}, "parameters": {},
+        "modules": {"reasoning.py": "reasoning.py"}, "resources": {"Query.java": "Query.java"}
+      },
+      "inputs": {"request": {"input": "request"}}
+    },
+    {
+      "id": "verify", "op": "run", "effect": "pure", "fresh": true,
+      "driver": {
+        "kind": "python", "source": "check.py", "function": "check", "runtime": "profile:semantic",
+        "python_version": "3.12", "packages": {"owlready2": "0.51", "rdflib": "7.6.0"},
+        "tools": {"JAVA_EXE": "java"}, "options": {"java": "JAVA_EXE"}, "parameters": {},
+        "modules": {"reasoning.py": "reasoning.py"}, "resources": {"Query.java": "Query.java"}
+      },
+      "inputs": {"request": {"input": "request"}, "result": {"step": "infer", "pointer": "/result"}}
+    }
+  ],
+  "claims": [{
+    "id": "report-integrity", "checks": ["verify"], "expected": "pass",
+    "relation": "urn:noema:relation:owl2dl-report-rechecked", "scope": "urn:noema:scope:owl2dl-direct-semantics",
+    "arguments": {"request": {"input": "request"}, "report": {"step": "infer", "pointer": "/result"}}
+  }],
+  "materials": {
+    "survey": "fixtures/root.ttl", "terms": "fixtures/terms.ttl",
+    "conflict": "fixtures/inconsistent.ttl", "full": "fixtures/full.ttl",
+    "documentation": "README.md", "license": "LICENSE"
+  },
+  "cases": [
+    {
+      "id": "class-membership-through-import", "basis": "The instrument has a thermal probe, hence a probe. Together with its instrument type this satisfies the defining intersection for Equipped.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:survey", "document": {"artifact": "sha256:a17b53e775790d7bb488bd0195433420bfde6e835de8f987ed08606398176369"}},
+        "imports": [{"iri": "urn:fixture:terms", "document": {"artifact": "sha256:a37b049b2df16e9e669d11d2e843cff2dc84eac14a7a7b304f9c8d8b6acf362f"}}],
+        "scientific_scope": "Fixture ontology only; no external physical applicability is asserted.", "basis": "Check the supplied named instrument against the imported OWL definition.",
+        "query": {"kind": "entailment", "individual": "urn:fixture:instrument", "class": "urn:fixture:Equipped"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "entailment", "individual": "urn:fixture:instrument", "class": "urn:fixture:Equipped"},
+        "reference": {"status": "entailed", "verdict": "pass", "used": ["urn:fixture:survey", "urn:fixture:terms"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "existential-subsumption", "basis": "Every ThermalProbe is a Probe. The shared Instrument conjunct and monotonicity of existential restriction imply Thermometer is a subclass of Equipped.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:terms", "document": {"artifact": "sha256:a37b049b2df16e9e669d11d2e843cff2dc84eac14a7a7b304f9c8d8b6acf362f"}}, "imports": [],
+        "scientific_scope": "Fixture ontology only; no external physical applicability is asserted.", "basis": "Check the relation between the two named classes in the supplied ontology.",
+        "query": {"kind": "subclass", "sub": "urn:fixture:Thermometer", "super": "urn:fixture:Equipped"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "subclass", "sub": "urn:fixture:Thermometer", "super": "urn:fixture:Equipped"},
+        "reference": {"status": "entailed", "verdict": "pass", "used": ["urn:fixture:terms"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "open-world", "basis": "The interpretation of Calibrated is unconstrained. Both inclusion and exclusion of the instrument are possible.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:survey", "document": {"artifact": "sha256:a17b53e775790d7bb488bd0195433420bfde6e835de8f987ed08606398176369"}},
+        "imports": [{"iri": "urn:fixture:terms", "document": {"artifact": "sha256:a37b049b2df16e9e669d11d2e843cff2dc84eac14a7a7b304f9c8d8b6acf362f"}}],
+        "scientific_scope": "Fixture ontology only; no external physical applicability is asserted.", "basis": "Check whether the open-world ontology entails calibration of this instrument.",
+        "query": {"kind": "entailment", "individual": "urn:fixture:instrument", "class": "urn:fixture:Calibrated"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "entailment", "individual": "urn:fixture:instrument", "class": "urn:fixture:Calibrated"},
+        "reference": {"status": "not_entailed", "verdict": "unknown", "used": ["urn:fixture:survey", "urn:fixture:terms"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "consistent-terms", "basis": "The class and object property extensions can all be empty in a one-element domain.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:terms", "document": {"artifact": "sha256:a37b049b2df16e9e669d11d2e843cff2dc84eac14a7a7b304f9c8d8b6acf362f"}}, "imports": [], "scientific_scope": "Fixture terminology only.", "basis": "Establish consistency before using this terminology.", "query": {"kind": "consistency"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "consistency"}, "reference": {"status": "consistent", "verdict": "pass", "used": ["urn:fixture:terms"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "disjoint-memberships", "basis": "The named valve belongs to two disjoint classes. A model cannot satisfy both assertions.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:conflict", "document": {"artifact": "sha256:9b7dbb3aa780271a9607693d8eb6a42dd9db765c29075fd9c50f7a99dad29e3a"}}, "imports": [], "scientific_scope": "Fixture contradiction only.", "basis": "Detect whether the supplied named memberships are jointly consistent.", "query": {"kind": "consistency"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "consistency"}, "reference": {"status": "inconsistent", "verdict": "fail", "used": ["urn:fixture:conflict"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "missing-version-import", "basis": "The survey imports a version that has no supplied owner. The available graph alone cannot answer the closure query.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:survey", "document": {"artifact": "sha256:a17b53e775790d7bb488bd0195433420bfde6e835de8f987ed08606398176369"}}, "imports": [], "scientific_scope": "The supplied root artifact is considered without its required terminology import.", "basis": "Determine whether consistency can be assessed with the declared import set.", "query": {"kind": "consistency"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "consistency"}, "reference": {"status": "missing_import", "verdict": "unknown", "used": ["urn:fixture:survey"], "missing": ["urn:fixture:terms-v1"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    },
+    {
+      "id": "unsupported-property-punning", "basis": "The same IRI is an object property and a data property. OWL 2 DL excludes this combination.",
+      "inputs": {"request": {
+        "root": {"iri": "urn:fixture:full", "document": {"artifact": "sha256:819104bc9408991475a0da54215efb52b01aead168dab41781aca8667aa52517"}}, "imports": [], "scientific_scope": "Fixture declaration outside the OWL 2 DL profile.", "basis": "Check whether the supported OWL 2 DL engine can assess this ontology.", "query": {"kind": "consistency"}
+      }},
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "profile:semantic", "parameters": {
+        "query": {"kind": "consistency"}, "reference": {"status": "unsupported_profile", "verdict": "unknown", "used": ["urn:fixture:full"]}
+      }}, "checker_inputs": {"object": {"report": {"output": "report"}, "request": {"input": "request"}}}, "expected_outcome": "pass"
+    }
+  ]
+}

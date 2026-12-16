@@ -2,20 +2,20 @@
 
 ## Goal of the composition
 
-Bring mechatronic and cyber-physical systems, industrial control equipment, software and AI, and structural and thermal analysis together in a traceable route for a single engineering goal.
+Bring mechatronic and cyber-physical systems, industrial control equipment, software and AI, and structural and thermal analysis together in a traceable process for a single engineering goal.
 
-## Constituent routes
+## Constituent processes
 
-- [Mechatronic and cyber-physical systems](../components/route-02-mechatronic-cyberphysical-system.md)
-- [Industrial control equipment](../components/route-05-industrial-control-device.md)
-- [Software, AI, data, and digital services](../components/route-12-software-ai-data-service.md)
-- [Structural, fluid, thermal, and multiphysics analysis of equipment](../components/route-06-structure-fluid-thermal-multiphysics.md)
+- [Mechatronic and cyber-physical systems](../components/process-02-mechatronic-cyberphysical-system.md)
+- [Industrial control equipment](../components/process-05-industrial-control-device.md)
+- [Software, AI, data, and digital services](../components/process-12-software-ai-data-service.md)
+- [Structural, fluid, thermal, and multiphysics analysis of equipment](../components/process-06-structure-fluid-thermal-multiphysics.md)
 
 ## Main deliverables
 
 The physical device, sensing and actuation, real-time control, fault response, and data services.
 
-## Route
+## Process
 
 ```mermaid
 flowchart LR
@@ -33,14 +33,14 @@ Goals and hazards → System boundary → Mechanical and thermal models → Sens
 
 At every connection, verify that the two sides agree on units, sampling intervals, states, fail-safe behavior, and physical boundaries.
 
-## Candidate fragments referenced directly
+## Related Method Designs
 
-- `fragment-01-intent-clarification`
-- `fragment-02-system-boundary`
-- `fragment-05-interface-closure`
-- `fragment-04-design-trade-study`
-- `fragment-24-evidence-package`
-- Include fragments for dynamic simulation, field analysis, state behavior, risk analysis, and monitoring where they match the needs of the constituent routes.
+- `method-01-intent-clarification`
+- `method-02-system-boundary`
+- `method-05-interface-closure`
+- `method-04-design-trade-study`
+- `method-24-evidence-package`
+- Include methods for dynamic simulation, field analysis, state behavior, risk analysis, and monitoring where they match the needs of the constituent processes.
 
 ## Limits of the evidence
 
@@ -48,14 +48,14 @@ Each domain retains its own claims and supporting evidence. A joint run can add 
 
 ## Composition in Noema
 
-The composition starts from one goal and assigns deliverables to the domain routes. The routes connect shared objects through stable concepts, ports, units, and explicit relationships between times and states. Each route can independently return `pass`, `unknown`, `waiting`, or `rejected`. Integration can proceed only when the evidence meets the requirements of the goal.
+The root process calls the chosen domain components and explicitly connects their ports, units, shared objects, times and states. Read each claim in its own scope and check the integration requirements separately.
 
 ## Scope
 
-Use this composition for projects with real interfaces between domains, where the team can model or simulate the system offline and defer real-world verification to an explicit checkpoint. For a problem confined to one domain, use a smaller route or fragment directly.
+Use this composition for projects with real interfaces between domains, where the team can model or simulate the system offline and defer real-world verification to an explicit checkpoint. For a problem confined to one domain, use a smaller process or method directly.
 
 ## Open implementation questions
 
 - How can shared concepts and domain terminology stay stable while covering a broad range of applications?
 - How can individual results from a combined model serve as independent evidence for each domain?
-- How can the search avoid generating the same deliverable more than once?
+- Which steps can share the same result and source event?

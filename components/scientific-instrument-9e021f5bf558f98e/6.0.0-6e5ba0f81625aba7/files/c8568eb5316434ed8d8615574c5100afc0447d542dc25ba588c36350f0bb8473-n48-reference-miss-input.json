@@ -1,1 +1,0 @@
-{"adc_bits":10,"drive_v":[6,5,7],"gain_v_per_ug":0.9,"holdout_start":"2025-09-09 18:00:00","min_flow_l_min":0.5,"on_s_per_min":60,"sensor_column":"PM10_N48","series_id":"n48-reference-miss","u_gain_rel":0.015,"u_volume_rel":0.01}

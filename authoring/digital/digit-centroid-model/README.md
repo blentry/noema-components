@@ -1,5 +1,7 @@
 # Nearest-centroid classifier for UCI handwritten digits
 
+Select the exact [component definition](component.json) and supply `inputs.request` through `advance`. The fixed case, checker and training resources are declared together. Follow the [qualification commands](../../README.md#qualify-a-fixed-component) with `--component digit-centroid-model` to evaluate the pinned revision.
+
 Call `run(inputs, parameters)` with a `request` whose `queries` field contains one or more arrays of 64 integers. Each intensity must be between 0 and 16. The component computes 10 class mean vectors from the pinned training split of UCI's Optical Recognition of Handwritten Digits dataset. It assigns each query to the nearest centroid by squared Euclidean distance. It reports the confusion matrix and accuracy on the official 1797-row test split and returns a Base64-encoded JSON model file that can be pinned by digest.
 
 The training and test files come directly from the official UCI ZIP archive. The component fits the model to this training set. The pinned files have the following SHA-256 digests.

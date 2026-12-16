@@ -1,0 +1,442 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:longitudinal-balance",
+  "version": "6.0.0",
+  "title": "纵向受力与轮周正功模型",
+  "scope": "一维前进、质量恒定、段内代表力。调用者分别给出非坡度阻力与有符号坡度投影。正功按段截取，边界为轮周机械功，不计电池、再生和附件。",
+  "promise": "从实际质量与旋转等效质量生成可独立使用的纵向模型，交付变量、单位、惯性和重力系数、受力与分段正功关系、假设及来源。另交付可构建的纯 Python 源码、许可和已绑定模型，能由加速度求轮周力或由轮周力求加速度。",
+  "sources": [
+    "https://rosap.ntl.bts.gov/view/dot/10808",
+    "https://www.nrel.gov/docs/fy15osti/63623.pdf"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:LongitudinalMassProperties",
+      "schema": {
+        "description": "一维、恒质量。两个量均以 kg 给出。填写协议 constant-mass，若有连续质量流应改用变质量方法。",
+        "type": "object",
+        "properties": {
+          "mass_kg": {
+            "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rotating_mass_kg": {
+            "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "mass_kg",
+          "rotating_mass_kg"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {
+        "protocol": "constant-mass"
+      }
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:LongitudinalBalanceModel",
+      "schema": {
+        "description": "从实际质量与旋转等效质量生成可独立使用的纵向模型，交付变量、单位、惯性和重力系数、受力与分段正功关系、假设及来源。另交付可构建的纯 Python 源码、许可和已绑定模型，能由加速度求轮周力或由轮周力求加速度。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "variables": {
+                "type": "object",
+                "properties": {
+                  "M": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  },
+                  "G": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "M",
+                  "G"
+                ]
+              },
+              "assumptions": {},
+              "relations": {},
+              "sources": {},
+              "source": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "variables",
+              "assumptions",
+              "relations",
+              "sources",
+              "source"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/variables/M/value",
+            "unitCode": "kg",
+            "valueType": "number"
+          },
+          {
+            "pointer": "/value/variables/G/value",
+            "unitCode": "N",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:longitudinal-balance/scope"
+          }
+        }
+      }
+    },
+    "source": {
+      "concept": "urn:noema:concept:PythonZipSourceTree",
+      "schema": {
+        "description": "独立 Python 应用源码树。files 与 digests 使用同组相对路径，入口和许可证必须存在。",
+        "type": "object",
+        "properties": {
+          "origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entry": {
+            "const": "__main__.py"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "type": "object",
+            "properties": {
+              "python": {
+                "type": "string",
+                "minLength": 1
+              },
+              "packages": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "python",
+              "packages"
+            ],
+            "additionalProperties": false
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "digests": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
+        },
+        "required": [
+          "origin",
+          "entry",
+          "license",
+          "environment",
+          "files",
+          "digests"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/source"
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "longitudinal-balance/run.py",
+        "resources": {
+          "longitudinal-balance/resources/model.json": "resources/model.json",
+          "longitudinal-balance/resources/__main__.py": "resources/__main__.py",
+          "longitudinal-balance/LICENSE": "LICENSE",
+          "longitudinal-balance/resources/balance.py": "resources/balance.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:longitudinal-balance/scope"
+        },
+        "entry_file": "longitudinal-balance/invariant.py",
+        "resources": {
+          "longitudinal-balance/resources/__main__.py": "resources/__main__.py",
+          "longitudinal-balance/resources/balance.py": "resources/balance.py",
+          "longitudinal-balance/LICENSE": "LICENSE"
+        },
+        "modules": {
+          "longitudinal-balance/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:longitudinal-balance/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "rotational-inertia-uphill",
+      "basis": "With a = 1 m/s^2, R = 50 N, grade projection 0.01 and dx = 10 m, inertia needs 1100 N, gravity 98.0665 N. Only the 1000 kg translational mass contributes to weight. Wheel work = (1100 + 50 + 98.0665) * 10 J. Analytical example, not measured data.",
+      "inputs": {
+        "request": {
+          "mass_kg": 1000,
+          "rotating_mass_kg": 100
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-08,
+          "rtol": 1e-12,
+          "inputs": {
+            "request": {
+              "mass_kg": 1000,
+              "rotating_mass_kg": 100
+            }
+          },
+          "reference": {
+            "probe": {
+              "acceleration_mps2": 1,
+              "resistance_N": 50,
+              "projection": 0.01,
+              "distance_m": 10
+            },
+            "inertial_mass_kg": 1100,
+            "weight_N": 9806.65,
+            "wheel_force_N": 1248.0665,
+            "positive_work_J": 12480.665
+          },
+          "scope": "urn:noema:component:longitudinal-balance:6.0.0/case/rotational-inertia-uphill/scope",
+          "case_scope": "urn:noema:component:longitudinal-balance:6.0.0/case/rotational-inertia-uphill/scope",
+          "comparison": "longitudinal-balance"
+        },
+        "entry_file": "longitudinal-balance/qualification.py",
+        "modules": {
+          "longitudinal-balance/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "braking-without-rotational-inertia",
+      "basis": "At a = -2 m/s^2 with 20,000 N of resistance on level ground, F = -400000 + 20000 N. Over 10 m this gives -3,800,000 J of signed mechanical work and zero positive work. Analytical example, not measured data.",
+      "inputs": {
+        "request": {
+          "mass_kg": 200000,
+          "rotating_mass_kg": 0
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-08,
+          "rtol": 1e-12,
+          "inputs": {
+            "request": {
+              "mass_kg": 200000,
+              "rotating_mass_kg": 0
+            }
+          },
+          "reference": {
+            "probe": {
+              "acceleration_mps2": -2,
+              "resistance_N": 20000,
+              "projection": 0,
+              "distance_m": 10
+            },
+            "inertial_mass_kg": 200000,
+            "weight_N": 1961330,
+            "wheel_force_N": -380000,
+            "positive_work_J": 0
+          },
+          "scope": "urn:noema:component:longitudinal-balance:6.0.0/case/braking-without-rotational-inertia/scope",
+          "case_scope": "urn:noema:component:longitudinal-balance:6.0.0/case/braking-without-rotational-inertia/scope",
+          "comparison": "longitudinal-balance"
+        },
+        "entry_file": "longitudinal-balance/qualification.py",
+        "modules": {
+          "longitudinal-balance/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "longitudinal-balance/resources/model.json": "resources/model.json",
+    "longitudinal-balance/resources/__main__.py": "resources/__main__.py",
+    "longitudinal-balance/LICENSE": "LICENSE",
+    "longitudinal-balance/resources/balance.py": "resources/balance.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py",
+    "longitudinal-balance/run.py": "run.py"
+  },
+  "metadata": {
+    "key": "longitudinal-balance",
+    "group": "software",
+    "verification": "check.py 核对关系、单位、质量、系数、源码和许可原件及绑定模型；oracle.py 将交付的系数代入独立的上坡与制动解析算例，核对力和正功。汽车和铁路案例另测配套实现的两个方向。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  },
+  "delivery": {
+    "balance": {
+      "entry": "longitudinal-balance/run.py",
+      "function": "run",
+      "license": "longitudinal-balance/LICENSE",
+      "environment": {
+        "python": "3.12.3",
+        "packages": {}
+      },
+      "files": {
+        "longitudinal-balance/run.py": "run.py",
+        "longitudinal-balance/resources/balance.py": "resources/balance.py",
+        "longitudinal-balance/resources/model.json": "resources/model.json",
+        "longitudinal-balance/resources/__main__.py": "resources/__main__.py",
+        "longitudinal-balance/LICENSE": "LICENSE"
+      },
+      "dependencies": {}
+    }
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:ship-loading-hydrostatics",
+  "version": "6.0.0",
+  "title": "船舶装载静水力与吃水平衡",
+  "scope": "直立、无纵倾、无横倾、静水中的对称单体船。使用 Series 60 母型 CB=0.60 的 21 个站位与离散水线偏移，沿型宽和站线分段线性重建湿表面并积分。装载质量只能落在基线至 1.5 倍设计吃水的资料范围内。结果用于静水力初步核算，不代替船级社稳性校核、自由液面修正、波浪稳性、强度或实际船型线数据。",
+  "promise": "读取公开 Series 60 船型站线，按给定尺度、海水密度和装载排水质量求平衡吃水，并计算排水量、浮心、漂心、TPC、MCT、横稳心半径与初稳性高。",
+  "sources": [
+    "https://opennaoe.org/books/hydrostatics-stability/ch01/",
+    "https://opennaoe.org/books/hydrostatics-stability/ch01/data/series60_cb060_offsets.csv",
+    "https://doi.org/10.21236/AD0419990"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:ShipLoadingHydrostaticsRequest",
+      "schema": {
+        "description": "Series 60 线型。输入尺度 m、装载排水质量 kg、密度 kg/m³。KG 从基线向上量取。",
+        "type": "object",
+        "properties": {
+          "length_between_perpendiculars_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "moulded_beam_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "design_draft_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "displacement_mass_kg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "water_density_kg_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "KG_m": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "length_between_perpendiculars_m",
+          "moulded_beam_m",
+          "design_draft_m",
+          "displacement_mass_kg",
+          "water_density_kg_m3",
+          "KG_m"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:ShipLoadingHydrostaticsResult",
+      "schema": {
+        "description": "读取公开 Series 60 船型站线，按给定尺度、海水密度和装载排水质量求平衡吃水，并计算排水量、浮心、漂心、TPC、MCT、横稳心半径与初稳性高。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:ship-loading-hydrostatics/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "ship-loading-hydrostatics/run.py",
+        "resources": {
+          "ship-loading-hydrostatics/LICENSE": "LICENSE",
+          "ship-loading-hydrostatics/resources/series60_cb060_offsets.csv": "resources/series60_cb060_offsets.csv"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:ship-loading-hydrostatics/scope"
+        },
+        "entry_file": "ship-loading-hydrostatics/invariant.py",
+        "resources": {
+          "ship-loading-hydrostatics/LICENSE": "LICENSE",
+          "ship-loading-hydrostatics/resources/series60_cb060_offsets.csv": "resources/series60_cb060_offsets.csv"
+        },
+        "modules": {
+          "ship-loading-hydrostatics/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:ship-loading-hydrostatics/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "series60-parent-054-design-load",
+      "basis": "Todd, DTMB Report 1712, Table 3 provides the Series 60 parent CB=0.60 offsets. Scaled dimensions and a 0.54 LBT displacement ratio form an explicit illustrative load case. Expected hydrostatics are independently recomputed from the pinned offset table using Gaussian quadrature. They describe this piecewise reconstructed hull, not a measured ship.",
+      "inputs": {
+        "request": {
+          "length_between_perpendiculars_m": 150,
+          "moulded_beam_m": 22,
+          "design_draft_m": 8,
+          "displacement_mass_kg": 14256000,
+          "water_density_kg_m3": 1025,
+          "KG_m": 4.4
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-06,
+          "rtol": 2e-08,
+          "inputs": {
+            "request": {
+              "length_between_perpendiculars_m": 150,
+              "moulded_beam_m": 22,
+              "design_draft_m": 8,
+              "displacement_mass_kg": 14256000,
+              "water_density_kg_m3": 1025,
+              "KG_m": 4.4
+            }
+          },
+          "reference": {
+            "draft_m": 7.235308018201481,
+            "displacement_volume_m3": 13908.292682926827,
+            "displacement_mass_kg": 14255999.999999998,
+            "block_coefficient": 0.582509291344464,
+            "waterplane_area_m2": 2264.711103656415,
+            "longitudinal_center_of_buoyancy_from_ap_m": 73.02596003258127,
+            "longitudinal_center_of_flotation_from_ap_m": 70.3519306536777,
+            "center_of_buoyancy_above_baseline_m": 3.899249308364845,
+            "transverse_metacentric_radius_m": 4.95227838477017,
+            "longitudinal_metacentric_radius_m": 176.75926982449377,
+            "transverse_metacenter_above_baseline_m": 8.851527693135015,
+            "longitudinal_metacenter_above_baseline_m": 180.65851913285863,
+            "transverse_GM_m": 4.451527693135015,
+            "longitudinal_GM_m": 176.25851913285862,
+            "tonnes_per_centimeter_immersion": 23.213288812478254,
+            "moment_to_change_trim_1cm_tonne_m": 167.99201004119885,
+            "stations_integrated": 25,
+            "target_displacement_mass_kg": 14256000,
+            "mass_balance_residual_kg": -1.862645149230957e-09
+          },
+          "scope": "urn:noema:component:ship-loading-hydrostatics:6.0.0/case/series60-parent-054-design-load/scope",
+          "case_scope": "urn:noema:component:ship-loading-hydrostatics:6.0.0/case/series60-parent-054-design-load/scope",
+          "comparison": "upright static Series 60 parent offsets"
+        },
+        "entry_file": "ship-loading-hydrostatics/qualification.py",
+        "resources": {
+          "ship-loading-hydrostatics/LICENSE": "LICENSE",
+          "ship-loading-hydrostatics/resources/series60_cb060_offsets.csv": "resources/series60_cb060_offsets.csv"
+        },
+        "modules": {
+          "ship-loading-hydrostatics/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "series60-parent-060-design-load",
+      "basis": "Todd's Series 60 parent form is identified as nominal CB=0.60. The displacement is set to 0.60*rho*L*B*T. Because the released table is a finite set of offsets and the component reconstructs it piecewise linearly, calculated CB at the resulting equilibrium draft differs slightly from the nominal fair-hull coefficient. The fixture checks displacement equilibrium and hydrostatic integration against an independent Gaussian-quadrature implementation, rather than treating the rounded nominal coefficient as exact digitized geometry.",
+      "inputs": {
+        "request": {
+          "length_between_perpendiculars_m": 150,
+          "moulded_beam_m": 22,
+          "design_draft_m": 8,
+          "displacement_mass_kg": 15840000,
+          "water_density_kg_m3": 1025,
+          "KG_m": 4.4
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-06,
+          "rtol": 2e-08,
+          "inputs": {
+            "request": {
+              "length_between_perpendiculars_m": 150,
+              "moulded_beam_m": 22,
+              "design_draft_m": 8,
+              "displacement_mass_kg": 15840000,
+              "water_density_kg_m3": 1025,
+              "KG_m": 4.4
+            }
+          },
+          "reference": {
+            "draft_m": 7.909185312728296,
+            "displacement_volume_m3": 15453.658536585364,
+            "displacement_mass_kg": 15839999.999999998,
+            "block_coefficient": 0.5920871295975367,
+            "waterplane_area_m2": 2321.7792446900366,
+            "longitudinal_center_of_buoyancy_from_ap_m": 72.7116137718749,
+            "longitudinal_center_of_flotation_from_ap_m": 69.42460262493799,
+            "center_of_buoyancy_above_baseline_m": 4.26668879117834,
+            "transverse_metacentric_radius_m": 4.62811943928019,
+            "longitudinal_metacentric_radius_m": 168.88762531964636,
+            "transverse_metacenter_above_baseline_m": 8.89480823045853,
+            "longitudinal_metacenter_above_baseline_m": 173.1543141108247,
+            "transverse_GM_m": 4.4948082304585295,
+            "longitudinal_GM_m": 168.7543141108247,
+            "tonnes_per_centimeter_immersion": 23.798237258072877,
+            "moment_to_change_trim_1cm_tonne_m": 178.34533233754655,
+            "stations_integrated": 25,
+            "target_displacement_mass_kg": 15840000,
+            "mass_balance_residual_kg": -1.862645149230957e-09
+          },
+          "scope": "urn:noema:component:ship-loading-hydrostatics:6.0.0/case/series60-parent-060-design-load/scope",
+          "case_scope": "urn:noema:component:ship-loading-hydrostatics:6.0.0/case/series60-parent-060-design-load/scope",
+          "comparison": "upright static Series 60 parent offsets"
+        },
+        "entry_file": "ship-loading-hydrostatics/qualification.py",
+        "resources": {
+          "ship-loading-hydrostatics/LICENSE": "LICENSE",
+          "ship-loading-hydrostatics/resources/series60_cb060_offsets.csv": "resources/series60_cb060_offsets.csv"
+        },
+        "modules": {
+          "ship-loading-hydrostatics/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "ship-loading-hydrostatics/LICENSE": "LICENSE",
+    "ship-loading-hydrostatics/resources/series60_cb060_offsets.csv": "resources/series60_cb060_offsets.csv",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "ship-loading-hydrostatics",
+    "group": "software",
+    "verification": "check.py 独立检查固定偏移数据摘要、位移平衡、范围、单位关系和静水力派生量。oracle.py 另写垂向与纵向高密度复合 Simpson 积分，再按独立吃水迭代核对 cases.json 中的期望值。来源母型的 CB=0.60 是独立于本实现的型线属性校核。用例为公开母型偏移的尺度化计算，不声称代表一艘现役船或实船倾斜试验。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

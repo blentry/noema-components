@@ -4,11 +4,11 @@ Demand is 10 m³ on each of two days. The reservoir holds 10 m³ in total. Reser
 
 ## Find a new schedule
 
-`TwoDayWaterFacts` supplies demand, initial stock, the unit cost of reservoir water, the first-day purchase price and any first-day actions already taken. `SecondDayWaterTariff` supplies `unit_cost`. The concept prefix is `urn:noema:concept:`. See the [fixed inputs](cases.json).
+`TwoDayWaterFacts` supplies demand, initial stock, the unit cost of reservoir water, the first-day purchase price and any first-day actions already taken. `SecondDayWaterTariff` supplies `unit_cost`. The concept prefix is `urn:noema:concept:`. See the [fixed inputs](component.json).
 
-1. `water-horizon-model` represents the two days as demand nodes of equal priority. They share one reservoir source and each has a separate purchase channel. If day one is complete, the two first-day supply limits are fixed at the recorded volumes, which sum to first-day demand. An `Invoke` calls [priority-based allocation](../water-allocation-plan/) to meet demand first and then minimize cost.
+1. `water-horizon-model` represents the two days as demand nodes of equal priority. They share one reservoir source and each has a separate purchase channel. If day one is complete, the two first-day supply limits are fixed at the recorded volumes, which sum to first-day demand. An explicit `call` invokes [priority-based allocation](../water-allocation-plan/) to meet demand first and then minimize cost.
 2. Divide each day's reservoir withdrawal by 86400 and pass the rates in m³/s to the two 24 h intervals of the [reservoir balance](../reservoir-water-balance/). `storage_m3` reports initial stock and the stock at the end of each day. The model assumes no inflow, rainfall, evaporation, other withdrawals or residual value of stored water. Including any of these effects requires changes to the model.
-3. In parallel, the [shared modeling code](../finite-linear-solve/) generates a `FiniteLinearProgram` with constraints `r1+b1=d1`, `r2+b2=d2` and `r1+r2<=S`. Withdrawals and purchases are nonnegative. The first-day variables have equal lower and upper bounds for actions already taken. The objective is `c*(r1+r2)+a*b1+p*b2` in a single currency. `finite-linear-solve` supplies another candidate and multipliers for the continuous relaxation. The [independent verifier](../finite-linear-proof/) checks feasibility, stated cost and the lower bound separately against the original model. Constraints use m³ and unit prices use currency/m³. The exact checks apply to the finite model with inputs interpreted as decimals. They provide no hydrological forecast.
+3. The [shared modeling code](../finite-linear-solve/) also generates a `FiniteLinearProgram` with constraints `r1+b1=d1`, `r2+b2=d2` and `r1+r2<=S`. Withdrawals and purchases are nonnegative. The first-day variables have equal lower and upper bounds for actions already taken. The objective is `c*(r1+r2)+a*b1+p*b2` in a single currency. Explicit calls to `finite-linear-solve` and the [independent verifier](../finite-linear-proof/) can then supply a candidate and check feasibility, stated cost and the lower bound separately against the original model. Constraints use m³ and unit prices use currency/m³. The exact checks apply to the finite model with inputs interpreted as decimals. They provide no hydrological forecast.
 
 If only a price interval is available, its midpoint cannot stand in for the actual second-day price. Use the fixed-schedule assessment below.
 
@@ -27,16 +27,12 @@ The [water exchange certificate](../water-exchange-certificate/) uses only the f
 
 `executed_first_day` records the two measured first-day volumes and a nonempty `receipt`. It does not instruct the program to purchase water. The analysis script treats this record as a known fact in the simulation and does not authenticate the receipt externally. Changing the fact invalidates the previous certificate even if the numbers happen to match.
 
-## MCP acceptance test
+## Explicit Study and a Price Answer
 
-From the component repository, set `NOEMA_RUNTIME` to a directory containing `env/grid`. Point `library` to a library that has admitted these revisions and use a new absolute path for `project`.
+Select [water-study](../../studies/water-study/component.json) and supply `facts`, `schedule` and `interval`. The definition declares the certificate and interval-check calls. For `[2,5]`, it pauses at a typed question about the actual price threshold. Resume the same run using the returned question ID, an observation value, `source`, `basis` and `conditions`. Caller-supplied price quotes retain their unverified conditions. They do not authenticate a market observation.
 
-```sh
-../noema/.venv/bin/python -B tools/campaign/water_study.py "$project" "$library"
-```
+The [study acceptance driver](../../../tools/accept_studies.py) runs this branch and answers it with a quote of 4 currency/m³. The actual-price conclusion becomes `pass` with `evidence_verdict="conditional"`. The universal interval conclusion remains `fail`, and the cost check remains `pass`. The resume performs no new scientific solve. Follow the [current authoring commands](../../README.md) and inspect `results.water` in `acceptance.json`.
 
-The [acceptance script](../../../tools/campaign/water_study.py) starts with the original schedule in `p8` using `advance`. Subsequent price branches set `base` to the `p8` receipt. Only the price interval changes through `change`, and `decide` asks only about the economics. The core selects the certificate automatically. The script checks its provenance in `stageInput` on the executed plan.
+Changing first-day facts requires recomputing the certificate. A candidate with no multipliers may still be feasible and have a consistent bill, while its lower bound and optimality remain unknown. Integer rounding applies only after a separate integrality check. The [proof component's cases](../finite-linear-proof/component.json) retain these counterexamples.
 
-The `executed` branch also changes the first-day facts, so it must rebuild the certificate. `joint8`, `joint2` and `remaining` start from the facts and a single price and run three steps for modeling, solving and independent verification. `unproved` removes the multipliers while retaining the candidate and correct cost. Both the lower bound and optimality must remain unknown. A separate integer example, `ceiling`, checks when rounding up is valid without relying on domain assumptions.
-
-`water.json` summarizes the results. `water/<goal-name>/` retains the request, receipt, draft, proposal, plan, plan graph, execution result and offline evidence bundle. A finding that the original schedule is suboptimal can fully answer the question. For branches without enough evidence about the actual price, check `decisions`, `questions` and `accepted: null`. Completion of a run alone does not establish a positive verdict.
+A finding that the original schedule is suboptimal can fully answer its scoped question. Inspect actual run `judgments`, pending `questions`, source conditions and `acceptance` separately from process completion.

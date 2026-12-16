@@ -1,0 +1,558 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:ac-grid-storage-power-flow",
+  "version": "6.0.0",
+  "title": "储能接入交流电网潮流",
+  "scope": "基于 pandapower AC Newton-Raphson 潮流的平衡稳态快照序列。每个快照重置为给定负荷和储能功率。线路采用恒定正序阻抗，未建模保护、短路、动态、电压控制、无功限值调度、热暂态或不平衡相。输入负荷功率单位 MW/Mvar，线路电气参数沿用 pandapower 单位。storage_schedule.battery_p_kw 沿用 battery-dispatch 的符号，正值表示储能向母线注入。",
+  "promise": "把电池调度输出的逐时有功注入接入用户提供的交流母线与线路拓扑，逐时求解交流潮流并输出母线电压、线路负载率和电网交换功率。",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/powerflow/ac.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/storage.html",
+    "https://pandapower.readthedocs.io/en/stable/elements/sgen.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:ACGridStoragePowerFlowRequest",
+      "schema": {
+        "description": "平衡交流网络。storage_bus 引用储能母线 id，注入为正，输入功率按 kW 和 kvar 给出。",
+        "type": "object",
+        "properties": {
+          "network": {
+            "description": "按唯一 id 引用母线和线路。恰好一条母线设 slack=true。",
+            "type": "object",
+            "properties": {
+              "sn_mva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "buses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_kv": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "slack": {
+                      "type": "boolean"
+                    },
+                    "vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "va_degree": {
+                      "type": "number"
+                    },
+                    "min_vm_pu": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max_vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "vn_kv"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "from_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "length_km": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "r_ohm_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "x_ohm_per_km": {
+                      "type": "number"
+                    },
+                    "max_i_ka": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "c_nf_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "g_us_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "from_bus",
+                    "to_bus",
+                    "length_km",
+                    "r_ohm_per_km",
+                    "x_ohm_per_km"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "loads": {
+                "type": "array",
+                "items": {
+                  "description": "负荷以 MW、Mvar 给出。正值表示消耗，负值表示反送。可用恒定值或每个时段一个值。",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "p_mw": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    },
+                    "q_mvar": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "bus",
+                    "p_mw"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "buses"
+            ],
+            "additionalProperties": false
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "storage_schedule": {
+            "type": "object",
+            "properties": {
+              "battery_p_kw": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "battery_q_kvar": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 1
+                  }
+                ]
+              }
+            },
+            "required": [
+              "battery_p_kw"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "network",
+          "storage_bus",
+          "storage_schedule"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:ACGridStoragePowerFlowResult",
+      "schema": {
+        "description": "把电池调度输出的逐时有功注入接入用户提供的交流母线与线路拓扑，逐时求解交流潮流并输出母线电压、线路负载率和电网交换功率。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "snapshots": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "snapshots"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:ac-grid-storage-power-flow/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "ac-grid-storage-power-flow/run.py",
+        "packages": {
+          "pandapower": "3.5.6"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:ac-grid-storage-power-flow/scope"
+        },
+        "entry_file": "ac-grid-storage-power-flow/invariant.py",
+        "modules": {
+          "ac-grid-storage-power-flow/criterion.py": "check.py"
+        },
+        "packages": {
+          "pandapower": "3.5.6"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:ac-grid-storage-power-flow/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "dispatch-profile-on-two-bus-feeder",
+      "basis": "Two-bus feeder. The battery schedule values -2 kW and +1.62 kW are copied from the independently hand-derived two-period battery-dispatch case. Voltage and slack power references are obtained from the two-node complex-power balance equations with the stated line impedance and constant-PQ load.",
+      "inputs": {
+        "request": {
+          "storage_bus": "load-bus",
+          "storage_schedule": {
+            "battery_p_kw": [
+              -2,
+              1.62
+            ]
+          },
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": [
+                  0.001,
+                  0.001
+                ],
+                "q_mvar": [
+                  0.0002,
+                  0.0002
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 2e-08,
+          "rtol": 2e-05,
+          "inputs": {
+            "request": {
+              "storage_bus": "load-bus",
+              "storage_schedule": {
+                "battery_p_kw": [
+                  -2,
+                  1.62
+                ]
+              },
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": [
+                      0.001,
+                      0.001
+                    ],
+                    "q_mvar": [
+                      0.0002,
+                      0.0002
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "reference": {
+            "snapshots": [
+              {
+                "snapshot": 0,
+                "bus_vm_pu": {
+                  "grid": 1,
+                  "load-bus": 0.9999895866454583
+                },
+                "line_loading_percent": {
+                  "feeder": 0.07890516449346233
+                },
+                "grid_p_mw": 0.003000029884919922,
+                "grid_q_mvar": 0.00020002241368994146,
+                "storage_p_mw": -0.002,
+                "storage_q_mvar": 0,
+                "line_losses_mw": 2.9884919921953676e-08,
+                "line_reactive_losses_mvar": 2.241368994146e-08
+              },
+              {
+                "snapshot": 1,
+                "bus_vm_pu": {
+                  "grid": 1,
+                  "load-bus": 1.000001553714178
+                },
+                "line_loading_percent": {
+                  "feeder": 0.017096361984941848
+                },
+                "grid_p_mw": -0.000619998597029153,
+                "grid_q_mvar": 0.00020000105222813525,
+                "storage_p_mw": 0.00162,
+                "storage_q_mvar": 0,
+                "line_losses_mw": 1.4029708469767908e-09,
+                "line_reactive_losses_mvar": 1.052228135e-09
+              }
+            ]
+          },
+          "scope": "urn:noema:component:ac-grid-storage-power-flow:6.0.0/case/dispatch-profile-on-two-bus-feeder/scope",
+          "case_scope": "urn:noema:component:ac-grid-storage-power-flow:6.0.0/case/dispatch-profile-on-two-bus-feeder/scope",
+          "comparison": "ac-grid-storage-power-flow"
+        },
+        "entry_file": "ac-grid-storage-power-flow/qualification.py",
+        "modules": {
+          "ac-grid-storage-power-flow/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "ac-grid-storage-power-flow",
+    "group": "earth",
+    "verification": "check 检查每个快照的潮流收敛状态、有限电压和线路结果、输入调度序列对应关系及交流有功功率平衡（允许线路损耗）。cases.json 的两母线参考值来自独立两节点复功率方程求解，不调用 run.py。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "Implementation: MIT. No external network data assets. pandapower documentation is cited as method/API reference and is not redistributed.",
+    "environment": "Python 3.12; pandapower 3.5.6 with its declared dependencies. Newton-Raphson AC power flow, calculate_voltage_angles=True, init='flat', tolerance_mva=1e-10, enforce_q_lims=False."
+  }
+}

@@ -12,7 +12,7 @@ NASA spacecraft thermal control material provides the basis for including conduc
 
 ## Verification scope
 
-`cases.json` covers a cabin heating and cooling sequence driven by ventilation and a spacecraft equipment bay losing heat by radiation. The case values come from independent solutions of the lumped heat balance. They include no measured cabin temperatures or thermal vacuum test data. `oracle.py` recomputes the references with an independent Newton root solver. `check.py` uses the inputs and outputs directly to verify heat balance at each step, temperature continuity and cumulative time without calling the runtime implementation.
+`component.json` covers a cabin heating and cooling sequence driven by ventilation and a spacecraft equipment bay losing heat by radiation. The case values come from independent solutions of the lumped heat balance. They include no measured cabin temperatures or thermal vacuum test data. `oracle.py` recomputes the references with an independent Newton root solver. `check.py` uses the inputs and outputs directly to verify heat balance at each step, temperature continuity and cumulative time without calling the runtime implementation.
 
 The single-node model assumes that heat loads and boundary conditions remain constant within each step, the node temperature is uniform and radiation follows gray-body exchange with the surroundings. It excludes multiple structural nodes, thermal contact resistance networks, fluid flow fields, phase changes, controller dynamics and spatial view-factor networks. Replace the example inputs with actual geometry, material properties, airflow and heat loads before use.
 

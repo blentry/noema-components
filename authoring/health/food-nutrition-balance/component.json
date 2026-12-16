@@ -1,0 +1,477 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:food-nutrition-balance",
+  "version": "6.0.1",
+  "title": "食品配方营养衡算",
+  "scope": "只接受随组件提供的五种 SR Legacy 食品记录，并计算输入原料质量对应的能量、蛋白质、脂肪、碳水化合物、膳食纤维和钠。输出是数据库值按质量线性加和的配方估算，不处理烹饪得率、水分变化、可利用度、过敏原或膳食适宜性。",
+  "promise": "按配方中每种原料的质量和 USDA SR Legacy 每 100 克营养成分记录，计算整份配方及每 100 克配方的营养总量。",
+  "sources": [
+    "https://fdc.nal.usda.gov/download-datasets.html",
+    "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "https://fdc.nal.usda.gov/about-us.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:FoodRecipeMassCompositionRequest",
+      "schema": {
+        "description": "使用固定食品数据库的食品编号和可食质量 g。",
+        "type": "object",
+        "properties": {
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "food_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mass_g": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "food_id",
+                "mass_g"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "ingredients"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:FoodRecipeNutrientBalance",
+      "schema": {
+        "description": "按配方中每种原料的质量和 USDA SR Legacy 每 100 克营养成分记录，计算整份配方及每 100 克配方的营养总量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:food-nutrition-balance/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "food-nutrition-balance/run.py",
+        "resources": {
+          "food-nutrition-balance/LICENSE": "LICENSE",
+          "food-nutrition-balance/resources/README.md": "resources/README.md",
+          "food-nutrition-balance/resources/foods.json": "resources/foods.json",
+          "food-nutrition-balance/resources/manifest.json": "resources/manifest.json"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:food-nutrition-balance/scope"
+        },
+        "entry_file": "food-nutrition-balance/invariant.py",
+        "resources": {
+          "food-nutrition-balance/LICENSE": "LICENSE",
+          "food-nutrition-balance/resources/README.md": "resources/README.md",
+          "food-nutrition-balance/resources/foods.json": "resources/foods.json",
+          "food-nutrition-balance/resources/manifest.json": "resources/manifest.json"
+        },
+        "modules": {
+          "food-nutrition-balance/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:food-nutrition-balance/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sr-legacy-five-ingredient-batch",
+      "basis": "USDA FoodData Central SR Legacy 2018-04 CSV values per 100 g. The reference is independently calculated as each source nutrient value multiplied by ingredient grams / 100, then summed and normalized to the 668 g input batch.",
+      "inputs": {
+        "request": {
+          "ingredients": [
+            {
+              "food_id": "168894",
+              "mass_g": 300
+            },
+            {
+              "food_id": "171287",
+              "mass_g": 100
+            },
+            {
+              "food_id": "171265",
+              "mass_g": 250
+            },
+            {
+              "food_id": "171413",
+              "mass_g": 15
+            },
+            {
+              "food_id": "173468",
+              "mass_g": 3
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-06,
+          "rtol": 1e-12,
+          "inputs": {
+            "request": {
+              "ingredients": [
+                {
+                  "food_id": "168894",
+                  "mass_g": 300
+                },
+                {
+                  "food_id": "171287",
+                  "mass_g": 100
+                },
+                {
+                  "food_id": "171265",
+                  "mass_g": 250
+                },
+                {
+                  "food_id": "171413",
+                  "mass_g": 15
+                },
+                {
+                  "food_id": "173468",
+                  "mass_g": 3
+                }
+              ]
+            }
+          },
+          "reference": {
+            "dataset": "USDA FoodData Central SR Legacy 2018-04",
+            "basis": "Nutrient values per 100 g food; linear mass-weighted sum",
+            "ingredient_lines": [
+              {
+                "food_id": "168894",
+                "description": "Wheat flour, white, all-purpose, enriched, bleached",
+                "mass_g": 300.0
+              },
+              {
+                "food_id": "171287",
+                "description": "Egg, whole, raw, fresh",
+                "mass_g": 100.0
+              },
+              {
+                "food_id": "171265",
+                "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+                "mass_g": 250.0
+              },
+              {
+                "food_id": "171413",
+                "description": "Oil, olive, salad or cooking",
+                "mass_g": 15.0
+              },
+              {
+                "food_id": "173468",
+                "description": "Salt, table",
+                "mass_g": 3.0
+              }
+            ],
+            "recipe_mass_g": 668.0,
+            "nutrients_total": {
+              "energy_kcal": 1520.1,
+              "protein_g": 51.425,
+              "total_fat_g": 35.575,
+              "carbohydrate_g": 241.65,
+              "fiber_g": 8.1,
+              "sodium_mg": 1418.54
+            },
+            "nutrients_per_100g": {
+              "energy_kcal": 227.55988,
+              "protein_g": 7.698353,
+              "total_fat_g": 5.325599,
+              "carbohydrate_g": 36.17515,
+              "fiber_g": 1.212575,
+              "sodium_mg": 212.356287
+            },
+            "units": {
+              "energy_kcal": "kcal",
+              "protein_g": "g",
+              "total_fat_g": "g",
+              "carbohydrate_g": "g",
+              "fiber_g": "g",
+              "sodium_mg": "mg"
+            }
+          },
+          "scope": "urn:noema:component:food-nutrition-balance:6.0.1/case/sr-legacy-five-ingredient-batch/scope",
+          "case_scope": "urn:noema:component:food-nutrition-balance:6.0.1/case/sr-legacy-five-ingredient-batch/scope",
+          "comparison": "SR Legacy mass-weighted recipe calculation"
+        },
+        "entry_file": "food-nutrition-balance/qualification.py",
+        "modules": {
+          "food-nutrition-balance/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "doubled-batch-scaling",
+      "basis": "Same five source food records and nutrient values, with every ingredient mass doubled. Mass and nutrient totals must double while per-100-g values remain equal to the first case.",
+      "inputs": {
+        "request": {
+          "ingredients": [
+            {
+              "food_id": "168894",
+              "mass_g": 600
+            },
+            {
+              "food_id": "171287",
+              "mass_g": 200
+            },
+            {
+              "food_id": "171265",
+              "mass_g": 500
+            },
+            {
+              "food_id": "171413",
+              "mass_g": 30
+            },
+            {
+              "food_id": "173468",
+              "mass_g": 6
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-06,
+          "rtol": 1e-12,
+          "inputs": {
+            "request": {
+              "ingredients": [
+                {
+                  "food_id": "168894",
+                  "mass_g": 600
+                },
+                {
+                  "food_id": "171287",
+                  "mass_g": 200
+                },
+                {
+                  "food_id": "171265",
+                  "mass_g": 500
+                },
+                {
+                  "food_id": "171413",
+                  "mass_g": 30
+                },
+                {
+                  "food_id": "173468",
+                  "mass_g": 6
+                }
+              ]
+            }
+          },
+          "reference": {
+            "dataset": "USDA FoodData Central SR Legacy 2018-04",
+            "basis": "Nutrient values per 100 g food; linear mass-weighted sum",
+            "ingredient_lines": [
+              {
+                "food_id": "168894",
+                "description": "Wheat flour, white, all-purpose, enriched, bleached",
+                "mass_g": 600.0
+              },
+              {
+                "food_id": "171287",
+                "description": "Egg, whole, raw, fresh",
+                "mass_g": 200.0
+              },
+              {
+                "food_id": "171265",
+                "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+                "mass_g": 500.0
+              },
+              {
+                "food_id": "171413",
+                "description": "Oil, olive, salad or cooking",
+                "mass_g": 30.0
+              },
+              {
+                "food_id": "173468",
+                "description": "Salt, table",
+                "mass_g": 6.0
+              }
+            ],
+            "recipe_mass_g": 1336.0,
+            "nutrients_total": {
+              "energy_kcal": 3040.2,
+              "protein_g": 102.85,
+              "total_fat_g": 71.15,
+              "carbohydrate_g": 483.3,
+              "fiber_g": 16.2,
+              "sodium_mg": 2837.08
+            },
+            "nutrients_per_100g": {
+              "energy_kcal": 227.55988,
+              "protein_g": 7.698353,
+              "total_fat_g": 5.325599,
+              "carbohydrate_g": 36.17515,
+              "fiber_g": 1.212575,
+              "sodium_mg": 212.356287
+            },
+            "units": {
+              "energy_kcal": "kcal",
+              "protein_g": "g",
+              "total_fat_g": "g",
+              "carbohydrate_g": "g",
+              "fiber_g": "g",
+              "sodium_mg": "mg"
+            }
+          },
+          "scope": "urn:noema:component:food-nutrition-balance:6.0.1/case/doubled-batch-scaling/scope",
+          "case_scope": "urn:noema:component:food-nutrition-balance:6.0.1/case/doubled-batch-scaling/scope",
+          "comparison": "SR Legacy mass-weighted recipe calculation"
+        },
+        "entry_file": "food-nutrition-balance/qualification.py",
+        "modules": {
+          "food-nutrition-balance/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "food-nutrition-balance/LICENSE": "LICENSE",
+    "food-nutrition-balance/resources/README.md": "resources/README.md",
+    "food-nutrition-balance/resources/foods.json": "resources/foods.json",
+    "food-nutrition-balance/resources/manifest.json": "resources/manifest.json",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "food-nutrition-balance",
+    "group": "health",
+    "verification": "check.py 独立核对配方总质量和每 100 克归一化关系。oracle.py 将完整数值结果与 cases.json 固定参考比较。五种食物的输入营养值来自 USDA FoodData Central SR Legacy 2018-04 CSV 记录，材料按 SHA-256 固定。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

@@ -1,8 +1,8 @@
 # Independent proofs for bounded linear programs
 
-Supply the problem and candidate in the [model format](../finite-linear-solve/README.md). The verifier recomputes five judgments exactly without importing SciPy or the solver. Set `adopt` to `["urn:noema:component:finite-linear-proof:6.0.0"]`. Each `decide` entry uses `scope: "urn:noema:scope:bounded-linear"` and the relation prefix `urn:noema:relation:`. The arguments are `model` and `candidate`. Each item in `report.value` has its own `verdict`.
+Select `urn:noema:component:finite-linear-proof` at its exact content revision and supply `inputs.request` and `inputs.candidate` in the [model format](../finite-linear-solve/README.md). The verifier recomputes five judgments exactly without importing SciPy or the solver. Its [definition](component.json) declares scoped claims under `urn:noema:scope:bounded-linear` with the relation prefix `urn:noema:relation:`. Each item in `outputs.report.value` retains its own scientific verdict. The integrity check validates the calculation separately.
 
-For `feasible` and `optimal`, `{"port":"candidate","pointer":"/point"}` identifies the candidate point in the proposition. The proof inputs still include the cost, multipliers and any counterexample. The fixed cases `feasible-without-bound` and `strict-counterexample` ask about the same point `z=2` in the same model. Adding `z=3` changes optimality from `unknown` to `fail` while feasibility stays `pass`. Cost consistency and the relaxation bound use the entire candidate record.
+For `feasible` and `optimal`, `{"input":"candidate","pointer":"/point"}` identifies the candidate point in the proposition. The proof inputs still include the cost, multipliers and any counterexample. The fixed cases `feasible-without-bound` and `strict-counterexample` ask about the same point `z=2` in the same model. Adding `z=3` changes optimality from `unknown` to `fail` while feasibility stays `pass`. Cost consistency and the relaxation bound use the entire candidate record.
 
 | Relation | Final path segment | Basis for the judgment |
 | --- | --- | --- |

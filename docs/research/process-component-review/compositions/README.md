@@ -1,6 +1,6 @@
 # Cross-domain compositions
 
-These documents show how routes and work fragments form a path toward a shared goal. A composition keeps the contributing domains distinct without creating a new fixed category or merging them into a single large component.
+These documents show how explicitly selected components can contribute to one engineering question. A composition keeps the contributing domains distinct and requires separate claims for integration and for each member result.
 
 Each composition must answer three questions.
 

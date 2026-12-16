@@ -3,10 +3,12 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+from runpy import run_path
 
 import numpy as np
 from scipy.linalg import solve_discrete_are
-from scipy.signal import cont2discrete
+
+transition = run_path(str(Path(__file__).resolve().parents[1] / "held-linear-transition/resources/transition.py"))["transition"]
 
 
 def design(request):
@@ -23,8 +25,12 @@ def design(request):
         or not np.any(q) or not np.any(w)
     ):
         raise ValueError("Invalid dimensions, time, command bound or diagonal weights")
-    f, g, *_ = cont2discrete((a, b[:, None], h[None, :], np.zeros((1, 1))), dt, method="zoh")
-    g = g[:, 0]
+    step = transition({
+        "A": model["A"], "state_units": model["state_units"], "dt_s": dt, "hold": "zoh",
+        "channels": [{"name": "command", "unit": model["command_unit"], "column": model["b"]}],
+        "conditions": ["Nominal model with no external disturbance."],
+    })
+    f, g = np.array(step["F"]), np.array(step["G"]["command"])
     p = solve_discrete_are(f, g[:, None], np.diag(q), 1.0)
     k = g @ p @ f / (1.0 + g @ p @ g)
     s = solve_discrete_are(f.T, h[:, None], np.diag(w), 1.0)

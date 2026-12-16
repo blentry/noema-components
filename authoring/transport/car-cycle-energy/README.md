@@ -2,9 +2,9 @@
 
 ## Using the component
 
-The `request` input port follows the request structure in [cases.json](cases.json). The cycle is fixed at `EPA_UDDS_1Hz` and runs offline. Vehicle inputs include actual mass, rolling resistance coefficient, aerodynamic drag area, air density, drive efficiency, regenerative efficiency, maximum driving force and power at the wheels, maximum regenerative power and maximum braking force. Equivalent rotating mass and accessory power default to zero. Enter grade as a fraction, for example `0.01` for 1%. All other quantities use SI units.
+The `request` input port follows the request structure in [component.json](component.json). The cycle is fixed at `EPA_UDDS_1Hz` and runs offline. Vehicle inputs include actual mass, rolling resistance coefficient, aerodynamic drag area, air density, drive efficiency, regenerative efficiency, maximum driving force and power at the wheels, maximum regenerative power and maximum braking force. Equivalent rotating mass and accessory power default to zero. Enter grade as a fraction, for example `0.01` for 1%. All other quantities use SI units.
 
-`prepare.py` extracts the two vehicle masses. The workflow uses `n:Invoke` to generate the [longitudinal model](../longitudinal-balance/README.md) once. It binds `report.value` to `inputs.balance` in the local `run.py` and retains the original request in `inputs.request`. The corresponding computational implementation comes from `exports.balance` in the same revision. For a direct local call, see `_solve` in [test_component.py](test_component.py).
+`prepare.py` extracts the two vehicle masses. The definition's `call-balance` step explicitly calls the pinned [longitudinal model](../longitudinal-balance/README.md) and binds its `/report/value` to `balance` on the `solve` step. It retains the original request as `request`. The Python driver declares the exact `longitudinal-balance/resources/balance.py` bytes as a staged resource. For a direct local call, see `_solve` in [test_component.py](test_component.py).
 
 The component assumes speed changes linearly between adjacent one-second EPA samples and computes average speed, acceleration and distance for each interval. It passes the sum of rolling resistance and aerodynamic drag to the shared model and uses `sin(atan(grade))` for the grade projection. Equivalent rotating mass contributes only to inertia. It adds neither rolling resistance nor gravitational force on a grade.
 
@@ -20,4 +20,4 @@ The result does not represent an EPA energy consumption label. The model exclude
 - The NREL FASTSim technical user guide provides background on driving-cycle energy simulation. This component implements its own model and makes no claim that its qualification results match FASTSim or EPA vehicle measurements.
 - The component authors' code uses the MIT License. It runs with the Python 3.10+ standard library and has no third-party Python dependencies.
 
-For integration, pin `resources/uddscol.txt` as a separate material in Noema's blob store using the SHA-256 above. When unpacking for execution, place it in the `resources/` directory alongside `run.py`, `check.py` and `oracle.py`.
+The current definition declares `resources/uddscol.txt` in the Python drivers' staged resources and pins its bytes in the component revision. Keep the declared paths and source attribution with any delivered or independently executed copy. Use the [current qualification commands](../../README.md#qualify-a-fixed-component) for an exact revision.

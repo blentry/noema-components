@@ -1,0 +1,48 @@
+{
+  "format":"noema.component/1", "id":"urn:noema:component:measurement-guard-band", "version":"1.0.0",
+  "title":"Calibrated observation absolute error guard band",
+  "scope":"A prediction and a pinned observation in exactly matching declared subject, units and coordinates. Calibration and observation acquisition are pinned; declared simulation and shared acquisition are rejected. Exact rational bounds, inclusive tolerance, overlapping intervals undecided. The mathematical result alone does not authenticate calibration or acquisition independence.",
+  "promise":"Judge the whole observation error interval and retain physical validation premises separately.",
+  "metadata":{"key":"measurement-guard-band"},"sources":["https://www.bipm.org/en/committees/jc/jcgm/publications","https://docs.python.org/3/library/fractions.html"],
+  "inputs":{
+    "request":{"concept":"urn:noema:verification:AbsoluteErrorObservation","schema":{
+      "type":"object","required":["measurement","uncertainty","calibration","tolerance","scope","basis"],"properties":{
+        "measurement":{"type":"object","required":["source","pointer","subject","unit","coordinates","instrument","acquisition","method","simulation"],"properties":{
+          "source":{"type":"object","required":["artifact"],"additionalProperties":false,"properties":{"artifact":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}},
+          "pointer":{"type":"string"},"subject":{"type":"string","minLength":1},"unit":{"type":"string","minLength":1},"coordinates":{"type":"object"},
+          "instrument":{"type":"string","minLength":1},"acquisition":{"type":"string","minLength":1},"method":{"type":"string","minLength":1},"simulation":{"type":"boolean"}
+        }},
+        "uncertainty":{"type":"object","required":["unit","acquisition","bound"]},
+        "calibration":{"type":"object","required":["instrument","unit","basis"],"properties":{"basis":{"type":"object","required":["artifact"],"additionalProperties":false,"properties":{"artifact":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}}}},
+        "tolerance":{"type":["integer","number","string"]},"scope":{"type":"string","minLength":1},"basis":{"type":"string","minLength":1}
+      }
+    }},
+    "actual":{"concept":"urn:noema:verification:Prediction","schema":{"type":"object","required":["value","subject","unit","coordinates","acquisitions"],"properties":{
+      "value":{"type":["number","string"]},"subject":{"type":"string"},"unit":{"type":"string"},"coordinates":{"type":"object"},"acquisitions":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true}
+    }}}
+  },
+  "outputs":{"report":{"concept":"urn:noema:verification:GuardBandReport","schema":{"type":"object","required":["decision","scope","basis","physical_validation"]},"binding":{"step":"calculate","pointer":"/result"}}},
+  "process":[
+    {"id":"calculate","op":"run","effect":"pure","driver":{"kind":"python","source":"run.py","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"}}},
+    {"id":"verify","op":"run","effect":"pure","driver":{"kind":"python","source":"check.py","function":"check","runtime":"/usr/bin/python3","parameters":{}},"inputs":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}
+  ],
+  "claims":[{"id":"report-integrity","checks":["verify"],"expected":"pass","relation":"urn:noema:relation:guard-band-report-rechecked","scope":"urn:noema:scope:absolute-error-bound","arguments":{"request":{"input":"request"},"actual":{"input":"actual"},"report":{"step":"calculate","pointer":"/result"}}}],
+  "materials":{"observation":"fixtures/observation.json","overlap":"fixtures/overlap.json","mismatch":"fixtures/mismatch.json","calibration":"fixtures/calibration.txt","documentation":"README.md"},
+  "cases":[
+    {"id":"inclusive-boundary","basis":"|6-5.7|+0.2=0.5 meets the inclusive 0.5 V tolerance.","inputs":{"request":{
+      "measurement":{"source":{"artifact":"sha256:067429d3263095031a7c3399028e797167990ac19ff5278c0975eb78e78c1cca"},"pointer":"/reading","subject":"urn:fixture:sample","unit":"V","coordinates":{"role":"point","protocol":"probe"},"instrument":"meter-1","acquisition":"obs-1","method":"probe","simulation":false},
+      "uncertainty":{"unit":"V","acquisition":"obs-1","bound":"0.2"},"calibration":{"instrument":"meter-1","unit":"V","basis":{"artifact":"sha256:7dcf1523be1f0053e483d31ca42a109b2b01df7ea39549f35896ad37e1138eb5"}},"tolerance":"0.5","scope":"Synthetic qualification voltage coordinate only.","basis":"Closed absolute error interval."},
+      "actual":{"value":6,"subject":"urn:fixture:sample","unit":"V","coordinates":{"role":"point","protocol":"probe"},"acquisitions":["fit-1"]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"pass","code":"pass"},"comparison":{"residual":"3/10","uncertaintyBound":"1/5","absoluteTolerance":"1/2"}}}},"expected_outcome":"pass"},
+    {"id":"uncertainty-overlap","basis":"The interval [5.4,5.8] intersects [5.5,6.5] without being contained.","inputs":{"request":{
+      "measurement":{"source":{"artifact":"sha256:524c6282bbb9ec1f62d4fdbb04e9f2a248acb9eefd6a30e3dc7a403f1b66d2b0"},"pointer":"/reading","subject":"urn:fixture:sample","unit":"V","coordinates":{},"instrument":"meter-1","acquisition":"obs-1","method":"probe","simulation":false},
+      "uncertainty":{"unit":"V","acquisition":"obs-1","bound":"0.2"},"calibration":{"instrument":"meter-1","unit":"V","basis":{"artifact":"sha256:7dcf1523be1f0053e483d31ca42a109b2b01df7ea39549f35896ad37e1138eb5"}},"tolerance":"0.5","scope":"Synthetic qualification voltage coordinate only.","basis":"Closed intervals overlap."},
+      "actual":{"value":6,"subject":"urn:fixture:sample","unit":"V","coordinates":{},"acquisitions":["fit-1"]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"unknown","code":"uncertainty_overlap"},"comparison":{"residual":"2/5","uncertaintyBound":"1/5","absoluteTolerance":"1/2"}}}},"expected_outcome":"pass"},
+    {"id":"whole-interval-outside","basis":"The maximum possible observation 5.4 V is below the tolerated minimum 5.5 V.","inputs":{"request":{
+      "measurement":{"source":{"artifact":"sha256:cbdad442186a38037e623a72ed52862d3594bdbb94734fd97a75b731dba7a8a0"},"pointer":"/reading","subject":"urn:fixture:sample","unit":"V","coordinates":{},"instrument":"meter-1","acquisition":"obs-1","method":"probe","simulation":false},
+      "uncertainty":{"unit":"V","acquisition":"obs-1","bound":"0.2"},"calibration":{"instrument":"meter-1","unit":"V","basis":{"artifact":"sha256:7dcf1523be1f0053e483d31ca42a109b2b01df7ea39549f35896ad37e1138eb5"}},"tolerance":"0.5","scope":"Synthetic qualification voltage coordinate only.","basis":"Disjoint closed intervals."},
+      "actual":{"value":6,"subject":"urn:fixture:sample","unit":"V","coordinates":{},"acquisitions":["fit-1"]}},
+      "checker":{"kind":"python","source":"oracle.py","function":"check","runtime":"/usr/bin/python3","parameters":{"reference":{"decision":{"verdict":"fail","code":"measurement_mismatch"},"comparison":{"residual":"4/5","uncertaintyBound":"1/5","absoluteTolerance":"1/2"}}}},"expected_outcome":"pass"}
+  ]
+}

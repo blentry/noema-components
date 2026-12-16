@@ -1,0 +1,6 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix ex: <urn:fixture:> .
+ex:conflict a owl:Ontology .
+ex:Open a owl:Class ; owl:disjointWith ex:Closed .
+ex:Closed a owl:Class .
+ex:valve a owl:NamedIndividual, ex:Open, ex:Closed .

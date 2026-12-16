@@ -1,0 +1,920 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:storage-comparison",
+  "version": "1.0.0",
+  "title": "Compare controlled and disabled storage on one feeder",
+  "scope": "Use the same feeder and settlement prices for both trajectories. A cost ceiling is optional.",
+  "promise": "Compare controlled and disabled storage on one feeder",
+  "sources": [
+    "urn:noema:component:storage-inverter-grid",
+    "urn:noema:component:storage-disabled-baseline",
+    "urn:noema:component:storage-economic-comparison",
+    "urn:noema:component:storage-cost-ceiling"
+  ],
+  "metadata": {
+    "key": "storage-comparison",
+    "group": "studies"
+  },
+  "dependencies": {
+    "active": "../../earth/storage-inverter-grid/component.json",
+    "baseline": "../../earth/storage-disabled-baseline/component.json",
+    "invoice": "../../earth/storage-economic-comparison/component.json",
+    "budget": "../../earth/storage-cost-ceiling/component.json"
+  },
+  "inputs": {
+    "equipment": {
+      "concept": "urn:noema:concept:StorageEquipmentAndControl",
+      "schema": {
+        "description": "与馈线时钟一致的控制窗口。每段给一种故障状态，跳闸、测量丢失或过热会闭锁后续输出。",
+        "type": "object",
+        "properties": {
+          "battery": {
+            "description": "电池容量和各 SOC 均为电量 kWh。上下限覆盖初末电量且不超容量，充放限值为正 kW，效率按比值。",
+            "type": "object",
+            "properties": {
+              "capacity_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "initial_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minimum_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "maximum_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "terminal_soc_kwh": {
+                "type": "number",
+                "minimum": 0
+              },
+              "charge_limit_kw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "discharge_limit_kw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "charge_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "discharge_efficiency": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "capacity_kwh",
+              "initial_soc_kwh",
+              "minimum_soc_kwh",
+              "maximum_soc_kwh",
+              "terminal_soc_kwh",
+              "charge_limit_kw",
+              "discharge_limit_kw",
+              "charge_efficiency",
+              "discharge_efficiency"
+            ],
+            "additionalProperties": false
+          },
+          "inverter": {
+            "description": "逆变器额定视在功率 kVA，有功限值 kW，无功限值 kvar。",
+            "type": "object",
+            "properties": {
+              "s_rated_kva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "charge_limit_kw": {
+                "type": "number",
+                "minimum": 0
+              },
+              "discharge_limit_kw": {
+                "type": "number",
+                "minimum": 0
+              },
+              "q_inject_limit_kvar": {
+                "type": "number",
+                "minimum": 0
+              },
+              "q_absorb_limit_kvar": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "s_rated_kva",
+              "charge_limit_kw",
+              "discharge_limit_kw"
+            ],
+            "additionalProperties": false
+          },
+          "q_command_kvar": {
+            "description": "向母线注入为正，可为单值或逐段命令。",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              }
+            ]
+          },
+          "controller": {
+            "type": "object",
+            "properties": {
+              "sample_period_s": {
+                "description": "与馈线间隔及调度价一致，单位秒。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "delay_steps": {
+                "description": "限幅后延迟的整拍数。",
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "sample_period_s",
+              "delay_steps"
+            ],
+            "additionalProperties": false
+          },
+          "faults": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "none",
+                "sensor_loss",
+                "inverter_trip"
+              ]
+            },
+            "minItems": 1
+          },
+          "thermal": {
+            "description": "单热节点温度以摄氏度给出，热阻 K/kW，热容 kWh/K。",
+            "type": "object",
+            "properties": {
+              "initial_c": {
+                "type": "number",
+                "minimum": -273.15
+              },
+              "ambient_c": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": -273.15
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -273.15
+                    },
+                    "minItems": 1
+                  }
+                ]
+              },
+              "resistance_k_per_kw": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "capacity_kwh_per_k": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_c": {
+                "type": "number",
+                "minimum": -273.15
+              }
+            },
+            "required": [
+              "initial_c",
+              "ambient_c",
+              "resistance_k_per_kw",
+              "capacity_kwh_per_k",
+              "max_c"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "battery",
+          "inverter",
+          "q_command_kvar",
+          "controller",
+          "faults",
+          "thermal"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "feeder": {
+      "concept": "urn:noema:concept:StorageFeederWindow",
+      "schema": {
+        "description": "从 0 秒开始等间隔计量。用 storage_bus 指定网络中储能所在的 PQ 母线 id。",
+        "type": "object",
+        "properties": {
+          "network": {
+            "description": "两个同电压等级母线由一条无并联电纳的线路连接，负荷与储能同在非平衡母线。",
+            "type": "object",
+            "properties": {
+              "sn_mva": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "buses": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "vn_kv": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "slack": {
+                      "type": "boolean"
+                    },
+                    "vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "va_degree": {
+                      "type": "number"
+                    },
+                    "min_vm_pu": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "max_vm_pu": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "vn_kv"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "slack": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "slack"
+                  ]
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "from_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "to_bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "length_km": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "r_ohm_per_km": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "x_ohm_per_km": {
+                      "type": "number"
+                    },
+                    "max_i_ka": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "c_nf_per_km": {
+                      "const": 0
+                    },
+                    "g_us_per_km": {
+                      "const": 0
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "from_bus",
+                    "to_bus",
+                    "length_km",
+                    "r_ohm_per_km",
+                    "x_ohm_per_km"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "loads": {
+                "type": "array",
+                "items": {
+                  "description": "负荷以 MW、Mvar 给出。正值表示消耗，负值表示反送。可用恒定值或每个时段一个值。",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "bus": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "p_mw": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    },
+                    "q_mvar": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          },
+                          "minItems": 1
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "bus",
+                    "p_mw"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              }
+            },
+            "required": [
+              "buses",
+              "lines"
+            ],
+            "additionalProperties": false
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          }
+        },
+        "required": [
+          "network",
+          "storage_bus",
+          "clock_s"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "dispatch_prices": {
+      "concept": "urn:noema:concept:StorageDispatchPrices",
+      "schema": {
+        "description": "优化使用的价格，时钟必须与馈线完全相同。改变该价需重新调度。",
+        "type": "object",
+        "properties": {
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "buy_price_per_kwh": {
+            "description": "逐段购电单价，每 kWh 货币数。不得低于同段售电单价。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          },
+          "sell_price_per_kwh": {
+            "description": "逐段售电单价，与购电使用同一币种。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "clock_s",
+          "buy_price_per_kwh",
+          "sell_price_per_kwh"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "settlement": {
+      "concept": "urn:noema:concept:GridIntervalEnergyTariff",
+      "schema": {
+        "anyOf": [
+          {
+            "description": "结算价。显式提供时覆盖调度计价，两条轨迹按同一时钟与单价结算，未提供时采用联合调度输出的价格。",
+            "type": "object",
+            "properties": {
+              "clock_s": {
+                "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2
+              },
+              "buy_price_per_kwh": {
+                "description": "逐段购电单价，每 kWh 货币数。不得低于同段售电单价。",
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "sell_price_per_kwh": {
+                "description": "逐段售电单价，与购电使用同一币种。",
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "clock_s",
+              "buy_price_per_kwh",
+              "sell_price_per_kwh"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "semantics": {
+        "preferGiven": true
+      },
+      "default": null
+    },
+    "ceiling": {
+      "concept": "urn:noema:concept:StorageCostCeiling",
+      "schema": {
+        "anyOf": [
+          {
+            "description": "按账单币种给启用储能的总费用上限。等于上限视为通过。",
+            "type": "object",
+            "properties": {
+              "max_active_cost": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "max_active_cost"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "semantics": {},
+      "default": null
+    }
+  },
+  "outputs": {
+    "bill": {
+      "concept": "urn:noema:concept:StorageGridCostComparison",
+      "schema": {
+        "description": "输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "object"
+              },
+              "baseline": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "active",
+              "baseline"
+            ],
+            "additionalProperties": false
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "operating_status": {
+                "enum": [
+                  "pass",
+                  "rejected"
+                ]
+              },
+              "active_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "baseline_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "active_cost": {
+                "type": "number"
+              },
+              "baseline_cost": {
+                "type": "number"
+              },
+              "savings": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "operating_status",
+              "active_interval_cost",
+              "baseline_interval_cost",
+              "active_cost",
+              "baseline_cost",
+              "savings"
+            ]
+          }
+        },
+        "required": [
+          "request",
+          "inputs",
+          "value"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "invoice",
+        "pointer": "/report"
+      }
+    },
+    "active": {
+      "concept": "urn:noema:concept:StorageControlledGridExchange",
+      "schema": {
+        "description": "启用储能时计及线损的逐段送端轨迹。保留运行状态，拒绝工况也按实际功率计费。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "controlled"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "rejected"
+            ]
+          },
+          "network": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "grid_p_mw": {
+            "description": "平衡母线送端有功 MW，正购电、负售电。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "mode",
+          "status",
+          "network",
+          "storage_bus",
+          "clock_s",
+          "grid_p_mw"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "active",
+        "pointer": "/exchange"
+      }
+    },
+    "baseline": {
+      "concept": "urn:noema:concept:StorageDisabledGridExchange",
+      "schema": {
+        "description": "停用储能的送端轨迹。在原馈线和原负荷上将储能的有功和无功置零。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "disabled"
+          },
+          "network": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "grid_p_mw": {
+            "description": "平衡母线送端有功 MW，正购电、负售电。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "mode",
+          "network",
+          "storage_bus",
+          "clock_s",
+          "grid_p_mw"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "baseline",
+        "pointer": "/exchange"
+      }
+    },
+    "budget": {
+      "concept": "urn:noema:concept:StorageBudgetVerdict",
+      "schema": {
+        "anyOf": [
+          {
+            "description": "判断受控运行账单的净购电费是否不超过给定预算，并给出预算减费用的余额。",
+            "type": "object",
+            "properties": {
+              "request": {
+                "type": "object"
+              },
+              "value": {
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "object",
+                    "properties": {
+                      "verdict": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "unknown",
+                          "conditional",
+                          "conflict"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "verdict"
+                    ]
+                  }
+                },
+                "required": [
+                  "decision"
+                ]
+              },
+              "environment": {
+                "type": "object"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "request",
+              "value",
+              "environment",
+              "scope"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "budget"
+      },
+      "default": null
+    }
+  },
+  "process": [
+    {
+      "id": "active",
+      "op": "call",
+      "component": "active",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "equipment"
+        },
+        "feeder": {
+          "input": "feeder"
+        },
+        "dispatch_prices": {
+          "input": "dispatch_prices"
+        }
+      }
+    },
+    {
+      "id": "baseline",
+      "op": "call",
+      "component": "baseline",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "feeder"
+        }
+      }
+    },
+    {
+      "id": "options",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "options.py",
+        "function": "select",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "settlement": {
+          "input": "settlement"
+        },
+        "ceiling": {
+          "input": "ceiling"
+        }
+      }
+    },
+    {
+      "id": "settlement",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "step": "options",
+        "pointer": "/settlement"
+      },
+      "cases": {
+        "true": [],
+        "false": []
+      },
+      "results": {
+        "true": {
+          "input": "settlement"
+        },
+        "false": {
+          "step": "active",
+          "pointer": "/tariff"
+        }
+      }
+    },
+    {
+      "id": "invoice",
+      "op": "call",
+      "component": "invoice",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "settlement"
+        },
+        "active": {
+          "step": "active",
+          "pointer": "/exchange"
+        },
+        "baseline": {
+          "step": "baseline",
+          "pointer": "/exchange"
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "step": "options",
+        "pointer": "/ceiling"
+      },
+      "cases": {
+        "true": [
+          {
+            "id": "assess",
+            "op": "call",
+            "component": "budget",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "ceiling"
+              },
+              "bill": {
+                "step": "invoice",
+                "pointer": "/report"
+              }
+            }
+          }
+        ],
+        "false": []
+      },
+      "results": {
+        "true": {
+          "step": "assess",
+          "pointer": "/report"
+        },
+        "false": {
+          "literal": null
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

@@ -1,0 +1,424 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:boptest-heat-pump-simulation",
+  "version": "6.0.0",
+  "title": "BOPTEST 水系统热泵建筑仿真",
+  "scope": "固定 BOPTEST v0.8.0 发布提交所含 Linux x86_64 FMU。输入控制时序相对本次仿真起点，仿真绝对时间从 FMU 天气文件起点计。结果是该测试建筑模型的仿真输出，不代表现场测量或对任意建筑的校准结果。",
+  "promise": "使用官方 BOPTEST bestest_hydronic_heat_pump FMI 2.0 模型，按输入控制序列运行建筑热泵仿真并输出室温、功率、热流、COP 与累计能量。",
+  "sources": [
+    "https://github.com/ibpsa/project1-boptest/tree/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testcases/bestest_hydronic_heat_pump",
+    "https://github.com/ibpsa/project1-boptest/blob/e5a744c1c8a4615ccbaf55d16f9ecb918e90c35d/testing/references/bestest_hydronic_heat_pump/results_initialize_initial.csv",
+    "https://github.com/conda-forge/libgfortran-feedstock",
+    "https://conda.anaconda.org/conda-forge/linux-64/libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:BOPTESTHeatPumpSimulationRequest",
+      "schema": {
+        "description": "固定 Brussels 年度气象。时间均为秒，控制序列从 0 开始递增，控制比 0 至 1，温度设置用 K。",
+        "type": "object",
+        "properties": {
+          "start_time_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "step_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "strategy_result": {
+            "type": "object",
+            "properties": {
+              "schedule": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "time_s": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "controls": {
+                      "type": "object",
+                      "properties": {
+                        "oveFan_activate": {
+                          "type": "boolean"
+                        },
+                        "oveFan_u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "oveHeaPumY_activate": {
+                          "type": "boolean"
+                        },
+                        "oveHeaPumY_u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "ovePum_activate": {
+                          "type": "boolean"
+                        },
+                        "ovePum_u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "oveTSet_activate": {
+                          "type": "boolean"
+                        },
+                        "oveTSet_u": {
+                          "type": "number",
+                          "minimum": 278.15,
+                          "maximum": 308.15
+                        }
+                      },
+                      "required": [
+                        "oveFan_activate",
+                        "oveFan_u",
+                        "oveHeaPumY_activate",
+                        "oveHeaPumY_u",
+                        "ovePum_activate",
+                        "ovePum_u",
+                        "oveTSet_activate",
+                        "oveTSet_u"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "time_s",
+                    "controls"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "schedule"
+            ]
+          }
+        },
+        "required": [
+          "strategy_result"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:BOPTESTBuildingHeatPumpSimulationResult",
+      "schema": {
+        "description": "使用官方 BOPTEST bestest_hydronic_heat_pump FMI 2.0 模型，按输入控制序列运行建筑热泵仿真并输出室温、功率、热流、COP 与累计能量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:boptest-heat-pump-simulation/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "boptest-heat-pump-simulation/run.py",
+        "resources": {
+          "boptest-heat-pump-simulation/LICENSE": "LICENSE",
+          "boptest-heat-pump-simulation/resources/BOPTEST-LICENSE.md": "resources/BOPTEST-LICENSE.md",
+          "boptest-heat-pump-simulation/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "boptest-heat-pump-simulation/resources/SOURCES.json": "resources/SOURCES.json",
+          "boptest-heat-pump-simulation/resources/official-baseline-reference.json": "resources/official-baseline-reference.json",
+          "boptest-heat-pump-simulation/resources/bestest_hydronic_heat_pump-v0.8.0.fmu": "resources/bestest_hydronic_heat_pump-v0.8.0.fmu",
+          "boptest-heat-pump-simulation/resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2": "resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2"
+        },
+        "packages": {
+          "FMPy": "0.3.22",
+          "numpy": "1.26.4"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:boptest-heat-pump-simulation/scope"
+        },
+        "entry_file": "boptest-heat-pump-simulation/invariant.py",
+        "resources": {
+          "boptest-heat-pump-simulation/resources/BOPTEST-LICENSE.md": "resources/BOPTEST-LICENSE.md",
+          "boptest-heat-pump-simulation/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "boptest-heat-pump-simulation/resources/SOURCES.json": "resources/SOURCES.json",
+          "boptest-heat-pump-simulation/resources/official-baseline-reference.json": "resources/official-baseline-reference.json"
+        },
+        "modules": {
+          "boptest-heat-pump-simulation/criterion.py": "check.py"
+        },
+        "packages": {
+          "FMPy": "0.3.22",
+          "numpy": "1.26.4"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:boptest-heat-pump-simulation/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "official-initialize-baseline-0-to-1800-seconds",
+      "basis": "Selected values from the official BOPTEST v0.8.0 testing/references/bestest_hydronic_heat_pump/results_initialize_initial.csv artifact, whose full-file SHA-256 is recorded in resources/SOURCES.json. The activation flags are false, so the fixture reproduces the upstream FMU initialization baseline.",
+      "inputs": {
+        "request": {
+          "start_time_s": 0,
+          "duration_s": 1800,
+          "step_s": 30,
+          "strategy_result": {
+            "schedule": [
+              {
+                "time_s": 0,
+                "controls": {
+                  "oveFan_activate": false,
+                  "oveFan_u": 1,
+                  "oveHeaPumY_activate": false,
+                  "oveHeaPumY_u": 1,
+                  "ovePum_activate": false,
+                  "ovePum_u": 1,
+                  "oveTSet_activate": false,
+                  "oveTSet_u": 294.35
+                }
+              }
+            ]
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 0.001,
+          "rtol": 1e-06,
+          "inputs": {
+            "request": {
+              "start_time_s": 0,
+              "duration_s": 1800,
+              "step_s": 30,
+              "strategy_result": {
+                "schedule": [
+                  {
+                    "time_s": 0,
+                    "controls": {
+                      "oveFan_activate": false,
+                      "oveFan_u": 1,
+                      "oveHeaPumY_activate": false,
+                      "oveHeaPumY_u": 1,
+                      "ovePum_activate": false,
+                      "ovePum_u": 1,
+                      "oveTSet_activate": false,
+                      "oveTSet_u": 294.35
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "reference": {
+            "checkpoints": [
+              {
+                "time_s": 0.0,
+                "zone_temperature_k": 293.15,
+                "cop": 4.5359681160484495,
+                "compressor_power_w": 2444.398712673518,
+                "condenser_heat_w": 11087.714623596952,
+                "evaporator_heat_w": -8643.31591100347
+              },
+              {
+                "time_s": 30.0,
+                "zone_temperature_k": 293.11464261658773,
+                "cop": 4.187002632120968,
+                "compressor_power_w": 2456.1751833392773,
+                "condenser_heat_w": 10284.011957591754,
+                "evaporator_heat_w": -7827.836774173026
+              },
+              {
+                "time_s": 60.0,
+                "zone_temperature_k": 293.0795987851973,
+                "cop": 4.000921759770126,
+                "compressor_power_w": 2482.9496069058914,
+                "condenser_heat_w": 9934.087110682462,
+                "evaporator_heat_w": -7451.137503856224
+              },
+              {
+                "time_s": 1800.0,
+                "zone_temperature_k": 292.3161664350266,
+                "cop": 3.7182079637341188,
+                "compressor_power_w": 2951.5609338352097,
+                "condenser_heat_w": 10974.51736963259,
+                "evaporator_heat_w": -8022.956435809071
+              }
+            ]
+          },
+          "scope": "urn:noema:component:boptest-heat-pump-simulation:6.0.0/case/official-initialize-baseline-0-to-1800-seconds/scope",
+          "case_scope": "urn:noema:component:boptest-heat-pump-simulation:6.0.0/case/official-initialize-baseline-0-to-1800-seconds/scope",
+          "comparison": "BOPTEST BESTEST hydronic heat-pump initialize reference checkpoints"
+        },
+        "entry_file": "boptest-heat-pump-simulation/qualification.py",
+        "modules": {
+          "boptest-heat-pump-simulation/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "boptest-heat-pump-simulation/LICENSE": "LICENSE",
+    "boptest-heat-pump-simulation/resources/BOPTEST-LICENSE.md": "resources/BOPTEST-LICENSE.md",
+    "boptest-heat-pump-simulation/resources/SHA256SUMS": "resources/SHA256SUMS",
+    "boptest-heat-pump-simulation/resources/SOURCES.json": "resources/SOURCES.json",
+    "boptest-heat-pump-simulation/resources/official-baseline-reference.json": "resources/official-baseline-reference.json",
+    "boptest-heat-pump-simulation/resources/bestest_hydronic_heat_pump-v0.8.0.fmu": "resources/bestest_hydronic_heat_pump-v0.8.0.fmu",
+    "boptest-heat-pump-simulation/resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2": "resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py",
+    "boptest-heat-pump-simulation/run.py": "run.py"
+  },
+  "metadata": {
+    "key": "boptest-heat-pump-simulation",
+    "group": "building",
+    "verification": "checker 独立核对时间序列、输入执行范围、热泵第一定律 Q_cond = P_compressor - Q_evaporator、COP = Q_cond / P_compressor 和梯形积分能量。oracle 将官方 BOPTEST initialize reference CSV 中的温度、功率、热量和 COP 与运行结果比较。",
+    "regression": {
+      "profile": "building",
+      "env": {}
+    }
+  },
+  "delivery": {
+    "plant": {
+      "entry": "boptest-heat-pump-simulation/run.py",
+      "function": "run",
+      "license": "boptest-heat-pump-simulation/LICENSE",
+      "environment": {
+        "platform": "linux-x86_64",
+        "python": "3.12.3",
+        "packages": {
+          "FMPy": "0.3.22",
+          "numpy": "1.26.4"
+        }
+      },
+      "files": {
+        "boptest-heat-pump-simulation/run.py": "run.py",
+        "boptest-heat-pump-simulation/LICENSE": "LICENSE",
+        "boptest-heat-pump-simulation/resources/BOPTEST-LICENSE.md": "resources/BOPTEST-LICENSE.md",
+        "boptest-heat-pump-simulation/resources/SOURCES.json": "resources/SOURCES.json",
+        "boptest-heat-pump-simulation/resources/bestest_hydronic_heat_pump-v0.8.0.fmu": "resources/bestest_hydronic_heat_pump-v0.8.0.fmu",
+        "boptest-heat-pump-simulation/resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2": "resources/conda-forge-libgfortran-ng-7.5.0-hdf63c60_13.tar.bz2"
+      },
+      "dependencies": {}
+    }
+  }
+}

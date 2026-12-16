@@ -1,0 +1,419 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:bestest-600-910-energyplus",
+  "version": "6.0.0",
+  "title": "BESTEST 600 与 910 年度热负荷仿真",
+  "scope": "EnergyPlus 8.8.0，BESTEST-GSR 2020 建模范围的 600 低热容量基准例与 910 高热容量南向遮阳例，二者共用 725650TYCST.epw。另读取 BESTEST-GSR v25.2 发布包的 600/900/910 结果摘要及 EnergyPlus 25.2 / OpenStudio 3.11 历史汇总。该组件的固定案例只覆盖 600 与 910，不输出规范符合性判定。组件不包含标准正文或数值 acceptance tables。",
+  "promise": "用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。",
+  "sources": [
+    "https://github.com/NatLabRockies/BESTEST-GSR/tree/80c3f2e56a501da996676086573f4c7f29fe9c5c",
+    "https://github.com/NatLabRockies/BESTEST-GSR/blob/80c3f2e56a501da996676086573f4c7f29fe9c5c/results/historical/OpenStudio_3_11_0.csv",
+    "https://github.com/NatLabRockies/EnergyPlus/tree/v8.8.0",
+    "https://github.com/NatLabRockies/BESTEST-GSR/releases/tag/v25.2",
+    "https://www.ashrae.org/technical-resources/bookstore/ashrae-building-energy-simulation-and-performance-modeling-resources"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:BESTEST600910AnnualSimulationRequest",
+      "schema": {
+        "description": "固定气象下同时运行 BESTEST 600 与 910，顺序按轻型、重型。",
+        "type": "object",
+        "properties": {
+          "case_numbers": {
+            "const": [
+              "600",
+              "910"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:BESTEST600910AnnualThermalLoadComparison",
+      "schema": {
+        "description": "用同一 Tucson 天气独立运行 BESTEST-GSR 600 和 910 年度建筑热模型，返回逐时温度/负荷，并与固定上游发布参考及另一版本的历史汇总并列核对。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:bestest-600-910-energyplus/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "bestest-600-910-energyplus/run.py",
+        "resources": {
+          "bestest-600-910-energyplus/resources/725650TYCST.epw": "resources/725650TYCST.epw",
+          "bestest-600-910-energyplus/resources/BESTEST-600.idf": "resources/BESTEST-600.idf",
+          "bestest-600-910-energyplus/resources/BESTEST-910.idf": "resources/BESTEST-910.idf",
+          "bestest-600-910-energyplus/resources/BESTEST-GSR-LICENSE.md": "resources/BESTEST-GSR-LICENSE.md",
+          "bestest-600-910-energyplus/resources/ENERGYPLUS-8.8-LICENSE.txt": "resources/ENERGYPLUS-8.8-LICENSE.txt",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case600-results.json": "resources/GSR-release-v25.2-case600-results.json",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case900-results.json": "resources/GSR-release-v25.2-case900-results.json",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case910-results.json": "resources/GSR-release-v25.2-case910-results.json",
+          "bestest-600-910-energyplus/resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv": "resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv",
+          "bestest-600-910-energyplus/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "bestest-600-910-energyplus/resources/SOURCES.json": "resources/SOURCES.json",
+          "bestest-600-910-energyplus/resources/case-600-local-reference.json": "resources/case-600-local-reference.json",
+          "bestest-600-910-energyplus/resources/case-910-local-reference.json": "resources/case-910-local-reference.json"
+        },
+        "packages": {},
+        "tools": {
+          "ENERGYPLUS_88_EXECUTABLE": "/opt/energyplus88/energyplus"
+        },
+        "options": {
+          "energyplus_executable": "ENERGYPLUS_88_EXECUTABLE"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:bestest-600-910-energyplus/scope"
+        },
+        "entry_file": "bestest-600-910-energyplus/invariant.py",
+        "resources": {
+          "bestest-600-910-energyplus/resources/725650TYCST.epw": "resources/725650TYCST.epw",
+          "bestest-600-910-energyplus/resources/BESTEST-600.idf": "resources/BESTEST-600.idf",
+          "bestest-600-910-energyplus/resources/BESTEST-910.idf": "resources/BESTEST-910.idf",
+          "bestest-600-910-energyplus/resources/BESTEST-GSR-LICENSE.md": "resources/BESTEST-GSR-LICENSE.md",
+          "bestest-600-910-energyplus/resources/ENERGYPLUS-8.8-LICENSE.txt": "resources/ENERGYPLUS-8.8-LICENSE.txt",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case600-results.json": "resources/GSR-release-v25.2-case600-results.json",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case900-results.json": "resources/GSR-release-v25.2-case900-results.json",
+          "bestest-600-910-energyplus/resources/GSR-release-v25.2-case910-results.json": "resources/GSR-release-v25.2-case910-results.json",
+          "bestest-600-910-energyplus/resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv": "resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv",
+          "bestest-600-910-energyplus/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "bestest-600-910-energyplus/resources/SOURCES.json": "resources/SOURCES.json",
+          "bestest-600-910-energyplus/resources/case-600-local-reference.json": "resources/case-600-local-reference.json",
+          "bestest-600-910-energyplus/resources/case-910-local-reference.json": "resources/case-910-local-reference.json"
+        },
+        "modules": {
+          "bestest-600-910-energyplus/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:bestest-600-910-energyplus/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "same-tucson-weather-bestest-600-910",
+      "basis": "Local expected values were independently extracted from EnergyPlus 8.8.0-7c3bbe4830 runs of the pinned upstream BESTEST-GSR 600 and 910 test_output IDFs with identical 725650TYCST.epw. Annual Joule output is converted using 3.6e9 J/MWh. The adjacent EnergyPlus 25.2 / OpenStudio 3.11 historical totals are from the repository OpenStudio_3_11_0.csv and provide a separate published-version comparison. This is case reproducibility data, not a standards conformity determination. The upstream BESTEST-GSR v25.2 release archives also include result JSON for cases 600, 900, and 910. The bundled run metadata reports EnergyPlus 25.1.0-1c11a3d85f. The 900 and 910 release records identify 900 as the high-mass base case and 910 as the high-mass south-shading variant. The component stores the three compact release JSON files, their exact digests, and compares rather than conflates these outputs with the separately reported 8.8.0 replay.",
+      "inputs": {
+        "request": {
+          "case_numbers": [
+            "600",
+            "910"
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "case_numbers": [
+                "600",
+                "910"
+              ]
+            }
+          },
+          "reference": {
+            "energyplus_version": "8.8.0-7c3bbe4830",
+            "weather_sha256": "1d0402144460a26265555a18a9cdfe4f0f7d9b4f57d6194847af7959b518571f",
+            "historical_comparison_tool_versions": "EnergyPlus 25.2.0 / OpenStudio 3.11.0",
+            "historical_totals_mwh": {
+              "600": {
+                "heating": 4.325,
+                "cooling": 6.04167
+              },
+              "910": {
+                "heating": 1.95278,
+                "cooling": 1.38611
+              }
+            },
+            "upstream_gsr_cases": {
+              "600": {
+                "case_label": "600 - Base Case",
+                "energyplus_version": "25.1.0-1c11a3d85f",
+                "annual_heating_mwh": 4.325,
+                "annual_cooling_mwh": 6.041666666666667,
+                "average_zone_temperature_c": 23.159728637213185,
+                "minimum_zone_temperature_c": 19.999999999999996,
+                "maximum_zone_temperature_c": 27.000000000000004
+              },
+              "900": {
+                "case_label": "900 - High-Mass Base Case",
+                "energyplus_version": "25.1.0-1c11a3d85f",
+                "annual_heating_mwh": 1.661111111111111,
+                "annual_cooling_mwh": 2.4916666666666663,
+                "average_zone_temperature_c": 24.07348973199155,
+                "minimum_zone_temperature_c": 19.999999999999996,
+                "maximum_zone_temperature_c": 27.000000000000004
+              },
+              "910": {
+                "case_label": "910 - High-Mass South Shading",
+                "energyplus_version": "25.1.0-1c11a3d85f",
+                "annual_heating_mwh": 1.9527777777777777,
+                "annual_cooling_mwh": 1.3861111111111108,
+                "average_zone_temperature_c": 23.627024432758166,
+                "minimum_zone_temperature_c": 19.999999999999996,
+                "maximum_zone_temperature_c": 27.000000000000004
+              }
+            },
+            "scenarios": [
+              {
+                "case_number": "600",
+                "annual_heating_mwh": 4.192210206443476,
+                "annual_cooling_mwh": 6.322002625686705,
+                "temperature_range_c": {
+                  "minimum": 19.99999999999991,
+                  "maximum": 27.00000000000034
+                },
+                "historical_energyplus_25_2_openstudio_3_11_mwh": {
+                  "heating": 4.325,
+                  "cooling": 6.04167
+                },
+                "upstream_gsr_release_result": {
+                  "case_label": "600 - Base Case",
+                  "energyplus_version": "25.1.0-1c11a3d85f",
+                  "annual_heating_mwh": 4.325,
+                  "annual_cooling_mwh": 6.041666666666667,
+                  "average_zone_temperature_c": 23.159728637213185,
+                  "minimum_zone_temperature_c": 19.999999999999996,
+                  "maximum_zone_temperature_c": 27.000000000000004
+                },
+                "checkpoints": [
+                  {
+                    "hour_index": 1,
+                    "month": 1,
+                    "day": 1,
+                    "hour_ending": 1,
+                    "mean_air_temperature_c": 20.000000000000146,
+                    "sensible_heating_j": 8488913.95600602,
+                    "sensible_cooling_j": 0.0
+                  },
+                  {
+                    "hour_index": 4320,
+                    "month": 6,
+                    "day": 29,
+                    "hour_ending": 24,
+                    "mean_air_temperature_c": 25.88882458731973,
+                    "sensible_heating_j": 0.0,
+                    "sensible_cooling_j": 0.0
+                  },
+                  {
+                    "hour_index": 8760,
+                    "month": 12,
+                    "day": 31,
+                    "hour_ending": 24,
+                    "mean_air_temperature_c": 20.00000000000014,
+                    "sensible_heating_j": 11285121.754353985,
+                    "sensible_cooling_j": 0.0
+                  }
+                ]
+              },
+              {
+                "case_number": "910",
+                "annual_heating_mwh": 1.7875965214351672,
+                "annual_cooling_mwh": 1.4961845717436286,
+                "temperature_range_c": {
+                  "minimum": 19.999999999999932,
+                  "maximum": 27.00000000000014
+                },
+                "historical_energyplus_25_2_openstudio_3_11_mwh": {
+                  "heating": 1.95278,
+                  "cooling": 1.38611
+                },
+                "upstream_gsr_release_result": {
+                  "case_label": "910 - High-Mass South Shading",
+                  "energyplus_version": "25.1.0-1c11a3d85f",
+                  "annual_heating_mwh": 1.9527777777777777,
+                  "annual_cooling_mwh": 1.3861111111111108,
+                  "average_zone_temperature_c": 23.627024432758166,
+                  "minimum_zone_temperature_c": 19.999999999999996,
+                  "maximum_zone_temperature_c": 27.000000000000004
+                },
+                "checkpoints": [
+                  {
+                    "hour_index": 1,
+                    "month": 1,
+                    "day": 1,
+                    "hour_ending": 1,
+                    "mean_air_temperature_c": 19.999999999999986,
+                    "sensible_heating_j": 4498217.529427882,
+                    "sensible_cooling_j": 0.0
+                  },
+                  {
+                    "hour_index": 4320,
+                    "month": 6,
+                    "day": 29,
+                    "hour_ending": 24,
+                    "mean_air_temperature_c": 27.000000000000014,
+                    "sensible_heating_j": 0.0,
+                    "sensible_cooling_j": 1005472.7849631205
+                  },
+                  {
+                    "hour_index": 8760,
+                    "month": 12,
+                    "day": 31,
+                    "hour_ending": 24,
+                    "mean_air_temperature_c": 20.000000000000046,
+                    "sensible_heating_j": 7274772.4236297235,
+                    "sensible_cooling_j": 0.0
+                  }
+                ]
+              }
+            ]
+          },
+          "scope": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope",
+          "case_scope": "urn:noema:component:bestest-600-910-energyplus:6.0.0/case/same-tucson-weather-bestest-600-910/scope",
+          "comparison": "BESTEST 600 and 910 Tucson annual simulation reproducibility"
+        },
+        "entry_file": "bestest-600-910-energyplus/qualification.py",
+        "modules": {
+          "bestest-600-910-energyplus/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "bestest-600-910-energyplus/resources/725650TYCST.epw": "resources/725650TYCST.epw",
+    "bestest-600-910-energyplus/resources/BESTEST-600.idf": "resources/BESTEST-600.idf",
+    "bestest-600-910-energyplus/resources/BESTEST-910.idf": "resources/BESTEST-910.idf",
+    "bestest-600-910-energyplus/resources/BESTEST-GSR-LICENSE.md": "resources/BESTEST-GSR-LICENSE.md",
+    "bestest-600-910-energyplus/resources/ENERGYPLUS-8.8-LICENSE.txt": "resources/ENERGYPLUS-8.8-LICENSE.txt",
+    "bestest-600-910-energyplus/resources/GSR-release-v25.2-case600-results.json": "resources/GSR-release-v25.2-case600-results.json",
+    "bestest-600-910-energyplus/resources/GSR-release-v25.2-case900-results.json": "resources/GSR-release-v25.2-case900-results.json",
+    "bestest-600-910-energyplus/resources/GSR-release-v25.2-case910-results.json": "resources/GSR-release-v25.2-case910-results.json",
+    "bestest-600-910-energyplus/resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv": "resources/OpenStudio-3.11-EnergyPlus-25.2-historical.csv",
+    "bestest-600-910-energyplus/resources/SHA256SUMS": "resources/SHA256SUMS",
+    "bestest-600-910-energyplus/resources/SOURCES.json": "resources/SOURCES.json",
+    "bestest-600-910-energyplus/resources/case-600-local-reference.json": "resources/case-600-local-reference.json",
+    "bestest-600-910-energyplus/resources/case-910-local-reference.json": "resources/case-910-local-reference.json",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "bestest-600-910-energyplus",
+    "group": "building",
+    "verification": "独立 checker 重积分本地 8760 小时热量与温度范围，并重新解析固定历史 CSV 和 GSR release JSON。oracle 对照 EnergyPlus 8.8 本地复跑点、GSR release 运行摘要及历史汇总。通过表示固定输入复现与跨版本对照通过，不表示规范符合。",
+    "regression": {
+      "profile": "building",
+      "env": {
+        "ENERGYPLUS_88_EXECUTABLE": "/opt/energyplus88/energyplus"
+      }
+    }
+  }
+}

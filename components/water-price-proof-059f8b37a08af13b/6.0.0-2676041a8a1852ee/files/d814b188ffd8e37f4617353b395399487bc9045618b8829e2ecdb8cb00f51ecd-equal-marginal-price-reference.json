@@ -1,1 +1,0 @@
-{"all_prices":"pass","cost":{"range":[40,40],"verdict":"pass"},"counterexample":null,"optimal":"pass","tie":{"cost":40,"price":3,"purchase_m3":[0,10],"reservoir_m3":[10,0]}}

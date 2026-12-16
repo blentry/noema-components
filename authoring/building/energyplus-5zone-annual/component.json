@@ -1,0 +1,340 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:energyplus-5zone-annual",
+  "version": "6.0.2",
+  "title": "EnergyPlus 五区建筑年度能耗仿真",
+  "scope": "固定上游 5ZoneAirCooled.idf 和芝加哥 O'Hare TMY3 EPW。年度仿真按模型自带的运行日历进行。此组件输出原模型的仿真量，不是实际建筑计量值、基准认证结果或热泵控制模型。请求需通过 parameters.energyplus_executable 指向已安装的 Linux EnergyPlus 26.2.0 可执行文件。",
+  "promise": "调用官方 EnergyPlus 26.2.0，使用官方 5ZoneAirCooled 样例建筑与芝加哥 TMY3 气象文件运行全年逐时仿真，返回五个空间的温度、逐时供热/制冷负荷及全楼用电量。",
+  "sources": [
+    "https://github.com/NatLabRockies/EnergyPlus/tree/v26.2.0",
+    "https://github.com/NatLabRockies/EnergyPlus/blob/v26.2.0/LICENSE.txt",
+    "https://github.com/NatLabRockies/EnergyPlus/blob/v26.2.0/testfiles/5ZoneAirCooled.idf",
+    "https://energyplus.net/weather",
+    "https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/EnergyPlus-26.2.0-4bd7a1f26f-Linux-Ubuntu24.04-x86_64.run"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:EnergyPlusAnnualBuildingSimulationRequest",
+      "schema": {
+        "description": "使用固定五区建筑和 Chicago TMY3 完整年。",
+        "type": "object",
+        "properties": {
+          "run_period": {
+            "const": "annual"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:EnergyPlusFiveZoneAnnualSimulationResult",
+      "schema": {
+        "description": "调用官方 EnergyPlus 26.2.0，使用官方 5ZoneAirCooled 样例建筑与芝加哥 TMY3 气象文件运行全年逐时仿真，返回五个空间的温度、逐时供热/制冷负荷及全楼用电量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:energyplus-5zone-annual/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "energyplus-5zone-annual/run.py",
+        "resources": {
+          "energyplus-5zone-annual/resources/5ZoneAirCooled.idf": "resources/5ZoneAirCooled.idf",
+          "energyplus-5zone-annual/resources/ASSET-LICENSES.md": "resources/ASSET-LICENSES.md",
+          "energyplus-5zone-annual/resources/Chicago-OHare-TMY3.epw": "resources/Chicago-OHare-TMY3.epw",
+          "energyplus-5zone-annual/resources/ENERGYPLUS-LICENSE.txt": "resources/ENERGYPLUS-LICENSE.txt",
+          "energyplus-5zone-annual/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "energyplus-5zone-annual/resources/SOURCES.json": "resources/SOURCES.json"
+        },
+        "packages": {},
+        "tools": {
+          "ENERGYPLUS_EXECUTABLE": "/opt/energyplus26/energyplus"
+        },
+        "options": {
+          "energyplus_executable": "ENERGYPLUS_EXECUTABLE"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:energyplus-5zone-annual/scope"
+        },
+        "entry_file": "energyplus-5zone-annual/invariant.py",
+        "resources": {
+          "energyplus-5zone-annual/resources/5ZoneAirCooled.idf": "resources/5ZoneAirCooled.idf",
+          "energyplus-5zone-annual/resources/ASSET-LICENSES.md": "resources/ASSET-LICENSES.md",
+          "energyplus-5zone-annual/resources/Chicago-OHare-TMY3.epw": "resources/Chicago-OHare-TMY3.epw",
+          "energyplus-5zone-annual/resources/ENERGYPLUS-LICENSE.txt": "resources/ENERGYPLUS-LICENSE.txt",
+          "energyplus-5zone-annual/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "energyplus-5zone-annual/resources/SOURCES.json": "resources/SOURCES.json"
+        },
+        "modules": {
+          "energyplus-5zone-annual/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:energyplus-5zone-annual/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "official-five-zone-annual-run",
+      "basis": "Values were independently extracted from a local run of EnergyPlus 26.2.0-4bd7a1f26f with the upstream 5ZoneAirCooled.idf, the pinned Chicago O’Hare TMY3 EPW, and hourly output requests. The IDF and EPW are official release materials. This locally generated reproducibility reference is not an upstream published benchmark result.",
+      "inputs": {
+        "request": {
+          "run_period": "annual"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-06,
+          "inputs": {
+            "request": {
+              "run_period": "annual"
+            }
+          },
+          "reference": {
+            "energyplus_version": "26.2.0-4bd7a1f26f",
+            "weather": "Chicago O'Hare TMY3",
+            "annual_energy_kwh": {
+              "facility_electricity": 43510.130077602975,
+              "five_zone_sensible_heating": 6014.71701014989,
+              "five_zone_sensible_cooling": 14396.940124372746
+            },
+            "zone_temperature_range_c": {
+              "SPACE1-1": {
+                "minimum_c": 16.699336059117957,
+                "maximum_c": 27.352470327448728
+              },
+              "SPACE2-1": {
+                "minimum_c": 16.698789609398858,
+                "maximum_c": 30.64627504418415
+              },
+              "SPACE3-1": {
+                "minimum_c": 16.699298940560723,
+                "maximum_c": 27.16301285448848
+              },
+              "SPACE4-1": {
+                "minimum_c": 16.698601683334854,
+                "maximum_c": 31.06553224559584
+              },
+              "SPACE5-1": {
+                "minimum_c": 17.125021030223873,
+                "maximum_c": 24.289978873615688
+              }
+            },
+            "checkpoints": [
+              {
+                "hour_index": 1,
+                "month": 1,
+                "day": 1,
+                "hour_ending": 1,
+                "outdoor_temperature_c": -8.2625,
+                "zone_mean_air_temperature_c": {
+                  "SPACE1-1": 17.371813882657722,
+                  "SPACE2-1": 17.599203348207542,
+                  "SPACE3-1": 17.391456785195665,
+                  "SPACE4-1": 17.600807254080966,
+                  "SPACE5-1": 19.195291229100967
+                },
+                "facility_electricity_kwh": 0.8513778494216755
+              },
+              {
+                "hour_index": 12,
+                "month": 1,
+                "day": 1,
+                "hour_ending": 12,
+                "outdoor_temperature_c": -3.9375,
+                "zone_mean_air_temperature_c": {
+                  "SPACE1-1": 22.7204257665817,
+                  "SPACE2-1": 23.878414619456763,
+                  "SPACE3-1": 22.201661786676155,
+                  "SPACE4-1": 22.201952405925542,
+                  "SPACE5-1": 23.28083164356806
+                },
+                "facility_electricity_kwh": 12.0245371989704
+              },
+              {
+                "hour_index": 4320,
+                "month": 6,
+                "day": 29,
+                "hour_ending": 24,
+                "outdoor_temperature_c": 18.3,
+                "zone_mean_air_temperature_c": {
+                  "SPACE1-1": 21.15000147543523,
+                  "SPACE2-1": 21.20146423337525,
+                  "SPACE3-1": 21.170777139296906,
+                  "SPACE4-1": 21.21393558260185,
+                  "SPACE5-1": 21.5574080285831
+                },
+                "facility_electricity_kwh": 1.375
+              },
+              {
+                "hour_index": 8760,
+                "month": 12,
+                "day": 31,
+                "hour_ending": 24,
+                "outdoor_temperature_c": -5.6875,
+                "zone_mean_air_temperature_c": {
+                  "SPACE1-1": 17.16790039263283,
+                  "SPACE2-1": 17.47323376177638,
+                  "SPACE3-1": 17.204208398299897,
+                  "SPACE4-1": 17.48264398894679,
+                  "SPACE5-1": 18.997614654789622
+                },
+                "facility_electricity_kwh": 0.8513778494216755
+              }
+            ]
+          },
+          "scope": "urn:noema:component:energyplus-5zone-annual:6.0.2/case/official-five-zone-annual-run/scope",
+          "case_scope": "urn:noema:component:energyplus-5zone-annual:6.0.2/case/official-five-zone-annual-run/scope",
+          "comparison": "EnergyPlus 26.2.0 5ZoneAirCooled with pinned Chicago TMY3 input"
+        },
+        "entry_file": "energyplus-5zone-annual/qualification.py",
+        "resources": {
+          "energyplus-5zone-annual/resources/derived-reference.json": "resources/derived-reference.json"
+        },
+        "modules": {
+          "energyplus-5zone-annual/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "energyplus-5zone-annual/resources/5ZoneAirCooled.idf": "resources/5ZoneAirCooled.idf",
+    "energyplus-5zone-annual/resources/ASSET-LICENSES.md": "resources/ASSET-LICENSES.md",
+    "energyplus-5zone-annual/resources/Chicago-OHare-TMY3.epw": "resources/Chicago-OHare-TMY3.epw",
+    "energyplus-5zone-annual/resources/ENERGYPLUS-LICENSE.txt": "resources/ENERGYPLUS-LICENSE.txt",
+    "energyplus-5zone-annual/resources/SHA256SUMS": "resources/SHA256SUMS",
+    "energyplus-5zone-annual/resources/SOURCES.json": "resources/SOURCES.json",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "energyplus-5zone-annual/resources/derived-reference.json": "resources/derived-reference.json",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "energyplus-5zone-annual",
+    "group": "building",
+    "verification": "独立 checker 检查年度 8760 个连续小时、有限数值、温度和功率字段、总电量对逐小时设施电量的求和关系，以及供热/制冷年度能量对逐时负荷的积分关系。oracle 将固定官方工具版本在 pinned IDF、EPW 上实跑得到的独立参考摘要及若干全年时点与结果对照。该参考是本组件的可复现运行参考，不宣称为 EnergyPlus 上游公布的基准答案。",
+    "regression": {
+      "profile": "building",
+      "env": {
+        "ENERGYPLUS_EXECUTABLE": "/opt/energyplus26/energyplus"
+      }
+    }
+  }
+}

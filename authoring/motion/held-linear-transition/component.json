@@ -1,0 +1,557 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:held-linear-transition",
+  "version": "6.1.0",
+  "title": "Sampled state transition for linear systems under a zero-order hold (ZOH)",
+  "scope": "Real finite time-invariant coefficients in a consistent coordinate system. Each named input is held constant over the left-closed, right-open interval. Sampling time is in seconds. Units are explicit labels in the declared state order and by channel name. The caller supplies consistent coefficients and all application-specific conditions. No unit conversion, interpolation, feedback or scenario selection.",
+  "promise": "Discretize dx/dt = A x + sum(b_j u_j) for one sample. Return F and the named columns G for x_next = F x + sum(G[name] u[name]), with dt_s, hold, state_units, channel_units and the supplied applicability conditions. Deliver transition(request) and the independent check for local use.",
+  "sources": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.expm.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:HeldLinearModel",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "dx/dt = A x + sum(column_j u_j) in the supplied state order. Coefficients are real and constant.",
+        "$defs": {
+          "label": {
+            "type": "string",
+            "pattern": "^\\S(?:.*\\S)?$"
+          },
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "A",
+          "channels",
+          "state_units",
+          "dt_s",
+          "hold",
+          "conditions"
+        ],
+        "properties": {
+          "A": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/vector"
+            },
+            "description": "Square generator. A[i,j] is in state_unit[i] per second per state_unit[j]."
+          },
+          "channels": {
+            "type": "array",
+            "minItems": 1,
+            "description": "One or more distinct named scalar held inputs. Order has no significance.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "unit",
+                "column"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "#/$defs/label"
+                },
+                "unit": {
+                  "$ref": "#/$defs/label"
+                },
+                "column": {
+                  "$ref": "#/$defs/vector",
+                  "description": "One coefficient per derivative in state order, in state units per second per input unit."
+                }
+              }
+            }
+          },
+          "state_units": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "description": "One unit per coordinate. Use 1 for a dimensionless variable."
+          },
+          "dt_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Constant sample period in seconds"
+          },
+          "hold": {
+            "const": "zoh",
+            "description": "Each input is constant over [t,t+dt_s)."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "description": "Application assumptions to carry forward. Supply [] if none are added."
+          }
+        }
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:HeldLinearTransition",
+      "schema": {
+        "type": "object",
+        "required": [
+          "request",
+          "value",
+          "scope",
+          "environment"
+        ],
+        "description": "Original continuous model and a discrete step with named columns, valid only under the stated conditions.",
+        "$defs": {
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "properties": {
+          "value": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "F",
+              "G",
+              "dt_s",
+              "hold",
+              "state_units",
+              "channel_units",
+              "conditions"
+            ],
+            "properties": {
+              "F": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/vector"
+                },
+                "description": "Free state transition matrix in state order"
+              },
+              "G": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "$ref": "#/$defs/vector"
+                },
+                "description": "State increment per unit held input keyed by channel name"
+              },
+              "dt_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "hold": {
+                "const": "zoh"
+              },
+              "state_units": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "channel_units": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:held-linear-transition/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "held-linear-transition/run.py",
+        "resources": {
+          "held-linear-transition/resources/transition.py": "resources/transition.py"
+        },
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:mechanics",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:held-linear-transition/scope"
+        },
+        "entry_file": "held-linear-transition/invariant.py",
+        "modules": {
+          "held-linear-transition/criterion.py": "check.py"
+        },
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:held-linear-transition/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "thermal-lag",
+      "basis": "For constant heat Q, T(t) = Q/2 + (T(0)-Q/2) exp(-t/2). At two seconds the two coefficients are exp(-1) and (1-exp(-1))/2.",
+      "inputs": {
+        "request": {
+          "A": [
+            [
+              -0.5
+            ]
+          ],
+          "state_units": [
+            "K"
+          ],
+          "dt_s": 2,
+          "hold": "zoh",
+          "channels": [
+            {
+              "name": "heat",
+              "unit": "W",
+              "column": [
+                0.25
+              ]
+            }
+          ],
+          "conditions": [
+            "Temperature is relative to a fixed ambient temperature."
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "inputs": {
+            "request": {
+              "A": [
+                [
+                  -0.5
+                ]
+              ],
+              "state_units": [
+                "K"
+              ],
+              "dt_s": 2,
+              "hold": "zoh",
+              "channels": [
+                {
+                  "name": "heat",
+                  "unit": "W",
+                  "column": [
+                    0.25
+                  ]
+                }
+              ],
+              "conditions": [
+                "Temperature is relative to a fixed ambient temperature."
+              ]
+            }
+          },
+          "reference": {
+            "F": [
+              [
+                0.36787944117144233
+              ]
+            ],
+            "G": {
+              "heat": [
+                0.31606027941427883
+              ]
+            }
+          },
+          "scope": "urn:noema:component:held-linear-transition:6.1.0/case/thermal-lag/scope",
+          "case_scope": "urn:noema:component:held-linear-transition:6.1.0/case/thermal-lag/scope",
+          "comparison": "held-linear-transition"
+        },
+        "entry_file": "held-linear-transition/qualification.py",
+        "modules": {
+          "held-linear-transition/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "acceleration-and-drift",
+      "basis": "Integrating velocity gives position p+h(v+d)+a h^2/2 and velocity v+a h. Drift d moves position alone. The singular generator needs no inverse.",
+      "inputs": {
+        "request": {
+          "A": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "state_units": [
+            "m",
+            "m/s"
+          ],
+          "dt_s": 0.25,
+          "hold": "zoh",
+          "channels": [
+            {
+              "name": "drift",
+              "unit": "m/s",
+              "column": [
+                1,
+                0
+              ]
+            },
+            {
+              "name": "acceleration",
+              "unit": "m/s^2",
+              "column": [
+                0,
+                1
+              ]
+            }
+          ],
+          "conditions": [
+            "Velocity is relative to the drifting frame.",
+            "Both inputs are constant on each sample interval."
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-12,
+          "inputs": {
+            "request": {
+              "A": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "state_units": [
+                "m",
+                "m/s"
+              ],
+              "dt_s": 0.25,
+              "hold": "zoh",
+              "channels": [
+                {
+                  "name": "drift",
+                  "unit": "m/s",
+                  "column": [
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "name": "acceleration",
+                  "unit": "m/s^2",
+                  "column": [
+                    0,
+                    1
+                  ]
+                }
+              ],
+              "conditions": [
+                "Velocity is relative to the drifting frame.",
+                "Both inputs are constant on each sample interval."
+              ]
+            }
+          },
+          "reference": {
+            "F": [
+              [
+                1,
+                0.25
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "G": {
+              "drift": [
+                0.25,
+                0
+              ],
+              "acceleration": [
+                0.03125,
+                0.25
+              ]
+            }
+          },
+          "scope": "urn:noema:component:held-linear-transition:6.1.0/case/acceleration-and-drift/scope",
+          "case_scope": "urn:noema:component:held-linear-transition:6.1.0/case/acceleration-and-drift/scope",
+          "comparison": "held-linear-transition"
+        },
+        "entry_file": "held-linear-transition/qualification.py",
+        "modules": {
+          "held-linear-transition/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "held-linear-transition/resources/transition.py": "resources/transition.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py",
+    "held-linear-transition/check.py": "check.py",
+    "held-linear-transition/USAGE.md": "USAGE.md",
+    "held-linear-transition/LICENSE": "LICENSE"
+  },
+  "metadata": {
+    "key": "held-linear-transition",
+    "group": "fields",
+    "verification": "Exponentiate the augmented generator with constant input states. Independently integrate the original differential equation with DOP853 from each state basis and from zero with each unit input. Compare each coefficient at absolute tolerance 2e-11 and relative tolerance 2e-9. Check channel identities, units, sample period, hold and assumptions. Fixed scalar and singular two-channel problems have analytic solutions.",
+    "regression": {
+      "profile": "mechanics",
+      "env": {}
+    }
+  },
+  "delivery": {
+    "transition": {
+      "entry": "held-linear-transition/resources/transition.py",
+      "function": "transition",
+      "license": "held-linear-transition/LICENSE",
+      "environment": {
+        "python": "3.12.3",
+        "packages": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      },
+      "files": {
+        "held-linear-transition/resources/transition.py": "resources/transition.py",
+        "held-linear-transition/check.py": "check.py",
+        "held-linear-transition/USAGE.md": "USAGE.md",
+        "held-linear-transition/LICENSE": "LICENSE"
+      },
+      "dependencies": {}
+    }
+  }
+}

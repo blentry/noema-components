@@ -4,7 +4,7 @@ Each component pins the PGLib networks, MODFLOW inputs or Natural Earth spatial 
 
 ## Reproduce the results
 
-Follow the [offline instructions](../../docs/qualification/offline.md). `results/earth/` contains the deliverables and evidence for each case in this group. `products/france.gpkg` is the GeoPackage reconstructed by digest from the projection result. `regressions/` records the independent tests.
+Follow the [runtime instructions](../../docs/qualification/offline.md) and the [current authoring commands](../README.md). Fixed-case results identify the selected revision, run and artifacts. The geographic projection can produce a GeoPackage reconstructed from its recorded bytes and digest. Check the actual output path and receipt for that run.
 
 ## Power flow conventions and units
 
@@ -14,16 +14,16 @@ Battery active power is positive when the battery discharges into the AC bus. Bo
 
 To determine how much storage saves on electricity, use the **sending-end meter**. The dispatch objective alone cannot answer this question. Sending-end `grid_p_mw` includes line losses. Positive values denote purchases and negative values denote sales.
 
-Request only `StorageGridCostComparison` in the first question. Take the inputs from the [combined operation cases](storage-inverter-grid/cases.json). `request` supplies `StorageEquipmentAndControl`, `inputs.feeder` supplies `StorageFeederWindow`, and `inputs.dispatch_prices` supplies `StorageDispatchPrices`. All concepts have the prefix `urn:noema:concept:`.
+Select [storage-comparison](../studies/storage-comparison/component.json) as the explicit root. Its inputs are `equipment`, `feeder` and `dispatch_prices`, with optional `settlement` and `ceiling`. Take the first three values from a [combined operation case](storage-inverter-grid/component.json) at `cases[].inputs.request`, `cases[].inputs.feeder` and `cases[].inputs.dispatch_prices`, respectively. The study declares its calls and returns `bill`, both trajectories and the optional budget report.
 
-- `storage-inverter-grid` derives net demand for each dispatch interval from feeder loads. It exposes the actual controlled trajectory and the default settlement tariff. Dispatch prices serve as settlement prices by default. An explicit `GridIntervalEnergyTariff` takes precedence, including a fixed value inherited from an earlier question.
+- `storage-inverter-grid` derives net demand for each dispatch interval from feeder loads. It exposes the actual controlled trajectory and the default settlement tariff. The study uses dispatch prices for settlement when its optional `settlement` input is absent. A supplied settlement tariff is retained across revisions until explicitly changed.
 - `storage-disabled-baseline` uses the same feeder and actual loads, sets both active and reactive storage power to zero and runs an independent AC power flow. It checks the result using the high-voltage root of the two-bus equation for squared voltage. See the [line equation](storage-inverter-grid/README.md).
 - `storage-economic-comparison` takes `active`, `baseline` and a tariff table in `request`. The network, loads, connection point and interval boundaries must match. Each interval costs `grid_p_mw × 1000 × interval_seconds / 3600 × unit_price`. Negative power uses the selling price. Savings equal the baseline bill minus the controlled bill. This difference alone does not establish project profitability. The operating verdict remains separate.
 - `storage-cost-ceiling` independently recalculates the bill from the two meter trajectories and the rates. It checks whether the unrounded actual net cost is at most `StorageCostCeiling.max_active_cost`. Equality passes. Exceeding the budget gives a supported negative verdict and counts as a completed evaluation.
 
 In `half-hour-delay-capability-energy-guard`, the planned cost is -12.5. With a one-step delay, clipping and line losses, the actual cost is about 124.501595. The baseline costs about 60.500208, so storage adds about 64.001387 to the bill.
 
-For successive revisions, use a new `request` each time and set `base` in `advance` to the preceding receipt. Supply only the new conditions in the table through `change`. When adding the budget check, also specify `decide`, the adopted method revision and the reason for adopting it.
+For successive revisions, use a new `request` each time, set `action="revise"` and identify the preceding run with `run` or `base`. Supply changed inputs through `change`. The study's declared budget branch runs when `ceiling` is supplied. No new process needs to be inferred from the requested report.
 
 | Change | New conditions | Run | Reuse |
 | --- | --- | --- | --- |
@@ -34,4 +34,10 @@ For successive revisions, use a new `request` each time and set `base` in `advan
 
 The baseline costs about 51.000175 in both of the first two revisions. The corresponding actual costs are about 51.250188 and 51.000186. The second dispatch deliberately uses buying and selling prices that differ from the settlement prices. The battery no longer shifts active energy between intervals, but the delayed reactive power command still affects line losses. Changes to load, topology or time intervals invalidate the previous baseline.
 
-From the component repository root run `../noema/.venv/bin/python -B tools/campaign/natural_studies.py "$project" "$library"`. Use a new project, a library that already contains the admitted components and a `NOEMA_RUNTIME` with `grid` available. The script does not publish components. It saves each goal, proposal, plan and execution under `natural/` and summarizes them in `natural.json`. The same script also checks [instrument replay over a different time window](../integration/scientific-instrument/README.md).
+From the component repository root, run the [study acceptance driver](../../tools/accept_studies.py) with the prepared runtime profiles.
+
+```bash
+../noema/.venv/bin/python -B tools/accept_studies.py "$PROJECT" "$LIBRARY" --runtime-root "$RUNTIME"
+```
+
+`acceptance.json` records the storage sequence's scientific call counts of 3/1/2/3/1, actual run results and costs. The same driver checks [instrument replay over a different window](../integration/scientific-instrument/README.md), factory optimization and the water, held-sequence and motion studies. Its checks inspect actual reused events and changed inputs.

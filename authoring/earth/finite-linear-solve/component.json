@@ -1,0 +1,666 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:finite-linear-solve",
+  "version": "6.0.0",
+  "title": "有界线性模型与候选解",
+  "scope": "有限上下界、连续或整数变量、同一成本单位。系数按行单位除以对应变量单位给定，不自动换算。HiGHS 以浮点求解，按分母至多 1000000 重建候选；空候选不表示不可行，所有产物均非证明。",
+  "promise": "导出可独立建模的 linear_model.py，按具名变量与线性约束求最小仿射成本，分别给出候选点、账面成本和连续松弛行乘子，供独立核查。",
+  "sources": [
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html",
+    "https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "schema": {
+        "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "integer",
+                    "continuous"
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "domain",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "minProperties": 1
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  }
+                },
+                "sense": {
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "rhs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "terms",
+                "sense",
+                "rhs",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              "offset": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "terms",
+              "offset",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "constraints",
+          "objective"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:FiniteLinearSolutionReport",
+      "schema": {
+        "description": "导出可独立建模的 linear_model.py，按具名变量与线性约束求最小仿射成本，分别给出候选点、账面成本和连续松弛行乘子，供独立核查。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "point": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cost": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "dual": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "point",
+              "cost",
+              "dual"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:finite-linear-solve/scope"
+          }
+        }
+      }
+    },
+    "candidate": {
+      "concept": "urn:noema:concept:FiniteLinearCandidate",
+      "schema": {
+        "description": "point 按变量名赋值，cost 是申报成本。dual 按约束名给松弛乘子，alternative 可提供更优点。未给足证明时保留未知。",
+        "type": "object",
+        "properties": {
+          "point": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternative": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result"
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "finite-linear-solve/run.py",
+        "resources": {
+          "finite-linear-solve/linear_model.py": "linear_model.py"
+        },
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:grid",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:finite-linear-solve/scope"
+        },
+        "entry_file": "finite-linear-solve/invariant.py",
+        "modules": {
+          "finite-linear-solve/criterion.py": "check.py"
+        },
+        "packages": {
+          "scipy": "1.18.1"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:finite-linear-solve/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "signed-shadow",
+      "basis": "8 - 2z decreases to z=10/3. The upper row has price -2/3 per extra metre of RHS.",
+      "inputs": {
+        "request": {
+          "variables": {
+            "z": {
+              "lower": 1,
+              "upper": 8,
+              "domain": "continuous",
+              "unit": "m"
+            }
+          },
+          "constraints": {
+            "cap": {
+              "terms": {
+                "z": 3
+              },
+              "sense": "<=",
+              "rhs": 10,
+              "unit": "m"
+            }
+          },
+          "objective": {
+            "terms": {
+              "z": -2
+            },
+            "offset": 8,
+            "unit": "credit"
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "variables": {
+                "z": {
+                  "lower": 1,
+                  "upper": 8,
+                  "domain": "continuous",
+                  "unit": "m"
+                }
+              },
+              "constraints": {
+                "cap": {
+                  "terms": {
+                    "z": 3
+                  },
+                  "sense": "<=",
+                  "rhs": 10,
+                  "unit": "m"
+                }
+              },
+              "objective": {
+                "terms": {
+                  "z": -2
+                },
+                "offset": 8,
+                "unit": "credit"
+              }
+            }
+          },
+          "reference": {
+            "point": {
+              "z": "10/3"
+            },
+            "cost": "4/3",
+            "dual": {
+              "cap": "-2/3"
+            }
+          },
+          "scope": "urn:noema:component:finite-linear-solve:6.0.0/case/signed-shadow/scope",
+          "case_scope": "urn:noema:component:finite-linear-solve:6.0.0/case/signed-shadow/scope",
+          "comparison": "finite-linear-solve"
+        },
+        "entry_file": "finite-linear-solve/qualification.py",
+        "modules": {
+          "finite-linear-solve/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "integer-and-relaxation",
+      "basis": "Relaxation starts at 13/4 with marginal 1/4. The least admissible integer is 4.",
+      "inputs": {
+        "request": {
+          "variables": {
+            "k": {
+              "lower": 0,
+              "upper": 9,
+              "domain": "integer",
+              "unit": "1"
+            }
+          },
+          "constraints": {
+            "floor": {
+              "terms": {
+                "k": 4
+              },
+              "sense": ">=",
+              "rhs": 13,
+              "unit": "1"
+            }
+          },
+          "objective": {
+            "terms": {
+              "k": 1
+            },
+            "offset": 0,
+            "unit": "credit"
+          }
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "variables": {
+                "k": {
+                  "lower": 0,
+                  "upper": 9,
+                  "domain": "integer",
+                  "unit": "1"
+                }
+              },
+              "constraints": {
+                "floor": {
+                  "terms": {
+                    "k": 4
+                  },
+                  "sense": ">=",
+                  "rhs": 13,
+                  "unit": "1"
+                }
+              },
+              "objective": {
+                "terms": {
+                  "k": 1
+                },
+                "offset": 0,
+                "unit": "credit"
+              }
+            }
+          },
+          "reference": {
+            "point": {
+              "k": 4
+            },
+            "cost": 4,
+            "dual": {
+              "floor": "1/4"
+            }
+          },
+          "scope": "urn:noema:component:finite-linear-solve:6.0.0/case/integer-and-relaxation/scope",
+          "case_scope": "urn:noema:component:finite-linear-solve:6.0.0/case/integer-and-relaxation/scope",
+          "comparison": "finite-linear-solve"
+        },
+        "entry_file": "finite-linear-solve/qualification.py",
+        "modules": {
+          "finite-linear-solve/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "finite-linear-solve/linear_model.py": "linear_model.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "finite-linear-solve",
+    "group": "earth",
+    "verification": "检查器按原模型精确复核交付结构和成本；固定解析例覆盖负影子价格与整数松弛间隙。独立证明组件另行核查可行性、成本、下界和最优性。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "MIT. Synthetic arithmetic examples.",
+    "environment": "Python 3.12.3; SciPy 1.18.1 with HiGHS. Modeling material uses only the standard library."
+  }
+}

@@ -1,28 +1,62 @@
-# Qualification basis for 68 components and 136 fixed cases
+# Qualification Basis
 
-Each case fixes the inputs, tool versions, expected results and tolerances. All 12 domains in the [coverage matrix](../research/process-component-review/coverage.md) have examples that can be checked. The domain sections cover 117 cases across 63 components. The [five cross-domain integrations](#five-cross-domain-integrations) account for the other 19 cases. Repeated calls to an upstream component count only once in this inventory. Each section describes the evidence still needed to extend its conclusions.
+The library contains 81 entries and 154 declared cases. The domain tables describe 69 components with 138 cases. Eight [study definitions](../../authoring/studies/) declare compositions and have no separate cases. Four ordinary methods add 16 cases, described below. Qualification depends on recorded results for each exact revision and environment.
 
-The current batch has 12 revisions at `6.0.1` and 56 at `6.0.0`. The [offline guide](offline.md#compare-the-two-baselines) lists the 12 changes from the previous sealed kit, `kit-2`. They cover the `motion-verify` program interface, translations of pinned materials in ten components and the corresponding dependency update in `medical-device`. All 136 cases retain the inputs, references and tolerances from `kit-2`.
+## Read a Case
 
-The earlier `5.0.0` batch remains traceable by declaration key, component IRI and case ID for all 63 components and 129 cases. When sealing the kit, use the full graph IRIs in [freeze.json](freeze.json). The `freeze.json` entry in `inventory.json` at the kit root gives the file digest.
+1. Select the exact `id` and `revision` from `discover`. Read the corresponding `component.json` for its `scope`, typed ports, explicit `process`, `claims` and declared `cases`.
+2. Inspect the case inputs, additional materials, reference, tolerances and basis. Identify which process behavior the case is intended to exercise.
+3. Read the actual computation and checker code, including separately supplied modules and resource files. Check which data are visible to the subject computation and which belong only to the independent reference.
+4. Pass `{id, revision}` as `arguments.component` to `operate` with `operation="qualify"`. Call `inspect` with each returned `run` ID to review events, artifacts and qualification observations.
+5. Separate the scenario's scientific answer from the case result. A correct rejection, counterexample or explicitly unknown answer can be the expected outcome of a passing qualification case.
 
-| Comparison with `5.0.0` | Changes to the cases |
-|---|---|
-| 126 existing cases | Each frozen `cases[]` entry is identical. Check the implementation, graph digest and qualification record against the current revision. |
-| 1 `water-price-proof` case | The expected result for `quantifier-split` adds `threshold = 3`. The exchange certificate and the equality of the two plans' costs establish this threshold. An unknown actual price still requires further evidence. |
-| 2 `boptest-building-energy-closed-loop` cases | The revision references for both feedback policies changed with the version. Check the new `inputs` and `reference` and obtain fresh evidence. |
-| 5 new components and 7 cases | Motion control design and verification have two cases each. The physical models of the three devices have one case each. |
+An exit code, package digest or publication record establishes only the corresponding operational or identity fact. Scientific support comes from the actual checks and references in their stated scope.
 
-Each qualification group produces its own receipts for upstream components. The Python process runner is common to all six groups, bringing the receipt count to 141. The totals are 48 for `earth`, 29 for `health`, 26 for `software`, 12 for `building`, 18 for `fields` and 8 for `devices`.
+Some domain reports use fields such as `assessment.integration`, `status` or `decision`, with values including `rejected`, `review` and `waiting`. The tables below quote those domain output values. They are separate from the Noema run's `status`, claim `verdict` and `acceptance`. A case checker can correctly reproduce a domain rejection while the qualification case passes.
 
-Check each project's `receipts/`, `artifacts/` and `evidence/` for execution results. A manifest alone cannot establish that a case passed. The [offline replay](offline.md) also covers composition from goals, changes to a question, comparisons with fresh computations and reuse of verification methods in other domains. Those checks are separate from the fixed case count.
+## Domain Obligations
 
-## Trace a case to its evidence
+| Work | Evidence to inspect |
+| --- | --- |
+| Force balance and drive cycles | Mass assumptions, direction, time integration, units and accessory loads. |
+| Storage and grid operation | Shared feeder identity, dispatch conditions, metering point, limits, losses and settlement prices. |
+| Water allocation | Conservation across the horizon, shared inventory, committed actions, feasible alternatives and price quantifiers. |
+| Finite linear optimization | Model identity, candidate feasibility, objective calculation, bounds and integrality. Feasibility alone leaves optimality open. |
+| Building controls | Actual policy source, weather, clock, power and occupied-period comfort integration. |
+| Motion control | Plant identity, sampling interval, state mapping, load-side response and independent trajectory checks. |
+| Calibration and instruments | Sensor identity, acquisition protocol, model range, observation window and separate reference data. |
+| Signals and health data | Source records, acquisition metadata, filtering assumptions and signal-specific references. |
+| Numerical fields | Mesh, boundary conditions, convergence, tool versions and the stated reference comparison. |
+| GIS and data conversion | Coordinate system, axis order, source accuracy, units and output artifacts. |
+| Digital implementation | Exact toolchain, source and configuration, implementation checks and declared deliverables. |
+| Requirements and software | Traceable input requirements, generated outputs and independently evaluated acceptance criteria. |
 
-1. The component names in the tables are keys in the freeze manifest. Each link opens the source directory with the same name. In `spec.json`, `sources` lists the original references, `scope` defines the limits of the claim and `verification` describes the method. `dependencies` pins the graph revisions. `calls` declares invocations and `imports` names the required material groups. See the [public source index](../research/process-component-review/sources.md) and [batch guide](../../tools/campaign/README.md) for the authors' choices and the publication process.
-2. Look up the case `id` in the component's `cases.json` to find `request`, `parameters`, `inputs`, `basis` and `expected`. Follow [qualify.py](../../tools/campaign/qualify.py) to verify `case_source` against the raw file. `input` is the digest of the primary request after merging parameters and pinned file references. `inputs` records each additional input digest by name. `reference` is the digest of the expected result. All three use compact UTF-8 JSON with sorted keys. Form the case IRI by appending `/case/` and the encoded `id` to the frozen `revision`. The revision IRIs for `car-cycle-energy`, `requirements-trace` and `python-process-runner` use `longitudinal-drive-cycle-energy`, `requirements-to-verification-matrix` and `offline-python-process-runner`, respectively.
-3. Read `run.py` and `check.py` for checks on structure, physical relationships or delivery. Then inspect `oracle.py` to see which fields it compares with the fixed reference. The requirements matrix uses `oracle.py` at runtime and `qualification_oracle.py` for qualification. The matrix and the process runner bind their functions directly. All other components use the [reference adapter](../../tools/bindings/reference.py) to check the request and case scope. It requires the comparator to accept the original reference and reject a version perturbed throughout. This test establishes sensitivity to some differences. Field coverage depends on the comparator code.
-4. **Read the qualification result separately from the scenario verdict.** A dropped measurement frame may correctly produce `rejected`. The case passes only if it reproduces that rejection in full. For `unknown`, `review` and `waiting`, check which result field carries the status.
+The [source register](../research/process-component-review/sources.md) and domain source directories identify the underlying models, standards and tools. Preserve their attribution and licenses.
+
+## Scope and Independence
+
+Inspect each claim's relation, scope, named arguments, checks and premises. Preserve conditions on measurements and assumptions. A simulated observation remains simulated. Equal results do not establish independent calculations or independent experiments.
+
+An independent comparison identifies its subject, reference computation, common raw inputs, separate results and scientific basis. Some oracles rederive expected values and deliberately perturb a reference to test sensitivity. Retain that calculation and its actual inputs when qualifying the component.
+
+## Composition and Revision
+
+A composed study declares its selected components and input connections. Its evidence must identify the actual calls and sources used. Changes to inputs, code, contracts or environment can invalidate reusable work. Changing a downstream criterion alone can preserve an unchanged pure upstream computation.
+
+Check publication, fixed-case qualification, composed behavior, delivered-program replay and import verification as distinct results. Apply their conclusions only to the cases and environments actually recorded.
+
+[Runtime setup](offline.md) · [Core evidence contract](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)
+
+## Ordinary Methods
+
+These methods and their vocabulary materials are authored as ordinary library components. Select their exact revisions and inspect their declared inputs, sources, conditions and checks.
+
+| Component | Cases | Scope and limits |
+| --- | --- | --- |
+| [integer-affine](../../authoring/methods/integer-affine/component.json) | `closed-image-and-witness`, `wrong-actual`, `image-outside-claim` | Exact rational bounds and an integer witness for one supported affine Python source. Deployment identity remains a separate premise. |
+| [finite-population](../../authoring/methods/finite-population/component.json) | `impossible-null-tail`, `insufficient-sample`, `inclusive-alpha-boundary` | Exact finite-population upper-tail inference under the declared sampling design. The calculation preserves its sampling premises. |
+| [measurement-guard-band](../../authoring/methods/measurement-guard-band/component.json) | `inclusive-boundary`, `uncertainty-overlap`, `whole-interval-outside` | Exact uncertainty bounds for matching subject, units and coordinates. Calibration, acquisition and independence need their own applicable support. |
+| [owl2dl-inference](../../authoring/semantics/owl2dl-inference/component.json) | `class-membership-through-import`, `existential-subsumption`, `open-world`, `consistent-terms`, `disjoint-memberships`, `missing-version-import`, `unsupported-property-punning` | One explicit root ontology and supplied import closure. Check the OWL 2 DL profile and retain open-world unknowns and unsupported-input limits. |
 
 ## Interpret numerical comparisons
 
@@ -30,7 +64,7 @@ The tables give absolute and relative tolerances as `a/r`. The absolute toleranc
 
 **All tolerances below are project criteria.** Some public sources provide values, measurements, device ranges or formulas. Others supply only inputs and tools. The error bands chosen here carry no claim of approval by a publisher, industry body or regulator. Runtime checks have separate limits on residuals, timing and physical quantities. Reference tolerances cannot replace those limits.
 
-Of the original 129 cases, 67 specify both tolerances, 3 specify only `atol` and 59 omit both. With the seven motion control cases included, the counts are 67, 7 and 62 across all 136 cases. In the tables, *default* means the comparator supplies an omitted value. *Fixed in code* means the comparator sets the value directly.
+In the tables, *default* means the comparator supplies an omitted value. *Fixed in code* means the comparator sets the value directly.
 
 The evidence supports three kinds of checks.
 
@@ -45,7 +79,7 @@ The evidence supports three kinds of checks.
 | [requirements-trace](../../authoring/core/requirements-trace/) (2 cases)<br>`complete-two-requirements`<br>`incomplete-requirement-is-preserved-as-gap` | Build a verification matrix with one row per requirement. Row IDs must be unique. Preserve the original text and flag missing acceptance criteria, methods or evidence types. Match the entire table and the counts of complete rows and rows awaiting clarification exactly. | The NASA Systems Engineering Handbook and OMG SysML 2.0 provide the traceability context. The project supplies both reference tables. |
 | [engineering-study](../../authoring/core/engineering-study/) (4 cases)<br>`dominance`<br>`trade-off`<br>`temperature-role`<br>`unfinished-brief` | Use the preceding component to build the matrix for a temperature-controlled chamber. Check allocation, interface direction, units, roles, clocks and objects. Filter by inclusive intervals. A design dominates another if it is at least as good on every metric and better on at least one. The expected outcomes are A, a choice between A and B, rejection for a temperature role conflict and review because P is missing. Match status, frontier, conflicts, findings, affected objects and review items exactly. | NASA handbook sections 6.2, 6.3 and 6.8. The project uses hand calculations for power and latency. A sensor change affects the controller and logger. |
 
-Assessing designs outside the finite candidate set, the complete system architecture and the author's final choice still requires external judgment. `clarify` can request an external reply. `handoff.json` covers a separate handoff. A gap report in one of these four cases does not establish successful recovery from a handoff.
+Assessing designs outside the finite candidate set and making the final choice require external judgment. The process can request clarification through a typed `ask` step. Check recovery from a handoff separately.
 
 ### Bounded linear optimization and proof
 
@@ -54,7 +88,7 @@ Assessing designs outside the finite candidate set, the complete system architec
 | [finite-linear-solve](../../authoring/earth/finite-linear-solve/) (2 cases)<br>`signed-shadow`<br>`integer-and-relaxation` | The continuous case gives `z = 10/3`, cost `4/3` and row multiplier `-2/3`. The integer case gives `k = 4`, cost `4` and row multiplier `1/4` for the continuous relaxation. Match the analytical references exactly. | The solver reconstructs rationals with denominators at most one million from the SciPy HiGHS floating-point solution. Coefficients must respect the units of the model rows and variables. Failure to deliver a candidate leaves feasibility open. |
 | [finite-linear-proof](../../authoring/earth/finite-linear-proof/) (3 cases)<br>`integer-ceiling-closes-gap`<br>`feasible-without-bound`<br>`strict-counterexample` | Check feasibility, cost, the relaxation lower bound, integrality of the objective and optimality separately. A lower bound of `13/4` implies `4` when the objective must be integral. A feasible point of cost `4` alone leaves optimality `unknown`. A feasible counterexample of cost `2` gives `fail` for the original point's optimality. | Derive the lower bound from a weighted sum of linear constraints and variable bounds. Independent rational arithmetic checks the hand calculations exactly without calling a solver. A cheaper witness may itself be suboptimal. |
 
-Both components use the same modeling syntax. The model requires finite lower and upper bounds, linear constraints and an affine minimization objective in a common cost unit. Integer variables alone do not guarantee an integer cost. A relaxation bound alone does not supply a feasible solution. `assertions` lists the questions and their report fields. A verdict also requires binding the actual model, candidate and adopted verifier revision.
+Both components use the same modeling syntax. The model requires finite lower and upper bounds, linear constraints and an affine minimization objective in a common cost unit. Integer variables alone do not guarantee an integer cost. A relaxation bound alone does not supply a feasible solution. Bind the actual model and candidate to the selected verification component. Inspect each scoped claim separately.
 
 [factory-batch-model](../../authoring/earth/factory-batch-model/) has two cases, `three-hours` and `four-hours`. A synthetic order requires two whole batches. Each in-house batch takes two hours and costs 1. Each outsourced batch costs 2 and consumes no factory hours. Check the integer domains, bounds, labor hours, order equality and costs column by column. Three hours allow at most one in-house batch. Four hours allow two.
 
@@ -83,19 +117,20 @@ The two models have separate checks. Evidence is still needed for parameter iden
 
 ### Motion control for three devices
 
-These cases check discrete-time design and closed-loop calculations for the specified linear models, sampling, disturbances and limits. Design uses only the supplied nominal model. The deployed controller updates its state from the reference and drive-side measurements. Scoring uses load-side position. The fixed cases, closed-loop studies and live AI study have separate counts. None establishes performance on physical equipment.
+These cases check discrete-time design and closed-loop calculations for the specified linear models, sampling, disturbances and limits. Design uses only the supplied nominal model. The deployed controller updates its state from the reference and drive-side measurements. Scoring uses load-side position. The fixed cases and closed-loop studies have separate scopes. Physical performance requires measurements.
 
 | Component and cases | Reference calculation |
 |---|---|
 | [motion-linear](../../authoring/motion/motion-linear/)<br>`linear-position` | Newton's second law gives accelerations of 1/2, 4/9 and 4/7 m/s² for the three masses under 1 N. |
 | [motion-rotary](../../authoring/motion/motion-rotary/)<br>`rotary-position` | Under 1 N⋅m, the three load inertias give initial angular accelerations of 20, 1000/57 and 1000/43 rad/s². |
 | [motion-transmission](../../authoring/motion/motion-transmission/)<br>`two-inertia-position` | At unit twist the shaft transmits 8 N⋅m, with opposite torques at its ends. Divide the load disturbance torque by each load inertia to obtain angular acceleration. |
+| [held-linear-transition](../../authoring/motion/held-linear-transition/)<br>`thermal-lag`, `acceleration-and-drift` | With a two-second hold the scalar temperature decays by `exp(-1)` and gains `(1-exp(-1))/2` K per W. For a quarter-second hold with constant drift and acceleration, position increments by `0.25*(velocity+drift)+0.03125*acceleration` and velocity by `0.25*acceleration`. Both analytic cases use absolute tolerance `1e-12`. |
 | [motion-design](../../authoring/motion/motion-design/)<br>`scalar-integrator`, `damped-position` | The positive root of the scalar Riccati equation gives feedback and estimator gains of `(sqrt(5)-1)/2`. Check the damped model against `exp(-0.01)` and the integral for a constant force. |
 | [motion-verify](../../authoring/motion/motion-verify/)<br>`one-tick-step`, `negative-pulse-recovery` | Test the inclusive limits with a single step exactly at the threshold and a 0.1 m excursion in the final window of a negative step. In the second case, recovery at 0.3 s is too late. |
 
-Both fixed qualification cases for `motion-verify` still use matrix control laws. The [program entry point](../../authoring/motion/motion-verify/USAGE.md) introduced in `6.0.1` has a separate check in the composition studies. For the A, B and C controller programs and the two rigid-controller counterexamples on C, compare the drive command and load position at every sample under identical models, sampling and disturbances. There are three scenarios per group and 15 in total. Program replay reuses the samples from the original five studies. Its results are recorded separately and the fixed case count stays the same.
+The [transition](../../authoring/motion/held-linear-transition/USAGE.md) assumes constant coefficients and one held value per named channel over the sample interval. Its independent checker integrates state and input basis vectors using DOP853. Compare each coefficient against the matrix exponential with `2e-11` absolute and `2e-9` relative tolerance. Check the period, channel names, units and conditions separately. The caller remains responsible for the physical model and consistent dimensions.
 
-In the original paired experiment on C, only one pair showed less duplicated development work. The criterion required at least two pairs. The subsequent program checks leave that finding unchanged.
+The fixed `motion-verify` cases use matrix control laws. For a [controller program](../../authoring/motion/motion-verify/USAGE.md), compare drive command and load position at every sample under identical models, sampling and disturbances. Include the rigid-controller counterexamples for the flexible transmission.
 
 ## 06 Structures, fluids, heat transfer and multiphysics
 
@@ -150,7 +185,7 @@ The road and rail workflows each extract mass properties and call the model gene
 | Civil aviation and spaceflight [thermal-cabin-equipment-bay](../../authoring/transport/thermal-cabin-equipment-bay/) (1 case each)<br>`aircraft-cabin-heating-and-ventilation`<br>`spacecraft-equipment-bay-radiation-and-load-cycle` | Separate inputs to a single-node thermal capacity model. The cabin uses heating and ventilation. The equipment bay uses radiation and a load cycle. References include NASA small spacecraft thermal control material and the NIST radiation constant. Independently solve the implicit midpoint equation by root finding. | Temperature history, final temperature, time and energy residuals, `1e-6/1e-9`. The cabin run lasts 1500 s and the equipment bay run 900 s. |
 | Ships [ship-loading-hydrostatics](../../authoring/transport/ship-loading-hydrostatics/) (2 cases)<br>`series60-parent-054-design-load`<br>`series60-parent-060-design-load` | Table 3 of Todd's DTMB Report 1712 and OpenNAOE supply offsets for the same Series 60 parent hull. Check two loading conditions and independently iterate on draft. | Check displacement, draft, waterplane properties, initial stability and mass balance, among other quantities. `2e-6/2e-8`. |
 
-The ship component's [specification](../../authoring/transport/ship-loading-hydrostatics/spec.json) describes composite Simpson integration. Both [case references](../../authoring/transport/ship-loading-hydrostatics/cases.json) identify Gaussian quadrature, and the [qualification comparator](../../authoring/transport/ship-loading-hydrostatics/oracle.py) uses two-point Gaussian quadrature on each interval.
+Check the [ship component](../../authoring/transport/ship-loading-hydrostatics/component.json) against the [qualification comparator](../../authoring/transport/ship-loading-hydrostatics/oracle.py), which uses two-point Gaussian quadrature on each interval.
 
 Published drive cycles, hull lines and constants constrain the inputs. The deliverables are model-derived quantities. Evidence is still needed for vehicle energy use in service, train signaling and braking, cabin airworthiness, on-orbit thermal tests and inclining tests on actual ships.
 
@@ -204,11 +239,11 @@ The synthetic scenario requires 10 m³ on each of two days. The reservoir initia
 | Data [survey-data-product](../../authoring/digital/survey-data-product/) (2 cases)<br>`inventory-and-missingness`<br>`radiation-joined-by-site` | Four CSV files from Software Carpentry's `sql-novice-survey`. Check SQLite integrity, foreign keys and SQL reports. Independently calculate the statistics directly from the CSV files. | Source and database digests, table counts, two rows missing a person, one row missing a date and radiation summary statistics by site. |
 | AI [digit-centroid-model](../../authoring/digital/digit-centroid-model/) (1 case)<br>`uci-optdigits-heldout-reference` | Fixed training and test partitions of UCI Optdigits. Recompute all classifications using class means and squared distances. | 3823 training records, 1797 test records and 1606 correct predictions. Check predictions, confusion matrix, accuracy, centroids and model bytes. |
 
-Rollback coverage extends only to switching local versions. Production loads, service continuity, data migration across versions, model drift and generalization to other populations still require evidence.
+Rollback coverage extends only to switching local versions. Production loads, service continuity, transferring stored data between versions, model drift and generalization to other populations still require evidence.
 
 ## Five cross-domain integrations
 
-The descriptions below follow the actual call order and omit the shared Python process runner. Fixed cases constrain the final integration result. Each upstream call includes its runtime checks. The upstream component's own fixed cases count separately.
+Each integration declares its component calls and their input bindings. Check the integration result and each component’s own fixed cases separately.
 
 ### Industrial device
 
@@ -254,7 +289,7 @@ The project requires the whole quantization interval to lie within the supply li
 
 Both endpoints 1 mV above and below the supply code center must meet the limits. Only codes 1501 through 1799 qualify. Codes 1500 and 1800 lie on uncertain boundaries. Compare the complete normalized JSON for exact equality against a hand-defined state table, a bitwise CRC calculation and an independent event reference. Recovery preserves the record of earlier lost frames.
 
-The `scope` field in `freeze.json` says only `medical-device`. See the [protocol](../../authoring/integration/medical-device/PROTOCOL.md) and the specification's `verification` field for the precise scope. Physical transceiver and power supply tests, a wider clinical sample and risk validation remain outstanding.
+Consult the [protocol](../../authoring/integration/medical-device/PROTOCOL.md) and [component definition](../../authoring/integration/medical-device/component.json) for the precise scope. Physical transceiver and power supply tests, a wider clinical sample and risk validation remain outstanding.
 
 | Case | Expected `assessment.integration` and reason |
 |---|---|
@@ -278,18 +313,3 @@ Combine the standard uncertainties from the fit, residuals, volume, gain and qua
 | `n48-reference-miss` | `rejected`. Only two of the three valid points are covered. |
 | `m1-range` | `unknown`. The instrument withholds the point outside the training range. Both other points are covered. |
 | `m1-pump-adc-recovery` | `rejected`. After a pump or ADC fault and recovery, only one valid point remains. |
-
-## Lifecycle review against the coverage matrix
-
-| Stage | What the available evidence supports | Gaps and conditions |
-|---|---|---|
-| Goals and boundaries | The claims in each section and the frozen `scope` identify the subject and metrics. | When the scope name is too brief, consult the specification and protocol, especially for the medical device integration. |
-| Inputs and assumptions | The `request`, resources and digests pin the operating conditions, data window or build inputs. | Measurements are still needed to establish whether synthetic parameters and public samples are representative. |
-| Structural or process decomposition | `engineering-study` allocates requirements. The five integrations identify calls and internal models. | Single-formula and single-build cases describe only an algorithm or process step. They lack product-level architecture. |
-| Interface consistency | Each branch checks dimensions, clocks, signs, versions, encodings and fault states. | Components in the same domain do not automatically form a call chain. Hardware interfaces require physical integration tests. |
-| Comparison of alternatives | Explicit comparisons cover dominance among finite alternatives, dispatch priorities, and baseline and feedback operation. | Reproducing a fixed reference measures agreement. A single scenario provides no ranking of alternative designs. |
-| Executable model or build plan | Every component has a bound entry point. Integrations include preparation and result handling. | Source files and manifests establish the design. Check the runtime environment against actual receipts. |
-| Independent verification | The sections identify analytical results, hand calculations, data annotations, other implementations and separate runs. | Repeating a run with the same engine supplies no external ground truth. Spot checks lack an independent reference for the full field. |
-| Execution or delivery | Deliverables include numbers, trajectories, checklists, fabrication files, databases, models and software packages. | Check the artifacts and execution records to establish delivery for each case. Field acceptance is separate. |
-| Evidence bundle | Revision, case, input and reference digests link the proposal, plan, execution and assessment graphs. | Check export roots, dependencies, receipts and artifacts for each project. Publication alone cannot establish an assessment result. |
-| Changes, recovery and feedback | Examples cover requirements impact, board revisions, software rollback, control lockouts, frame recovery and clock faults. | Static analytical cases have no online recovery process. Long-term monitoring, recalibration and full regression after changes still require evidence. |

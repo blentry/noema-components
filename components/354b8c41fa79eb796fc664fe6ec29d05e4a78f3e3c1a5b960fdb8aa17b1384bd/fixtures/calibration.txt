@@ -1,0 +1,1 @@
+Synthetic qualification calibration basis. Absolute error bound is 0.2 V for meter-1.

@@ -1,0 +1,24 @@
+[
+  {
+    "id":"thermal-lag",
+    "request":{
+      "A":[[-0.5]],"state_units":["K"],"dt_s":2,"hold":"zoh",
+      "channels":[{"name":"heat","unit":"W","column":[0.25]}],
+      "conditions":["Temperature is relative to a fixed ambient temperature."]
+    },
+    "expected":{"F":[[0.36787944117144233]],"G":{"heat":[0.31606027941427883]}},
+    "basis":"For constant heat Q, T(t) = Q/2 + (T(0)-Q/2) exp(-t/2). At two seconds the two coefficients are exp(-1) and (1-exp(-1))/2.",
+    "atol":1e-12
+  },
+  {
+    "id":"acceleration-and-drift",
+    "request":{
+      "A":[[0,1],[0,0]],"state_units":["m","m/s"],"dt_s":0.25,"hold":"zoh",
+      "channels":[{"name":"drift","unit":"m/s","column":[1,0]},{"name":"acceleration","unit":"m/s^2","column":[0,1]}],
+      "conditions":["Velocity is relative to the drifting frame.","Both inputs are constant on each sample interval."]
+    },
+    "expected":{"F":[[1,0.25],[0,1]],"G":{"drift":[0.25,0],"acceleration":[0.03125,0.25]}},
+    "basis":"Integrating velocity gives position p+h(v+d)+a h^2/2 and velocity v+a h. Drift d moves position alone. The singular generator needs no inverse.",
+    "atol":1e-12
+  }
+]

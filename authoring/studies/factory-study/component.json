@@ -1,0 +1,501 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:factory-study",
+  "version": "1.0.0",
+  "title": "Construct, solve and certify a whole-batch factory model",
+  "scope": "Finite linear planning with separate feasibility, cost and bound checks.",
+  "promise": "Construct, solve and certify a whole-batch factory model",
+  "sources": [
+    "urn:noema:component:factory-batch-model",
+    "urn:noema:component:finite-linear-solve",
+    "urn:noema:component:finite-linear-proof"
+  ],
+  "metadata": {
+    "key": "factory-study",
+    "group": "studies"
+  },
+  "dependencies": {
+    "model": "../../earth/factory-batch-model/component.json",
+    "solver": "../../earth/finite-linear-solve/component.json",
+    "proof": "../../earth/finite-linear-proof/component.json"
+  },
+  "inputs": {
+    "order": {
+      "concept": "urn:noema:concept:FactoryBatchRequest",
+      "schema": {
+        "description": "用非负整小时工时预算安排生产和外购，订单以完整批次计。",
+        "type": "object",
+        "properties": {
+          "order_batches": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "available_hours": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "order_batches",
+          "available_hours"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "model": {
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "schema": {
+        "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "integer",
+                    "continuous"
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "domain",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "minProperties": 1
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  }
+                },
+                "sense": {
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "rhs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "terms",
+                "sense",
+                "rhs",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              "offset": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "terms",
+              "offset",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "constraints",
+          "objective"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "model",
+        "pointer": "/model"
+      }
+    },
+    "candidate": {
+      "concept": "urn:noema:concept:FiniteLinearCandidate",
+      "schema": {
+        "description": "point 按变量名赋值，cost 是申报成本。dual 按约束名给松弛乘子，alternative 可提供更优点。未给足证明时保留未知。",
+        "type": "object",
+        "properties": {
+          "point": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alternative": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solver",
+        "pointer": "/candidate"
+      }
+    },
+    "proof": {
+      "concept": "urn:noema:concept:FiniteLinearProof",
+      "schema": {
+        "description": "对给定模型和候选逐项判断可行性、成本一致、连续下界、目标整性和最优性。接受外部候选；反例须可行且严格便宜。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feasible": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "cost": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "lower_bound": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "integer_cost": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              },
+              "optimal": {
+                "type": "object",
+                "properties": {
+                  "verdict": {
+                    "enum": [
+                      "pass",
+                      "fail",
+                      "unknown",
+                      "conditional",
+                      "conflict"
+                    ]
+                  }
+                },
+                "required": [
+                  "verdict"
+                ]
+              }
+            },
+            "required": [
+              "unit",
+              "feasible",
+              "cost",
+              "lower_bound",
+              "integer_cost",
+              "optimal"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "step": "proof",
+        "pointer": "/report"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "model",
+      "op": "call",
+      "component": "model",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "order"
+        }
+      }
+    },
+    {
+      "id": "solver",
+      "op": "call",
+      "component": "solver",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "model",
+          "pointer": "/model"
+        }
+      }
+    },
+    {
+      "id": "proof",
+      "op": "call",
+      "component": "proof",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "model",
+          "pointer": "/model"
+        },
+        "candidate": {
+          "step": "solver",
+          "pointer": "/candidate"
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

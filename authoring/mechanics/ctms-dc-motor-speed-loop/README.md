@@ -8,7 +8,7 @@ The request can set `J`, `b`, `K`, `R` and `L` under `plant`, and `Kp`, `Ki` and
 
 ## References and licenses
 
-The motor parameters and speed loop structure follow the Motor Speed System Modeling and Control PID pages of the University of Michigan's *Control Tutorials for MATLAB and Simulink*. The reference values in `cases.json` come from an independent numerical calculation of the step response of the closed-loop transfer function.
+The motor parameters and speed loop structure follow the Motor Speed System Modeling and Control PID pages of the University of Michigan's *Control Tutorials for MATLAB and Simulink*. The reference values in `component.json` come from an independent numerical calculation of the step response of the closed-loop transfer function.
 
 The component bundles no external binaries or data. NumPy and SciPy both use the BSD 3-Clause license. Tests ran with CPython 3.12.3, NumPy 2.5.5 and SciPy 1.18.1.
 

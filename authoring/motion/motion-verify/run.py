@@ -3,9 +3,12 @@
 from copy import deepcopy
 from math import isfinite
 from numbers import Real
+from pathlib import Path
+from runpy import run_path
 
 import numpy as np
-from scipy.signal import cont2discrete
+
+transition = run_path(str(Path(__file__).resolve().parents[1] / "held-linear-transition/resources/transition.py"))["transition"]
 
 
 def matrices(law):
@@ -44,7 +47,16 @@ def prepare(case, steps, dt):
     r = case["reference"]
     if not r or type(start) is not int or type(stop) is not int or not 0 <= start <= stop <= steps:
         raise ValueError("Use a nonzero reference and a half-open pulse within the horizon")
-    F, G, *_ = cont2discrete((f, np.column_stack((g, e)), h[None, :], np.zeros((1, 2))), dt)
+    model = transition({
+        "A": plant["A"], "state_units": plant["state_units"], "dt_s": dt, "hold": "zoh",
+        "channels": [
+            {"name": "command", "unit": plant["command_unit"], "column": plant["b"]},
+            {"name": "disturbance", "unit": plant["command_unit"], "column": plant["e"]},
+        ],
+        "conditions": ["Disturbance is held separately and is hidden from the controller."],
+    })
+    F = np.array(model["F"])
+    G = np.column_stack((model["G"]["command"], model["G"]["disturbance"]))
 
     def replay(init, step):
         x, z = np.zeros(n), init()

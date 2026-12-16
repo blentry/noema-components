@@ -1,1 +1,0 @@
-{"holdout_end":"2025-10-01 11:00:00","holdout_start":"2025-09-09 18:00:00","reference_column":"PM10_SEPA","reference_unit":"µg/m³","sensor_column":"PM10_N48","sensor_unit":"µg/m³","training_end":"2025-09-01 08:00:00","training_start":"2025-08-19 12:00:00"}

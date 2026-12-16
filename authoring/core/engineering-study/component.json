@@ -1,0 +1,1786 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:engineering-study",
+  "version": "6.0.0",
+  "title": "跨专业方案权衡与交付审查",
+  "scope": "适用于用同一组指标评估的有限方案。数值和上下界必须同单位、同坐标，接口按方向、量纲、时钟与对象匹配。结构缺失或并列时交由作者决策，结论限于已提交的观测。",
+  "promise": "将需求追踪矩阵、系统边界、连接条件和候选方案的量值连成审查记录。逐项核查接口和约束，在合格方案中计算非支配集合，保留证据缺口与变更影响。",
+  "sources": [
+    "https://www.nasa.gov/reference/6-8-decision-analysis/",
+    "https://www.nasa.gov/reference/6-3-interface-management/",
+    "https://www.nasa.gov/reference/6-2-requirements-management/"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:EngineeringStudyRequest",
+      "schema": {
+        "description": "列出系统边界、部件及变更、接口两端条件和需求。按需求 id 给约束、优化方向和各设计的带单位实测依据。",
+        "type": "object",
+        "properties": {
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "offered": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "period_s": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "role",
+                    "period_s",
+                    "subject"
+                  ]
+                },
+                "required": {
+                  "type": "object",
+                  "properties": {
+                    "unit": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "period_s": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "subject": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "unit",
+                    "role",
+                    "period_s",
+                    "subject"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "source",
+                "target",
+                "offered",
+                "required"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "statement": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "acceptance": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "verification_method": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence_kind": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id"
+              ]
+            },
+            "minItems": 1
+          },
+          "clarify": {
+            "description": "需要补交验收准则的需求 id。若有待决项，先等候声明的答复再继续比较。",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "criteria": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "objective": {
+                  "enum": [
+                    "min",
+                    "max",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "part",
+                "unit",
+                "objective"
+              ],
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "min"
+                  ]
+                },
+                {
+                  "required": [
+                    "max"
+                  ]
+                }
+              ]
+            }
+          },
+          "designs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "observations": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "basis": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "value",
+                      "unit",
+                      "basis"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "observations"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "boundary",
+          "parts",
+          "changed",
+          "interfaces",
+          "requirements",
+          "criteria",
+          "designs"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:EngineeringTradeReview",
+      "schema": {
+        "description": "将需求追踪矩阵、系统边界、连接条件和候选方案的量值连成审查记录。逐项核查接口和约束，在合格方案中计算非支配集合，保留证据缺口与变更影响。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "step": "clarified"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:engineering-study/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "requirements-trace": "../requirements-trace/component.json"
+  },
+  "process": [
+    {
+      "id": "clarity",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "clarity",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "engineering-study/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "clarified",
+      "op": "switch",
+      "effect": "external",
+      "value": {
+        "step": "clarity",
+        "pointer": "/waiting"
+      },
+      "cases": {
+        "true": [
+          {
+            "id": "answer",
+            "op": "ask",
+            "effect": "external",
+            "purpose": "fact",
+            "question": "请给出标为待澄清的需求 ID、可观察的验收条件以及对应的量值约束和依据。",
+            "answer": {
+              "concept": "urn:noema:concept:EngineeringAcceptanceCriteria",
+              "schema": {
+                "type": "object"
+              }
+            },
+            "role": "author",
+            "basis": "作者逐项提供待澄清需求的验收条件、同单位约束和可追溯依据。",
+            "on_unable": "reject"
+          },
+          {
+            "id": "clarify",
+            "op": "run",
+            "effect": "pure",
+            "driver": {
+              "kind": "python",
+              "source": "prepare.py",
+              "function": "clarify",
+              "runtime": "/usr/bin/python3",
+              "python_version": "3.12.3",
+              "parameters": {},
+              "entry_file": "engineering-study/prepare.py"
+            },
+            "inputs": {
+              "request": {
+                "input": "request"
+              },
+              "answer": {
+                "step": "answer"
+              }
+            }
+          }
+        ],
+        "false": []
+      },
+      "results": {
+        "true": {
+          "step": "clarify",
+          "pointer": "/request"
+        },
+        "false": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "prepare-matrix",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "engineering-study/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "step": "clarified"
+        }
+      }
+    },
+    {
+      "id": "call-matrix",
+      "op": "call",
+      "component": "requirements-trace",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-matrix",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "engineering-study/run.py",
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "step": "clarified"
+        },
+        "matrix": {
+          "step": "call-matrix",
+          "pointer": "/verification_matrix"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:engineering-study/scope"
+        },
+        "entry_file": "engineering-study/invariant.py",
+        "modules": {
+          "engineering-study/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "step": "clarified"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "step": "clarified"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:engineering-study/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "step": "clarified"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "dominance",
+      "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。A 同时降低功耗与时延，C 超过功耗限值。传感器变化传至控制器和记录器。",
+      "inputs": {
+        "request": {
+          "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+          "parts": [
+            "sensor",
+            "controller",
+            "logger"
+          ],
+          "changed": [
+            "sensor"
+          ],
+          "interfaces": [
+            {
+              "id": "T",
+              "source": "sensor",
+              "target": "controller",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            },
+            {
+              "id": "archive",
+              "source": "controller",
+              "target": "logger",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            }
+          ],
+          "requirements": [
+            {
+              "id": "P",
+              "statement": "采集功耗",
+              "acceptance": "最大 5 W",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            },
+            {
+              "id": "L",
+              "statement": "记录时延",
+              "acceptance": "最大 2 s",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            }
+          ],
+          "criteria": {
+            "P": {
+              "part": "sensor",
+              "unit": "W",
+              "max": 5,
+              "objective": "min"
+            },
+            "L": {
+              "part": "logger",
+              "unit": "s",
+              "max": 2,
+              "objective": "min"
+            }
+          },
+          "designs": [
+            {
+              "id": "A",
+              "observations": {
+                "P": {
+                  "value": 4,
+                  "unit": "W",
+                  "basis": "合成台架工况 A"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 A"
+                }
+              }
+            },
+            {
+              "id": "B",
+              "observations": {
+                "P": {
+                  "value": 5,
+                  "unit": "W",
+                  "basis": "合成台架工况 B"
+                },
+                "L": {
+                  "value": 2,
+                  "unit": "s",
+                  "basis": "合成台架工况 B"
+                }
+              }
+            },
+            {
+              "id": "C",
+              "observations": {
+                "P": {
+                  "value": 6,
+                  "unit": "W",
+                  "basis": "合成台架工况 C"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 C"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+              "parts": [
+                "sensor",
+                "controller",
+                "logger"
+              ],
+              "changed": [
+                "sensor"
+              ],
+              "interfaces": [
+                {
+                  "id": "T",
+                  "source": "sensor",
+                  "target": "controller",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                },
+                {
+                  "id": "archive",
+                  "source": "controller",
+                  "target": "logger",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                }
+              ],
+              "requirements": [
+                {
+                  "id": "P",
+                  "statement": "采集功耗",
+                  "acceptance": "最大 5 W",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                },
+                {
+                  "id": "L",
+                  "statement": "记录时延",
+                  "acceptance": "最大 2 s",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                }
+              ],
+              "criteria": {
+                "P": {
+                  "part": "sensor",
+                  "unit": "W",
+                  "max": 5,
+                  "objective": "min"
+                },
+                "L": {
+                  "part": "logger",
+                  "unit": "s",
+                  "max": 2,
+                  "objective": "min"
+                }
+              },
+              "designs": [
+                {
+                  "id": "A",
+                  "observations": {
+                    "P": {
+                      "value": 4,
+                      "unit": "W",
+                      "basis": "合成台架工况 A"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 A"
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "observations": {
+                    "P": {
+                      "value": 5,
+                      "unit": "W",
+                      "basis": "合成台架工况 B"
+                    },
+                    "L": {
+                      "value": 2,
+                      "unit": "s",
+                      "basis": "合成台架工况 B"
+                    }
+                  }
+                },
+                {
+                  "id": "C",
+                  "observations": {
+                    "P": {
+                      "value": 6,
+                      "unit": "W",
+                      "basis": "合成台架工况 C"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 C"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "reference": {
+            "status": "eligible",
+            "frontier": [
+              "A"
+            ],
+            "conflicts": [],
+            "findings": {
+              "A": {
+                "gaps": [],
+                "outside": []
+              },
+              "B": {
+                "gaps": [],
+                "outside": []
+              },
+              "C": {
+                "gaps": [],
+                "outside": [
+                  "P"
+                ]
+              }
+            },
+            "affected": [
+              "controller",
+              "logger",
+              "sensor"
+            ],
+            "recheck": [
+              "L",
+              "P"
+            ]
+          },
+          "scope": "urn:noema:component:engineering-study:6.0.0/case/dominance/scope",
+          "case_scope": "urn:noema:component:engineering-study:6.0.0/case/dominance/scope",
+          "comparison": "engineering-study"
+        },
+        "entry_file": "engineering-study/qualification.py",
+        "modules": {
+          "engineering-study/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "trade-off",
+      "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。B 延迟降至 0.5 秒但功耗更大，A 与 B 需作者取舍。",
+      "inputs": {
+        "request": {
+          "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+          "parts": [
+            "sensor",
+            "controller",
+            "logger"
+          ],
+          "changed": [
+            "sensor"
+          ],
+          "interfaces": [
+            {
+              "id": "T",
+              "source": "sensor",
+              "target": "controller",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            },
+            {
+              "id": "archive",
+              "source": "controller",
+              "target": "logger",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            }
+          ],
+          "requirements": [
+            {
+              "id": "P",
+              "statement": "采集功耗",
+              "acceptance": "最大 5 W",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            },
+            {
+              "id": "L",
+              "statement": "记录时延",
+              "acceptance": "最大 2 s",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            }
+          ],
+          "criteria": {
+            "P": {
+              "part": "sensor",
+              "unit": "W",
+              "max": 5,
+              "objective": "min"
+            },
+            "L": {
+              "part": "logger",
+              "unit": "s",
+              "max": 2,
+              "objective": "min"
+            }
+          },
+          "designs": [
+            {
+              "id": "A",
+              "observations": {
+                "P": {
+                  "value": 4,
+                  "unit": "W",
+                  "basis": "合成台架工况 A"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 A"
+                }
+              }
+            },
+            {
+              "id": "B",
+              "observations": {
+                "P": {
+                  "value": 5,
+                  "unit": "W",
+                  "basis": "合成台架工况 B"
+                },
+                "L": {
+                  "value": 0.5,
+                  "unit": "s",
+                  "basis": "合成台架工况 B"
+                }
+              }
+            },
+            {
+              "id": "C",
+              "observations": {
+                "P": {
+                  "value": 6,
+                  "unit": "W",
+                  "basis": "合成台架工况 C"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 C"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+              "parts": [
+                "sensor",
+                "controller",
+                "logger"
+              ],
+              "changed": [
+                "sensor"
+              ],
+              "interfaces": [
+                {
+                  "id": "T",
+                  "source": "sensor",
+                  "target": "controller",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                },
+                {
+                  "id": "archive",
+                  "source": "controller",
+                  "target": "logger",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                }
+              ],
+              "requirements": [
+                {
+                  "id": "P",
+                  "statement": "采集功耗",
+                  "acceptance": "最大 5 W",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                },
+                {
+                  "id": "L",
+                  "statement": "记录时延",
+                  "acceptance": "最大 2 s",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                }
+              ],
+              "criteria": {
+                "P": {
+                  "part": "sensor",
+                  "unit": "W",
+                  "max": 5,
+                  "objective": "min"
+                },
+                "L": {
+                  "part": "logger",
+                  "unit": "s",
+                  "max": 2,
+                  "objective": "min"
+                }
+              },
+              "designs": [
+                {
+                  "id": "A",
+                  "observations": {
+                    "P": {
+                      "value": 4,
+                      "unit": "W",
+                      "basis": "合成台架工况 A"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 A"
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "observations": {
+                    "P": {
+                      "value": 5,
+                      "unit": "W",
+                      "basis": "合成台架工况 B"
+                    },
+                    "L": {
+                      "value": 0.5,
+                      "unit": "s",
+                      "basis": "合成台架工况 B"
+                    }
+                  }
+                },
+                {
+                  "id": "C",
+                  "observations": {
+                    "P": {
+                      "value": 6,
+                      "unit": "W",
+                      "basis": "合成台架工况 C"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 C"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "reference": {
+            "status": "review",
+            "frontier": [
+              "A",
+              "B"
+            ],
+            "conflicts": [],
+            "findings": {
+              "A": {
+                "gaps": [],
+                "outside": []
+              },
+              "B": {
+                "gaps": [],
+                "outside": []
+              },
+              "C": {
+                "gaps": [],
+                "outside": [
+                  "P"
+                ]
+              }
+            },
+            "affected": [
+              "controller",
+              "logger",
+              "sensor"
+            ],
+            "recheck": [
+              "L",
+              "P"
+            ]
+          },
+          "scope": "urn:noema:component:engineering-study:6.0.0/case/trade-off/scope",
+          "case_scope": "urn:noema:component:engineering-study:6.0.0/case/trade-off/scope",
+          "comparison": "engineering-study"
+        },
+        "entry_file": "engineering-study/qualification.py",
+        "modules": {
+          "engineering-study/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "temperature-role",
+      "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。温度点值不能接到温差端口。",
+      "inputs": {
+        "request": {
+          "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+          "parts": [
+            "sensor",
+            "controller",
+            "logger"
+          ],
+          "changed": [
+            "sensor"
+          ],
+          "interfaces": [
+            {
+              "id": "T",
+              "source": "sensor",
+              "target": "controller",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "difference",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            },
+            {
+              "id": "archive",
+              "source": "controller",
+              "target": "logger",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            }
+          ],
+          "requirements": [
+            {
+              "id": "P",
+              "statement": "采集功耗",
+              "acceptance": "最大 5 W",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            },
+            {
+              "id": "L",
+              "statement": "记录时延",
+              "acceptance": "最大 2 s",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            }
+          ],
+          "criteria": {
+            "P": {
+              "part": "sensor",
+              "unit": "W",
+              "max": 5,
+              "objective": "min"
+            },
+            "L": {
+              "part": "logger",
+              "unit": "s",
+              "max": 2,
+              "objective": "min"
+            }
+          },
+          "designs": [
+            {
+              "id": "A",
+              "observations": {
+                "P": {
+                  "value": 4,
+                  "unit": "W",
+                  "basis": "合成台架工况 A"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 A"
+                }
+              }
+            },
+            {
+              "id": "B",
+              "observations": {
+                "P": {
+                  "value": 5,
+                  "unit": "W",
+                  "basis": "合成台架工况 B"
+                },
+                "L": {
+                  "value": 0.5,
+                  "unit": "s",
+                  "basis": "合成台架工况 B"
+                }
+              }
+            },
+            {
+              "id": "C",
+              "observations": {
+                "P": {
+                  "value": 6,
+                  "unit": "W",
+                  "basis": "合成台架工况 C"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 C"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+              "parts": [
+                "sensor",
+                "controller",
+                "logger"
+              ],
+              "changed": [
+                "sensor"
+              ],
+              "interfaces": [
+                {
+                  "id": "T",
+                  "source": "sensor",
+                  "target": "controller",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "difference",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                },
+                {
+                  "id": "archive",
+                  "source": "controller",
+                  "target": "logger",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                }
+              ],
+              "requirements": [
+                {
+                  "id": "P",
+                  "statement": "采集功耗",
+                  "acceptance": "最大 5 W",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                },
+                {
+                  "id": "L",
+                  "statement": "记录时延",
+                  "acceptance": "最大 2 s",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                }
+              ],
+              "criteria": {
+                "P": {
+                  "part": "sensor",
+                  "unit": "W",
+                  "max": 5,
+                  "objective": "min"
+                },
+                "L": {
+                  "part": "logger",
+                  "unit": "s",
+                  "max": 2,
+                  "objective": "min"
+                }
+              },
+              "designs": [
+                {
+                  "id": "A",
+                  "observations": {
+                    "P": {
+                      "value": 4,
+                      "unit": "W",
+                      "basis": "合成台架工况 A"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 A"
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "observations": {
+                    "P": {
+                      "value": 5,
+                      "unit": "W",
+                      "basis": "合成台架工况 B"
+                    },
+                    "L": {
+                      "value": 0.5,
+                      "unit": "s",
+                      "basis": "合成台架工况 B"
+                    }
+                  }
+                },
+                {
+                  "id": "C",
+                  "observations": {
+                    "P": {
+                      "value": 6,
+                      "unit": "W",
+                      "basis": "合成台架工况 C"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 C"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "reference": {
+            "status": "rejected",
+            "frontier": [],
+            "conflicts": [
+              "T/role"
+            ],
+            "findings": {
+              "A": {
+                "gaps": [],
+                "outside": []
+              },
+              "B": {
+                "gaps": [],
+                "outside": []
+              },
+              "C": {
+                "gaps": [],
+                "outside": [
+                  "P"
+                ]
+              }
+            },
+            "affected": [
+              "controller",
+              "logger",
+              "sensor"
+            ],
+            "recheck": [
+              "L",
+              "P"
+            ]
+          },
+          "scope": "urn:noema:component:engineering-study:6.0.0/case/temperature-role/scope",
+          "case_scope": "urn:noema:component:engineering-study:6.0.0/case/temperature-role/scope",
+          "comparison": "engineering-study"
+        },
+        "entry_file": "engineering-study/qualification.py",
+        "modules": {
+          "engineering-study/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "unfinished-brief",
+      "basis": "本轮合成恒温箱设计输入，按给定闭区间及逐维弱优、一维严格优的支配关系手算。缺少可观察验收条件，三案都留有需求缺口。",
+      "inputs": {
+        "request": {
+          "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+          "parts": [
+            "sensor",
+            "controller",
+            "logger"
+          ],
+          "changed": [
+            "sensor"
+          ],
+          "interfaces": [
+            {
+              "id": "T",
+              "source": "sensor",
+              "target": "controller",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            },
+            {
+              "id": "archive",
+              "source": "controller",
+              "target": "logger",
+              "offered": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              },
+              "required": {
+                "unit": "K",
+                "role": "point",
+                "period_s": 1,
+                "subject": "zone"
+              }
+            }
+          ],
+          "requirements": [
+            {
+              "id": "P",
+              "statement": "采集功耗",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            },
+            {
+              "id": "L",
+              "statement": "记录时延",
+              "acceptance": "最大 2 s",
+              "verification_method": "回放台架序列",
+              "evidence_kind": "simulation"
+            }
+          ],
+          "criteria": {
+            "P": {
+              "part": "sensor",
+              "unit": "W",
+              "max": 5,
+              "objective": "min"
+            },
+            "L": {
+              "part": "logger",
+              "unit": "s",
+              "max": 2,
+              "objective": "min"
+            }
+          },
+          "designs": [
+            {
+              "id": "A",
+              "observations": {
+                "P": {
+                  "value": 4,
+                  "unit": "W",
+                  "basis": "合成台架工况 A"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 A"
+                }
+              }
+            },
+            {
+              "id": "B",
+              "observations": {
+                "P": {
+                  "value": 5,
+                  "unit": "W",
+                  "basis": "合成台架工况 B"
+                },
+                "L": {
+                  "value": 0.5,
+                  "unit": "s",
+                  "basis": "合成台架工况 B"
+                }
+              }
+            },
+            {
+              "id": "C",
+              "observations": {
+                "P": {
+                  "value": 6,
+                  "unit": "W",
+                  "basis": "合成台架工况 C"
+                },
+                "L": {
+                  "value": 1,
+                  "unit": "s",
+                  "basis": "合成台架工况 C"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "boundary": "恒温箱传感、控制与记录软件，外部提供电源和热负荷。",
+              "parts": [
+                "sensor",
+                "controller",
+                "logger"
+              ],
+              "changed": [
+                "sensor"
+              ],
+              "interfaces": [
+                {
+                  "id": "T",
+                  "source": "sensor",
+                  "target": "controller",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                },
+                {
+                  "id": "archive",
+                  "source": "controller",
+                  "target": "logger",
+                  "offered": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  },
+                  "required": {
+                    "unit": "K",
+                    "role": "point",
+                    "period_s": 1,
+                    "subject": "zone"
+                  }
+                }
+              ],
+              "requirements": [
+                {
+                  "id": "P",
+                  "statement": "采集功耗",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                },
+                {
+                  "id": "L",
+                  "statement": "记录时延",
+                  "acceptance": "最大 2 s",
+                  "verification_method": "回放台架序列",
+                  "evidence_kind": "simulation"
+                }
+              ],
+              "criteria": {
+                "P": {
+                  "part": "sensor",
+                  "unit": "W",
+                  "max": 5,
+                  "objective": "min"
+                },
+                "L": {
+                  "part": "logger",
+                  "unit": "s",
+                  "max": 2,
+                  "objective": "min"
+                }
+              },
+              "designs": [
+                {
+                  "id": "A",
+                  "observations": {
+                    "P": {
+                      "value": 4,
+                      "unit": "W",
+                      "basis": "合成台架工况 A"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 A"
+                    }
+                  }
+                },
+                {
+                  "id": "B",
+                  "observations": {
+                    "P": {
+                      "value": 5,
+                      "unit": "W",
+                      "basis": "合成台架工况 B"
+                    },
+                    "L": {
+                      "value": 0.5,
+                      "unit": "s",
+                      "basis": "合成台架工况 B"
+                    }
+                  }
+                },
+                {
+                  "id": "C",
+                  "observations": {
+                    "P": {
+                      "value": 6,
+                      "unit": "W",
+                      "basis": "合成台架工况 C"
+                    },
+                    "L": {
+                      "value": 1,
+                      "unit": "s",
+                      "basis": "合成台架工况 C"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "reference": {
+            "status": "review",
+            "frontier": [],
+            "conflicts": [],
+            "findings": {
+              "A": {
+                "gaps": [
+                  "P"
+                ],
+                "outside": []
+              },
+              "B": {
+                "gaps": [
+                  "P"
+                ],
+                "outside": []
+              },
+              "C": {
+                "gaps": [
+                  "P"
+                ],
+                "outside": [
+                  "P"
+                ]
+              }
+            },
+            "affected": [
+              "controller",
+              "logger",
+              "sensor"
+            ],
+            "recheck": [
+              "L",
+              "P"
+            ]
+          },
+          "scope": "urn:noema:component:engineering-study:6.0.0/case/unfinished-brief/scope",
+          "case_scope": "urn:noema:component:engineering-study:6.0.0/case/unfinished-brief/scope",
+          "comparison": "engineering-study"
+        },
+        "entry_file": "engineering-study/qualification.py",
+        "modules": {
+          "engineering-study/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "engineering-study",
+    "group": "software",
+    "verification": "检查每条需求分配和证据索引，逐项重算方向、闭区间约束、支配关系及变更波及范围。独立用例固定比较结果和缺口。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

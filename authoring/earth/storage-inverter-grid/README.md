@@ -4,7 +4,7 @@ Starting from a dispatch schedule, the study checks whether the power actually d
 
 ## Connecting the components in Noema
 
-Build the inputs as `supplied = {"request": case["request"], **case["inputs"]}`. The `request` contains battery, inverter, fault, control and thermal parameters. The `feeder` input contains only `network`, `storage_bus` and `clock_s`, so the baseline with storage disabled can use it independently. `dispatch_prices` provides the timeline and the buying and selling prices for dispatch. These are independent of any separately supplied settlement prices.
+Select a fixed case from `component.json` and use `supplied = case["inputs"]`. The `request` contains battery, inverter, fault, control and thermal parameters. The `feeder` input contains only `network`, `storage_bus` and `clock_s`, so the baseline with storage disabled can use it independently. `dispatch_prices` provides the timeline and the buying and selling prices for dispatch. These are independent of any separately supplied settlement prices. The definition declares each upstream `call` and its input bindings.
 
 Each adapter accepts `(inputs, parameters)` and returns `{"request": ...}` for the next component. Place the contents of each upstream `result` directly under the key shown below.
 
@@ -25,7 +25,7 @@ Each adapter accepts `(inputs, parameters)` and returns `{"request": ...}` for t
 
 ## Fixed references and tests
 
-`oracle.check` takes the same output. Supply `reference=case["expected"]`, `inputs=supplied`, `scope="storage-inverter-grid"` and the case's `atol` and `rtol`. The two-bus reference uses the high-voltage root for squared receiving-end voltage u in `u² + (2(rP+xQ) - V_send²)u + (r²+x²)(P²+Q²) = 0`. P and Q are the net loads after subtracting the storage injection, in MW and Mvar. Voltage is in kV and impedance in Ω. The line current is `sqrt((P²+Q²)/(3u))` kA. The fixed references retain the analytical values. The line loading comparison allows a relative error of 5×10⁻⁶ at low loads.
+The case's `checker` driver fixes the independent oracle, reference, inputs, scope and tolerances. Use the [qualification operation](../../README.md#qualify-a-fixed-component) to execute that driver with the returned report. The two-bus reference uses the high-voltage root for squared receiving-end voltage u in `u² + (2(rP+xQ) - V_send²)u + (r²+x²)(P²+Q²) = 0`. P and Q are the net loads after subtracting the storage injection, in MW and Mvar. Voltage is in kV and impedance in Ω. The line current is `sqrt((P²+Q²)/(3u))` kA. The fixed references retain the analytical values. The line loading comparison allows a relative error of 5×10⁻⁶ at low loads.
 
 Run the commands in this directory with Python 3.12 and the packages in `requirements-test.txt` installed. The tests call all three upstream components directly. They reverse active and reactive power separately and solve the power flow again. Mutation tests cover the clock, control, temperature, stored energy and conclusions.
 

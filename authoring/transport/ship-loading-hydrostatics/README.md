@@ -23,4 +23,4 @@ The source CSV identifies the Series 60 parent hull as DTMB 4210W with CB=0.60 a
 - The file has SHA-256 `721275d83a5b8ca15796027651361c5a332092932bcebc1aeb71d122bc61b586`. The runner and oracle check this digest before use.
 - The component authors' Python code uses the MIT License. It requires only the Python 3.10+ standard library and no third-party distributions.
 
-For integration, pin `resources/series60_cb060_offsets.csv` as a material blob using the SHA-256 above. When unpacking for execution, put the CSV in the `resources/` subdirectory next to the three Python files.
+The current definition declares `resources/series60_cb060_offsets.csv` in its staged Python driver resources. Its content revision fixes the bytes identified above. Keep the declared resource path, license and attribution with an independently executed copy.

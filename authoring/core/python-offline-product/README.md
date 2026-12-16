@@ -1,26 +1,26 @@
 # Standalone Python programs for offline use
 
-The builder accepts a source tree in `source` and build instructions in `request`. It requires no knowledge of cars, trains or heat pumps. Any tree that follows the format of the [two fixed examples](cases.json) can supply UTF-8 source files, resources and licenses. The builder packages them unchanged in a single `.pyz` file. The entry point is `__main__.py`. The program reads one JSON value from standard input and writes one JSON value to standard output. It runs on the local CPython 3.12.3 interpreter with the standard library. Use local materials of known origin because the builder executes the supplied program.
+The builder accepts a source tree in `source` and build instructions in `request`. It requires no knowledge of cars, trains or heat pumps. Any tree that follows the format of the [two fixed examples](component.json) can supply UTF-8 source files, resources and licenses. The builder packages them unchanged in a single `.pyz` file. The entry point is `__main__.py`. The program reads one JSON value from standard input and writes one JSON value to standard output. It runs on the local CPython 3.12.3 interpreter with the standard library. Use local materials of known origin because the builder executes the supplied program.
 
 Set `request.filename` to a `.pyz` filename without a directory and `request.probe` to the input for a trial run. `report.value.archive_base64` contains the Base64-encoded archive bytes. `digest` identifies the archive. The `manifest` lists the sources, required environment, entry point, licenses and member digests. `observed` records the output from a separate process. The checker verifies each original file and reruns the program. The two qualification cases cover only packaging and resource access. Physical models require separate validation.
 
 ## Product acceptance
 
-Run the following commands from the component repository root. Set `NOEMA_RUNTIME` to the offline runtime directory containing a prepared `env/building/bin/python`. The script registers the required drafts in a new project and leaves the shared library unchanged. To read from an existing staging library of the same version, append `--library /absolute/path/to/staging-library`.
+Run the following commands from the component repository root. Set `LIBRARY` to the library containing the selected content revisions and `RUNTIME` to the prepared runtime directory containing `env/building/bin/python`. The script selects the explicit Python production and heat-pump studies. It leaves the selected library unchanged.
 
-```sh
+```bash
 work=$(mktemp -d)
-../noema/.venv/bin/python -B tools/accept_products.py "$work"
+../noema/.venv/bin/python -B tools/accept_products.py "$work" "$LIBRARY" --runtime-root "$RUNTIME"
 ```
 
-Given the masses and build request, the [acceptance script](../../../tools/accept_products.py) uses the public MCP interface to find a two-step route. The [longitudinal model](../../transport/longitudinal-balance/README.md) supplies the source tree and the builder produces `wheel.pyz`. After stopping MCP, the script takes just the finished program into an empty directory and solves for acceleration with a different input. The same test run checks rejection of variable mass and [heat pump policy substitution](../../building/boptest-building-energy-closed-loop/README.md).
+Given the masses and build request, the [acceptance script](../../../tools/accept_products.py) executes [python-production](../../studies/python-production/component.json). Its definition explicitly calls the [longitudinal model](../../transport/longitudinal-balance/README.md), then passes the source tree to the builder. A separate standard-library process runs the finished `wheel.pyz` with a different input. The same acceptance driver checks rejection of variable mass and [heat-pump policy substitution](../../building/boptest-building-energy-closed-loop/README.md).
 
-`acceptance.json` records route selection, execution, judgments, program digests and standalone run results separately. The delivery manifests are `solver/manifest.json` and `loop/manifest.json`. A manifest entry alone does not show that a file ran.
+`products.json` records the selected runs, judgments, program digests and independent replay results. The archive is written to `wheel/wheel.pyz`, with its own internal `manifest.json`. The heat-pump products use the current `loop` delivery group and `delivery.json`. A manifest entry alone does not show that a file ran. General study acceptance uses [accept_studies.py](../../../tools/accept_studies.py).
 
 The finished program runs independently from any directory.
 
 ```sh
-/usr/bin/python3 -I -S -B "$work/wheel.pyz" <<'JSON'
+/usr/bin/python3 -I -S -B "$work/wheel/wheel.pyz" <<'JSON'
 {"wheel_force_N":-1050,"resistance_N":50,"projection":0,"distance_m":5}
 JSON
 ```

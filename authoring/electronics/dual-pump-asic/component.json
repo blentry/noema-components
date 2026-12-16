@@ -1,0 +1,389 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:dual-pump-asic",
+  "version": "6.0.0",
+  "title": "双泵命令联锁控制器的 SKY130hd 标准单元版图",
+  "scope": "固定 sky130hd-dual-pump-20ns 配置，单个使能寄存器，64 × 64 µm，TT 25 °C、1.80 V、20 ns 时钟，输入与输出延时各 1 ns。任一泵故障、复位、掉电或失去安全许可都会异步关闭两路命令。两组请求清零后可在时钟上升沿重新使能。时序约束将复位、电源、安全及故障输入设为假路径。范围限于数字核心和指定工艺角，排除异步释放时序、焊盘、封装、泵驱动、功能安全认证和晶圆厂签核。",
+  "promise": "从双泵控制器 RTL 生成已布线的 SKY130hd 核心 GDSII，交付可解码的版图字节、SHA-256、布线与时序统计，以及 RTL 和布线后门级仿真结果。",
+  "sources": [
+    "https://github.com/The-OpenROAD-Project/OpenROAD/tree/7304ba78ade7cb9f78466c6d0231432d72dadd3b",
+    "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/122fe36e0a435d654791eea9ac736360b24ab3b3/flow/platforms/sky130hd",
+    "https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd",
+    "https://pypi.org/project/klayout/0.30.14/",
+    "https://github.com/YosysHQ/yosys/tree/yosys-0.33",
+    "https://github.com/steveicarus/iverilog/tree/v12_0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:DualPumpAsicRequest",
+      "schema": {
+        "description": "使用固定 SKY130HD 工艺与 20 ns 约束的双泵案例。",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "const": "sky130hd-dual-pump-20ns"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:DualPumpAsicImplementation",
+      "schema": {
+        "description": "从双泵控制器 RTL 生成已布线的 SKY130hd 核心 GDSII，交付可解码的版图字节、SHA-256、布线与时序统计，以及 RTL 和布线后门级仿真结果。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:dual-pump-asic/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "dual-pump-asic/run.py",
+        "resources": {
+          "dual-pump-asic/constraint.sdc": "constraint.sdc",
+          "dual-pump-asic/dual_pump_controller.v": "dual_pump_controller.v",
+          "dual-pump-asic/implement.tcl": "implement.tcl",
+          "dual-pump-asic/io_constraints.tcl": "io_constraints.tcl",
+          "dual-pump-asic/tb_dual_pump_controller.v": "tb_dual_pump_controller.v"
+        },
+        "packages": {},
+        "tools": {
+          "iverilog": "iverilog",
+          "vvp": "vvp",
+          "yosys": "yosys",
+          "yosys-abc": "yosys-abc"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:dual-pump-asic/scope"
+        },
+        "entry_file": "dual-pump-asic/invariant.py",
+        "resources": {
+          "dual-pump-asic/constraint.sdc": "constraint.sdc",
+          "dual-pump-asic/dual_pump_controller.v": "dual_pump_controller.v",
+          "dual-pump-asic/implement.tcl": "implement.tcl",
+          "dual-pump-asic/io_constraints.tcl": "io_constraints.tcl",
+          "dual-pump-asic/tb_dual_pump_controller.v": "tb_dual_pump_controller.v"
+        },
+        "modules": {
+          "dual-pump-asic/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:dual-pump-asic/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "sky130hd-20ns-trip-rearm-and-physical-closure",
+      "basis": "手工按 20 ns 时钟和测试激励推导每行 [时间 ps, 使能位, 两位泵命令的整数值]。任一故障、掉电、安全许可撤销或复位立即清零。恢复后，只有两组请求均为零且 rearm 有效的上升沿才置位。使能后命令取所选的自动或手动请求。版图约束为 64 × 64 µm 和 15 个信号引脚加 VDD、VSS。布线、天线及所用后端规则检查均要求零违规，LVS 应匹配，提取后受约束路径的建立与保持裕量均须非负。",
+      "inputs": {
+        "request": {
+          "profile": "sky130hd-dual-pump-20ns"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "profile": "sky130hd-dual-pump-20ns"
+            }
+          },
+          "reference": {
+            "trace": [
+              [
+                3000,
+                0,
+                0
+              ],
+              [
+                12000,
+                0,
+                0
+              ],
+              [
+                32000,
+                1,
+                0
+              ],
+              [
+                52000,
+                1,
+                1
+              ],
+              [
+                72000,
+                1,
+                2
+              ],
+              [
+                92000,
+                1,
+                3
+              ],
+              [
+                112000,
+                1,
+                2
+              ],
+              [
+                115000,
+                0,
+                0
+              ],
+              [
+                120000,
+                0,
+                0
+              ],
+              [
+                132000,
+                1,
+                0
+              ],
+              [
+                152000,
+                1,
+                3
+              ],
+              [
+                155000,
+                0,
+                0
+              ],
+              [
+                160000,
+                0,
+                0
+              ],
+              [
+                172000,
+                1,
+                0
+              ],
+              [
+                192000,
+                1,
+                1
+              ],
+              [
+                195000,
+                0,
+                0
+              ],
+              [
+                200000,
+                0,
+                0
+              ],
+              [
+                212000,
+                0,
+                0
+              ],
+              [
+                232000,
+                1,
+                0
+              ],
+              [
+                252000,
+                1,
+                2
+              ],
+              [
+                255000,
+                0,
+                0
+              ],
+              [
+                260000,
+                0,
+                0
+              ],
+              [
+                272000,
+                0,
+                0
+              ],
+              [
+                292000,
+                1,
+                0
+              ],
+              [
+                312000,
+                1,
+                3
+              ],
+              [
+                315000,
+                0,
+                0
+              ],
+              [
+                332000,
+                0,
+                0
+              ]
+            ],
+            "physical": {
+              "die_um": [
+                64,
+                64
+              ],
+              "pins": 17,
+              "route_violations": 0,
+              "antenna_violations": 0,
+              "klayout_violations": 0,
+              "lvs_match": true
+            }
+          },
+          "scope": "urn:noema:component:dual-pump-asic:6.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope",
+          "case_scope": "urn:noema:component:dual-pump-asic:6.0.0/case/sky130hd-20ns-trip-rearm-and-physical-closure/scope",
+          "comparison": "dual-pump-asic"
+        },
+        "entry_file": "dual-pump-asic/qualification.py",
+        "modules": {
+          "dual-pump-asic/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "dual-pump-asic/constraint.sdc": "constraint.sdc",
+    "dual-pump-asic/dual_pump_controller.v": "dual_pump_controller.v",
+    "dual-pump-asic/implement.tcl": "implement.tcl",
+    "dual-pump-asic/io_constraints.tcl": "io_constraints.tcl",
+    "dual-pump-asic/tb_dual_pump_controller.v": "tb_dual_pump_controller.v",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "dual-pump-asic",
+    "group": "devices",
+    "verification": "Icarus 对 RTL 和按 Liberty 重建的布线后逻辑网表各检查 27 个时刻。Yosys 综合后，OpenROAD 完成电源网、布局、单时钟负载检查、全局和详细布线、天线检查、OpenRCX 寄生提取及 OpenSTA 时序检查。KLayout 合并真实标准单元 GDS，在交付字节上运行 ORFS SKY130hd 默认 BEOL 和网格角度规则，并对照 CDL 做 LVS。独立检查器重读 GDS，核对顶层、引脚、单元、过孔与尺寸。固定参考逐时刻核对两个仿真序列。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Explicit scientific vocabulary reference materials",
+  "resources": [
+    {
+      "id": "bfo", "version": "2020", "path": "resources/ontologies/bfo-2020.owl", "format": "xml",
+      "sha256": "cb7e646388f77eb76e534371c0c703452df461d986378edd4a1e884024318329",
+      "source": "https://github.com/BFO-ontology/BFO-2020/blob/9029787b007ac8ac4afa735134db4b9574eda746/21838-2/owl/bfo-2020.owl",
+      "license": "CC-BY-4.0", "license_file": "resources/ontologies/BFO-LICENSE",
+      "ontology_iri": "http://purl.obolibrary.org/obo/bfo.owl",
+      "version_iri": "http://purl.obolibrary.org/obo/bfo/2020/bfo.owl", "imports": []
+    },
+    {
+      "id": "iao", "version": "2022-11-07", "path": "resources/ontologies/iao.owl", "format": "xml",
+      "sha256": "0f2155ff11a9ee31df406edf1bce9b0651c460b1a7dbcdfeb3a45f67db1d9207",
+      "source": "https://github.com/information-artifact-ontology/IAO/blob/0269e68f3e685c512716439caeb2f3ccdf4646d9/iao.owl",
+      "license": "CC-BY-4.0", "license_file": "resources/ontologies/IAO-LICENSE",
+      "ontology_iri": "http://purl.obolibrary.org/obo/iao.owl",
+      "version_iri": "http://purl.obolibrary.org/obo/iao/2022-11-07/iao.owl", "imports": []
+    },
+    {
+      "id": "iof-core", "version": "202603", "path": "resources/ontologies/iof-core-202603.rdf", "format": "xml",
+      "sha256": "bdd9271a6ed190e6c0ac8a01d2728ccd517ad33913c436b3882679dfcf94cfde",
+      "source": "https://github.com/iofoundry/ontology/blob/0c5af080dba16489db1b5c7a432a34222524c6e9/core/Core.rdf",
+      "license": "MIT", "license_file": "resources/ontologies/IOF-LICENSE",
+      "ontology_iri": "https://spec.industrialontologies.org/ontology/core/Core/",
+      "version_iri": "https://spec.industrialontologies.org/ontology/202603/core/Core/",
+      "imports": [
+        "http://purl.obolibrary.org/obo/bfo/2020/bfo.owl",
+        "https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/"
+      ]
+    },
+    {
+      "id": "iof-annotation-vocabulary", "version": "202603", "path": "resources/ontologies/iof-annotation-vocabulary-202603.rdf", "format": "xml",
+      "sha256": "26342082a23e629ea27777543b2e400fcd4feee8d6be22dedc72969917b01c00",
+      "source": "https://github.com/iofoundry/ontology/blob/0c5af080dba16489db1b5c7a432a34222524c6e9/core/meta/AnnotationVocabulary.rdf",
+      "license": "MIT", "license_file": "resources/ontologies/IOF-LICENSE",
+      "ontology_iri": "https://spec.industrialontologies.org/ontology/core/meta/AnnotationVocabulary/",
+      "version_iri": "https://spec.industrialontologies.org/ontology/202603/core/meta/AnnotationVocabulary/", "imports": []
+    },
+    {
+      "id": "prov-o", "version": "2013-04-30", "path": "resources/ontologies/prov-o.owl", "format": "xml",
+      "sha256": "02a4d7409ee3e1f697a04e4980d8d208a847cc7fa5180ca0d187540abb66919f",
+      "source": "https://www.w3.org/ns/prov-o.owl", "license": "W3C-Software-and-Document-License",
+      "attribution": "https://www.w3.org/TR/2013/REC-prov-o-20130430/",
+      "ontology_iri": "http://www.w3.org/ns/prov-o#",
+      "additional_ontology_iris": ["http://www.w3.org/ns/prov#"],
+      "version_iri": "http://www.w3.org/ns/prov-o-20130430", "imports": []
+    },
+    {
+      "id": "qudt-selected", "version": "3.5.4", "path": "resources/qudt/qudt-selected.ttl", "format": "turtle",
+      "sha256": "961b476727fe7b0a7c9ecefd4226b74b8cbb5f931cf4fd859b92f14889c73344",
+      "source": "https://github.com/qudt/qudt-public-repo/tree/91870e1e281e5ce048e019eb5871832f2ee69f1d",
+      "license": "CC-BY-4.0", "license_file": "resources/qudt/LICENSE",
+      "attribution_file": "resources/qudt/ATTRIBUTION.md", "selection_manifest": "resources/qudt/sources.json"
+    },
+    {
+      "id": "ucum", "version": "2.2", "path": "resources/ontologies/ucum-2.2-ucum-essence.xml", "format": "ucum-xml",
+      "sha256": "dfccea1b5dc284245ebae97edd1dc03c45864da4e87df55bc9851797b4fd0b61",
+      "source": "https://github.com/ucum-org/ucum/tree/d060c6d3dfe3b0deb196c190b8024d95385e0b92",
+      "license": "UCUM-2.2-license", "license_file": "resources/ontologies/ucum-2.2-LICENSE.md"
+    }
+  ],
+  "supporting_files": [
+    {"path": "resources/ontologies/BFO-LICENSE", "sha256": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f"},
+    {"path": "resources/ontologies/IAO-LICENSE", "sha256": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f"},
+    {"path": "resources/ontologies/IOF-LICENSE", "sha256": "e0d12b2396d647877963940902672e6bbbd5211f34581581045e5612528f597c"},
+    {"path": "resources/ontologies/ucum-2.2-LICENSE.md", "sha256": "b7989c84c68b7a80d42aad28cfdd824d756c2f70f26eaf1347d2e49f7838bbdf"},
+    {"path": "resources/qudt/sources.json", "sha256": "ec1a37a7f660f799b65dfc76b379d8d74e118501ab30f66d06f3d6c1ea7073a3"},
+    {"path": "resources/qudt/LICENSE", "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"},
+    {"path": "resources/qudt/ATTRIBUTION.md", "sha256": "8057603a25537e0ebffc2dbd7e56cbe58734ec73a07b1edadbc3e32a8f2d0488"}
+  ]
+}

@@ -1,6 +1,6 @@
 # Bounded linear models, candidates and proofs
 
-The two `6.0.0` revisions share the model syntax in [linear_model.py](linear_model.py). Their solution and verification logic is independent. In the domain component's `dependencies`, set `finite-linear-solve` to `urn:noema:component:finite-linear-solve:6.0.0` and declare `imports: {"finite-linear-solve":["model"]}`. The offline runner places the exported file in `../finite-linear-solve/`, a sibling of the domain entry point's directory. The model file uses only the Python standard library.
+The solver and proof components share the model syntax in [linear_model.py](linear_model.py). Their solution and verification logic is independent. A domain Python driver declares this exact file in its `resources` at `finite-linear-solve/linear_model.py` and its own `entry_file` beneath a sibling component directory. The current [factory model](../factory-batch-model/component.json) shows that staging arrangement. The model helper uses only the Python standard library.
 
 ```python
 import sys
@@ -30,4 +30,4 @@ Pass the model and candidate directly to `request` and `candidate` on [finite-li
 {"point":{"z":"10/3"},"cost":"4/3","dual":{"cap":"-2/3"}}
 ```
 
-The `point` must specify every variable. `cost` is the value to check. The optional `dual` must include one multiplier per constraint, with 0 for unused rows. An `alternative` point over the same variables can serve as a counterexample. The [solver cases](cases.json) and [proof cases](../finite-linear-proof/cases.json) show complete inputs.
+The `point` must specify every variable. `cost` is the value to check. The optional `dual` must include one multiplier per constraint, with 0 for unused rows. An `alternative` point over the same variables can serve as a counterexample. The [solver cases](component.json) and [proof cases](../finite-linear-proof/component.json) show complete inputs.

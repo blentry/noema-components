@@ -1,0 +1,318 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:epanet-net1-hydraulics",
+  "version": "6.0.0",
+  "title": "EPANET Net1 供水管网水力仿真",
+  "scope": "官方 EPANET Example Network 1，Hazen–Williams 管道模型，EPANET 输入文件中的固定需求模式，0 至 86400 秒范围内按整小时报告。WNTR 1.3.2 调用随包提供的 EPANET 引擎。该组件验证固定公开示例，不代表现场管网校准或设计审查。",
+  "promise": "运行 EPANET 示例网络 Net1 的 24 小时延时水力仿真，输出各报告时刻的节点水头、压力、需水量和管线流量。",
+  "sources": [
+    "https://github.com/OpenWaterAnalytics/EPANET/tree/57d8bd8ad60e89b57f2a1ac591f05c8e13589866",
+    "https://github.com/OpenWaterAnalytics/EPANET/blob/57d8bd8ad60e89b57f2a1ac591f05c8e13589866/example-networks/Net1.inp",
+    "https://github.com/OpenWaterAnalytics/EPANET/blob/57d8bd8ad60e89b57f2a1ac591f05c8e13589866/tests/data/net1.out",
+    "https://github.com/USEPA/WNTR"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationRequest",
+      "schema": {
+        "description": "固定 Net1 算例。给出整小时数对应的秒数，最多一天。",
+        "type": "object",
+        "properties": {
+          "duration_s": {
+            "type": "integer",
+            "minimum": 3600,
+            "maximum": 86400,
+            "multipleOf": 3600
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:EpanetNet1HydraulicSimulationResult",
+      "schema": {
+        "description": "运行 EPANET 示例网络 Net1 的 24 小时延时水力仿真，输出各报告时刻的节点水头、压力、需水量和管线流量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:epanet-net1-hydraulics/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "epanet-net1-hydraulics/run.py",
+        "resources": {
+          "epanet-net1-hydraulics/resources/EPANET-LICENSE.txt": "resources/EPANET-LICENSE.txt",
+          "epanet-net1-hydraulics/resources/EPANET-Net1.inp": "resources/EPANET-Net1.inp",
+          "epanet-net1-hydraulics/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "epanet-net1-hydraulics/resources/SOURCES.json": "resources/SOURCES.json",
+          "epanet-net1-hydraulics/resources/WNTR-LICENSE.md": "resources/WNTR-LICENSE.md",
+          "epanet-net1-hydraulics/resources/official-net1.out": "resources/official-net1.out"
+        },
+        "packages": {
+          "WNTR": "1.3.2",
+          "numpy": "1.26.4",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "six": "1.17.0",
+          "setuptools": "80.9.0"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:epanet-net1-hydraulics/scope"
+        },
+        "entry_file": "epanet-net1-hydraulics/invariant.py",
+        "resources": {
+          "epanet-net1-hydraulics/resources/EPANET-LICENSE.txt": "resources/EPANET-LICENSE.txt",
+          "epanet-net1-hydraulics/resources/EPANET-Net1.inp": "resources/EPANET-Net1.inp",
+          "epanet-net1-hydraulics/resources/SHA256SUMS": "resources/SHA256SUMS",
+          "epanet-net1-hydraulics/resources/SOURCES.json": "resources/SOURCES.json",
+          "epanet-net1-hydraulics/resources/WNTR-LICENSE.md": "resources/WNTR-LICENSE.md",
+          "epanet-net1-hydraulics/resources/official-net1.out": "resources/official-net1.out"
+        },
+        "modules": {
+          "epanet-net1-hydraulics/criterion.py": "check.py"
+        },
+        "packages": {
+          "WNTR": "1.3.2",
+          "numpy": "1.26.4",
+          "pandas": "3.0.6",
+          "scipy": "1.17.1",
+          "six": "1.17.0",
+          "setuptools": "80.9.0"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:epanet-net1-hydraulics/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "official-epanet-net1-daily-hydraulics",
+      "basis": "Official EPANET repository test artifact tests/data/net1.out, parsed using its binary result format. The selected 0, 43200, and 86400 second head, pressure, and flow values are stored in cases.json. Network input and output files are pinned by SHA-256 in resources/SHA256SUMS.",
+      "inputs": {
+        "request": {
+          "duration_s": 86400
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 0.0002,
+          "rtol": 1e-06,
+          "inputs": {
+            "request": {
+              "duration_s": 86400
+            }
+          },
+          "reference": {
+            "checkpoints": [
+              {
+                "time_s": 0,
+                "nodes": {
+                  "11": {
+                    "head_m": 300.2982177734375,
+                    "pressure_m": 83.89020538330078
+                  },
+                  "2": {
+                    "head_m": 295.656005859375,
+                    "pressure_m": 36.57599639892578
+                  }
+                },
+                "links": {
+                  "10": {
+                    "flow_m3_s": 0.11773740500211716
+                  },
+                  "9": {
+                    "flow_m3_s": 0.11773740500211716
+                  }
+                }
+              },
+              {
+                "time_s": 43200,
+                "nodes": {
+                  "11": {
+                    "head_m": 305.3776550292969,
+                    "pressure_m": 88.96963500976562
+                  },
+                  "2": {
+                    "head_m": 301.31671142578125,
+                    "pressure_m": 42.23671340942383
+                  }
+                },
+                "links": {
+                  "10": {
+                    "flow_m3_s": 0.11085172027349471
+                  },
+                  "9": {
+                    "flow_m3_s": 0.11085172027349471
+                  }
+                }
+              },
+              {
+                "time_s": 86400,
+                "nodes": {
+                  "11": {
+                    "head_m": 299.04058837890625,
+                    "pressure_m": 82.632568359375
+                  },
+                  "2": {
+                    "head_m": 294.2545471191406,
+                    "pressure_m": 35.17454147338867
+                  }
+                },
+                "links": {
+                  "10": {
+                    "flow_m3_s": 0.11938200891017914
+                  },
+                  "9": {
+                    "flow_m3_s": 0.11938200891017914
+                  }
+                }
+              }
+            ]
+          },
+          "scope": "urn:noema:component:epanet-net1-hydraulics:6.0.0/case/official-epanet-net1-daily-hydraulics/scope",
+          "case_scope": "urn:noema:component:epanet-net1-hydraulics:6.0.0/case/official-epanet-net1-daily-hydraulics/scope",
+          "comparison": "EPANET official Net1 binary result checkpoints"
+        },
+        "entry_file": "epanet-net1-hydraulics/qualification.py",
+        "modules": {
+          "epanet-net1-hydraulics/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "epanet-net1-hydraulics/resources/EPANET-LICENSE.txt": "resources/EPANET-LICENSE.txt",
+    "epanet-net1-hydraulics/resources/EPANET-Net1.inp": "resources/EPANET-Net1.inp",
+    "epanet-net1-hydraulics/resources/SHA256SUMS": "resources/SHA256SUMS",
+    "epanet-net1-hydraulics/resources/SOURCES.json": "resources/SOURCES.json",
+    "epanet-net1-hydraulics/resources/WNTR-LICENSE.md": "resources/WNTR-LICENSE.md",
+    "epanet-net1-hydraulics/resources/official-net1.out": "resources/official-net1.out",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "epanet-net1-hydraulics",
+    "group": "building",
+    "verification": "独立 checker 由输入网络的节点和管段连接关系重算每个报告时刻的节点流量连续性、压力等于水头减高程，以及各 Hazen–Williams 管段的水头损失。oracle 对照 EPANET 仓库随附的官方 Net1 二进制结果文件在 0、43200、86400 秒的节点水头、压力和管流。",
+    "regression": {
+      "profile": "building",
+      "env": {}
+    }
+  }
+}

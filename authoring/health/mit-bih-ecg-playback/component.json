@@ -1,0 +1,547 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:mit-bih-ecg-playback",
+  "version": "6.0.1",
+  "title": "MIT-BIH 心电信号离线回放",
+  "scope": "仅回放 PhysioNet MIT-BIH Arrhythmia Database 1.0.0 的记录 100。范围是已采集离散信号的解码与单位换算，不包含滤波、心搏检测、节律分类或临床判断。本组件作为信号源供 mit-bih-ecg-signal-chain 集成测试使用。请求的样本数为 1 至 3600，片段不得超出记录边界。",
+  "promise": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
+  "sources": [
+    "https://physionet.org/content/mitdb/1.0.0/",
+    "https://physionet.org/content/mitdb/1.0.0/100.hea",
+    "https://physionet.org/content/mitdb/1.0.0/100.dat",
+    "https://physionet.org/physiotools/wag/signal-5.htm"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:OfflineEcgPlaybackRequest",
+      "schema": {
+        "description": "MIT-BIH 固定记录 100 的绝对起点和样本数，360 Hz。窗口须完全落在记录内。",
+        "type": "object",
+        "properties": {
+          "record": {
+            "const": "100"
+          },
+          "start_sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sample_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14400
+          }
+        },
+        "required": [
+          "record",
+          "start_sample",
+          "sample_count"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:OfflineEcgPlaybackSegment",
+      "schema": {
+        "description": "从随组件提供的 MIT-BIH Arrhythmia Database 记录 100 中按样本序号读取一段双导联 ECG，并输出带时间戳的毫伏值。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "sampling_hz": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "sampling_hz"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/sampling_hz",
+            "unitCode": "Hz",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:mit-bih-ecg-playback/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "mit-bih-ecg-playback/run.py",
+        "resources": {
+          "mit-bih-ecg-playback/LICENSE": "LICENSE",
+          "mit-bih-ecg-playback/resources/100.dat": "resources/100.dat",
+          "mit-bih-ecg-playback/resources/100.hea": "resources/100.hea",
+          "mit-bih-ecg-playback/resources/README.md": "resources/README.md",
+          "mit-bih-ecg-playback/resources/manifest.json": "resources/manifest.json"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:mit-bih-ecg-playback/scope"
+        },
+        "entry_file": "mit-bih-ecg-playback/invariant.py",
+        "resources": {
+          "mit-bih-ecg-playback/LICENSE": "LICENSE",
+          "mit-bih-ecg-playback/resources/100.dat": "resources/100.dat",
+          "mit-bih-ecg-playback/resources/100.hea": "resources/100.hea",
+          "mit-bih-ecg-playback/resources/README.md": "resources/README.md",
+          "mit-bih-ecg-playback/resources/manifest.json": "resources/manifest.json"
+        },
+        "modules": {
+          "mit-bih-ecg-playback/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:mit-bih-ecg-playback/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "initial-baseline",
+      "basis": "Independent reference decoded from the pinned PhysioNet MIT-BIH record 100. The public WFDB header supplies the 360 Hz sample rate, lead order, ADC zero 1024 and gain 200 ADC units/mV. Reference voltages are (raw ADC count - 1024) / 200. Time is sample_index / 360. These are acquired-record values, not synthetic physiology.",
+      "inputs": {
+        "request": {
+          "record": "100",
+          "start_sample": 0,
+          "sample_count": 6
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-09,
+          "rtol": 0.0,
+          "inputs": {
+            "request": {
+              "record": "100",
+              "start_sample": 0,
+              "sample_count": 6
+            }
+          },
+          "reference": {
+            "record": "100",
+            "sampling_hz": 360,
+            "signal_units": "mV",
+            "leads": [
+              "MLII",
+              "V5"
+            ],
+            "samples": [
+              {
+                "sample_index": 0,
+                "time_s": 0.0,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              },
+              {
+                "sample_index": 1,
+                "time_s": 0.002777778,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              },
+              {
+                "sample_index": 2,
+                "time_s": 0.005555556,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              },
+              {
+                "sample_index": 3,
+                "time_s": 0.008333333,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              },
+              {
+                "sample_index": 4,
+                "time_s": 0.011111111,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              },
+              {
+                "sample_index": 5,
+                "time_s": 0.013888889,
+                "leads_mV": {
+                  "MLII": -0.145,
+                  "V5": -0.065
+                }
+              }
+            ]
+          },
+          "scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/initial-baseline/scope",
+          "case_scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/initial-baseline/scope",
+          "comparison": "record 100 fixed sample window"
+        },
+        "entry_file": "mit-bih-ecg-playback/qualification.py",
+        "modules": {
+          "mit-bih-ecg-playback/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "varying-waveform",
+      "basis": "Independent reference decoded from the pinned PhysioNet MIT-BIH record 100. The public WFDB header supplies the 360 Hz sample rate, lead order, ADC zero 1024 and gain 200 ADC units/mV. Reference voltages are (raw ADC count - 1024) / 200. Time is sample_index / 360. These are acquired-record values, not synthetic physiology.",
+      "inputs": {
+        "request": {
+          "record": "100",
+          "start_sample": 10000,
+          "sample_count": 8
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-09,
+          "rtol": 0.0,
+          "inputs": {
+            "request": {
+              "record": "100",
+              "start_sample": 10000,
+              "sample_count": 8
+            }
+          },
+          "reference": {
+            "record": "100",
+            "sampling_hz": 360,
+            "signal_units": "mV",
+            "leads": [
+              "MLII",
+              "V5"
+            ],
+            "samples": [
+              {
+                "sample_index": 10000,
+                "time_s": 27.777777778,
+                "leads_mV": {
+                  "MLII": 0.435,
+                  "V5": -0.435
+                }
+              },
+              {
+                "sample_index": 10001,
+                "time_s": 27.780555556,
+                "leads_mV": {
+                  "MLII": 0.065,
+                  "V5": -0.435
+                }
+              },
+              {
+                "sample_index": 10002,
+                "time_s": 27.783333333,
+                "leads_mV": {
+                  "MLII": -0.25,
+                  "V5": -0.37
+                }
+              },
+              {
+                "sample_index": 10003,
+                "time_s": 27.786111111,
+                "leads_mV": {
+                  "MLII": -0.445,
+                  "V5": -0.325
+                }
+              },
+              {
+                "sample_index": 10004,
+                "time_s": 27.788888889,
+                "leads_mV": {
+                  "MLII": -0.535,
+                  "V5": -0.325
+                }
+              },
+              {
+                "sample_index": 10005,
+                "time_s": 27.791666667,
+                "leads_mV": {
+                  "MLII": -0.55,
+                  "V5": -0.31
+                }
+              },
+              {
+                "sample_index": 10006,
+                "time_s": 27.794444444,
+                "leads_mV": {
+                  "MLII": -0.51,
+                  "V5": -0.32
+                }
+              },
+              {
+                "sample_index": 10007,
+                "time_s": 27.797222222,
+                "leads_mV": {
+                  "MLII": -0.48,
+                  "V5": -0.32
+                }
+              }
+            ]
+          },
+          "scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/varying-waveform/scope",
+          "case_scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/varying-waveform/scope",
+          "comparison": "record 100 fixed sample window"
+        },
+        "entry_file": "mit-bih-ecg-playback/qualification.py",
+        "modules": {
+          "mit-bih-ecg-playback/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "record-tail",
+      "basis": "Independent reference decoded from the pinned PhysioNet MIT-BIH record 100. The public WFDB header supplies the 360 Hz sample rate, lead order, ADC zero 1024 and gain 200 ADC units/mV. Reference voltages are (raw ADC count - 1024) / 200. Time is sample_index / 360. These are acquired-record values, not synthetic physiology.",
+      "inputs": {
+        "request": {
+          "record": "100",
+          "start_sample": 649992,
+          "sample_count": 8
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-09,
+          "rtol": 0.0,
+          "inputs": {
+            "request": {
+              "record": "100",
+              "start_sample": 649992,
+              "sample_count": 8
+            }
+          },
+          "reference": {
+            "record": "100",
+            "sampling_hz": 360,
+            "signal_units": "mV",
+            "leads": [
+              "MLII",
+              "V5"
+            ],
+            "samples": [
+              {
+                "sample_index": 649992,
+                "time_s": 1805.533333333,
+                "leads_mV": {
+                  "MLII": 0.895,
+                  "V5": -0.03
+                }
+              },
+              {
+                "sample_index": 649993,
+                "time_s": 1805.536111111,
+                "leads_mV": {
+                  "MLII": 0.72,
+                  "V5": -0.37
+                }
+              },
+              {
+                "sample_index": 649994,
+                "time_s": 1805.538888889,
+                "leads_mV": {
+                  "MLII": 0.375,
+                  "V5": -0.51
+                }
+              },
+              {
+                "sample_index": 649995,
+                "time_s": 1805.541666667,
+                "leads_mV": {
+                  "MLII": -0.075,
+                  "V5": -0.48
+                }
+              },
+              {
+                "sample_index": 649996,
+                "time_s": 1805.544444444,
+                "leads_mV": {
+                  "MLII": -0.445,
+                  "V5": -0.41
+                }
+              },
+              {
+                "sample_index": 649997,
+                "time_s": 1805.547222222,
+                "leads_mV": {
+                  "MLII": -0.675,
+                  "V5": -0.365
+                }
+              },
+              {
+                "sample_index": 649998,
+                "time_s": 1805.55,
+                "leads_mV": {
+                  "MLII": -0.765,
+                  "V5": -0.335
+                }
+              },
+              {
+                "sample_index": 649999,
+                "time_s": 1805.552777778,
+                "leads_mV": {
+                  "MLII": -1.28,
+                  "V5": 0.0
+                }
+              }
+            ]
+          },
+          "scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/record-tail/scope",
+          "case_scope": "urn:noema:component:mit-bih-ecg-playback:6.0.1/case/record-tail/scope",
+          "comparison": "record 100 fixed sample window"
+        },
+        "entry_file": "mit-bih-ecg-playback/qualification.py",
+        "modules": {
+          "mit-bih-ecg-playback/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "mit-bih-ecg-playback/LICENSE": "LICENSE",
+    "mit-bih-ecg-playback/resources/100.dat": "resources/100.dat",
+    "mit-bih-ecg-playback/resources/100.hea": "resources/100.hea",
+    "mit-bih-ecg-playback/resources/README.md": "resources/README.md",
+    "mit-bih-ecg-playback/resources/manifest.json": "resources/manifest.json",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "mit-bih-ecg-playback",
+    "group": "health",
+    "verification": "check.py 检查输出长度、样本序号、时间轴、导联和 ADC 量化不变量。oracle.py 独立比较 cases.json 中由原始 ADC 值和官方头文件换算得到的参考片段。使用 WFDB Python 4.3.0 独立解码器对 fixtures 做交叉核对。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

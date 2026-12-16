@@ -1,0 +1,532 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:factory-batch-model",
+  "version": "6.0.0",
+  "title": "整批订单的自制与外包模型",
+  "scope": "合成单期订单，批数为正整数，可用工时为非负整数。自制每批占用两小时、成本一记账单位，外包每批成本二、不占厂内工时且能按期交货。不允许拆批、超交或欠交。",
+  "promise": "把订单批数和可用工时转成两个整数变量、交付平衡、厂内工时上限和总成本。交付独立可用的有界线性模型。",
+  "sources": [
+    "urn:noema:example:factory:make-or-buy-whole-batches",
+    "urn:noema:component:finite-linear-solve:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:FactoryBatchRequest",
+      "schema": {
+        "description": "用非负整小时工时预算安排生产和外购，订单以完整批次计。",
+        "type": "object",
+        "properties": {
+          "order_batches": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "available_hours": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "order_batches",
+          "available_hours"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:FactoryBatchModelReport",
+      "schema": {
+        "description": "把订单批数和可用工时转成两个整数变量、交付平衡、厂内工时上限和总成本。交付独立可用的有界线性模型。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "variables": {
+                "type": "object"
+              },
+              "constraints": {
+                "type": "object"
+              },
+              "objective": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "variables",
+              "constraints",
+              "objective"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:factory-batch-model/scope"
+          }
+        }
+      }
+    },
+    "model": {
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "schema": {
+        "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "integer",
+                    "continuous"
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "domain",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "minProperties": 1
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  }
+                },
+                "sense": {
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "rhs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "terms",
+                "sense",
+                "rhs",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              "offset": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "terms",
+              "offset",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "constraints",
+          "objective"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result"
+      }
+    }
+  },
+  "dependencies": {
+    "finite-linear-solve": "../finite-linear-solve/component.json"
+  },
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "factory-batch-model/run.py",
+        "resources": {
+          "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:factory-batch-model/scope"
+        },
+        "entry_file": "factory-batch-model/invariant.py",
+        "modules": {
+          "factory-batch-model/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:factory-batch-model/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "three-hours",
+      "basis": "Two batches must ship. With three hours the plant can make zero or one whole batch. The half-batch relaxation has cost 5/2 but cannot ship; the feasible split costs 3.",
+      "inputs": {
+        "request": {
+          "order_batches": 2,
+          "available_hours": 3
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "order_batches": 2,
+              "available_hours": 3
+            }
+          },
+          "reference": {
+            "variables": {
+              "make": {
+                "lower": 0,
+                "upper": 2,
+                "unit": "batch",
+                "domain": "integer"
+              },
+              "buy": {
+                "lower": 0,
+                "upper": 2,
+                "unit": "batch",
+                "domain": "integer"
+              }
+            },
+            "constraints": {
+              "order": {
+                "terms": {
+                  "make": 1,
+                  "buy": 1
+                },
+                "sense": "=",
+                "rhs": 2,
+                "unit": "batch"
+              },
+              "labour": {
+                "terms": {
+                  "make": 2
+                },
+                "sense": "<=",
+                "rhs": 3,
+                "unit": "h"
+              }
+            },
+            "objective": {
+              "terms": {
+                "make": 1,
+                "buy": 2
+              },
+              "offset": 0,
+              "unit": "credit"
+            }
+          },
+          "scope": "urn:noema:component:factory-batch-model:6.0.0/case/three-hours/scope",
+          "case_scope": "urn:noema:component:factory-batch-model:6.0.0/case/three-hours/scope",
+          "comparison": "factory-batch-model"
+        },
+        "entry_file": "factory-batch-model/qualification.py",
+        "modules": {
+          "factory-batch-model/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "four-hours",
+      "basis": "Only the in-house labour budget changes. Both batches now fit. Each batch costs at least one credit and two made in house attain that bound.",
+      "inputs": {
+        "request": {
+          "order_batches": 2,
+          "available_hours": 4
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "order_batches": 2,
+              "available_hours": 4
+            }
+          },
+          "reference": {
+            "variables": {
+              "make": {
+                "lower": 0,
+                "upper": 2,
+                "unit": "batch",
+                "domain": "integer"
+              },
+              "buy": {
+                "lower": 0,
+                "upper": 2,
+                "unit": "batch",
+                "domain": "integer"
+              }
+            },
+            "constraints": {
+              "order": {
+                "terms": {
+                  "make": 1,
+                  "buy": 1
+                },
+                "sense": "=",
+                "rhs": 2,
+                "unit": "batch"
+              },
+              "labour": {
+                "terms": {
+                  "make": 2
+                },
+                "sense": "<=",
+                "rhs": 4,
+                "unit": "h"
+              }
+            },
+            "objective": {
+              "terms": {
+                "make": 1,
+                "buy": 2
+              },
+              "offset": 0,
+              "unit": "credit"
+            }
+          },
+          "scope": "urn:noema:component:factory-batch-model:6.0.0/case/four-hours/scope",
+          "case_scope": "urn:noema:component:factory-batch-model:6.0.0/case/four-hours/scope",
+          "comparison": "factory-batch-model"
+        },
+        "entry_file": "factory-batch-model/qualification.py",
+        "modules": {
+          "factory-batch-model/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "factory-batch-model",
+    "group": "earth",
+    "verification": "独立按生产途径逐列核对交付、工时及费用，检查上下界、整数域、单位和订单约束。两份手列参考仅相差一小时。最优性须另取求解候选与证明。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "MIT. Synthetic production orders.",
+    "environment": "Python 3.12.3 standard library and the pinned finite-linear-solve model export."
+  }
+}

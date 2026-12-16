@@ -72,6 +72,7 @@ PACKAGES = TOOLS.union(
         "base-files",
         "netbase",
         "python3.12-venv",
+        "openjdk-17-jdk-headless",
         "openjdk-17-jre",
         "fpga-icestorm-chipdb",
         "kicad-footprints",
@@ -488,6 +489,8 @@ assert sys.version_info[:3] == (3, 12, 3)
 assert socket.if_nameindex() == [(1, "lo")]
 print(sys.version, pcbnew.GetBuildVersion())'
         java -version
+        printf 'class Check { public static void main(String[] args) { System.out.println("source-launch-ok"); } }' >/tmp/Check.java
+        java /tmp/Check.java | grep -x source-launch-ok
         yosys -V
         iverilog -V >/dev/null
         vvp -V 2>&1 | grep 'runtime version'

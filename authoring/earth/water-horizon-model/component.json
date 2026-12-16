@@ -1,0 +1,771 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:water-horizon-model",
+  "version": "6.0.0",
+  "title": "两日共库分级供水与联合成本模型",
+  "scope": "两个 24 h 时段，单库无补水、蒸发、漏损或额外取用，初始正库存不超过任一日需求；外购足额，价格有限非负，水量 m³，单价 currency/m³。不预测未来价格；回执是给定事实，不触发购水。",
+  "promise": "把两天的全额供水放在同一优先层，调用原分级分配与逐时水库守恒，交付日供水方案、存量、点价区间及可另行求证的连续模型。固定已经发生的首日取水和采购。",
+  "sources": [
+    "urn:noema:component:water-allocation-plan:6.0.0",
+    "urn:noema:component:reservoir-water-balance:6.0.0",
+    "urn:noema:component:finite-linear-solve:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:TwoDayWaterFacts",
+      "schema": {
+        "description": "两日无损配水。初始库容不超过任一天需求。价格为同一币种每 m³。首日未执行填写 null，已执行填写不可更改的回执及两份实测水量。",
+        "type": "object",
+        "properties": {
+          "demand_m3": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "initial_storage_m3": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "first_unit_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reservoir_unit_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "executed_first_day": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "receipt": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reservoir_m3": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "purchase_m3": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "receipt",
+                  "reservoir_m3",
+                  "purchase_m3"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "demand_m3",
+          "initial_storage_m3",
+          "first_unit_cost",
+          "reservoir_unit_cost",
+          "executed_first_day"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "price": {
+      "concept": "urn:noema:concept:SecondDayWaterTariff",
+      "schema": {
+        "description": "次日实际外购单价，币种每 m³。用确定值求联合方案。",
+        "type": "object",
+        "properties": {
+          "unit_cost": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "unit_cost"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:WaterHorizonReport",
+      "schema": {
+        "description": "把两天的全额供水放在同一优先层，调用原分级分配与逐时水库守恒，交付日供水方案、存量、点价区间及可另行求证的连续模型。固定已经发生的首日取水和采购。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "model": {
+                "type": "object"
+              },
+              "schedule": {
+                "type": "object"
+              },
+              "price_range": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "model",
+              "schedule",
+              "price_range"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:water-horizon-model/scope"
+          },
+          "inputs": {
+            "object": {
+              "price": {
+                "input": "price"
+              }
+            }
+          }
+        }
+      }
+    },
+    "model": {
+      "concept": "urn:noema:concept:FiniteLinearProgram",
+      "schema": {
+        "description": "有界仿射最小化。按变量名给出上下界、连续或整数域和单位，按约束名提供线性行。terms 的键须为变量名。标量可写数值、十进制或有理数字符串。",
+        "type": "object",
+        "properties": {
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "enum": [
+                    "integer",
+                    "continuous"
+                  ]
+                },
+                "lower": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "upper": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "domain",
+                "lower",
+                "upper",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            },
+            "minProperties": 1
+          },
+          "constraints": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "terms": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                      }
+                    ]
+                  },
+                  "propertyNames": {
+                    "pattern": "\\S"
+                  }
+                },
+                "sense": {
+                  "enum": [
+                    "<=",
+                    "=",
+                    ">="
+                  ]
+                },
+                "rhs": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "terms",
+                "sense",
+                "rhs",
+                "unit"
+              ],
+              "additionalProperties": false
+            },
+            "propertyNames": {
+              "pattern": "\\S"
+            }
+          },
+          "objective": {
+            "type": "object",
+            "properties": {
+              "terms": {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "pattern": "\\S"
+                }
+              },
+              "offset": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[+-]?(?:[0-9]+/[1-9][0-9]*|(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$"
+                  }
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "terms",
+              "offset",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "variables",
+          "constraints",
+          "objective"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/model"
+      }
+    },
+    "schedule": {
+      "concept": "urn:noema:concept:TwoDayWaterSchedule",
+      "schema": {
+        "description": "按首日、次日的顺序给出库水量和外购量，单位 m³。cost 是计划申报的总费用。",
+        "type": "object",
+        "properties": {
+          "reservoir_m3": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "purchase_m3": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "cost": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reservoir_m3",
+          "purchase_m3",
+          "cost"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/schedule"
+      }
+    },
+    "price_range": {
+      "concept": "urn:noema:concept:SecondDayWaterPriceRange",
+      "schema": {
+        "description": "次日外购单价闭区间，币种每 m³。下界不超过上界。有确切报价时两个边界相同。",
+        "type": "object",
+        "properties": {
+          "lower": {
+            "type": "number",
+            "minimum": 0
+          },
+          "upper": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "lower",
+          "upper"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result/price_range"
+      }
+    }
+  },
+  "dependencies": {
+    "finite-linear-solve": "../finite-linear-solve/component.json",
+    "reservoir-water-balance": "../reservoir-water-balance/component.json",
+    "water-allocation-plan": "../water-allocation-plan/component.json"
+  },
+  "process": [
+    {
+      "id": "prepare-allocation",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "allocation",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "water-horizon-model/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "price": {
+          "input": "price"
+        }
+      }
+    },
+    {
+      "id": "call-allocation",
+      "op": "call",
+      "component": "water-allocation-plan",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-allocation",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "prepare-balance",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "balance",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "water-horizon-model/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "price": {
+          "input": "price"
+        },
+        "allocation": {
+          "step": "call-allocation",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "call-balance",
+      "op": "call",
+      "component": "reservoir-water-balance",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-balance",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "water-horizon-model/run.py",
+        "resources": {
+          "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "price": {
+          "input": "price"
+        },
+        "allocation": {
+          "step": "call-allocation",
+          "pointer": "/report/value"
+        },
+        "balance": {
+          "step": "call-balance",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:water-horizon-model/scope"
+        },
+        "entry_file": "water-horizon-model/invariant.py",
+        "modules": {
+          "water-horizon-model/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "price": {
+          "input": "price"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:water-horizon-model/scope"
+            },
+            "inputs": {
+              "object": {
+                "price": {
+                  "input": "price"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "price": {
+          "input": "price"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "shared-reservoir-two-days",
+      "basis": "Each reservoir cubic metre saves 7 on day two versus 2 on day one. Buy 10 on day one and draw 10 on day two; cost 30 + 10.",
+      "inputs": {
+        "request": {
+          "demand_m3": [
+            10,
+            10
+          ],
+          "initial_storage_m3": 10,
+          "first_unit_cost": 3,
+          "reservoir_unit_cost": 1,
+          "executed_first_day": null
+        },
+        "price": {
+          "unit_cost": 8
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "demand_m3": [
+                10,
+                10
+              ],
+              "initial_storage_m3": 10,
+              "first_unit_cost": 3,
+              "reservoir_unit_cost": 1,
+              "executed_first_day": null
+            },
+            "price": {
+              "unit_cost": 8
+            }
+          },
+          "reference": {
+            "schedule": {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "purchase_m3": [
+                10,
+                0
+              ],
+              "cost": 40
+            },
+            "storage_m3": [
+              10,
+              10,
+              0
+            ],
+            "first_purchase_bounds": [
+              0,
+              10
+            ]
+          },
+          "scope": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope",
+          "case_scope": "urn:noema:component:water-horizon-model:6.0.0/case/shared-reservoir-two-days/scope",
+          "comparison": "water-horizon-model"
+        },
+        "entry_file": "water-horizon-model/qualification.py",
+        "modules": {
+          "water-horizon-model/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "first-day-already-purchased",
+      "basis": "Day one's paid 30 is fixed. Day two still prefers 10 at 1 over 10 at 2. The cheaper retrospective substitution violates the receipt.",
+      "inputs": {
+        "request": {
+          "demand_m3": [
+            10,
+            10
+          ],
+          "initial_storage_m3": 10,
+          "first_unit_cost": 3,
+          "reservoir_unit_cost": 1,
+          "executed_first_day": {
+            "receipt": "urn:water:receipt:first",
+            "reservoir_m3": 0,
+            "purchase_m3": 10
+          }
+        },
+        "price": {
+          "unit_cost": 2
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "demand_m3": [
+                10,
+                10
+              ],
+              "initial_storage_m3": 10,
+              "first_unit_cost": 3,
+              "reservoir_unit_cost": 1,
+              "executed_first_day": {
+                "receipt": "urn:water:receipt:first",
+                "reservoir_m3": 0,
+                "purchase_m3": 10
+              }
+            },
+            "price": {
+              "unit_cost": 2
+            }
+          },
+          "reference": {
+            "schedule": {
+              "reservoir_m3": [
+                0,
+                10
+              ],
+              "purchase_m3": [
+                10,
+                0
+              ],
+              "cost": 40
+            },
+            "storage_m3": [
+              10,
+              10,
+              0
+            ],
+            "first_purchase_bounds": [
+              10,
+              10
+            ]
+          },
+          "scope": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope",
+          "case_scope": "urn:noema:component:water-horizon-model:6.0.0/case/first-day-already-purchased/scope",
+          "comparison": "water-horizon-model"
+        },
+        "entry_file": "water-horizon-model/qualification.py",
+        "modules": {
+          "water-horizon-model/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "finite-linear-solve/linear_model.py": "_materials/finite-linear-solve/linear_model.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "water-horizon-model",
+    "group": "earth",
+    "verification": "按两天各自守恒、共享库存、已发生行动、账面成本及模型系数独立核查，数值容差绝对 1e-8、相对 1e-9。固定高价和已执行后降价案例。最优性由其他组件判断。",
+    "regression": {
+      "profile": "grid",
+      "env": {}
+    },
+    "license": "MIT. Synthetic two-day demand and tariffs.",
+    "environment": "Python 3.12.3; upstream allocation uses grid SciPy 1.18.1."
+  }
+}

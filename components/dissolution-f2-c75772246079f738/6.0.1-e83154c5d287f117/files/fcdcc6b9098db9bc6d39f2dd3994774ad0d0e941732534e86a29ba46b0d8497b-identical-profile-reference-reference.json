@@ -1,1 +1,0 @@
-{"f2":100.0,"interpretation":"calculation_only","mean_squared_difference_percent_squared":0.0,"reference_mean_percent":[20.0,40.0,80.0],"replicate_counts":{"reference":3,"test":3},"test_mean_percent":[20.0,40.0,80.0],"time_min":[5.0,10.0,15.0]}

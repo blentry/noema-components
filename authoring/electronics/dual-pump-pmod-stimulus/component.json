@@ -1,0 +1,332 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:dual-pump-pmod-stimulus",
+  "version": "6.0.1",
+  "title": "双泵联锁 iCEstick Pmod 输入测试板",
+  "scope": "板件只用于桌面 FPGA 逻辑测试。八路输入对应 auto_mode、auto_request[1:0]、manual_request[1:0]、safety_ok 与 pump_fault[1:0]。各输入用 10 kΩ 到 GND 下拉，拨动开关接通到 Pmod 3.3 V。Pmod 引脚、板外供电和信号回流按 Lattice iCEstick 用户指南定义。设计不包含 FPGA、电源变换器、泵输出驱动、现场端子、过压保护、隔离、浪涌保护、EMC 或工业环境认证。",
+  "promise": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
+  "sources": [
+    "https://www.kicad.org/",
+    "https://gitlab.com/kicad/libraries/kicad-footprints",
+    "https://github.com/freerouting/freerouting/releases/tag/v2.6.0",
+    "https://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/EB82-iCEstick_User_Manual.ashx?document_id=50701"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:PmodInputStimulusBoardRequest",
+      "schema": {
+        "description": "选择固定八路输入的 PMOD 激励板。",
+        "type": "object",
+        "properties": {
+          "profile": {
+            "const": "dual-pump-pmod-8-input"
+          }
+        },
+        "required": [
+          "profile"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:PmodInputStimulusBoardFabricationPackage",
+      "schema": {
+        "description": "提供一块可制造的 3.3 V 输入刺激板，通过 Pmod 接口把八个手动开关和独立下拉电阻连接到 iCEstick 双泵联锁 FPGA 输入，并生成 Gerber 与 Excellon 钻孔文件。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "dual-pump-pmod-stimulus/run.py",
+        "resources": {
+          "dual-pump-pmod-stimulus/CR-001.md": "CR-001.md",
+          "dual-pump-pmod-stimulus/LICENSE": "LICENSE",
+          "dual-pump-pmod-stimulus/build_board.py": "build_board.py",
+          "dual-pump-pmod-stimulus/requirements-v2.json": "requirements-v2.json",
+          "dual-pump-pmod-stimulus/resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod": "resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod",
+          "dual-pump-pmod-stimulus/resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod": "resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod",
+          "dual-pump-pmod-stimulus/resources/footprints/LICENSE.md": "resources/footprints/LICENSE.md",
+          "dual-pump-pmod-stimulus/resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod": "resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod"
+        },
+        "packages": {},
+        "tools": {
+          "kicad-cli": "kicad-cli",
+          "freerouting-cli": "freerouting-cli"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+        },
+        "entry_file": "dual-pump-pmod-stimulus/invariant.py",
+        "resources": {
+          "dual-pump-pmod-stimulus/CR-001.md": "CR-001.md",
+          "dual-pump-pmod-stimulus/LICENSE": "LICENSE",
+          "dual-pump-pmod-stimulus/build_board.py": "build_board.py",
+          "dual-pump-pmod-stimulus/requirements-v2.json": "requirements-v2.json",
+          "dual-pump-pmod-stimulus/resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod": "resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod",
+          "dual-pump-pmod-stimulus/resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod": "resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod",
+          "dual-pump-pmod-stimulus/resources/footprints/LICENSE.md": "resources/footprints/LICENSE.md",
+          "dual-pump-pmod-stimulus/resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod": "resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod"
+        },
+        "modules": {
+          "dual-pump-pmod-stimulus/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:dual-pump-pmod-stimulus/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "dual-pump-pmod-fabrication-board",
+      "basis": "设计独立属性参考：iCEstick 官方手册表 3 的 12 针 J2 Pmod 脚位与 RTL PCF 引脚号逐针映射；封装焊盘左右列交错号经板面坐标解码。六角板框 60.0000 mm × 38.0000 mm；一个 2×6 Pmod 插座、一个 8 位 DIP 开关和一个 9 脚共端电阻阵列，共 3 个通孔器件与 37 个通孔焊盘。开关与 Pmod 的八个逻辑网络相连，每路经 10 kΩ 下拉到 GND。Gerber/Excellon 文件清单由制造层组成推导。DRC 参考为该完整布局经 FreeRouting 自动布线、KiCad 区域填充后的零违规、零未连接报告。此参考只覆盖 3.3 V 桌面刺激板。",
+      "inputs": {
+        "request": {
+          "profile": "dual-pump-pmod-8-input"
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "profile": "dual-pump-pmod-8-input"
+            }
+          },
+          "reference": {
+            "routing_status": "success",
+            "drc": {
+              "violation_count": 0,
+              "unconnected_count": 0
+            },
+            "board": {
+              "width_mm": "60.0000 mm",
+              "height_mm": "38.0000 mm",
+              "component_count": 3,
+              "through_hole_pad_count": 37,
+              "through_via_count": 1,
+              "nets": [
+                "+3V3",
+                "AUTO_MODE",
+                "AUTO_REQUEST_0",
+                "AUTO_REQUEST_1",
+                "GND",
+                "MANUAL_REQUEST_0",
+                "MANUAL_REQUEST_1",
+                "PUMP_FAULT_0",
+                "PUMP_FAULT_1",
+                "SAFETY_OK"
+              ],
+              "component_references": [
+                "J1",
+                "RN1",
+                "SW1"
+              ]
+            },
+            "board_requirements_revision": "2",
+            "change_request": "CR-001",
+            "artifact_names": [
+              "CR-001.md",
+              "board.kicad_pcb",
+              "board-B_Cu.gbl",
+              "board-B_Mask.gbs",
+              "board-B_Silkscreen.gbo",
+              "board-Edge_Cuts.gm1",
+              "board-F_Cu.gtl",
+              "board-F_Mask.gts",
+              "board-F_Silkscreen.gto",
+              "board-job.gbrjob",
+              "board.drl",
+              "drc.json",
+              "requirements-v2.json",
+              "stats.json"
+            ],
+            "requirements": {
+              "revision": "2",
+              "date": "2026-12-12",
+              "change_request": "CR-001",
+              "board": "iCEstick Pmod J2 input fixture",
+              "connector_pin_map": {
+                "1": "AUTO_MODE / iCEstick PIO1_02 / FPGA pin 78",
+                "2": "AUTO_REQUEST_0 / iCEstick PIO1_03 / FPGA pin 79",
+                "3": "AUTO_REQUEST_1 / iCEstick PIO1_04 / FPGA pin 80",
+                "4": "MANUAL_REQUEST_0 / iCEstick PIO1_05 / FPGA pin 81",
+                "5": "GND",
+                "6": "+3V3",
+                "7": "MANUAL_REQUEST_1 / iCEstick PIO1_06 / FPGA pin 87",
+                "8": "SAFETY_OK / iCEstick PIO1_07 / FPGA pin 88",
+                "9": "PUMP_FAULT_0 / iCEstick PIO1_08 / FPGA pin 90",
+                "10": "PUMP_FAULT_1 / iCEstick PIO1_09 / FPGA pin 91",
+                "11": "GND",
+                "12": "+3V3"
+              },
+              "inputs": 8,
+              "pull_down_ohm": 10000,
+              "switch_on_connects_to": "+3V3",
+              "switch_off_connects_to": "GND through pull-down resistor",
+              "board_size_mm": [
+                60,
+                38
+              ],
+              "manufacturing_outputs": [
+                "Gerber X2 copper/mask/silkscreen/edge",
+                "Excellon metric drill"
+              ]
+            }
+          },
+          "scope": "urn:noema:component:dual-pump-pmod-stimulus:6.0.1/case/dual-pump-pmod-fabrication-board/scope",
+          "case_scope": "urn:noema:component:dual-pump-pmod-stimulus:6.0.1/case/dual-pump-pmod-fabrication-board/scope",
+          "comparison": "KiCad PCB fabrication and DRC qualification"
+        },
+        "entry_file": "dual-pump-pmod-stimulus/qualification.py",
+        "modules": {
+          "dual-pump-pmod-stimulus/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "dual-pump-pmod-stimulus/CR-001.md": "CR-001.md",
+    "dual-pump-pmod-stimulus/LICENSE": "LICENSE",
+    "dual-pump-pmod-stimulus/build_board.py": "build_board.py",
+    "dual-pump-pmod-stimulus/requirements-v2.json": "requirements-v2.json",
+    "dual-pump-pmod-stimulus/resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod": "resources/footprints/Button_Switch_THT.pretty/SW_DIP_SPSTx08_Slide_9.78x22.5mm_W7.62mm_P2.54mm.kicad_mod",
+    "dual-pump-pmod-stimulus/resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod": "resources/footprints/Connector_PinSocket_2.54mm.pretty/PinSocket_2x06_P2.54mm_Vertical.kicad_mod",
+    "dual-pump-pmod-stimulus/resources/footprints/LICENSE.md": "resources/footprints/LICENSE.md",
+    "dual-pump-pmod-stimulus/resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod": "resources/footprints/Resistor_THT.pretty/R_Array_SIP9.kicad_mod",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "dual-pump-pmod-stimulus",
+    "group": "devices",
+    "verification": "按 requirements-v2.json 的 12 针 Pmod J2 物理引脚表核验 KiCad 焊盘网络。KiCad PCB DRC 以包含警告的完整报告运行，要求 0 violations 和 0 unconnected items。KiCad 统计报告核对 60 mm × 38 mm 板框、3 个通孔元件、37 个通孔焊盘与 1 个过孔。离线输出包须含双面铜、阻焊、丝印、板框 Gerber、Excellon 钻孔文件、需求修订和变更记录。check.py 独立解析板文件、检查报告字段、文件清单、Gerber 单位/结束记录与钻孔文件。",
+    "regression": {
+      "profile": "core",
+      "env": {
+        "FREEROUTING_CLI": "/usr/bin/freerouting-cli"
+      }
+    },
+    "native_packages": [
+      "kicad:10.0.4~ubuntu24.04.1",
+      "kicad-footprints:10.0.4~ubuntu24.04.1",
+      "freerouting:2.6.0"
+    ]
+  }
+}

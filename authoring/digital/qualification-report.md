@@ -1,6 +1,6 @@
 # Local qualification report for digital components
 
-The retest on 2026-12-12 used Ubuntu 24.04 x86_64 and CPython 3.12.3. MCP ran and assessed the fixed cases. The [regression runner](../../tools/campaign/regressions.py) ran the unit tests on writable copies. The [qualification criteria](../../docs/qualification/basis.md) describe the comparisons for each component.
+The recorded retest on 2026-12-12 used Ubuntu 24.04 x86_64 and CPython 3.12.3. It executed the fixed cases and independent local unit tests. The results below apply to those recorded inputs and tools. Current qualification uses each component's `component.json` through `operate(operation="qualify")` and the [qualification driver](../../tools/qualify_library.py). Follow the [authoring commands](../README.md). The [qualification criteria](../../docs/qualification/basis.md) describe the scientific comparisons for each component.
 
 ## Results
 

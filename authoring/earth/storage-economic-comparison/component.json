@@ -1,0 +1,959 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:storage-economic-comparison",
+  "version": "6.0.0",
+  "title": "按同一电价比较储能实际运行与停用基线",
+  "scope": "两条轨迹须具有相同馈线、负荷、储能接入点和相对时间轴。clock_s 为区间边界秒，grid_p_mw 正购负售，乘时长换为 kWh。价格同一货币每 kWh，允许负价，购价不低于售电价。只对给定轨迹算能量电费，不重新优化，不推定运行可行，不含需量费、退化或资本支出。",
+  "promise": "对给定的受控运行和停用储能两条送端功率轨迹，按同一购售电价逐段结算，比较购电净成本，报告基线减实际的节省额并保留运行判定。",
+  "sources": [
+    "https://pandapower.readthedocs.io/en/stable/elements/ext_grid.html",
+    "urn:noema:component:storage-inverter-grid:6.0.0",
+    "urn:noema:component:storage-disabled-baseline:6.0.0"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:GridIntervalEnergyTariff",
+      "schema": {
+        "description": "结算价。显式提供时覆盖调度计价，两条轨迹按同一时钟与单价结算，未提供时采用联合调度输出的价格。",
+        "type": "object",
+        "properties": {
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "buy_price_per_kwh": {
+            "description": "逐段购电单价，每 kWh 货币数。不得低于同段售电单价。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          },
+          "sell_price_per_kwh": {
+            "description": "逐段售电单价，与购电使用同一币种。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "clock_s",
+          "buy_price_per_kwh",
+          "sell_price_per_kwh"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {
+        "preferGiven": true
+      }
+    },
+    "active": {
+      "concept": "urn:noema:concept:StorageControlledGridExchange",
+      "schema": {
+        "description": "启用储能时计及线损的逐段送端轨迹。保留运行状态，拒绝工况也按实际功率计费。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "controlled"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "rejected"
+            ]
+          },
+          "network": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "grid_p_mw": {
+            "description": "平衡母线送端有功 MW，正购电、负售电。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "mode",
+          "status",
+          "network",
+          "storage_bus",
+          "clock_s",
+          "grid_p_mw"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "baseline": {
+      "concept": "urn:noema:concept:StorageDisabledGridExchange",
+      "schema": {
+        "description": "停用储能的送端轨迹。在原馈线和原负荷上将储能的有功和无功置零。",
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "disabled"
+          },
+          "network": {
+            "type": "object",
+            "minProperties": 1
+          },
+          "storage_bus": {
+            "type": "string",
+            "minLength": 1
+          },
+          "clock_s": {
+            "description": "时段边界，单位秒。n 个时段填写 n+1 个严格递增的时刻。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2
+          },
+          "grid_p_mw": {
+            "description": "平衡母线送端有功 MW，正购电、负售电。",
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "mode",
+          "network",
+          "storage_bus",
+          "clock_s",
+          "grid_p_mw"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:StorageGridCostComparison",
+      "schema": {
+        "description": "输入完整对照报告，含原始费率、两条实际轨迹和逐拍账单。savings 为停用费用减启用费用。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "inputs": {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "object"
+              },
+              "baseline": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "active",
+              "baseline"
+            ],
+            "additionalProperties": false
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "operating_status": {
+                "enum": [
+                  "pass",
+                  "rejected"
+                ]
+              },
+              "active_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "baseline_interval_cost": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 1
+              },
+              "active_cost": {
+                "type": "number"
+              },
+              "baseline_cost": {
+                "type": "number"
+              },
+              "savings": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "operating_status",
+              "active_interval_cost",
+              "baseline_interval_cost",
+              "active_cost",
+              "baseline_cost",
+              "savings"
+            ]
+          }
+        },
+        "required": [
+          "request",
+          "inputs",
+          "value"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:storage-economic-comparison/scope"
+          },
+          "inputs": {
+            "object": {
+              "active": {
+                "input": "active"
+              },
+              "baseline": {
+                "input": "baseline"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "storage-economic-comparison/run.py",
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "active": {
+          "input": "active"
+        },
+        "baseline": {
+          "input": "baseline"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:storage-economic-comparison/scope"
+        },
+        "entry_file": "storage-economic-comparison/invariant.py",
+        "modules": {
+          "storage-economic-comparison/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "active": {
+          "input": "active"
+        },
+        "baseline": {
+          "input": "baseline"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:storage-economic-comparison/scope"
+            },
+            "inputs": {
+              "object": {
+                "active": {
+                  "input": "active"
+                },
+                "baseline": {
+                  "input": "baseline"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "active": {
+          "input": "active"
+        },
+        "baseline": {
+          "input": "baseline"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "delayed-half-hour-meter",
+      "basis": "Analytical two-bus high-voltage branch with one step delay and clipped active power [0,-1.5,1.2] kW. Signed meter MW times 500, then [1,100,10] for import/import/export. The disabled meter is 1.00000343804267 kW bought at [1,100,20]. The planned -12.5 excludes control and AC losses.",
+      "inputs": {
+        "request": {
+          "clock_s": [
+            0,
+            1800,
+            3600,
+            5400
+          ],
+          "buy_price_per_kwh": [
+            1,
+            100,
+            20
+          ],
+          "sell_price_per_kwh": [
+            0,
+            80,
+            10
+          ]
+        },
+        "active": {
+          "mode": "controlled",
+          "status": "pass",
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": 0.001,
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            1800,
+            3600,
+            5400
+          ],
+          "grid_p_mw": [
+            0.0010000034380426696,
+            0.0025000313721393634,
+            -0.000199995107415373
+          ]
+        },
+        "baseline": {
+          "mode": "disabled",
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": 0.001,
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            1800,
+            3600,
+            5400
+          ],
+          "grid_p_mw": [
+            0.0010000034380426696,
+            0.0010000034380426696,
+            0.0010000034380426696
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-10,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "clock_s": [
+                0,
+                1800,
+                3600,
+                5400
+              ],
+              "buy_price_per_kwh": [
+                1,
+                100,
+                20
+              ],
+              "sell_price_per_kwh": [
+                0,
+                80,
+                10
+              ]
+            },
+            "active": {
+              "mode": "controlled",
+              "status": "pass",
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": 0.001,
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                1800,
+                3600,
+                5400
+              ],
+              "grid_p_mw": [
+                0.0010000034380426696,
+                0.0025000313721393634,
+                -0.000199995107415373
+              ]
+            },
+            "baseline": {
+              "mode": "disabled",
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": 0.001,
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                1800,
+                3600,
+                5400
+              ],
+              "grid_p_mw": [
+                0.0010000034380426696,
+                0.0010000034380426696,
+                0.0010000034380426696
+              ]
+            }
+          },
+          "reference": {
+            "operating_status": "pass",
+            "active_interval_cost": [
+              0.5000017190213348,
+              125.00156860696816,
+              -0.9999755370768649
+            ],
+            "baseline_interval_cost": [
+              0.5000017190213348,
+              50.00017190213348,
+              10.000034380426698
+            ],
+            "active_cost": 124.50159478891264,
+            "baseline_cost": 60.50020800158151,
+            "savings": -64.00138678733113
+          },
+          "scope": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope",
+          "case_scope": "urn:noema:component:storage-economic-comparison:6.0.0/case/delayed-half-hour-meter/scope",
+          "comparison": "storage-economic-comparison"
+        },
+        "entry_file": "storage-economic-comparison/qualification.py",
+        "modules": {
+          "storage-economic-comparison/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "hourly-export-credit",
+      "basis": "Analytical two-bus references with hourly charging then export. Import 3.00206272942 kWh at 1; export 0.617899169543 kWh at 90, not the purchase price 100. Baseline imports both hours.",
+      "inputs": {
+        "request": {
+          "clock_s": [
+            0,
+            3600,
+            7200
+          ],
+          "buy_price_per_kwh": [
+            1,
+            100
+          ],
+          "sell_price_per_kwh": [
+            0,
+            90
+          ]
+        },
+        "active": {
+          "mode": "controlled",
+          "status": "pass",
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": 0.001,
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            3600,
+            7200
+          ],
+          "grid_p_mw": [
+            0.0030020627294198026,
+            -0.0006178991695429502
+          ]
+        },
+        "baseline": {
+          "mode": "disabled",
+          "network": {
+            "sn_mva": 1,
+            "buses": [
+              {
+                "id": "grid",
+                "vn_kv": 11,
+                "slack": true,
+                "vm_pu": 1,
+                "va_degree": 0
+              },
+              {
+                "id": "load-bus",
+                "vn_kv": 11,
+                "min_vm_pu": 0.9,
+                "max_vm_pu": 1.1
+              }
+            ],
+            "lines": [
+              {
+                "id": "feeder",
+                "from_bus": "grid",
+                "to_bus": "load-bus",
+                "length_km": 1,
+                "r_ohm_per_km": 0.4,
+                "x_ohm_per_km": 0.3,
+                "c_nf_per_km": 0,
+                "max_i_ka": 0.2
+              }
+            ],
+            "loads": [
+              {
+                "id": "site",
+                "bus": "load-bus",
+                "p_mw": 0.001,
+                "q_mvar": 0.0002
+              }
+            ]
+          },
+          "storage_bus": "load-bus",
+          "clock_s": [
+            0,
+            3600,
+            7200
+          ],
+          "grid_p_mw": [
+            0.0010000034380426696,
+            0.0010000034380426696
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-10,
+          "rtol": 1e-10,
+          "inputs": {
+            "request": {
+              "clock_s": [
+                0,
+                3600,
+                7200
+              ],
+              "buy_price_per_kwh": [
+                1,
+                100
+              ],
+              "sell_price_per_kwh": [
+                0,
+                90
+              ]
+            },
+            "active": {
+              "mode": "controlled",
+              "status": "pass",
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": 0.001,
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                3600,
+                7200
+              ],
+              "grid_p_mw": [
+                0.0030020627294198026,
+                -0.0006178991695429502
+              ]
+            },
+            "baseline": {
+              "mode": "disabled",
+              "network": {
+                "sn_mva": 1,
+                "buses": [
+                  {
+                    "id": "grid",
+                    "vn_kv": 11,
+                    "slack": true,
+                    "vm_pu": 1,
+                    "va_degree": 0
+                  },
+                  {
+                    "id": "load-bus",
+                    "vn_kv": 11,
+                    "min_vm_pu": 0.9,
+                    "max_vm_pu": 1.1
+                  }
+                ],
+                "lines": [
+                  {
+                    "id": "feeder",
+                    "from_bus": "grid",
+                    "to_bus": "load-bus",
+                    "length_km": 1,
+                    "r_ohm_per_km": 0.4,
+                    "x_ohm_per_km": 0.3,
+                    "c_nf_per_km": 0,
+                    "max_i_ka": 0.2
+                  }
+                ],
+                "loads": [
+                  {
+                    "id": "site",
+                    "bus": "load-bus",
+                    "p_mw": 0.001,
+                    "q_mvar": 0.0002
+                  }
+                ]
+              },
+              "storage_bus": "load-bus",
+              "clock_s": [
+                0,
+                3600,
+                7200
+              ],
+              "grid_p_mw": [
+                0.0010000034380426696,
+                0.0010000034380426696
+              ]
+            }
+          },
+          "reference": {
+            "operating_status": "pass",
+            "active_interval_cost": [
+              3.0020627294198023,
+              -55.61092525886552
+            ],
+            "baseline_interval_cost": [
+              1.0000034380426697,
+              100.00034380426696
+            ],
+            "active_cost": -52.608862529445716,
+            "baseline_cost": 101.00034724230963,
+            "savings": 153.60920977175533
+          },
+          "scope": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope",
+          "case_scope": "urn:noema:component:storage-economic-comparison:6.0.0/case/hourly-export-credit/scope",
+          "comparison": "storage-economic-comparison"
+        },
+        "entry_file": "storage-economic-comparison/qualification.py",
+        "modules": {
+          "storage-economic-comparison/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "storage-economic-comparison",
+    "group": "earth",
+    "verification": "检查器独立拆分进出电量，按相同区间和价格复核两条轨迹的逐段账单、合计、节省额及运行判定。用两母线解析送端功率固定半小时延迟限幅与整小时反送两例，另测试固定轨迹改价、负价、错时、错负荷和调换角色。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    },
+    "license": "MIT. Synthetic two-bus feeder and tariffs.",
+    "environment": "Python 3.12 standard library."
+  }
+}

@@ -5,7 +5,7 @@ import json
 import math
 from datetime import datetime, timedelta
 
-# PAQMON Bor, doi:10.5281/zenodo.23077840 (CC BY 4.0, attribution in spec.json).
+# PAQMON Bor, doi:10.5281/zenodo.23077840 (CC BY 4.0, attribution in component.json).
 # B1 regression and HAC constants derived directly from the 309 CSV rows by
 # the Decimal normal-equation and rolling-window computation in test_component.
 B1 = {

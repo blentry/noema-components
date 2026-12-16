@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import expm
+from scipy.integrate import solve_ivp
 
 
 def close(x, y):
@@ -36,10 +36,20 @@ def check(outputs, parameters):
         if (req["dt_s"] <= 0 or req["limit"] <= 0 or len(model["state_units"]) != n
                 or any(len(req[name]) != n or min(req[name]) < 0 or max(req[name]) <= 0 for name in ("q", "w"))):
             return False
-        block = np.zeros((n + 1, n + 1))
-        block[:-1, :-1], block[:-1, -1] = model["A"], model["b"]
-        zoh = expm(block * req["dt_s"])
-        f, g = zoh[:-1, :-1], zoh[:-1, -1]
+        # Integrate all initial-state basis vectors and the forced response together.
+        a, b = np.array(model["A"]), np.array(model["b"])
+
+        def rate(t, x):
+            dx = a @ x.reshape(n, n + 1)
+            dx[:, n] += b
+            return dx.ravel()
+
+        result_ivp = solve_ivp(rate, (0, req["dt_s"]), np.eye(n, n + 1).ravel(),
+                               method="DOP853", rtol=1e-12, atol=1e-13)
+        if not result_ivp.success:
+            return False
+        zoh = result_ivp.y[:, -1].reshape(n, n + 1)
+        f, g = zoh[:, :n], zoh[:, n]
         k = riccati(f, g, np.array(proof["P"]), req["q"])
         dual = riccati(f.T, h, np.array(proof["S"]), req["w"])
         correction = np.array(proof["L"])

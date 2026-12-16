@@ -1,6 +1,6 @@
 # Sampled position control
 
-Use a `MotionBench` document matching `schemas/bench.json`. The object contains `dt_s`, `steps`, `limit`, `limits` and `cases`. The continuous model is `dx/dt = A x + b u + e d`. `sense` maps the state to a drive position, `load` to a scored position. Each case has a nonzero signed reference and a half-open pulse `[first_tick, end_tick, amplitude]`.
+Select the exact revision of `urn:noema:component:motion-verify`, then use `operate` with `operation="deliver"` and `arguments={"component":ref,"group":"bench","destination":destination}`. Configure the project's library first. The resulting `delivery.json` identifies the entry point, environment, licenses and dependency files. Keep the delivered `held-linear-transition` directory alongside `motion-verify`. Use a `MotionBench` document matching `motion-verify/schemas/bench.json` in that delivery. The object contains `dt_s`, `steps`, `limit`, `limits` and `cases`. The continuous model is `dx/dt = A x + b u + e d`. `sense` maps the state to a drive position, `load` to a scored position. Each case has a nonzero signed reference and a half-open pulse `[first_tick, end_tick, amplitude]`.
 
 ```python
 import json

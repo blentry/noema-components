@@ -1,0 +1,226 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:heat-pump-comparison",
+  "version": "1.0.0",
+  "title": "Run an explicitly selected heat-pump control policy",
+  "scope": "One day with baseline, normal feedback and a sensor-clock fault, using pinned IFC and FMU materials.",
+  "promise": "Run an explicitly selected heat-pump control policy",
+  "sources": [
+    "urn:noema:component:boptest-building-energy-closed-loop",
+    "urn:noema:component:heat-pump-control-policy",
+    "urn:noema:component:heat-pump-threshold-policy"
+  ],
+  "metadata": {
+    "key": "heat-pump-comparison",
+    "group": "studies"
+  },
+  "dependencies": {
+    "loop": "../../building/boptest-building-energy-closed-loop/component.json",
+    "proportional": "../../building/heat-pump-control-policy/component.json",
+    "threshold": "../../building/heat-pump-threshold-policy/component.json"
+  },
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationRequest",
+      "schema": {
+        "description": "同一天气下按 900 秒采样运行全天 96 拍。时钟故障起点须在日内采样边界，偏差以秒计，可为负。",
+        "type": "object",
+        "properties": {
+          "ifc_path": {
+            "description": "带楼面面积的 IFC 文件路径。内置样例按组件资源目录解析，外部文件使用绝对路径。",
+            "type": "string",
+            "minLength": 1
+          },
+          "duration_s": {
+            "const": 86400
+          },
+          "step_s": {
+            "const": 900
+          },
+          "clock_fault_at_s": {
+            "description": "首次错误读数相对日初的秒数。",
+            "type": "integer",
+            "minimum": 900,
+            "maximum": 85500,
+            "multipleOf": 900
+          },
+          "sensor_clock_error_s": {
+            "type": "integer",
+            "not": {
+              "const": 0
+            }
+          }
+        },
+        "required": [
+          "ifc_path"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "samples": {
+      "concept": "urn:noema:concept:HeatPumpControlRequest",
+      "schema": {
+        "description": "按严格递增的时间顺序填写温区样本。起点 0 秒，预测操作温度用摄氏度，occupied 表示该拍是否有人。",
+        "type": "object",
+        "properties": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "time_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "predicted_zone_temperature_c": {
+                  "type": "number"
+                },
+                "occupied": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "time_s",
+                "predicted_zone_temperature_c",
+                "occupied"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "samples"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    },
+    "policy": {
+      "concept": "urn:noema:concept:HeatPumpPolicyChoice",
+      "schema": {
+        "enum": [
+          "proportional",
+          "threshold"
+        ]
+      },
+      "default": "proportional"
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:IFCBOPTESTClosedLoopQualificationResult",
+      "schema": {
+        "description": "读取 IFC 空间面积，复用独立热泵控制策略并运行 BOPTEST bestest_hydronic_heat_pump 的基线、反馈和时钟偏差注入情景，输出同一天气下的舒适度、电耗、面积能耗及测量时钟证据。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object",
+            "properties": {
+              "ifc_floor_area_m2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "ifc_floor_area_m2"
+            ]
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {
+        "fields": [
+          {
+            "pointer": "/value/ifc_floor_area_m2",
+            "unitCode": "m2",
+            "valueType": "number"
+          }
+        ]
+      },
+      "binding": {
+        "step": "loop",
+        "pointer": "/report"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "policy",
+      "op": "switch",
+      "effect": "pure",
+      "value": {
+        "input": "policy"
+      },
+      "cases": {
+        "proportional": [
+          {
+            "id": "policy-proportional",
+            "op": "call",
+            "component": "proportional",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "samples"
+              }
+            }
+          }
+        ],
+        "threshold": [
+          {
+            "id": "policy-threshold",
+            "op": "call",
+            "component": "threshold",
+            "effect": "pure",
+            "inputs": {
+              "request": {
+                "input": "samples"
+              }
+            }
+          }
+        ]
+      },
+      "results": {
+        "proportional": {
+          "step": "policy-proportional",
+          "pointer": "/report/value/policy"
+        },
+        "threshold": {
+          "step": "policy-threshold",
+          "pointer": "/report/value/policy"
+        }
+      }
+    },
+    {
+      "id": "loop",
+      "op": "call",
+      "component": "loop",
+      "effect": "read",
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "policy": {
+          "step": "policy"
+        }
+      }
+    }
+  ],
+  "claims": [],
+  "cases": []
+}

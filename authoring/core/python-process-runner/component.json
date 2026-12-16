@@ -1,0 +1,305 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:offline-python-process-runner",
+  "version": "6.0.0",
+  "title": "固定环境 Python 工具运行器",
+  "scope": "本地单机、离线、一次性 Python 工具运行。调用方提供解释器绝对路径或 profile:环境名、摘要固定的入口源码和资源树、函数名、包版本锁及 JSON 输入。工具在临时运行目录中重建文件树。",
+  "promise": "在调用方指定的固定 Python 环境中执行内容寻址的入口源码和相对资源文件，返回结构化结果及实际解释器和依赖版本。",
+  "sources": [
+    "https://docs.python.org/3/library/subprocess.html",
+    "https://docs.python.org/3/library/importlib.metadata.html"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:pinned-python-invocation",
+      "schema": {
+        "type": "object",
+        "description": "Specify the interpreter and package versions. Supply entry_source and each relative resource path as an artifact object with a sha256: digest.",
+        "$defs": {
+          "artifact": {
+            "type": "object",
+            "required": [
+              "artifact"
+            ],
+            "properties": {
+              "artifact": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "versions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "python_executable",
+          "entry_file",
+          "entry_source",
+          "entry_source_digest",
+          "function",
+          "packages",
+          "expected_python_version",
+          "expected_packages"
+        ],
+        "properties": {
+          "python_executable": {
+            "type": "string",
+            "pattern": "^(/|profile:)",
+            "description": "可执行文件绝对路径或 profile:环境名"
+          },
+          "entry_file": {
+            "type": "string",
+            "minLength": 1,
+            "description": "临时资源树内的入口相对路径"
+          },
+          "entry_source": {
+            "$ref": "#/$defs/artifact"
+          },
+          "entry_source_digest": {
+            "$ref": "#/$defs/digest"
+          },
+          "function": {
+            "type": "string",
+            "minLength": 1,
+            "description": "接收 inputs 和 parameters，返回对象的 Python 函数名"
+          },
+          "packages": {
+            "$ref": "#/$defs/versions",
+            "description": "按发行名锁定依赖版本"
+          },
+          "expected_packages": {
+            "$ref": "#/$defs/versions",
+            "description": "独立核对运行环境所需的版本表"
+          },
+          "expected_python_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resources": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/artifact"
+            }
+          },
+          "resource_digests": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "tools": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          },
+          "child_inputs": {
+            "type": "object",
+            "description": "子程序的具名 JSON 输入"
+          },
+          "component_parameters": {
+            "type": "object",
+            "description": "子程序参数"
+          },
+          "timeout_seconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "expected_result": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "result": {
+      "concept": "urn:noema:concept:python-invocation-result",
+      "schema": {
+        "type": "object",
+        "description": "子程序返回值与实际解释器、入口、版本和工具摘要。",
+        "required": [
+          "result",
+          "environment"
+        ],
+        "properties": {
+          "result": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object",
+            "required": [
+              "python",
+              "packages",
+              "entry_sha256",
+              "executable_sha256",
+              "tools"
+            ]
+          }
+        }
+      },
+      "semantics": {},
+      "binding": {
+        "step": "solve",
+        "pointer": "/result"
+      }
+    }
+  },
+  "dependencies": {},
+  "process": [
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "external",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "python-process-runner/run.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "check.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "python-process-runner/check.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "isolated-standard-library-call",
+      "basis": "The child entry applies one multiplication to a fixed integer using the declared Python interpreter. This checks process, resource and JSON protocol interoperability.",
+      "inputs": {
+        "request": {
+          "child_inputs": {
+            "request": {
+              "value": 7
+            }
+          },
+          "component_parameters": {
+            "multiply_by": 6
+          },
+          "expected_packages": {},
+          "expected_python_version": "3.12.3",
+          "python_executable": "/usr/bin/python3",
+          "entry_file": "resources/entry.py",
+          "entry_source": {
+            "artifact": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198"
+          },
+          "entry_source_digest": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198",
+          "function": "run",
+          "packages": {},
+          "resources": {},
+          "tools": {}
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "oracle.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "child_inputs": {
+                "request": {
+                  "value": 7
+                }
+              },
+              "component_parameters": {
+                "multiply_by": 6
+              },
+              "expected_packages": {},
+              "expected_python_version": "3.12.3",
+              "python_executable": "/usr/bin/python3",
+              "entry_file": "resources/entry.py",
+              "entry_source": {
+                "artifact": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198"
+              },
+              "entry_source_digest": "sha256:5c0242d211e77c4081e1e0eda11653db67924241c19db925a39592dc8dc8d198",
+              "function": "run",
+              "packages": {},
+              "resources": {},
+              "tools": {}
+            }
+          },
+          "reference": {
+            "value": 42
+          },
+          "scope": "urn:noema:component:offline-python-process-runner:6.0.0/case/isolated-standard-library-call/scope"
+        },
+        "entry_file": "python-process-runner/oracle.py"
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "resources/entry.py": "resources/entry.py"
+  },
+  "metadata": {
+    "key": "python-process-runner",
+    "group": "software",
+    "verification": "独立 checker 核对结果类型、输入输出结构、解释器版本与请求一致及依赖版本。源码和资源以摘要固定字节先写入新建临时目录后执行。",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

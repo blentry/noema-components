@@ -1,0 +1,332 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:roman-local-service",
+  "version": "6.0.0",
+  "title": "本机服务版本切换与恢复",
+  "scope": "单机、单进程、临时安装目录和临时数据。仅验证正常 HTTP 功能、指针切换和回退。没有身份认证、并发升级、崩溃注入、服务守护或生产部署行为。",
+  "promise": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。",
+  "sources": [
+    "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+    "https://github.com/exercism/problem-specifications/blob/81954f93026566a011560c8ae3a9a58f18c6b0fd/exercises/roman-numerals/canonical-data.json"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:LocalServiceUpgradeRequest",
+      "schema": {
+        "description": "回环服务的固定双向转换探针，核对安装、切换和恢复。",
+        "type": "object",
+        "properties": {
+          "roman": {
+            "const": "MCMXCIV"
+          },
+          "number": {
+            "const": 1994
+          }
+        },
+        "required": [
+          "roman",
+          "number"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:LocalServiceUpgradeReplayResult",
+      "schema": {
+        "description": "用同一探针调用 roman-wheel 构建 1.0.0 和 2.0.0，离线安装两个构建产物，在回环地址启动 HTTP 服务，验证升级和恢复后的版本与接口。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:roman-local-service/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "roman-wheel": "../roman-wheel/component.json"
+  },
+  "process": [
+    {
+      "id": "prepare-previous",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "previous",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "roman-local-service/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "call-previous",
+      "op": "call",
+      "component": "roman-wheel",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-previous",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "prepare-candidate",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "candidate",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "roman-local-service/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "previous": {
+          "step": "call-previous",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "call-candidate",
+      "op": "call",
+      "component": "roman-wheel",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-candidate",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "external",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "roman-local-service/run.py",
+        "resources": {
+          "roman-local-service/LICENSE": "LICENSE",
+          "roman-local-service/resources/field_roman-1.0.0-py3-none-any.whl": "resources/field_roman-1.0.0-py3-none-any.whl",
+          "roman-local-service/resources/field_roman-2.0.0-py3-none-any.whl": "resources/field_roman-2.0.0-py3-none-any.whl",
+          "roman-local-service/server.py": "server.py"
+        },
+        "packages": {
+          "pip": "25.3"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "previous": {
+          "step": "call-previous",
+          "pointer": "/report/value"
+        },
+        "candidate": {
+          "step": "call-candidate",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "profile:building",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:roman-local-service/scope"
+        },
+        "entry_file": "roman-local-service/invariant.py",
+        "resources": {
+          "roman-local-service/LICENSE": "LICENSE",
+          "roman-local-service/resources/field_roman-1.0.0-py3-none-any.whl": "resources/field_roman-1.0.0-py3-none-any.whl",
+          "roman-local-service/resources/field_roman-2.0.0-py3-none-any.whl": "resources/field_roman-2.0.0-py3-none-any.whl",
+          "roman-local-service/server.py": "server.py"
+        },
+        "modules": {
+          "roman-local-service/criterion.py": "check.py"
+        },
+        "packages": {
+          "pip": "25.3"
+        }
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:roman-local-service/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "local-version-upgrade-and-restore",
+      "basis": "Both wheel bytes are pinned and installed offline into fresh temporary targets. The service is bound only to loopback. HTTP probes verify the initial v1 API, atomic pointer switch to v2 with decode availability, and rollback to v1. Random ephemeral TCP port is an environment value rather than a fixed reference.",
+      "inputs": {
+        "request": {
+          "roman": "MCMXCIV",
+          "number": 1994
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "inputs": {
+            "request": {
+              "roman": "MCMXCIV",
+              "number": 1994
+            }
+          },
+          "reference": {
+            "initial_version": "1.0.0",
+            "initial_health_status": 200,
+            "initial_encode_status": 200,
+            "v1_decode_status": 404,
+            "upgraded_version": "2.0.0",
+            "upgrade_health_status": 200,
+            "upgrade_encode_status": 200,
+            "upgrade_decode_status": 200,
+            "restore_health_status": 200,
+            "restore_encode_status": 200,
+            "restored_version": "1.0.0",
+            "restored_decode_status": 404,
+            "installed_in_temporary_directory": true,
+            "wheel_sha256": {
+              "1.0.0": "68e285d9668bb2914c5b062cdcebfde52d88d5fec0f2034bcd1f7d64f403c0fb",
+              "2.0.0": "00b3030dc23d8042bc0731daabf80f9eed9ce0cebd8b6ac2afb0de25c0ef9589"
+            }
+          },
+          "scope": "urn:noema:component:roman-local-service:6.0.0/case/local-version-upgrade-and-restore/scope",
+          "case_scope": "urn:noema:component:roman-local-service:6.0.0/case/local-version-upgrade-and-restore/scope",
+          "comparison": "roman-local-service"
+        },
+        "entry_file": "roman-local-service/qualification.py",
+        "modules": {
+          "roman-local-service/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "roman-local-service/LICENSE": "LICENSE",
+    "roman-local-service/resources/field_roman-1.0.0-py3-none-any.whl": "resources/field_roman-1.0.0-py3-none-any.whl",
+    "roman-local-service/resources/field_roman-2.0.0-py3-none-any.whl": "resources/field_roman-2.0.0-py3-none-any.whl",
+    "roman-local-service/server.py": "server.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "roman-local-service",
+    "group": "software",
+    "verification": "prepare.py 的 previous 和 candidate 从 request 生成两版构建请求。run.py 接收原 request 和解包后的 previous、candidate，逐一核对版本、文件名、探针结果及 wheel_base64 解码后的 SHA-256，再用 pip 离线安装。单独测试仅传 request 时读取本地固定 wheel。check.py 检查两版摘要和 HTTP 状态及响应，oracle.py 独立按版本契约校验版本序列与罗马数字往返结果。",
+    "regression": {
+      "profile": "building",
+      "env": {}
+    }
+  }
+}

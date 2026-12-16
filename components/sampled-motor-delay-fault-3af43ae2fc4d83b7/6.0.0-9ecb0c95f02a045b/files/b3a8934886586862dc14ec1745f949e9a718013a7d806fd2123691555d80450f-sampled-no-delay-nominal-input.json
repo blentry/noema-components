@@ -1,1 +1,0 @@
-{"command_delay_samples":0,"failure":{"at_sample":null,"mode":"none"},"proportional_gain_v_per_rad_s":2.0,"sample_count":6,"sample_period_s":0.01,"setpoint_rad_s":1.0,"steady_gain_rad_s_per_v":1.0,"time_constant_s":0.05}

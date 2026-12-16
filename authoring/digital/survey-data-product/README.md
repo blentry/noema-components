@@ -1,5 +1,7 @@
 # Software Carpentry survey data in SQLite
 
+The [definition](component.json) declares the CSV resources, run and independent checking steps, plus both fixed cases. Select its exact revision with `advance` and supply `inputs.request`. Follow the [qualification commands](../../README.md#qualify-a-fixed-component) with `--component survey-data-product` to replay the comparisons.
+
 The component builds `antarctic-survey.sqlite` from four public CSV files at a pinned revision. The result includes the SQLite file bytes, SHA-256 digest and selected report. The database contains the `Person`, `Site`, `Visited` and `Survey` tables, primary and foreign key constraints, and query indexes. Empty input fields remain SQL NULL. Run `inventory` for row counts, missing values and summaries by measurement type, or `radiation_by_site` for a join by site.
 
 `run.py` records the digest of each CSV file. All four come from Software Carpentry's `sql-novice-survey` at commit `54132d71b4c0b42572999b8f7c839ff8c8a92feb`.

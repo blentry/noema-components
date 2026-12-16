@@ -1,0 +1,267 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:study:held-sequence",
+  "version": "1.0.0",
+  "title": "Propagate and verify a named held-input sequence",
+  "scope": "Independently check the transition columns, every recursive step and the complete continuous trajectory.",
+  "promise": "Propagate and verify a named held-input sequence",
+  "sources": [
+    "urn:noema:component:held-linear-transition"
+  ],
+  "metadata": {
+    "key": "held-sequence",
+    "group": "studies"
+  },
+  "dependencies": {
+    "transition": "../../motion/held-linear-transition/component.json"
+  },
+  "inputs": {
+    "model": {
+      "concept": "urn:noema:concept:HeldLinearModel",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "dx/dt = A x + sum(column_j u_j) in the supplied state order. Coefficients are real and constant.",
+        "$defs": {
+          "label": {
+            "type": "string",
+            "pattern": "^\\S(?:.*\\S)?$"
+          },
+          "vector": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "A",
+          "channels",
+          "state_units",
+          "dt_s",
+          "hold",
+          "conditions"
+        ],
+        "properties": {
+          "A": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/vector"
+            },
+            "description": "Square generator. A[i,j] is in state_unit[i] per second per state_unit[j]."
+          },
+          "channels": {
+            "type": "array",
+            "minItems": 1,
+            "description": "One or more distinct named scalar held inputs. Order has no significance.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "unit",
+                "column"
+              ],
+              "properties": {
+                "name": {
+                  "$ref": "#/$defs/label"
+                },
+                "unit": {
+                  "$ref": "#/$defs/label"
+                },
+                "column": {
+                  "$ref": "#/$defs/vector",
+                  "description": "One coefficient per derivative in state order, in state units per second per input unit."
+                }
+              }
+            }
+          },
+          "state_units": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "description": "One unit per coordinate. Use 1 for a dimensionless variable."
+          },
+          "dt_s": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Constant sample period in seconds"
+          },
+          "hold": {
+            "const": "zoh",
+            "description": "Each input is constant over [t,t+dt_s)."
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "description": "Application assumptions to carry forward. Supply [] if none are added."
+          }
+        }
+      },
+      "semantics": {}
+    },
+    "sequence": {
+      "concept": "urn:noema:concept:HeldInputSequence",
+      "schema": {
+        "type": "object",
+        "required": [
+          "dt_s",
+          "hold",
+          "state_units",
+          "channel_units",
+          "initial",
+          "samples"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "trajectory": {
+      "concept": "urn:noema:concept:HeldStateTrajectory",
+      "schema": {
+        "type": "object",
+        "required": [
+          "dt_s",
+          "hold",
+          "state_units",
+          "channel_units",
+          "states",
+          "conditions"
+        ]
+      },
+      "binding": {
+        "step": "propagate",
+        "pointer": "/trajectory"
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "transition",
+      "op": "call",
+      "component": "transition",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "input": "model"
+        }
+      }
+    },
+    {
+      "id": "propagate",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "propagate.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "report": {
+          "step": "transition",
+          "pointer": "/report"
+        },
+        "sequence": {
+          "input": "sequence"
+        }
+      }
+    },
+    {
+      "id": "sequence-check",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "check_sequence.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "report": {
+          "step": "transition",
+          "pointer": "/report"
+        },
+        "sequence": {
+          "input": "sequence"
+        },
+        "trajectory": {
+          "step": "propagate",
+          "pointer": "/trajectory"
+        }
+      }
+    },
+    {
+      "id": "whole-check",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "check_joint.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "request": {
+          "input": "model"
+        },
+        "sequence": {
+          "input": "sequence"
+        },
+        "trajectory": {
+          "step": "propagate",
+          "pointer": "/trajectory"
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "sequence",
+      "checks": [
+        "sequence-check"
+      ],
+      "arguments": {
+        "report": {
+          "step": "transition",
+          "pointer": "/report"
+        },
+        "sequence": {
+          "input": "sequence"
+        },
+        "trajectory": {
+          "step": "propagate",
+          "pointer": "/trajectory"
+        }
+      }
+    },
+    {
+      "id": "continuous",
+      "checks": [
+        "whole-check"
+      ],
+      "arguments": {
+        "model": {
+          "input": "model"
+        },
+        "sequence": {
+          "input": "sequence"
+        },
+        "trajectory": {
+          "step": "propagate",
+          "pointer": "/trajectory"
+        }
+      }
+    }
+  ],
+  "cases": []
+}

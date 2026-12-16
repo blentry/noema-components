@@ -1,0 +1,567 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:railway-running-time",
+  "version": "6.0.0",
+  "title": "列车线路运行时分计算",
+  "scope": "单列车、一维线路、恒定分段坡度与限速、Davis 型阻力、给定牵引力/功率上限和有效制动力。旋转等效质量只计入惯性，未给定时按零处理。模型用于方案计算和可重复性检查，不代替实车标定、信号间隔校核或安全制动证明。输入单位为 SI。",
+  "promise": "根据线路分段、速度限制、坡度、列车阻力和牵引/制动能力，离线重放列车纵向运行曲线，给出运行时分、速度剖面及轮周牵引能量。",
+  "sources": [
+    "https://rosap.ntl.bts.gov/view/dot/10808",
+    "https://rosap.ntl.bts.gov/view/dot/79072"
+  ],
+  "inputs": {
+    "request": {
+      "concept": "urn:noema:concept:RailwayTrainRunningTimeRequest",
+      "schema": {
+        "description": "依次填写正向区段，grade 是上坡为正的坡度比。Davis 阻力按 A+Bv+Cv²，速度 m/s、阻力 N。空间步长以 m 给出，网格不超过 200000 段。",
+        "type": "object",
+        "properties": {
+          "train": {
+            "type": "object",
+            "properties": {
+              "mass_kg": {
+                "description": "平移质量，kg。恒质量模型不接收物质流入或流出。",
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rotating_mass_kg": {
+                "description": "旋转部件折算到轮缘的附加惯性质量，kg，不计重力。",
+                "type": "number",
+                "minimum": 0
+              },
+              "max_tractive_effort_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_tractive_power_W": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_brake_force_N": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "davis_resistance_N": {
+                "type": "object",
+                "properties": {
+                  "A": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "B": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "C": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "A",
+                  "B",
+                  "C"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "mass_kg",
+              "max_tractive_effort_N",
+              "max_tractive_power_W",
+              "max_brake_force_N",
+              "davis_resistance_N"
+            ],
+            "additionalProperties": false
+          },
+          "route": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "length_m": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "grade": {
+                  "type": "number"
+                },
+                "speed_limit_mps": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "length_m",
+                "grade",
+                "speed_limit_mps"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "initial_speed_mps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "terminal_speed_mps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "step_m": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "train",
+          "route"
+        ],
+        "additionalProperties": false
+      },
+      "semantics": {}
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:RailwayTrainRunningTimeResult",
+      "schema": {
+        "description": "根据线路分段、速度限制、坡度、列车阻力和牵引/制动能力，离线重放列车纵向运行曲线，给出运行时分、速度剖面及轮周牵引能量。",
+        "type": "object",
+        "properties": {
+          "request": {
+            "type": "object"
+          },
+          "value": {
+            "type": "object"
+          },
+          "environment": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "request",
+          "value",
+          "environment",
+          "scope"
+        ]
+      },
+      "semantics": {},
+      "binding": {
+        "object": {
+          "request": {
+            "input": "request"
+          },
+          "value": {
+            "step": "solve",
+            "pointer": "/result"
+          },
+          "environment": {
+            "environment": "solve"
+          },
+          "scope": {
+            "literal": "urn:noema:component:railway-running-time/scope"
+          }
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "longitudinal-balance": "../longitudinal-balance/component.json"
+  },
+  "process": [
+    {
+      "id": "prepare-balance",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "prepare.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "railway-running-time/prepare.py"
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        }
+      }
+    },
+    {
+      "id": "call-balance",
+      "op": "call",
+      "component": "longitudinal-balance",
+      "effect": "pure",
+      "inputs": {
+        "request": {
+          "step": "prepare-balance",
+          "pointer": "/request"
+        }
+      }
+    },
+    {
+      "id": "solve",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "run.py",
+        "function": "run",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {},
+        "entry_file": "railway-running-time/run.py",
+        "resources": {
+          "railway-running-time/LICENSE": "LICENSE",
+          "longitudinal-balance/resources/balance.py": "_materials/longitudinal-balance/resources/balance.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "balance": {
+          "step": "call-balance",
+          "pointer": "/report/value"
+        }
+      }
+    },
+    {
+      "id": "invariant",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "_drivers/invariant.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "scope": "urn:noema:component:railway-running-time/scope"
+        },
+        "entry_file": "railway-running-time/invariant.py",
+        "resources": {
+          "railway-running-time/LICENSE": "LICENSE"
+        },
+        "modules": {
+          "railway-running-time/criterion.py": "check.py"
+        },
+        "packages": {}
+      },
+      "inputs": {
+        "request": {
+          "input": "request"
+        },
+        "report": {
+          "object": {
+            "request": {
+              "input": "request"
+            },
+            "value": {
+              "step": "solve",
+              "pointer": "/result"
+            },
+            "environment": {
+              "environment": "solve"
+            },
+            "scope": {
+              "literal": "urn:noema:component:railway-running-time/scope"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "invariants",
+      "checks": [
+        "invariant"
+      ],
+      "expected": "pass",
+      "arguments": {
+        "request": {
+          "input": "request"
+        },
+        "result": {
+          "step": "solve",
+          "pointer": "/result"
+        }
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "flat-triangular-speed-profile",
+      "basis": "Independent closed-form solution. Net acceleration and service deceleration are each 2 m/s^2. From v_peak^2/(2a) + v_peak^2/(2b) = 1000 m, v_peak = sqrt(2000) m/s. Time is v_peak/a + v_peak/b. Wheel work is 400000 N times the 500 m acceleration distance. This is an analytical verification fixture, not measured train data.",
+      "inputs": {
+        "request": {
+          "train": {
+            "mass_kg": 200000,
+            "max_tractive_effort_N": 400000,
+            "max_tractive_power_W": 100000000,
+            "max_brake_force_N": 400000,
+            "davis_resistance_N": {
+              "A": 0,
+              "B": 0,
+              "C": 0
+            }
+          },
+          "route": [
+            {
+              "id": "flat-1000m",
+              "length_m": 1000,
+              "grade": 0,
+              "speed_limit_mps": 60
+            }
+          ],
+          "initial_speed_mps": 0,
+          "terminal_speed_mps": 0,
+          "step_m": 5
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-07,
+          "inputs": {
+            "request": {
+              "train": {
+                "mass_kg": 200000,
+                "max_tractive_effort_N": 400000,
+                "max_tractive_power_W": 100000000,
+                "max_brake_force_N": 400000,
+                "davis_resistance_N": {
+                  "A": 0,
+                  "B": 0,
+                  "C": 0
+                }
+              },
+              "route": [
+                {
+                  "id": "flat-1000m",
+                  "length_m": 1000,
+                  "grade": 0,
+                  "speed_limit_mps": 60
+                }
+              ],
+              "initial_speed_mps": 0,
+              "terminal_speed_mps": 0,
+              "step_m": 5
+            }
+          },
+          "reference": {
+            "distance_m": 1000,
+            "running_time_s": 44.721359549995796,
+            "peak_speed_mps": 44.721359549995796,
+            "wheel_traction_energy_Wh": 55555.55555555556
+          },
+          "scope": "urn:noema:component:railway-running-time:6.0.0/case/flat-triangular-speed-profile/scope",
+          "case_scope": "urn:noema:component:railway-running-time:6.0.0/case/flat-triangular-speed-profile/scope",
+          "comparison": "uniform single-section analytical qualification"
+        },
+        "entry_file": "railway-running-time/qualification.py",
+        "modules": {
+          "railway-running-time/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "speed-capped-flat-run-with-cruise",
+      "basis": "Independent closed-form solution. Acceleration and service deceleration are each 2 m/s^2. Reaching 20 m/s and braking from it each use 100 m, leaving 1800 m at constant speed. Total time is 10 + 90 + 10 = 110 s. Wheel work is 400000 N times 100 m. This is an analytical verification fixture, not measured train data.",
+      "inputs": {
+        "request": {
+          "train": {
+            "mass_kg": 200000,
+            "max_tractive_effort_N": 400000,
+            "max_tractive_power_W": 100000000,
+            "max_brake_force_N": 400000,
+            "davis_resistance_N": {
+              "A": 0,
+              "B": 0,
+              "C": 0
+            }
+          },
+          "route": [
+            {
+              "id": "flat-2000m",
+              "length_m": 2000,
+              "grade": 0,
+              "speed_limit_mps": 20
+            }
+          ],
+          "initial_speed_mps": 0,
+          "terminal_speed_mps": 0,
+          "step_m": 5
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-07,
+          "inputs": {
+            "request": {
+              "train": {
+                "mass_kg": 200000,
+                "max_tractive_effort_N": 400000,
+                "max_tractive_power_W": 100000000,
+                "max_brake_force_N": 400000,
+                "davis_resistance_N": {
+                  "A": 0,
+                  "B": 0,
+                  "C": 0
+                }
+              },
+              "route": [
+                {
+                  "id": "flat-2000m",
+                  "length_m": 2000,
+                  "grade": 0,
+                  "speed_limit_mps": 20
+                }
+              ],
+              "initial_speed_mps": 0,
+              "terminal_speed_mps": 0,
+              "step_m": 5
+            }
+          },
+          "reference": {
+            "distance_m": 2000,
+            "running_time_s": 110,
+            "peak_speed_mps": 20,
+            "wheel_traction_energy_Wh": 11111.11111111111
+          },
+          "scope": "urn:noema:component:railway-running-time:6.0.0/case/speed-capped-flat-run-with-cruise/scope",
+          "case_scope": "urn:noema:component:railway-running-time:6.0.0/case/speed-capped-flat-run-with-cruise/scope",
+          "comparison": "uniform single-section analytical qualification"
+        },
+        "entry_file": "railway-running-time/qualification.py",
+        "modules": {
+          "railway-running-time/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "constant-resistance-and-cruise",
+      "basis": "Independent force balance gives 2 m/s^2 net acceleration, since (420000 - 20000)/200000 = 2, and 2 m/s^2 net service deceleration, since (380000 + 20000)/200000 = 2. The 20 m/s cap yields 100 m acceleration, 1800 m cruise, and 100 m braking. Wheel work is 420000*100 + 20000*1800 = 78000000 J = 21666.6667 Wh. This is an analytical verification fixture, not measured train data.",
+      "inputs": {
+        "request": {
+          "train": {
+            "mass_kg": 200000,
+            "max_tractive_effort_N": 420000,
+            "max_tractive_power_W": 100000000,
+            "max_brake_force_N": 380000,
+            "davis_resistance_N": {
+              "A": 20000,
+              "B": 0,
+              "C": 0
+            }
+          },
+          "route": [
+            {
+              "id": "resistive-2000m",
+              "length_m": 2000,
+              "grade": 0,
+              "speed_limit_mps": 20
+            }
+          ],
+          "initial_speed_mps": 0,
+          "terminal_speed_mps": 0,
+          "step_m": 5
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "_drivers/qualification.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3",
+        "parameters": {
+          "atol": 1e-05,
+          "rtol": 1e-07,
+          "inputs": {
+            "request": {
+              "train": {
+                "mass_kg": 200000,
+                "max_tractive_effort_N": 420000,
+                "max_tractive_power_W": 100000000,
+                "max_brake_force_N": 380000,
+                "davis_resistance_N": {
+                  "A": 20000,
+                  "B": 0,
+                  "C": 0
+                }
+              },
+              "route": [
+                {
+                  "id": "resistive-2000m",
+                  "length_m": 2000,
+                  "grade": 0,
+                  "speed_limit_mps": 20
+                }
+              ],
+              "initial_speed_mps": 0,
+              "terminal_speed_mps": 0,
+              "step_m": 5
+            }
+          },
+          "reference": {
+            "distance_m": 2000,
+            "running_time_s": 110,
+            "peak_speed_mps": 20,
+            "wheel_traction_energy_Wh": 21666.666666666668
+          },
+          "scope": "urn:noema:component:railway-running-time:6.0.0/case/constant-resistance-and-cruise/scope",
+          "case_scope": "urn:noema:component:railway-running-time:6.0.0/case/constant-resistance-and-cruise/scope",
+          "comparison": "uniform single-section analytical qualification"
+        },
+        "entry_file": "railway-running-time/qualification.py",
+        "modules": {
+          "railway-running-time/comparator.py": "oracle.py"
+        }
+      },
+      "expected_outcome": "pass"
+    }
+  ],
+  "materials": {
+    "prepare.py": "prepare.py",
+    "railway-running-time/LICENSE": "LICENSE",
+    "longitudinal-balance/resources/balance.py": "_materials/longitudinal-balance/resources/balance.py",
+    "_drivers/invariant.py": "_drivers/invariant.py",
+    "check.py": "check.py",
+    "_drivers/qualification.py": "_drivers/qualification.py",
+    "oracle.py": "oracle.py"
+  },
+  "metadata": {
+    "key": "railway-running-time",
+    "group": "software",
+    "verification": "Call the longitudinal balance model and use the same revision's delivered implementation for forces and positive wheel work. Derive acceleration from wheel force, distinguishing inertial mass from the actual mass in the grade term. check.py independently checks route coverage, speed limits, boundary speeds, reachability and output fields. oracle.py compares with the closed-form acceleration, cruise and braking solution for one constant-grade segment with constant resistance. References derive from Newton's second law, power and force limits, and constant-acceleration kinematics. No vehicle measurements are assumed.",
+    "regression": {
+      "profile": "core",
+      "env": {}
+    }
+  }
+}

@@ -32,7 +32,7 @@ These sources help define the semantics, lifecycle, model interfaces, and verifi
 - OR-Tools supports constraint programming, scheduling, allocation, and combinatorial optimization. <https://developers.google.com/optimization>
 - StrictDoc, Doorstop, and ReqIF provide references for managing requirements, tracing relationships, and exchanging documents. <https://strictdoc.readthedocs.io/> <https://github.com/doorstop-dev/doorstop> <https://www.omg.org/reqif/>
 - W3C PROV-O describes provenance relationships among runs, materials, entities, and the results they produce. <https://www.w3.org/TR/prov-o/>
-- W3C SHACL expresses structural constraints for checks before publication. <https://www.w3.org/TR/shacl/>
+- W3C SHACL provides a reference for expressing structural constraints on RDF source material. <https://www.w3.org/TR/shacl/>
 
 ## Selection principles
 
