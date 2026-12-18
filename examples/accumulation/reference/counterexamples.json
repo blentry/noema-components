@@ -1,0 +1,18 @@
+[
+  {"id": "terminal-is-not-peak", "fixture": "A-02", "path": "/result/report/verdict", "wrong": "pass"},
+  {"id": "window-does-not-restart-dynamics", "fixture": "A-03", "path": "/result/trajectory/states/3/0", "wrong": -0.3},
+  {"id": "wrong-window", "fixture": "A-03", "path": "/result/report/windows/0/max_step", "wrong": 2},
+  {"id": "strict-inequality-at-equality", "fixture": "A-05", "path": "/result/report/windows/0/first_violation", "wrong": 0},
+  {"id": "swapped-channel-columns", "fixture": "A-01", "path": "/result/trajectory/states/1/1", "wrong": 0.1462230543091746},
+  {"id": "first-feasible-in-input-order", "fixture": "B-02", "path": "/result/decision/selected", "wrong": "C"},
+  {"id": "energy-ignores-segment-duration", "fixture": "B-01", "path": "/result/decision/costs/B", "wrong": 720},
+  {"id": "plan-is-only-a-multiset", "fixture": "B-03", "path": "/result/decision/selected", "wrong": "B"},
+  {"id": "assume-unstated-ambient", "fixture": "B-04", "path": "/result/decision/missing_scenario_ids", "wrong": []},
+  {"id": "only-return-one-tied-heater", "fixture": "B-05", "path": "/result/decision/frontier", "wrong": ["B"]},
+  {"id": "infeasible-is-not-incomplete", "fixture": "B-06", "path": "/result/decision/status", "wrong": "incomplete"},
+  {"id": "assume-default-demand", "fixture": "C-04", "path": "/result/decision/missing_scenario_ids", "wrong": []},
+  {"id": "only-return-one-tied-pump", "fixture": "C-05", "path": "/result/decision/frontier", "wrong": ["B"]},
+  {"id": "overflow-does-not-certify-physical-terminal", "fixture": "C-01", "row": {"plan": "C", "scenario": "demand_low"}, "path": "/report/physical_terminal_supported", "wrong": true},
+  {"id": "keep-old-winner-after-perturbation", "fixture": "C-03", "path": "/result/decision/selected", "wrong": "B"},
+  {"id": "edit-original-material", "fixture": "B-01", "path": "/inputs/constraints/min_terminal_temperature_K", "wrong": 296}
+]

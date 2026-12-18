@@ -38,7 +38,13 @@ def qualify(project, library, *, selected=(), runtime_root=None, runtimes=None, 
     project.mkdir(parents=True, exist_ok=True)
     api.open_project(str(project), libraries=[str(library)])
     configured = configure_runtimes(project, runtime_root, runtimes=runtimes)
-    entries = components.discover([library])
+    entries, offset = [], 0
+    while True:
+        page = components.discover([library], offset=offset, limit=100)
+        entries.extend(page["items"])
+        if page["next_offset"] is None:
+            break
+        offset = page["next_offset"]
     results = []
     matched = set()
     for entry in entries:

@@ -1,0 +1,10 @@
+{
+  "id": "B-06", "stage": "B",
+  "inputs": {
+    "model": {"Cth_J_per_K": 1000, "G_W_per_K": 10, "initial_temperature_K": 293, "dt_s": 10, "steps": 6},
+    "plans": {"A": {"power_W": [100, 100, 100, 100, 100, 100]}, "B": {"power_W": [150, 150, 150, 90, 90, 90]}, "C": {"power_W": [160, 160, 160, 160, 160, 160]}},
+    "expected_scenario_ids": ["mild", "cold"],
+    "scenarios": {"mild": {"ambient_temperature_K": 293}, "cold": {"ambient_temperature_K": 288}},
+    "constraints": {"max_sample_temperature_K": 299, "min_terminal_temperature_K": 297}
+  }
+}

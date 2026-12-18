@@ -12,7 +12,13 @@ from noema.model import digest
 
 def verify(library):
     library = Path(library).resolve()
-    entries = components.discover([library])
+    entries, offset = [], 0
+    while True:
+        page = components.discover([library], offset=offset, limit=100)
+        entries.extend(page["items"])
+        if page["next_offset"] is None:
+            break
+        offset = page["next_offset"]
     records = []
     for entry in entries:
         reference = {"id": entry["id"], "revision": entry["revision"]}

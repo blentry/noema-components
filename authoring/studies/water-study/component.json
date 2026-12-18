@@ -11,7 +11,11 @@
   ],
   "metadata": {
     "key": "water-study",
-    "group": "studies"
+    "group": "studies",
+    "aliases": [
+      "two day water allocation",
+      "water price threshold observation"
+    ]
   },
   "dependencies": {
     "certificate": "../../earth/water-exchange-certificate/component.json",

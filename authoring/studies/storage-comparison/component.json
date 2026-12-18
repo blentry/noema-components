@@ -13,7 +13,11 @@
   ],
   "metadata": {
     "key": "storage-comparison",
-    "group": "studies"
+    "group": "studies",
+    "aliases": [
+      "battery storage comparison",
+      "storage dispatch settlement and budget"
+    ]
   },
   "dependencies": {
     "active": "../../earth/storage-inverter-grid/component.json",

@@ -1,0 +1,8 @@
+{
+  "description": "An interior V2 maximum exceeds its bound although both sample endpoints satisfy it.",
+  "model": {"initial_V1_m3": 8.9, "initial_V2_m3": 5.9, "k_per_s": 0.1, "dt_s": 1, "steps": 1},
+  "scenario": {"demand_rate_m3_per_s": 0.285},
+  "plan": {"pump_rate_m3_per_s": [0]},
+  "constraints": {"max_V1_m3": 9, "max_V2_m3": 5.902, "min_terminal_V2_m3": 1.8},
+  "expected": {"sampled_bounds": "pass", "continuous_bounds": "fail", "tank": 2, "segment": 1}
+}

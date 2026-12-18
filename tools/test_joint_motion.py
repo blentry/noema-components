@@ -34,9 +34,9 @@ class DefinitionTests(unittest.TestCase):
         cls.libraries = [cls.project / "library", LIBRARY]
 
     def test_only_local_members_are_registered_and_public_transition_is_pinned(self):
-        local = components.discover([self.project / "library"])
+        local = components.discover([self.project / "library"])["items"]
         self.assertEqual({row["id"] for row in local}, {joint.PROPAGATOR, joint.JOINT})
-        public = components.discover([LIBRARY])
+        public = components.discover([LIBRARY], limit=100)["items"]
         self.assertFalse(
             {joint.PROPAGATOR, joint.JOINT}.intersection(row["id"] for row in public)
         )

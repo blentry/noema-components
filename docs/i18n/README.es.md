@@ -32,14 +32,24 @@ noema/.venv/bin/noema open_project --project-root "$PWD/example-project" <<<'{"l
 noema/.venv/bin/noema discover --project-root "$PWD/example-project" <<<'{"query":"longitudinal"}'
 ```
 
-Las cinco entradas son `open_project`, `discover`, `advance`, `inspect` y `operate`. En `advance`, `action` es `start`, `resume` o `revise`, y `mode` es `preview` o `run`. La vista previa no ejecuta cálculos científicos.
+Las cinco entradas son `open_project`, `discover`, `advance`, `inspect` y `operate`. En `advance`, `action` es `start`, `resume` o `revise`, y `mode` es `preview` o `run`.
+
+`discover` usa `offset` y `limit` para devolver listas compactas `components` y `leads` en orden determinista, con información de paginación en `pages`. El campo opcional `metadata.aliases` admite términos de búsqueda multilingües. Tras elegir explícitamente, `inspect(component=ref, libraries=[...])` devuelve la definición completa, el IR tipado y los materiales. Las consultas de componente, ejecución y operación son mutuamente excluyentes. Cada página admite hasta 100 elementos. `match` explica la consulta normalizada, los descriptores que contribuyen, el rango y los filtros exactos de concepto o relación.
+
+`advance` devuelve por defecto una vista compacta con punteros al registro completo. Puede incluir escalares pequeños con su valor exacto y no trunca valores de forma silenciosa. `detail=true` devuelve el resultado canónico completo sin cambiar el resumen de idempotencia. La vista previa comparte la semántica de conexiones y control de la ejecución, sin cálculo científico ni cambios en respuestas, cachés o estado de materiales. Separa entradas o elecciones pendientes, resultados de cálculo diferidos y errores. Solo la rama elegida consume las entradas necesarias. Los valores explícitos no válidos son errores, y `None` es un valor proporcionado sujeto al esquema.
+
+Los métodos tipados usan `{"inputs":{slot:offered},"outputs":{slot:offered}}`. Tras completar nombres idénticos, ambas correspondencias deben ser biyecciones totales. No se infieren conversiones de unidades ni protocolos. `extract` elige un marco realmente completado mediante `invocation="root"` por defecto o una ruta anidada registrada, y fija recursivamente elecciones dinámicas y fuentes. Abrir una entrada elimina a la vez su valor predeterminado y su fuente. `open_methods` usa rutas locales exactas, incluidas llamadas anidadas, y rechaza posiciones numéricas.
+
+La evaluación cubre el ciclo de vida y una auditoría de costes frente a código ordinario con las mismas fuentes. No incluye estudios de modelos de pago ni demuestra mejoras de eficiencia humana o de IA.
 
 El estado del proceso y el juicio de cada afirmación se registran por separado. Los veredictos son `pass`, `fail`, `conditional`, `unknown` y `conflict`. Una respuesta de selección registra una elección. Los hechos, supuestos y evidencias conservan sus fuentes y condiciones.
 
-`operate` ofrece `define`, `qualify`, `publish`, `extract`, `deliver`, `export_bundle`, `import_bundle`, `material`, `configure_runtime`, `inspect_lead`, `select_lead` y `recheck`. Las entregas conservan licencias y atribuciones de sus dependencias.
+`operate` ofrece `define`, `qualify`, `publish`, `extract`, `deliver`, `export_bundle`, `import_bundle`, `material`, `configure_runtime`, `inspect_lead`, `select_lead`, `impact`, `withdraw`, `restore`, `withdrawals`, `delivery_records` y `recheck`. Las entregas conservan licencias y atribuciones de sus dependencias.
 
-`operate` ofrece `inspect_lead` para leer una fuente elegida, `select_lead` para tomarla explícitamente como `reference`, `method` o `evidence`, y `recheck` para reevaluar evidencias registradas sin ejecutar cálculos científicos. Se conservan fuentes y condiciones. Las afirmaciones del proyecto receptor requieren su propia evaluación aplicable.
+`operate` ofrece `inspect_lead` para leer una fuente elegida, `select_lead` para tomarla explícitamente como `reference`, `method` o `evidence`, y `recheck` para reevaluar evidencias registradas sin ejecutar cálculos científicos. `impact` localiza referencias exactas sin emitir un juicio. `withdraw` y `restore` agregan la retirada y su restauración al historial del workspace; los hallazgos originales no se modifican.
 
 ## Documentación
+
+[Ejemplo de reutilización entre proyectos](../../examples/accumulation/README.md): archivos, paquetes de métodos y Python directo para un rotor, un calentador y dos depósitos. Los ejemplos están fuera del catálogo.
 
 [English](../../README.md) · [Qualification](../qualification/basis.md) · [Offline runtime](../qualification/offline.md) · [Core](https://github.com/blentry/noema)

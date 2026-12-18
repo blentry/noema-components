@@ -1,6 +1,16 @@
 # Explicit Engineering Components
 
-Each `component.json` is a `noema.component/1` definition containing typed inputs and outputs, declared process steps, scoped claims and fixed cases. Its drivers name the actual code, modules, resources and runtime requirements. Choose the root component and methods explicitly. Concept and relation searches return candidates for review.
+Each `component.json` is a `noema.component/1` definition containing typed inputs and outputs, declared process steps, scoped claims and fixed cases. Its drivers name the actual code, modules, resources and runtime requirements. Choose the root component and methods explicitly. Text, concept and relation searches return deterministic compact candidate pages with `offset` and `limit`, up to 100 items per page. Each `match` records the normalized query, contributing descriptors, rank and exact filters. Optional `metadata.aliases` adds multilingual terms for the same component.
+
+Inspect the chosen component with `inspect(component=ref, libraries=[...])` to read its full definition, typed IR and assets. `advance(detail=True)` returns the full canonical result for tool integrations. Its compact default includes record pointers, and `detail` leaves idempotency unchanged.
+
+Preview uses runtime binding and control semantics without scientific execution or changes to answers, caches or material state. Missing inputs and choices, deferred computed results and errors remain separate. Inputs are consumed only on the selected branch. Explicit invalid values are errors, and `None` is a supplied value subject to the schema.
+
+## Method Reuse
+
+Slot mappings use `{"inputs":{slot:offered},"outputs":{slot:offered}}`. Identity completion must produce total bijections. Preserve units, protocols, source constraints and proof responsibilities when renaming ports. Conversions require explicit process steps.
+
+`extract` selects an actual completed invocation using `invocation="root"` or a recorded nested frame path. It recursively pins the selected methods and their sources. `open_methods` uses exact local paths, including nested call paths, with no numeric positions. `open_inputs` removes each selected default and its source together, so new observations can carry their own provenance. Inspect and qualify the resulting draft for its intended use.
 
 ## Run the Declared Studies
 

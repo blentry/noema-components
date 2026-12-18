@@ -1,0 +1,998 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:held-schedule-screen",
+  "version": "1.0.0",
+  "title": "Screen finite held-input schedules over named scenarios",
+  "scope": "One supplied linear model, one initial state, at most 64 pairs and one cost unit. Checks sample boundaries only. External exclusions are declared premises.",
+  "promise": "Retain every evaluated pair and distinguish a unique minimum, tie, infeasibility and missing data.",
+  "metadata": {
+    "key": "held-schedule-screen",
+    "aliases": [
+      "finite schedule comparison",
+      "多工况方案筛选"
+    ]
+  },
+  "dependencies": {
+    "dynamics": {
+      "id": "urn:noema:study:held-sequence",
+      "revision": "sha256:05ee362b5651fd00ca29fc41ffbfa650d333d725469dfb45feda68a2ca1beb3a"
+    },
+    "comparison": {
+      "id": "urn:noema:component:engineering-study",
+      "revision": "sha256:fe8081a76a9743348425374983b343186eb927453f6901829cc86493ba48b810"
+    },
+    "limits": {
+      "id": "urn:noema:component:sampled-window-limits",
+      "revision": "sha256:cbd056b8886a5600f1321e0df0008e6dc57a2436de141e098e4197569f2980c9"
+    }
+  },
+  "inputs": {
+    "model": {
+      "concept": "urn:noema:concept:HeldLinearModel",
+      "schema": {
+        "$defs": {
+          "label": {
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          },
+          "vector": {
+            "items": {
+              "type": "number"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "additionalProperties": false,
+        "description": "dx/dt = A x + sum(column_j u_j) in the supplied state order. Coefficients are real and constant.",
+        "properties": {
+          "A": {
+            "description": "Square generator. A[i,j] is in state_unit[i] per second per state_unit[j].",
+            "items": {
+              "$ref": "#/$defs/vector"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "channels": {
+            "description": "One or more distinct named scalar held inputs. Order has no significance.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "column": {
+                  "$ref": "#/$defs/vector",
+                  "description": "One coefficient per derivative in state order, in state units per second per input unit."
+                },
+                "name": {
+                  "$ref": "#/$defs/label"
+                },
+                "unit": {
+                  "$ref": "#/$defs/label"
+                }
+              },
+              "required": [
+                "name",
+                "unit",
+                "column"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "conditions": {
+            "description": "Application assumptions to carry forward. Supply [] if none are added.",
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "type": "array"
+          },
+          "dt_s": {
+            "description": "Constant sample period in seconds",
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "hold": {
+            "const": "zoh",
+            "description": "Each input is constant over [t,t+dt_s)."
+          },
+          "state_units": {
+            "description": "One unit per coordinate. Use 1 for a dimensionless variable.",
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "A",
+          "channels",
+          "state_units",
+          "dt_s",
+          "hold",
+          "conditions"
+        ],
+        "type": "object"
+      },
+      "semantics": {}
+    },
+    "policy": {
+      "concept": "urn:noema:concept:SampledWindowPolicy",
+      "schema": {
+        "$defs": {
+          "label": {
+            "pattern": "^\\S(?:.*\\S)?$",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "dt_s": {
+            "exclusiveMinimum": 0,
+            "type": "number"
+          },
+          "state_names": {
+            "items": {
+              "$ref": "#/$defs/label"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "windows": {
+            "items": {
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "min"
+                  ]
+                },
+                {
+                  "required": [
+                    "max"
+                  ]
+                }
+              ],
+              "properties": {
+                "end_step": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "$ref": "#/$defs/label"
+                },
+                "index": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "start_step": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "state": {
+                  "$ref": "#/$defs/label"
+                },
+                "unit": {
+                  "$ref": "#/$defs/label"
+                }
+              },
+              "required": [
+                "id",
+                "state",
+                "index",
+                "unit",
+                "start_step",
+                "end_step"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "state_names",
+          "dt_s",
+          "windows"
+        ],
+        "type": "object"
+      }
+    },
+    "study": {
+      "concept": "urn:noema:concept:HeldScheduleStudy",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "initial",
+          "plans",
+          "scenarios",
+          "expected_scenario_ids",
+          "cost_unit",
+          "excluded"
+        ],
+        "properties": {
+          "initial": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number"
+            }
+          },
+          "plans": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "samples",
+                "cost"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "samples": {
+                  "$ref": "#/$defs/series"
+                },
+                "cost": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "scenarios": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/series"
+            }
+          },
+          "expected_scenario_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "cost_unit": {
+            "type": "string",
+            "minLength": 1
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "plan",
+                "scenario",
+                "basis"
+              ]
+            }
+          }
+        },
+        "$defs": {
+          "series": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "rows": {
+      "concept": "urn:noema:concept:ScreenedTrajectories",
+      "binding": {
+        "step": "rows"
+      },
+      "schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "plan",
+            "scenario",
+            "trajectory",
+            "report"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "concept": "urn:noema:concept:FiniteScheduleDecision",
+      "binding": {
+        "step": "decision"
+      },
+      "schema": {
+        "type": "object",
+        "required": [
+          "status",
+          "frontier",
+          "selected",
+          "costs",
+          "cost_unit",
+          "missing_scenario_ids",
+          "physical_applicability"
+        ],
+        "properties": {
+          "status": {
+            "enum": [
+              "selected",
+              "tie",
+              "infeasible",
+              "incomplete"
+            ]
+          },
+          "physical_applicability": {
+            "const": "unknown"
+          }
+        }
+      }
+    }
+  },
+  "process": [
+    {
+      "id": "pairs",
+      "op": "run",
+      "effect": "pure",
+      "inputs": {
+        "model": {
+          "input": "model"
+        },
+        "study": {
+          "input": "study"
+        }
+      },
+      "driver": {
+        "kind": "python",
+        "source": "arrange.py",
+        "runtime": "/usr/bin/python3",
+        "function": "expand"
+      }
+    },
+    {
+      "op": "repeat",
+      "id": "rows",
+      "items": {
+        "step": "pairs"
+      },
+      "max_iterations": 64,
+      "body": [
+        {
+          "op": "call",
+          "id": "simulate",
+          "component": "dynamics",
+          "effect": "pure",
+          "inputs": {
+            "model": {
+              "input": "model"
+            },
+            "sequence": {
+              "item": true,
+              "pointer": "/sequence"
+            }
+          }
+        },
+        {
+          "op": "call",
+          "id": "assess",
+          "component": "limits",
+          "effect": "pure",
+          "inputs": {
+            "trajectory": {
+              "step": "simulate",
+              "pointer": "/trajectory"
+            },
+            "policy": {
+              "input": "policy"
+            }
+          }
+        }
+      ],
+      "result": {
+        "object": {
+          "plan": {
+            "item": true,
+            "pointer": "/plan"
+          },
+          "scenario": {
+            "item": true,
+            "pointer": "/scenario"
+          },
+          "trajectory": {
+            "step": "simulate",
+            "pointer": "/trajectory"
+          },
+          "report": {
+            "step": "assess",
+            "pointer": "/report"
+          }
+        }
+      }
+    },
+    {
+      "id": "criteria",
+      "op": "run",
+      "effect": "pure",
+      "inputs": {
+        "model": {
+          "input": "model"
+        },
+        "policy": {
+          "input": "policy"
+        },
+        "study": {
+          "input": "study"
+        },
+        "rows": {
+          "step": "rows"
+        }
+      },
+      "driver": {
+        "kind": "python",
+        "source": "arrange.py",
+        "runtime": "/usr/bin/python3",
+        "function": "criteria"
+      }
+    },
+    {
+      "id": "compare",
+      "op": "call",
+      "component": "comparison",
+      "effect": "external",
+      "inputs": {
+        "request": {
+          "step": "criteria"
+        }
+      }
+    },
+    {
+      "id": "decision",
+      "op": "run",
+      "effect": "pure",
+      "inputs": {
+        "study": {
+          "input": "study"
+        },
+        "comparison": {
+          "step": "compare",
+          "pointer": "/report/value"
+        }
+      },
+      "driver": {
+        "kind": "python",
+        "source": "arrange.py",
+        "runtime": "/usr/bin/python3",
+        "function": "conclude"
+      }
+    },
+    {
+      "id": "reconcile",
+      "op": "run",
+      "effect": "pure",
+      "inputs": {
+        "model": {
+          "input": "model"
+        },
+        "policy": {
+          "input": "policy"
+        },
+        "study": {
+          "input": "study"
+        },
+        "pairs": {
+          "step": "pairs"
+        },
+        "rows": {
+          "step": "rows"
+        },
+        "request": {
+          "step": "criteria"
+        },
+        "comparison": {
+          "step": "compare",
+          "pointer": "/report/value"
+        },
+        "decision": {
+          "step": "decision"
+        }
+      },
+      "driver": {
+        "kind": "python",
+        "source": "verify.py",
+        "runtime": "/usr/bin/python3",
+        "function": "check"
+      },
+      "independent": true
+    }
+  ],
+  "claims": [
+    {
+      "id": "joined-evidence",
+      "independent": true,
+      "checks": [
+        "reconcile"
+      ],
+      "relation": "urn:noema:relation:finite-schedule-decision-reconciled",
+      "scope": "urn:noema:scope:declared-sampled-plans",
+      "arguments": {
+        "model": {
+          "input": "model"
+        },
+        "policy": {
+          "input": "policy"
+        },
+        "study": {
+          "input": "study"
+        },
+        "rows": {
+          "step": "rows"
+        },
+        "decision": {
+          "step": "decision"
+        }
+      }
+    }
+  ],
+  "materials": {
+    "guide": "README.md",
+    "license": "LICENSE"
+  },
+  "cases": [
+    {
+      "id": "unique",
+      "basis": "From zero with a one-second hold and unit gain only A reaches 1.",
+      "inputs": {
+        "model": {
+          "A": [
+            [
+              0
+            ]
+          ],
+          "state_units": [
+            "m"
+          ],
+          "dt_s": 1,
+          "hold": "zoh",
+          "conditions": [],
+          "channels": [
+            {
+              "name": "rate",
+              "column": [
+                1
+              ],
+              "unit": "m/s"
+            }
+          ]
+        },
+        "study": {
+          "initial": [
+            0
+          ],
+          "cost_unit": "credit",
+          "expected_scenario_ids": [
+            "nominal"
+          ],
+          "excluded": [],
+          "scenarios": {
+            "nominal": [
+              {}
+            ]
+          },
+          "plans": {
+            "A": {
+              "samples": [
+                {
+                  "rate": 1
+                }
+              ],
+              "cost": 3
+            },
+            "B": {
+              "samples": [
+                {
+                  "rate": 0
+                }
+              ],
+              "cost": 1
+            }
+          }
+        },
+        "policy": {
+          "state_names": [
+            "height"
+          ],
+          "dt_s": 1,
+          "windows": [
+            {
+              "id": "terminal",
+              "state": "height",
+              "index": 0,
+              "start_step": 1,
+              "end_step": 1,
+              "unit": "m",
+              "min": 1
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "oracle.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "parameters": {
+          "reference": {
+            "ends": {
+              "A": [
+                1,
+                "pass"
+              ],
+              "B": [
+                0,
+                "fail"
+              ]
+            },
+            "decision": {
+              "status": "selected",
+              "selected": "A",
+              "frontier": [
+                "A"
+              ],
+              "costs": {
+                "A": 3,
+                "B": 1
+              },
+              "missing_scenario_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tied",
+      "basis": "Both unit-gain plans meet the constraint and cost the same. No tie-break.",
+      "inputs": {
+        "model": {
+          "A": [
+            [
+              0
+            ]
+          ],
+          "state_units": [
+            "m"
+          ],
+          "dt_s": 1,
+          "hold": "zoh",
+          "conditions": [],
+          "channels": [
+            {
+              "name": "rate",
+              "column": [
+                1
+              ],
+              "unit": "m/s"
+            }
+          ]
+        },
+        "study": {
+          "initial": [
+            0
+          ],
+          "cost_unit": "credit",
+          "expected_scenario_ids": [
+            "nominal"
+          ],
+          "excluded": [],
+          "scenarios": {
+            "nominal": [
+              {}
+            ]
+          },
+          "plans": {
+            "A": {
+              "samples": [
+                {
+                  "rate": 2
+                }
+              ],
+              "cost": 2
+            },
+            "B": {
+              "samples": [
+                {
+                  "rate": 1
+                }
+              ],
+              "cost": 2
+            }
+          }
+        },
+        "policy": {
+          "state_names": [
+            "height"
+          ],
+          "dt_s": 1,
+          "windows": [
+            {
+              "id": "terminal",
+              "state": "height",
+              "index": 0,
+              "start_step": 1,
+              "end_step": 1,
+              "unit": "m",
+              "min": 1
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "oracle.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "parameters": {
+          "reference": {
+            "ends": {
+              "A": [
+                2,
+                "pass"
+              ],
+              "B": [
+                1,
+                "pass"
+              ]
+            },
+            "decision": {
+              "status": "tie",
+              "selected": null,
+              "frontier": [
+                "A",
+                "B"
+              ],
+              "costs": {
+                "A": 2,
+                "B": 2
+              },
+              "missing_scenario_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "basis": "Neither supplied rate reaches the requested endpoint of 3.",
+      "inputs": {
+        "model": {
+          "A": [
+            [
+              0
+            ]
+          ],
+          "state_units": [
+            "m"
+          ],
+          "dt_s": 1,
+          "hold": "zoh",
+          "conditions": [],
+          "channels": [
+            {
+              "name": "rate",
+              "column": [
+                1
+              ],
+              "unit": "m/s"
+            }
+          ]
+        },
+        "study": {
+          "initial": [
+            0
+          ],
+          "cost_unit": "credit",
+          "expected_scenario_ids": [
+            "nominal"
+          ],
+          "excluded": [],
+          "scenarios": {
+            "nominal": [
+              {}
+            ]
+          },
+          "plans": {
+            "A": {
+              "samples": [
+                {
+                  "rate": 1
+                }
+              ],
+              "cost": 1
+            },
+            "B": {
+              "samples": [
+                {
+                  "rate": 2
+                }
+              ],
+              "cost": 2
+            }
+          }
+        },
+        "policy": {
+          "state_names": [
+            "height"
+          ],
+          "dt_s": 1,
+          "windows": [
+            {
+              "id": "terminal",
+              "state": "height",
+              "index": 0,
+              "start_step": 1,
+              "end_step": 1,
+              "unit": "m",
+              "min": 3
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "oracle.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "parameters": {
+          "reference": {
+            "ends": {
+              "A": [
+                1,
+                "fail"
+              ],
+              "B": [
+                2,
+                "fail"
+              ]
+            },
+            "decision": {
+              "status": "infeasible",
+              "selected": null,
+              "frontier": [],
+              "costs": {
+                "A": 1,
+                "B": 2
+              },
+              "missing_scenario_ids": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "missing",
+      "basis": "The supplied endpoints both qualify but the required second scenario is absent.",
+      "inputs": {
+        "model": {
+          "A": [
+            [
+              0
+            ]
+          ],
+          "state_units": [
+            "m"
+          ],
+          "dt_s": 1,
+          "hold": "zoh",
+          "conditions": [],
+          "channels": [
+            {
+              "name": "rate",
+              "column": [
+                1
+              ],
+              "unit": "m/s"
+            }
+          ]
+        },
+        "study": {
+          "initial": [
+            0
+          ],
+          "cost_unit": "credit",
+          "expected_scenario_ids": [
+            "nominal",
+            "extra"
+          ],
+          "excluded": [],
+          "scenarios": {
+            "nominal": [
+              {}
+            ]
+          },
+          "plans": {
+            "A": {
+              "samples": [
+                {
+                  "rate": 1
+                }
+              ],
+              "cost": 2
+            },
+            "B": {
+              "samples": [
+                {
+                  "rate": 2
+                }
+              ],
+              "cost": 1
+            }
+          }
+        },
+        "policy": {
+          "state_names": [
+            "height"
+          ],
+          "dt_s": 1,
+          "windows": [
+            {
+              "id": "terminal",
+              "state": "height",
+              "index": 0,
+              "start_step": 1,
+              "end_step": 1,
+              "unit": "m",
+              "min": 1
+            }
+          ]
+        }
+      },
+      "checker": {
+        "kind": "python",
+        "source": "oracle.py",
+        "function": "check",
+        "runtime": "/usr/bin/python3",
+        "parameters": {
+          "reference": {
+            "ends": {
+              "A": [
+                1,
+                "pass"
+              ],
+              "B": [
+                2,
+                "pass"
+              ]
+            },
+            "decision": {
+              "status": "incomplete",
+              "selected": null,
+              "frontier": [],
+              "costs": {
+                "A": 2,
+                "B": 1
+              },
+              "missing_scenario_ids": [
+                "extra"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

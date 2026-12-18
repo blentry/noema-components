@@ -1,0 +1,177 @@
+{
+  "format": "noema.component/1",
+  "id": "urn:noema:component:sampled-window-limits",
+  "version": "1.0.0",
+  "title": "Sampled window limits",
+  "scope": "Closed intervals of integer steps of a named, ordered ZOH state trajectory; exact period and unit agreement. No interpolation or physical validation.",
+  "promise": "Report earliest extrema and first violations in policy order, independently checked against every relevant state sample.",
+  "sources": ["urn:noema:study:held-sequence"],
+  "metadata": {
+    "key": "sampled-window-limits",
+    "aliases": ["sampled trajectory window limits", "first limit violation", "采样窗口限值", "采样轨迹窗口极值", "首次越限"],
+    "verification": "Resolve each physical column from the declared name and check index and unit. Independently scan in chronological order without slicing and verify the full report. Synthetic qualification tables include equality, ties, two-sided violations and a unit mismatch."
+  },
+  "materials": {"documentation": "README.md"},
+  "inputs": {
+    "trajectory": {
+      "concept": "urn:noema:concept:HeldStateTrajectory",
+      "schema": {
+        "type": "object",
+        "required": ["dt_s", "hold", "state_units", "channel_units", "states", "conditions"]
+      }
+    },
+    "policy": {
+      "concept": "urn:noema:concept:SampledWindowPolicy",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["state_names", "dt_s", "windows"],
+        "$defs": {"label": {"type": "string", "pattern": "^\\S(?:.*\\S)?$"}},
+        "properties": {
+          "state_names": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/label"}},
+          "dt_s": {"type": "number", "exclusiveMinimum": 0},
+          "windows": {
+            "type": "array", "minItems": 1,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["id", "state", "index", "unit", "start_step", "end_step"],
+              "anyOf": [{"required": ["min"]}, {"required": ["max"]}],
+              "properties": {
+                "id": {"$ref": "#/$defs/label"}, "state": {"$ref": "#/$defs/label"},
+                "index": {"type": "integer", "minimum": 0}, "unit": {"$ref": "#/$defs/label"},
+                "start_step": {"type": "integer", "minimum": 0}, "end_step": {"type": "integer", "minimum": 0},
+                "min": {"type": "number"}, "max": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "report": {
+      "concept": "urn:noema:concept:SampledWindowReport",
+      "schema": {
+        "type": "object", "additionalProperties": false,
+        "required": ["verdict", "windows", "conditions", "physical_applicability"],
+        "properties": {
+          "verdict": {"enum": ["pass", "fail", "unknown"]},
+          "conditions": {"type": "array", "items": {"type": "string"}},
+          "physical_applicability": {"const": "unknown"},
+          "reason": {"type": "string", "minLength": 1},
+          "windows": {"type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "state", "index", "unit", "start_step", "end_step", "min_value", "min_step", "max_value", "max_step", "first_violation", "verdict"],
+            "anyOf": [{"required": ["min"]}, {"required": ["max"]}],
+            "properties": {
+              "id": {"type": "string"}, "state": {"type": "string"}, "unit": {"type": "string"},
+              "index": {"type": "integer", "minimum": 0},
+              "start_step": {"type": "integer", "minimum": 0}, "end_step": {"type": "integer", "minimum": 0},
+              "min": {"type": "number"}, "max": {"type": "number"},
+              "min_value": {"type": "number"}, "min_step": {"type": "integer", "minimum": 0},
+              "max_value": {"type": "number"}, "max_step": {"type": "integer", "minimum": 0},
+              "first_violation": {"type": ["integer", "null"], "minimum": 0},
+              "verdict": {"enum": ["pass", "fail"]}
+            }
+          }}
+        },
+        "if": {"properties": {"verdict": {"const": "unknown"}}},
+        "then": {"required": ["reason"], "properties": {"windows": {"maxItems": 0}}},
+        "else": {"properties": {"windows": {"minItems": 1}, "reason": false}}
+      },
+      "binding": {"step": "evaluate", "pointer": "/report"}
+    }
+  },
+  "process": [
+    {
+      "id": "evaluate", "op": "run", "effect": "pure",
+      "driver": {"kind": "python", "source": "run.py", "function": "run", "runtime": "/usr/bin/python3", "parameters": {}},
+      "inputs": {"trajectory": {"input": "trajectory"}, "policy": {"input": "policy"}}
+    },
+    {
+      "id": "scanner", "op": "run", "effect": "pure", "independent": true,
+      "driver": {"kind": "python", "source": "check.py", "function": "check", "runtime": "/usr/bin/python3", "parameters": {}},
+      "inputs": {"trajectory": {"input": "trajectory"}, "policy": {"input": "policy"}, "report": {"step": "evaluate", "pointer": "/report"}}
+    }
+  ],
+  "claims": [
+    {
+      "id": "integrity", "required": true, "expected": "pass", "independent": true, "checks": ["scanner"],
+      "relation": "urn:noema:relation:sampled-window-report-verified",
+      "scope": "urn:noema:scope:closed-sampled-state-windows",
+      "arguments": {"trajectory": {"input": "trajectory"}, "policy": {"input": "policy"}, "report": {"step": "evaluate", "pointer": "/report"}}
+    },
+    {
+      "id": "result", "required": false, "expected": "any", "independent": true, "checks": ["scanner"],
+      "relation": "urn:noema:relation:sampled-window-limits-satisfied",
+      "scope": "urn:noema:scope:closed-sampled-state-windows",
+      "arguments": {"trajectory": {"input": "trajectory"}, "policy": {"input": "policy"}},
+      "result": {"step": "evaluate", "pointer": "/report"}
+    }
+  ],
+  "delivery": {
+    "limits": {
+      "entry": "sampled-window-limits/run.py", "function": "run", "license": "sampled-window-limits/LICENSE",
+      "files": {
+        "sampled-window-limits/run.py": "run.py", "sampled-window-limits/check.py": "check.py",
+        "sampled-window-limits/README.md": "README.md", "sampled-window-limits/LICENSE": "LICENSE"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "closed-and-tied",
+      "basis": "The initial 7 V exactly meets its one-sided limit. The next four rows are 2, 5, 2, 5 V. Both extrema equal inclusive limits; their first steps are 1 and 2. Neither outside sample belongs to this second window.",
+      "inputs": {
+        "trajectory": {"dt_s": 0.5, "hold": "zoh", "state_units": ["V"], "channel_units": {"drive": "A"}, "states": [[7], [2], [5], [2], [5], [9]], "conditions": []},
+        "policy": {"state_names": ["voltage"], "dt_s": 0.5, "windows": [
+          {"id": "initial", "state": "voltage", "index": 0, "unit": "V", "start_step": 0, "end_step": 0, "max": 7},
+          {"id": "band", "state": "voltage", "index": 0, "unit": "V", "start_step": 1, "end_step": 4, "min": 2, "max": 5}
+        ]}
+      },
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "/usr/bin/python3", "parameters": {
+        "reference": {"verdict": "pass", "conditions": [], "physical_applicability": "unknown", "windows": [
+          {"id": "initial", "state": "voltage", "index": 0, "unit": "V", "start_step": 0, "end_step": 0, "max": 7,
+           "min_value": 7, "min_step": 0, "max_value": 7, "max_step": 0, "first_violation": null, "verdict": "pass"},
+          {"id": "band", "state": "voltage", "index": 0, "unit": "V", "start_step": 1, "end_step": 4, "min": 2, "max": 5,
+           "min_value": 2, "min_step": 1, "max_value": 5, "max_step": 2, "first_violation": null, "verdict": "pass"}
+        ]}
+      }},
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "two-sided-breach",
+      "basis": "4 m exceeds 3 m at step zero, before -2 m and 8 m set the extrema. The current reaches its inclusive lower limit at step zero and first falls below it on the last row. Integrity must pass for this true violation report.",
+      "inputs": {
+        "trajectory": {"dt_s": 1, "hold": "zoh", "state_units": ["m", "A"], "channel_units": {"drive": "V"}, "states": [[4, 5], [0, 6], [-2, 7], [8, 0]], "conditions": []},
+        "policy": {"state_names": ["position", "current"], "dt_s": 1, "windows": [
+          {"id": "band", "state": "position", "index": 0, "unit": "m", "start_step": 0, "end_step": 3, "min": -1, "max": 3},
+          {"id": "floor", "state": "current", "index": 1, "unit": "A", "start_step": 0, "end_step": 3, "min": 5}
+        ]}
+      },
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "/usr/bin/python3", "parameters": {
+        "reference": {"verdict": "fail", "conditions": [], "physical_applicability": "unknown", "windows": [
+          {"id": "band", "state": "position", "index": 0, "unit": "m", "start_step": 0, "end_step": 3, "min": -1, "max": 3,
+           "min_value": -2, "min_step": 2, "max_value": 8, "max_step": 3, "first_violation": 0, "verdict": "fail"},
+          {"id": "floor", "state": "current", "index": 1, "unit": "A", "start_step": 0, "end_step": 3, "min": 5,
+           "min_value": 0, "min_step": 3, "max_value": 7, "max_step": 2, "first_violation": 3, "verdict": "fail"}
+        ]}
+      }},
+      "expected_outcome": "pass"
+    },
+    {
+      "id": "units-disagree",
+      "basis": "A limit in millivolts cannot be checked against volts without an explicit conversion. The report must be unknown and the scanner must reject the input.",
+      "inputs": {
+        "trajectory": {"dt_s": 1, "hold": "zoh", "state_units": ["V"], "channel_units": {"drive": "A"}, "states": [[1], [2]], "conditions": ["synthetic"]},
+        "policy": {"state_names": ["voltage"], "dt_s": 1, "windows": [
+          {"id": "ceiling", "state": "voltage", "index": 0, "unit": "mV", "start_step": 0, "end_step": 1, "max": 10}
+        ]}
+      },
+      "checker": {"kind": "python", "source": "oracle.py", "function": "check", "runtime": "/usr/bin/python3", "parameters": {
+        "reference": {"verdict": "unknown", "conditions": ["synthetic"], "physical_applicability": "unknown", "windows": [], "reason": "unit"}
+      }},
+      "expected_outcome": "fail"
+    }
+  ]
+}

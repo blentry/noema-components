@@ -6,7 +6,7 @@
   "scope": "One explicit root ontology and caller-supplied imports, checked against the OWL API DL profile. Queries cover consistency, named subclass inclusion and named individual class membership. Open-world semantics. No proof reconstruction or automatic engineering assumptions.",
   "promise": "Report the query, material digests, selected import closure, reasoner identity, operational status, verdict and basis. Unsupported inputs, missing imports, timeouts and non-entailment give unknown.",
   "sources": ["https://www.w3.org/TR/owl2-direct-semantics/", "https://www.w3.org/TR/owl2-mapping-to-rdf/", "https://github.com/owlcs/hermit-reasoner"],
-  "metadata": {"key": "owl2dl-inference"},
+  "metadata": {"key": "owl2dl-inference", "regression": {"profile": "semantic"}},
   "inputs": {
     "request": {
       "concept": "urn:noema:concept:OWL2DLQuery",

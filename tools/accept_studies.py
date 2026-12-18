@@ -41,6 +41,7 @@ def run(project, library, study, name, values, *, prior=None, answers=(), limits
         answers=list(answers),
         libraries=[str(library)],
         limits=limits,
+        detail=True,
     )
 
 
@@ -52,6 +53,17 @@ def completed(result):
 
 def scientific_calls(result, paths):
     return sum(item["step"] in paths for item in result["work"])
+
+
+def current_integrity(project, results):
+    reviews = {}
+    for result in results:
+        review = api.inspect(str(project), run=result["run"], current=True)["current"]
+        if not review["integrity"]["ok"] or review["reexecuted"] or review["changes"]:
+            raise AssertionError({"run": result["run"], "integrity": review["integrity"],
+                                  "changes": review["changes"], "reexecuted": review["reexecuted"]})
+        reviews[result["run"]] = review["integrity"]
+    return reviews
 
 
 def storage(project, library):
@@ -165,6 +177,7 @@ def storage(project, library):
         },
         "calls": counts,
         "drivers": [item["counts"]["calls"] for item in targets],
+        "integrity": current_integrity(project, targets),
     }
 
 
@@ -296,6 +309,7 @@ def water(project, library):
     }
     result = api.advance(
         str(project),
+        detail=True,
         request="water-answer",
         action="resume",
         run=waiting["run"],
@@ -325,7 +339,8 @@ def water(project, library):
         raise AssertionError(
             "Answering the question must preserve original scientific executions"
         )
-    return {"waiting": waiting, "answered": result, "conditions": result["conditions"]}
+    return {"waiting": waiting, "answered": result, "conditions": result["conditions"],
+            "integrity": current_integrity(project, [result])}
 
 
 def held(project, library):
@@ -355,7 +370,7 @@ def held(project, library):
 
 
 def motion(project, library):
-    targets, products = {}, {}
+    targets, products, interactions, goals = {}, {}, {}, {}
     physicals = {}
     for label, device, key in (
         ("A", "linear", "motion-linear"),
@@ -367,15 +382,34 @@ def motion(project, library):
         )
         physical = declaration["cases"][0]["inputs"]["request"]
         physicals[label] = physical
+        partial = run(
+            project, library, "urn:noema:study:motion-control", "motion-" + label + "-partial",
+            {"device": device, "goal": "obtain_compliant"},
+        )
+        if partial["status"] != "waiting" or partial["work"]:
+            raise AssertionError(partial)
+        (question,) = partial["questions"]
+        port = declaration["inputs"]["request"]
+        if question["detail"]["contract"]["concept"] != port["concept"]:
+            raise AssertionError(question)
+        answered = completed(api.advance(
+            str(project), request="motion-" + label + "-answer", action="resume", run=partial["run"],
+            answers=[{"question": question["id"], "value": physical,
+                      "source": "urn:noema:fixture:" + key,
+                      "basis": "Author supplied the selected physical model. Source authenticity is unverified.",
+                      "conditions": []}], detail=True,
+        ))
+        if answered["acceptance"]["accepted"] is not None or not answered["conditions"]:
+            raise AssertionError("An answered physical observation lost its evidence conditions")
+        interactions[label] = {"waiting": partial, "answered": answered}
         result = completed(
             run(
-                project,
-                library,
-                "urn:noema:study:motion-control",
-                "motion-" + label,
-                {"device": device, device: physical},
+                project, library, "urn:noema:study:motion-control", "motion-" + label,
+                {"device": device, device: physical, "goal": "obtain_compliant"},
             )
         )
+        if result["acceptance"]["accepted"] is not True:
+            raise AssertionError(result)
         design = result["outputs"]["design"]["value"]
         report = result["outputs"]["verification"]["value"]
         if report["decision"]["verdict"] != "pass":
@@ -414,12 +448,23 @@ def motion(project, library):
                     "device": "transmission",
                     "transmission": physicals["C"],
                     "controller": design["controller"],
+                    "goal": "evaluate",
                 },
             )
         )
         report = result["outputs"]["verification"]["value"]
         if report["decision"]["verdict"] != "fail":
             raise AssertionError(report["metrics"])
+        if result["acceptance"]["accepted"] is not True:
+            raise AssertionError("A correctly checked negative evaluation was rejected")
+        compliance = completed(run(
+            project, library, "urn:noema:study:motion-control", "motion-" + name + "-compliance",
+            {"goal": "obtain_compliant"}, prior=result["run"],
+        ))
+        if compliance["acceptance"]["accepted"] is not False or any(
+                item["step"].endswith("/solve") for item in compliance["work"]):
+            raise AssertionError(compliance)
+        goals[name] = compliance
         products[name] = product_replay.motion_contrast(
             project / "products/C", name, source, design, report
         )
@@ -427,6 +472,16 @@ def motion(project, library):
     return {
         "targets": targets,
         "products": products,
+        "interactions": interactions,
+        "compliance": goals,
+        "integrity": current_integrity(project, [*targets.values(), *goals.values(),
+            *(item["answered"] for item in interactions.values())]),
+        "interaction_calls": {
+            key: {"new": len(item["answered"]["work"]), "reused": len(item["answered"]["reused"]),
+                  "accepted": item["answered"]["acceptance"]["accepted"], "conditions": item["answered"]["conditions"]}
+            for key, item in interactions.items()
+        },
+        "fixture_basis": "Separate fresh runs use the unchanged known scientific fixtures. Answered observations remain conditional.",
         "calls": [
             sum(item["step"].endswith("/solve") for item in result["work"])
             for result in targets.values()

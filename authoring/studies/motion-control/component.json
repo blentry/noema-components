@@ -14,7 +14,11 @@
   ],
   "metadata": {
     "key": "motion-control",
-    "group": "studies"
+    "group": "studies",
+    "aliases": [
+      "sampled motion controller",
+      "linear rotary transmission control"
+    ]
   },
   "dependencies": {
     "linear": "../../motion/motion-linear/component.json",
@@ -24,6 +28,12 @@
     "verify": "../../motion/motion-verify/component.json"
   },
   "inputs": {
+    "goal": {
+      "concept": "urn:noema:concept:MotionGoal",
+      "schema": {
+        "enum": ["evaluate", "obtain_compliant"]
+      }
+    },
     "device": {
       "concept": "urn:noema:concept:MotionDevice",
       "schema": {
@@ -32,8 +42,7 @@
           "rotary",
           "transmission"
         ]
-      },
-      "default": "linear"
+      }
     },
     "linear": {
       "concept": "urn:noema:concept:LinearPositionTable",
@@ -221,7 +230,7 @@
         }
       },
       "semantics": {},
-      "default": null
+      "description": "Required only when the linear device path is selected."
     },
     "rotary": {
       "concept": "urn:noema:concept:RigidRotaryStage",
@@ -409,7 +418,7 @@
         }
       },
       "semantics": {},
-      "default": null
+      "description": "Required only when the rotary device path is selected."
     },
     "transmission": {
       "concept": "urn:noema:concept:CompliantRotaryStage",
@@ -643,7 +652,7 @@
         }
       },
       "semantics": {},
-      "default": null
+      "description": "Required only when the transmission device path is selected."
     },
     "controller": {
       "concept": "urn:noema:concept:MotionController",
@@ -961,8 +970,36 @@
           "pointer": "/controller"
         }
       }
+    },
+    {
+      "id": "goal-check",
+      "op": "run",
+      "effect": "pure",
+      "driver": {
+        "kind": "python",
+        "source": "options.py",
+        "function": "check_goal",
+        "runtime": "/usr/bin/python3",
+        "python_version": "3.12.3"
+      },
+      "inputs": {
+        "goal": {"input": "goal"},
+        "verification": {"step": "verify", "pointer": "/report"}
+      }
     }
   ],
-  "claims": [],
+  "claims": [
+    {
+      "id": "goal",
+      "relation": "urn:noema:relation:satisfies-motion-goal",
+      "scope": "urn:noema:study:motion-control",
+      "arguments": {
+        "goal": {"input": "goal"},
+        "verification": {"step": "verify", "pointer": "/report"}
+      },
+      "checks": ["goal-check"],
+      "expected": "pass"
+    }
+  ],
   "cases": []
 }

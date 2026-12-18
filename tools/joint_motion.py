@@ -275,7 +275,7 @@ def execute(project, implementation, inputs, request, *, document=None):
             }
         ],
     }
-    result = api.advance(str(project), request=request, definition=root, inputs=inputs)
+    result = api.advance(str(project), request=request, definition=root, inputs=inputs, detail=True)
     ledger = Ledger(project, project)
     frame = ledger.frames(result["run"]).get("root/trial", {})
     events = ledger.events(result["run"])
@@ -583,6 +583,7 @@ def accept(project, library, python):
         request="transition",
         component=pin(transition),
         inputs={"request": problem["model"]},
+        detail=True,
     )
     require(
         single["status"] == "completed" and single["acceptance"]["accepted"] is True,

@@ -1,0 +1,14 @@
+[
+  {"id":"unique", "basis":"From zero with a one-second hold and unit gain only A reaches 1.", "demand":1,
+   "a":1,"b":0,"costs":{"A":3,"B":1},"required":["nominal"],
+   "ends":{"A":[1,"pass"],"B":[0,"fail"]},"status":"selected","selected":"A","frontier":["A"],"missing":[]},
+  {"id":"tied", "basis":"Both unit-gain plans meet the constraint and cost the same. No tie-break.", "demand":1,
+   "a":2,"b":1,"costs":{"A":2,"B":2},"required":["nominal"],
+   "ends":{"A":[2,"pass"],"B":[1,"pass"]},"status":"tie","selected":null,"frontier":["A","B"],"missing":[]},
+  {"id":"empty", "basis":"Neither supplied rate reaches the requested endpoint of 3.", "demand":3,
+   "a":1,"b":2,"costs":{"A":1,"B":2},"required":["nominal"],
+   "ends":{"A":[1,"fail"],"B":[2,"fail"]},"status":"infeasible","selected":null,"frontier":[],"missing":[]},
+  {"id":"missing", "basis":"The supplied endpoints both qualify but the required second scenario is absent.", "demand":1,
+   "a":1,"b":2,"costs":{"A":2,"B":1},"required":["nominal","extra"],
+   "ends":{"A":[1,"pass"],"B":[2,"pass"]},"status":"incomplete","selected":null,"frontier":[],"missing":["extra"]}
+]

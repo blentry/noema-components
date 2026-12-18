@@ -10,8 +10,8 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from build_library import ROOT, build, declarations
 from audit_qualification import audit
+from build_library import ROOT, build, declarations
 from noema import api, components, drivers
 from noema.compiler import compile_component
 from noema.model import canonical, digest
@@ -24,6 +24,13 @@ class SourceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.authored = declarations(ROOT / "authoring")
+
+    def test_owl_source_regressions_select_the_semantic_runtime(self):
+        path = ROOT / "authoring/semantics/owl2dl-inference/component.json"
+        definition = components.load(path).definition
+        self.assertEqual(definition["metadata"]["regression"]["profile"], "semantic")
+        self.assertTrue(all(step["driver"]["runtime"] == "profile:semantic"
+                            for step in definition["process"] if step["op"] == "run"))
 
     def test_all_revisions_and_scientific_fixtures_are_preserved(self):
         self.assertEqual(len(self.authored), 69)
@@ -184,7 +191,7 @@ class PublicTests(unittest.TestCase):
                 result,
                 build(library, selected=["car-cycle-energy", "requirements-trace"]),
             )
-            for entry in components.discover([library]):
+            for entry in components.discover([library])["items"]:
                 current = components.resolve(
                     {"id": entry["id"], "revision": entry["revision"]}, [library]
                 )
@@ -206,6 +213,29 @@ class PublicTests(unittest.TestCase):
             self.assertEqual(audit(library, root / "project")["cases"], 6)
             db = sqlite3.connect(root / "project/.noema/ledger.sqlite3")
             try:
+                run_id = report["components"][0]["cases"][0]["run"]
+                original = db.execute("SELECT detail FROM events WHERE run_id=? AND kind='program_pinned'",
+                                      (run_id,)).fetchone()[0]
+                pin = json.loads(original)
+                snapshot = json.loads((root / "project/.noema/objects" / pin["record"][7:]).read_bytes())
+                for invalid in (None, {"unknown": {"inputs": {}, "outputs": {}}}):
+                    altered = deepcopy(snapshot)
+                    if invalid is None:
+                        altered.pop("mappings")
+                    else:
+                        altered["mappings"] = invalid
+                    raw = canonical(altered)
+                    reference = digest(raw)
+                    (root / "project/.noema/objects" / reference[7:]).write_bytes(raw)
+                    with db:
+                        db.execute("UPDATE events SET detail=? WHERE run_id=? AND kind='program_pinned'",
+                                   (canonical({**pin, "record": reference}).decode(), run_id))
+                    with self.assertRaisesRegex(ValueError, "mappings|fingerprint"):
+                        audit(library, root / "project")
+                with db:
+                    db.execute("UPDATE events SET detail=? WHERE run_id=? AND kind='program_pinned'",
+                               (original, run_id))
+                self.assertEqual(audit(library, root / "project")["cases"], 6)
                 with db:
                     db.execute("DELETE FROM events WHERE run_id=? AND kind='qualification_observed'",
                                (report["components"][0]["cases"][0]["run"],))
@@ -225,6 +255,7 @@ class PublicTests(unittest.TestCase):
                 request="sensitivity",
                 component=str(source),
                 inputs=case["inputs"],
+                detail=True,
             )
             self.assertEqual(run["status"], "completed")
             self.assertTrue(run["acceptance"]["accepted"])

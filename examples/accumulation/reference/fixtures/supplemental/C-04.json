@@ -1,0 +1,10 @@
+{
+  "id": "C-04", "stage": "C",
+  "inputs": {
+    "model": {"initial_V1_m3": 4, "initial_V2_m3": 4, "k_per_s": 0.1, "dt_s": 1, "steps": 6},
+    "plans": {"A": {"pump_rate_m3_per_s": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]}, "B": {"pump_rate_m3_per_s": [1.2, 1.2, 1.2, 0.8, 0.8, 0.8]}, "C": {"pump_rate_m3_per_s": [1.5, 1.5, 1.5, 1.5, 1.5, 1.5]}},
+    "expected_scenario_ids": ["demand_low", "demand_high"],
+    "scenarios": {"demand_low": {"demand_rate_m3_per_s": 0.4}},
+    "constraints": {"max_V1_m3": 9, "max_V2_m3": 6, "min_terminal_V2_m3": 1.8}
+  }
+}

@@ -15,7 +15,7 @@
 
 **Reusable engineering processes with their code, materials and verification methods.**
 
-This optional library contains 81 entries with 154 declared cases. Each `noema.component/1` definition describes typed inputs and outputs, explicit process steps and scoped claims. Discovery returns candidates. The author or external AI selects the root component and the methods it calls.
+This optional library contains 81 entries with 154 declared cases. Each `noema.component/1` definition describes typed inputs and outputs, explicit process steps and scoped claims. Discovery returns deterministic pages of compact candidates. Optional `metadata.aliases` supplies multilingual search terms. The author or external AI selects the root component and the methods it calls.
 
 | Entries | Definitions | Declared cases |
 | --- | --- | --- |
@@ -39,7 +39,11 @@ For MCP, point your client at `noema/.venv/bin/noema-mcp`. Call `open_project` w
 
 ## Choose an Explicit Process
 
-Use `open_project` to open the engineering directory, `discover` to find candidate components, and `advance` to start the one you selected. `mode="preview"` validates it without scientific execution. Inspect its ports, units, scope, sources and checks before supplying values.
+Use `open_project` to open the engineering directory and `discover` with `offset` and `limit` to page candidates. Use `inspect(component=ref, libraries=[...])` for the selected full definition, typed IR and assets. Component, run and operation inspection are mutually exclusive. Review the ports, units, scope, sources and checks before execution.
+
+Discovery pages contain at most 100 items. Each item's `match` explains the normalized query, contributing descriptors, rank and exact concept or relation filters. Search matches leave applicability and method selection explicit.
+
+`advance` returns a compact display by default. Set `detail=true` for the full canonical result. This display choice leaves request identity unchanged. Preview follows runtime bindings and control flow without scientific execution or changes to answers, caches or material state. It separates unresolved inputs or choices, deferred computed results and errors. Only the selected branch consumes inputs. An explicitly invalid value is an error, and `None` is a supplied value subject to its schema.
 
 For example, the [storage study](authoring/studies/storage-comparison/component.json) explicitly calls the storage simulation, disabled baseline and settlement comparison. Changing only settlement prices can reuse unchanged pure traces. Changing dispatch conditions requires the affected simulation to run again. An independent check determines what the comparison establishes for those inputs.
 
@@ -47,7 +51,9 @@ The eight [study definitions](authoring/studies/) cover that storage comparison,
 
 Ordinary methods cover [integer affine certificates](authoring/methods/integer-affine/component.json), [finite-population inference](authoring/methods/finite-population/component.json), [measurement guard bands](authoring/methods/measurement-guard-band/component.json) and [OWL 2 DL inference](authoring/semantics/owl2dl-inference/component.json). Methods and vocabulary materials live under `authoring/` with their declared implementations, resources and cases.
 
-## Domain Coverage
+## Declared Examples
+
+Entries demonstrate named models and cases. Their availability does not establish general engineering qualification or suitability for another application.
 
 | Domain | Representative work and limits |
 | --- | --- |
@@ -69,5 +75,11 @@ Select the component's `id` and `revision` from `discover`. Pass that pair as `a
 `status="completed"` records process completion. Claims separately report `pass`, `fail`, `conditional`, `unknown` or `conflict`. A fixed case may expect a failure or unknown result when that is the scientifically correct answer. Preserve those distinctions when reviewing evidence.
 
 Use `operate` for `define`, `qualify`, `publish`, `extract`, `deliver`, `export_bundle`, `import_bundle`, `material`, `configure_runtime`, `inspect_lead`, `select_lead` and `recheck`. Lead selection explicitly records a reference, method or evidence use. Transferred sources and evidence retain their scope and require applicable assessment in the receiving project. Deliveries include declared dependency licenses. Keep all upstream source and attribution notices.
+
+Typed method mappings connect slot names to offered names for inputs and outputs, with identity completion and total bijections. Units and protocols retain their contracts. `extract` selects a completed `invocation`, defaulting to `"root"`, and pins nested dynamic choices and sources. Opening an input removes its default and source together.
+
+The [evaluation scope](https://github.com/blentry/noema/blob/main/docs/research/evaluating-process-reuse.md) covers lifecycle checks and a same-source ordinary-code cost audit, with no paid model study or claim of human or AI efficiency gains.
+
+The [cross-project example](examples/accumulation/README.md) follows a rotor, a heater and two coupled tanks. Replay the same tasks with ordinary predecessor files, explicit method packages and direct Python calls. The example packages are separate from the published catalog.
 
 [Process definitions](https://github.com/blentry/noema/blob/main/docs/architecture/processes.md) · [Interfaces](https://github.com/blentry/noema/blob/main/docs/architecture/local-interfaces.md) · [Evidence](https://github.com/blentry/noema/blob/main/docs/architecture/evidence-and-assessment.md)

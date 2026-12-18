@@ -4,7 +4,7 @@ The library contains 81 entries and 154 declared cases. The domain tables descri
 
 ## Read a Case
 
-1. Select the exact `id` and `revision` from `discover`. Read the corresponding `component.json` for its `scope`, typed ports, explicit `process`, `claims` and declared `cases`.
+1. Select the exact `id` and `revision` from a `discover` page. Use `inspect(component=ref, libraries=[...])` to read the full selected definition, typed IR and assets. Review its `scope`, typed ports, explicit `process`, `claims` and declared `cases`.
 2. Inspect the case inputs, additional materials, reference, tolerances and basis. Identify which process behavior the case is intended to exercise.
 3. Read the actual computation and checker code, including separately supplied modules and resource files. Check which data are visible to the subject computation and which belong only to the independent reference.
 4. Pass `{id, revision}` as `arguments.component` to `operate` with `operation="qualify"`. Call `inspect` with each returned `run` ID to review events, artifacts and qualification observations.

@@ -2,12 +2,12 @@
 """Cross-check a complete fixed-case report against its library and SQLite ledger."""
 
 import argparse
-from collections import Counter
-from contextlib import closing
 import hashlib
 import json
-from pathlib import Path
 import sqlite3
+from collections import Counter
+from contextlib import closing
+from pathlib import Path
 
 
 def digest(value):
@@ -81,8 +81,9 @@ def verify_case(db, root, identity, case, receipt):
     require(digest(frozen) == pin["record"], run + " snapshot")
     program = json.loads(frozen)
     require(program["root"] == "@".join(identity), run + " root")
+    require("mappings" in program and isinstance(program["mappings"], dict), run + " mappings")
     require(digest({"components": sorted(program["components"]), "bindings": program["bindings"],
-                    "compiler": 1}) == row["fingerprint"], run + " fingerprint")
+                    "mappings": program["mappings"], "compiler": 1}) == row["fingerprint"], run + " fingerprint")
     require(observation and observation["revision"] == identity[1]
             and observation["basis"] == case["basis"] and observation["checker"] == digest(case["checker"])
             and observation["error"] is receipt["error"] is None
